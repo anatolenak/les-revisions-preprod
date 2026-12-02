@@ -1,10 +1,11 @@
-// Interface : écrans à onglets (Parcours · S'entraîner · Quêtes · Badges · Cadeaux) + profil (via l'avatar) + choix du personnage + leçons + quiz.
+// Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux) + profil (via l'avatar) + choix du personnage + leçons + quiz.
+// Barre du haut : avatar = profil · ⭐ = changer de cours · 🎁 = solde de récompenses · 🔥 = série, calendrier et quêtes.
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
 // Choix du cours : section (6e, CM1, Pour tous) → matières / cours → thèmes (config.json → sections, levels, subjects, decks).
 // Tableau des lettres : config.json → deck "table" (data/tables/<fichier>) ; décor du parcours : deck "decor" (khmer, egypte, maths, anglais).
 // Quêtes, séries et calendrier : js/quests.js · badges en plus : js/extra-badges.js · décors : js/decors.js.
-// Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/).
+// Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/). Un personnage avec "need" se gagne en terminant des unités.
 import { app, deckQs, catQs } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
@@ -58,6 +59,18 @@ const avImg = (id, kind, emoji) => {                 // image du personnage, ou 
 };
 function avId(p) { if (!p.avatarId) { const id = defaultAvatarId(p.name); if (id) p.avatarId = id; } return p.avatarId || ''; }
 const avHtml = (p, kind) => avImg(avId(p), kind, p.avatar);
+// Personnages « à mériter » : "need": { deck, units } dans data/avatars.json → les `units` premières unités du cours (ou toutes avec "all") doivent être terminées.
+function specialOk(a, p) {
+  const n = a.need; if (!n) return true;
+  const us = buildUnits(p, n.deck); if (!us.length) return false;
+  return n.units === 'all' ? us.every(u => u.complete) : us.length >= n.units && us.slice(0, n.units).every(u => u.complete);
+}
+const avLocked = (a, level) => unlockAll() ? false : a.need ? !specialOk(a, me()) : avatarLocked(a, level, false);
+function checkSpecialAvatars(p) {                    // personnages tout juste gagnés (pour les annoncer une seule fois)
+  p.avSpecial = p.avSpecial || []; const out = [];
+  (AVC.list || []).forEach(a => { if (a.need && a.img && !p.avSpecial.includes(a.id) && specialOk(a, p)) { p.avSpecial.push(a.id); out.push(a); } });
+  return out;
+}
 function openAvatar(from) {
   const p = me();
   AE = { from, sel: avId(p), level: lvl(p) };
@@ -69,8 +82,8 @@ function renderGallery() {
   $('avName').textContent = cur ? cur.name : '';
   $('avGrid').innerHTML = all.map(a => {
     if (!a.img) return `<div class="av-ch locked"><span class="th"><span class="avemoji">❓</span></span><small>${esc(a.name)}<br>image manquante</small></div>`;   // personnage listé mais dont l'image n'a pas pu être lue
-    const lock = avatarLocked(a, AE.level, unlockAll());
-    return `<button class="av-ch${a.id === AE.sel ? ' sel' : ''}${lock ? ' locked' : ''}" data-action="avPick" data-arg="${esc(a.id)}"><span class="th"><img class="avimg" src="${a.img.thumb}" alt=""></span><small>${esc(a.name)}${lock ? '<br>🔒 Niv. ' + (a.lvl || 1) : ''}</small></button>`;
+    const lock = avLocked(a, AE.level);
+    return `<button class="av-ch${a.id === AE.sel ? ' sel' : ''}${lock ? ' locked' : ''}" data-action="avPick" data-arg="${esc(a.id)}"><span class="th"><img class="avimg" src="${a.img.thumb}" alt=""></span><small>${esc(a.name)}${lock ? '<br>🔒 ' + (a.need ? esc(a.hint || 'À mériter') : 'Niv. ' + (a.lvl || 1)) : ''}</small></button>`;
   }).join('');
   const sheets = AVC.cfg ? AVC.cfg.sheets.length : 0, miss = [...new Set(all.filter(a => !a.img).map(a => 'assets/avatars/sheet-' + (a.sheet + 1) + '.png'))];
   $('avInfo').textContent = !all.length ? 'Aucun personnage trouvé : vérifie data/avatars.json et le dossier assets/avatars/.' :
@@ -78,7 +91,7 @@ function renderGallery() {
 }
 function avPick(id) {
   const a = avatarById(id); if (!a || !AE) return;
-  if (avatarLocked(a, AE.level, unlockAll())) return toast('🔒 Ce personnage se débloque au niveau ' + (a.lvl || 1) + ' !');
+  if (avLocked(a, AE.level)) return toast('🔒 ' + (a.need ? (a.hint || 'À mériter en progressant') : 'Ce personnage se débloque au niveau ' + (a.lvl || 1)) + ' !');
   AE.sel = id; renderGallery();
 }
 function avRandom() { if (!AE) return; const id = randomAvatarId(AE.level, unlockAll()); if (id) { AE.sel = id; renderGallery(); } }
@@ -117,7 +130,8 @@ function lessonsOf(deckId, catId) {
 }
 const unitComplete = (p, deckId, catId) => { const r = pathRec(p, deckId); const ls = lessonsOf(deckId, catId); return ls.length > 0 && ls.every((_, i) => ((r.l[catId + ':' + i] || {}).stars || 0) > 0); };
 function buildUnits(p, deckId) {
-  const d = deckOf(deckId), rec = pathRec(p, deckId), cfg = PC(); let prevDone = true;
+  const d = deckOf(deckId); if (!d) return [];
+  const rec = pathRec(p, deckId), cfg = PC(); let prevDone = true;
   const units = (d.categories || []).map(c => {
     let read = null;
     if (lessonDoc(deckId, c.id)) {                 // la leçon à lire vient avant les quiz de l'unité
@@ -137,7 +151,7 @@ function buildUnits(p, deckId) {
   return units.filter(u => u.lessons.length);
 }
 
-/* ---------- avatar « professeur » : même cadre, même taille sur toutes les pages ---------- */
+/* ---------- avatar « professeur » : sans cadre, avec une bulle de BD ---------- */
 const AVATAR_DEFAULT = {
   enabled: true, sheet: 'assets/prof-sheet.png', cols: 3, rows: 2, zoom: 1.08, height: 60, shiftY: 0,
   states: { think: [0, 0], good: [1, 0], great: [2, 0], bad: [0, 1], sad: [1, 1], wow: [2, 1] }
@@ -150,13 +164,14 @@ const SAY = {
   sad: ['Presque…', 'On y retourne !', 'Pas grave, on réessaie.'],
   wow: ['Oh !', 'Incroyable !', 'Un nouveau badge !']
 };
+const BUBBLE = { think: 'think', great: 'shout', wow: 'shout' };   // bulle de pensée (nuage) · bulle qui crie · sinon bulle de parole
 let AV = { ok: false, refs: {}, last: {}, cfg: AVATAR_DEFAULT };
 function mkAvatarBox(id, parent, opt) {              // opt.before : élément devant lequel insérer
   if (!parent) return;
   opt = opt || {};
   const box = document.createElement('div'); box.id = id; box.className = 'prof-box profframe hidden';
   const img = document.createElement('div'); img.className = 'prof-img';
-  const msg = document.createElement('div'); msg.className = 'prof-msg';
+  const msg = document.createElement('div'); msg.className = 'prof-msg bd say';
   box.appendChild(img); box.appendChild(msg);
   parent.insertBefore(box, opt.before || parent.firstChild);
   AV.refs[id] = { box, img, msg };
@@ -172,6 +187,7 @@ function paintAvatar(id) {
     backgroundPosition: (W / 2 - (c + .5) * cw * sc) + 'px ' + (H / 2 - (row + .5) * ch * sc + (a.shiftY || 0)) + 'px'
   });
   r.img.classList.remove('pop'); void r.img.offsetWidth; r.img.classList.add('pop');
+  r.msg.className = 'prof-msg bd ' + (BUBBLE[l.state] || 'say');
   r.msg.textContent = l.msg || '';
 }
 function say(id, state, msg) {
@@ -182,7 +198,7 @@ function say(id, state, msg) {
 function avatarInit() {
   AV = { ok: false, refs: {}, last: {}, cfg: { ...AVATAR_DEFAULT, ...(app.cfg.avatar || {}) } };
   AV.cfg.states = { ...AVATAR_DEFAULT.states, ...((app.cfg.avatar || {}).states || {}) };
-  mkAvatarBox('profQuiz', $('v-quiz'), { before: document.querySelector('#v-quiz .card') });   // cadre à part, au-dessus de la question
+  mkAvatarBox('profQuiz', $('v-quiz'), { before: document.querySelector('#v-quiz .card') });   // au-dessus de la question
   mkAvatarBox('profEnd', document.querySelector('#v-end .card'));
   mkAvatarBox('profHome', document.querySelector('#v-path .profslot'));
   mkAvatarBox('profLesson', document.querySelector('#v-lesson .card'));
@@ -200,7 +216,7 @@ const FIT_VIEWS = ['v-quiz', 'v-lesson', 'v-end'];                              
 const FIT_CLS = ['fit1', 'fit2', 'fit3'];                                         // niveaux de compactage (marges, images, lignes d'aide) : la taille des textes ne change jamais
 function updTopbar() {
   const p = me(); if (!p) return;
-  $('tbAv').innerHTML = avHtml(p, 'head'); $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
+  $('tbAv').innerHTML = avHtml(p, 'head'); $('tbPts').textContent = p.points; $('tbBal').textContent = p.points - p.spent; $('tbLvl').textContent = 'Niv. ' + lvl(p);
   $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   $('tbStreak').textContent = Q.currentStreak(p, today());
 }
@@ -429,10 +445,10 @@ function goTrain() {
   show('v-train');
 }
 
-/* ---------- onglet QUÊTES : série, calendrier, quêtes de la semaine ---------- */
+/* ---------- série, calendrier et quêtes (ouverts avec la flamme 🔥) ---------- */
 function levelUpMsg(before) {                       // texte à ajouter quand des points font changer de niveau (et débloquent des personnages)
   const after = lvl(me()); if (after <= before) return '';
-  const nw = avatarList().filter(a => (a.lvl || 1) > before && (a.lvl || 1) <= after);
+  const nw = avatarList().filter(a => !a.need && (a.lvl || 1) > before && (a.lvl || 1) <= after);
   audio.snd('badge');
   return ' · 🆙 Niveau ' + after + (nw.length ? ' · nouveau personnage : ' + nw.map(a => a.name).join(', ') : '');
 }
@@ -736,20 +752,22 @@ function finish() {
     if (!was && unitComplete(p, S.deck, S.lesson.cat)) lessonMsg += '<p>🎉 Unité terminée ! Un coffre t\'attend dans le parcours.</p>';
   }
   if (lvl(p) > lvBefore) {
-    const nw = avatarList().filter(a => (a.lvl || 1) > lvBefore && (a.lvl || 1) <= lvl(p));
+    const nw = avatarList().filter(a => !a.need && (a.lvl || 1) > lvBefore && (a.lvl || 1) <= lvl(p));
     lessonMsg += '<p>🆙 Niveau ' + lvl(p) + ' !' + (nw.length ? ' Nouveau personnage débloqué : <b>' + nw.map(a => esc(a.name)).join(', ') + '</b> 🎉' : '') + '</p>';
   }
+  const sp = checkSpecialAvatars(p);                // personnages gagnés en terminant des unités
+  if (sp.length) lessonMsg += '<p>🌟 Nouveau personnage gagné : <b>' + sp.map(a => esc(a.name)).join(', ') + '</b> !</p>';
   const q1 = Q.weeklyQuests(p, t).filter(x => x.done && !x.claimed).length;
-  if (q1) lessonMsg += '<p>⚔️ ' + q1 + ' quête' + (q1 > 1 ? 's' : '') + ' à récupérer dans l\'onglet Quêtes !</p>';
+  if (q1) lessonMsg += '<p>⚔️ ' + q1 + ' quête' + (q1 > 1 ? 's' : '') + ' à récupérer : touche la flamme 🔥 en haut !</p>';
   const gained = checkNew(p).concat(checkExtra(p)); save();
   $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
   $('eTitle').textContent = r === 1 ? 'Sans faute !' : r >= .7 ? 'Bien joué !' : r >= .5 ? 'Pas mal !' : 'Continue, tu progresses !';
   $('eScore').textContent = 'Score : ' + S.score + ' / ' + S.n;
   $('ePts').innerHTML = '⭐ +' + total + ' points' + (bonus ? ' (dont +' + bonus + ' bonus sans faute)' : '') + '<br>🔥 Série : ' + p.streak + ' jour' + (p.streak > 1 ? 's' : '');
   $('eNew').innerHTML = lessonMsg + gained.map(b => '<p>🎉 Nouveau badge : <b>' + b.icon + ' ' + esc(b.name) + '</b></p>').join('');
-  if (gained.length) say('profEnd', 'wow', 'Un nouveau badge !');
+  if (gained.length || sp.length) say('profEnd', 'wow', sp.length ? 'Un nouveau personnage !' : 'Un nouveau badge !');
   else say('profEnd', r === 1 ? 'great' : r >= .7 ? 'good' : r >= .5 ? 'wow' : 'sad', r === 1 ? 'Sans faute, bravo !' : r >= .7 ? 'Très bien joué !' : r >= .5 ? 'Pas mal, on continue !' : 'On recommence, tu vas y arriver !');
-  show('v-end'); audio.snd('win'); if (gained.length) setTimeout(() => audio.snd('badge'), 900);
+  show('v-end'); audio.snd('win'); if (gained.length || sp.length) setTimeout(() => audio.snd('badge'), 900);
 }
 
 /* ---------- badges, profil, récompenses ---------- */
@@ -828,6 +846,8 @@ const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
   goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, startWeakTable, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel, avRandom, toggleTheme,
   goTab: el => { audio.snd('click'); TAB_FN[el.dataset.arg](); },
+  topCourses: () => { audio.snd('click'); showCourses($('v-train').classList.contains('hidden') ? 'path' : 'train'); },   // ⭐ : changer de cours / de thème
+  topQuests: () => { audio.snd('click'); showQuests(); },                                                                 // 🔥 : série, calendrier, quêtes
   avEdit: () => { NEWFLOW = false; openAvatar('profile'); },
   avPick: el => { avPick(el.dataset.arg); audio.snd('click'); },
   pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goPath(); },
@@ -856,20 +876,27 @@ const actions = {
   pickFile: () => $('impFile').click(),
   toggleImpBox: () => $('impBox').classList.toggle('hidden'),
   importPasted: () => importText($('impText').value),
-  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours, quêtes) ?')) { const p = me(), av = p.avatarId; store.resetProfile(p); p.path = {}; p.course = null; p.wk = null; p.days = []; p.goals = {}; p.questsDone = 0; p.weekPerfect = 0; p.nightUsed = false; if (av) p.avatarId = av; save(); goPath(); } },
+  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours, quêtes) ?')) { const p = me(), av = p.avatarId; store.resetProfile(p); p.path = {}; p.course = null; p.wk = null; p.days = []; p.goals = {}; p.questsDone = 0; p.weekPerfect = 0; p.nightUsed = false; p.avSpecial = []; if (av) p.avatarId = av; save(); goPath(); } },
   deleteProfile: () => { if (confirm('Supprimer définitivement ce profil ?')) { store.deleteProfile(DB.current); goProfiles(); } }
 };
 
 export function init() {
-  const st = document.createElement('style');   // styles des personnages, du tracé, du professeur, du bouton retour, du tableau, du décor, des quêtes et de l'affichage sur une page
+  const st = document.createElement('style');   // styles des personnages, du tracé, du professeur (bulle de BD), du bouton retour, du tableau, du décor, des quêtes et de l'affichage sur une page
   st.textContent = AVATARS_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.khs{line-height:0}' +
+    '.topbar{gap:6px!important}.topbar .chip{padding:5px 8px!important;font-size:13px!important;cursor:pointer;white-space:nowrap}.topbar .tprof{min-width:0;flex:1 1 auto}.topbar .tlvl{min-width:0}.topbar .tlvl b{font-size:12px;white-space:nowrap}.topbar .tlvl .lvl{min-width:34px;max-width:64px}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
-    '.prof-box.profframe{box-sizing:border-box;height:76px;overflow:hidden;background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:6px 12px;margin:0 0 10px;box-shadow:0 3px 0 #e5e5e5}' +
-    '.prof-img{flex:none;border-radius:14px;border:2px solid #e5e5e5;background-color:#fff;background-repeat:no-repeat;overflow:hidden}' +
+    '.prof-box.profframe{box-sizing:border-box;height:76px;overflow:visible;gap:26px;background:none;border:0;box-shadow:none;padding:4px 4px 4px 2px;margin:0 0 10px}' +
+    '.prof-img{flex:none;border:0;border-radius:0;background-color:transparent;background-repeat:no-repeat;overflow:hidden}' +
     '.prof-img.pop{animation:profpop .35s ease-out}@keyframes profpop{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}' +
-    '.prof-msg{position:relative;flex:1;min-width:0;max-height:2.6em;overflow:hidden;background:#f3f6f9;border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px;line-height:1.25;color:#444}' +
-    '.prof-msg:empty{display:none}.prof-msg:before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#f3f6f9}' +
+    '.prof-msg:empty{display:none}' +
+    '.prof-msg.bd{position:relative;flex:1;min-width:0;background:#fff;color:#1b1b1b;border:3px solid #1b1b1b;border-radius:22px 26px 22px 12px/20px 24px 20px 14px;padding:7px 12px;font-family:"Chalkboard SE","Marker Felt","Comic Sans MS","Bradley Hand",system-ui,sans-serif;font-weight:700;font-size:14px;line-height:1.2;box-shadow:3px 3px 0 rgba(0,0,0,.2);transform:rotate(-1deg);animation:bdpop .3s ease-out}' +
+    '@keyframes bdpop{0%{transform:scale(.8) rotate(-4deg);opacity:0}100%{transform:rotate(-1deg);opacity:1}}' +
+    '.prof-msg.bd:before,.prof-msg.bd:after{content:"";position:absolute;width:0;height:0}' +
+    '.prof-msg.bd:before{left:-19px;bottom:6px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-right:16px solid #1b1b1b}' +
+    '.prof-msg.bd:after{left:-14px;bottom:8px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:15px solid #fff}' +
+    '.prof-msg.bd.shout{background:#fff4a8;border-width:3.5px;font-size:15px;border-radius:12px 26px 12px 26px;transform:rotate(1.5deg)}.prof-msg.bd.shout:after{border-right-color:#fff4a8}' +
+    '.prof-msg.bd.think{border-radius:30px;background:#fff}.prof-msg.bd.think:before{left:-17px;bottom:2px;width:9px;height:9px;border:2.5px solid #1b1b1b;border-radius:50%;background:#fff}.prof-msg.bd.think:after{left:-26px;bottom:-5px;width:5px;height:5px;border:2px solid #1b1b1b;border-radius:50%;background:#fff}' +
     '.pagehead{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pagehead h1{margin:0;flex:1;font-size:22px;line-height:1.2}' +
     '.backbtn{flex:none;width:42px;height:42px;min-width:0;padding:0 0 4px;border-radius:50%;border:2px solid #e5e5e5;background:#fff;box-shadow:0 3px 0 #e5e5e5;color:#1f7a8c;font-size:30px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
     '.backbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e5e5e5}' +
@@ -896,6 +923,9 @@ export function init() {
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
     if (el && actions[el.dataset.action] && !(el.disabled)) actions[el.dataset.action](el);
+  });
+  document.addEventListener('keydown', e => {      // les compteurs du haut se touchent aussi au clavier (Entrée / espace)
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('chip') && e.target.dataset.action) { e.preventDefault(); e.target.click(); }
   });
   window.addEventListener('scroll', updBanner, { passive: true });
   window.addEventListener('resize', fitNow);

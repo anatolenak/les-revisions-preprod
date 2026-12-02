@@ -1,7 +1,7 @@
 {
- "version": "0.1.13",
+ "version": "0.1.14",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau : onglet Quêtes (série, calendrier, quêtes de la semaine), mode nuit, nouveaux badges et décors pour chaque cours.",
+ "news": "Barre du haut cliquable (cours, solde, série), 6 nouveaux personnages à mériter, professeur en bulle de BD.",
  "storageKey": "quizHistoire6e",
  "avatarBuilder": {
   "unlockAll": false

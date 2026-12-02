@@ -23,14 +23,15 @@ html.dark img,html.dark video,html.dark canvas,html.dark .prof-img,html.dark .av
 <div class="app">
 <div class="toast" id="toast"></div>
 
-<!-- BARRE DU HAUT (fixe, écrans à onglets) : l'avatar + niveau ouvre le profil -->
+<!-- BARRE DU HAUT (fixe, écrans à onglets) : avatar + niveau = profil · ⭐ = changer de cours · 🎁 = solde de récompenses · 🔥 = série, calendrier et quêtes -->
 <div class="topbar hidden" id="topbar">
   <button class="tprof" id="tbProf" data-action="goTab" data-arg="v-profile" aria-label="Mon profil">
     <span class="tav" id="tbAv"></span>
     <span class="tlvl"><b id="tbLvl"></b><span class="lvl"><span id="tbBar"></span></span></span>
   </button>
-  <span class="chip">⭐ <span id="tbPts">0</span></span>
-  <span class="chip">🔥 <span id="tbStreak">0</span></span>
+  <span class="chip" role="button" tabindex="0" data-action="topCourses" aria-label="Changer de cours">⭐ <span id="tbPts">0</span></span>
+  <span class="chip" role="button" tabindex="0" data-action="goTab" data-arg="v-rewards" aria-label="Récompenses">🎁 <span id="tbBal">0</span></span>
+  <span class="chip" role="button" tabindex="0" data-action="topQuests" aria-label="Série, calendrier et quêtes">🔥 <span id="tbStreak">0</span></span>
 </div>
 
 <!-- PROFILS -->
@@ -69,7 +70,7 @@ html.dark img,html.dark video,html.dark canvas,html.dark .prof-img,html.dark .av
 
 <!-- ONGLET PARCOURS -->
 <div id="v-path" class="hidden">
-  <div class="banner" id="banner"><div><small id="banUnit"></small><b id="banName"></b></div><button class="bannerbtn" data-action="showCourses" data-arg="path" aria-label="Changer de cours">📚</button></div>
+  <div class="banner" id="banner"><div><small id="banUnit"></small><b id="banName"></b></div></div>
   <div class="profslot"></div>
   <div id="pathBox" class="path"></div>
 </div>
@@ -100,7 +101,7 @@ html.dark img,html.dark video,html.dark canvas,html.dark .prof-img,html.dark .av
   <div class="card"><h2>📂 Par catégorie</h2><div id="trCats"></div></div>
 </div>
 
-<!-- ONGLET QUÊTES : série, calendrier, quêtes de la semaine -->
+<!-- SÉRIE, CALENDRIER ET QUÊTES (ouvert avec la flamme 🔥 de la barre du haut) -->
 <div id="v-quests" class="hidden">
   <div class="card" id="qsStreak"></div>
   <div class="card"><div class="calhead"><button class="backbtn" data-action="calPrev" aria-label="Mois précédent">‹</button><h2 id="calTitle"></h2><button class="backbtn" data-action="calNext" aria-label="Mois suivant">›</button></div>
@@ -176,7 +177,6 @@ html.dark img,html.dark video,html.dark canvas,html.dark .prof-img,html.dark .av
 <nav class="tabbar hidden" id="tabbar"><div class="in">
   <button class="tab" data-action="goTab" data-arg="v-path"><span class="ti">🗺️</span>Parcours</button>
   <button class="tab" data-action="goTab" data-arg="v-train"><span class="ti">🎯</span>S'entraîner</button>
-  <button class="tab" data-action="goTab" data-arg="v-quests"><span class="ti">🔥</span>Quêtes</button>
   <button class="tab" data-action="goTab" data-arg="v-badges"><span class="ti">🏅</span>Badges</button>
   <button class="tab" data-action="goTab" data-arg="v-rewards"><span class="ti">🎁</span>Cadeaux</button>
 </div></nav>

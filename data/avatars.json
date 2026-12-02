@@ -1,5 +1,5 @@
 {
- "_aide": "Une planche = une image en grille. 'cell' = [colonne, ligne] en partant de 0. 'lvl' = niveau qui débloque le personnage (1 niveau = 100 points). Change les noms et les niveaux ici si besoin.",
+ "_aide": "Une planche = une image en grille (3 colonnes × 2 lignes). 'cell' = [colonne, ligne] en partant de 0. 'lvl' = niveau qui débloque le personnage (1 niveau = 100 points). Les personnages avec 'need' se débloquent en terminant des unités d'un cours ('units' : un nombre d'unités depuis le début, ou 'all' pour tout le parcours) ; 'hint' est le texte affiché sur le cadenas.",
  "sheets": [
   {
    "file": "assets/avatars/sheet-1.png",
@@ -13,6 +13,11 @@
   },
   {
    "file": "assets/avatars/sheet-3.png",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "file": "assets/avatars/sheet-4.png",
    "cols": 3,
    "rows": 2
   }
@@ -197,6 +202,96 @@
     1
    ],
    "lvl": 58
+  },
+  {
+   "id": "apsara",
+   "name": "Apsara",
+   "sheet": 3,
+   "cell": [
+    0,
+    0
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "khmer",
+    "units": "all"
+   },
+   "hint": "Terminer le parcours khmer"
+  },
+  {
+   "id": "roi-singe",
+   "name": "Roi singe",
+   "sheet": 3,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "khmer",
+    "units": 2
+   },
+   "hint": "Terminer les 2 premières unités de khmer"
+  },
+  {
+   "id": "sphinx",
+   "name": "Sphinx",
+   "sheet": 3,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "hist",
+    "units": "all"
+   },
+   "hint": "Terminer le parcours d'histoire"
+  },
+  {
+   "id": "momie",
+   "name": "Momie",
+   "sheet": 3,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "hist",
+    "units": 1
+   },
+   "hint": "Terminer la 1re unité d'histoire"
+  },
+  {
+   "id": "soldat-anglais",
+   "name": "Soldat anglais",
+   "sheet": 3,
+   "cell": [
+    1,
+    1
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "anglais",
+    "units": 1
+   },
+   "hint": "Terminer la 1re unité d'anglais"
+  },
+  {
+   "id": "reine",
+   "name": "Reine",
+   "sheet": 3,
+   "cell": [
+    2,
+    1
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "anglais",
+    "units": "all"
+   },
+   "hint": "Terminer le parcours d'anglais"
   }
  ]
 }
