@@ -1,9 +1,9 @@
 # Les révisions d'Anatole
 
-Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, badges, récompenses et plusieurs profils.
+Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.12**
+**Version actuelle : v0.1.13**
 
 ## Contenu
 
@@ -17,11 +17,13 @@ Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base d
 ## Fonctionnement
 
 - **Choix du cours** : arborescence en 3 niveaux (6e, CM1, Pour tous → matières → thèmes).
-- **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Le parcours khmer est décoré d'une douzaine de motifs du Cambodge, discrets et ondulés (Angkor Wat, singe, lotus, Bayon, durian, apsara, palmier à sucre, éléphant, stûpa, naga, tuk-tuk, prasat, barque).
-- **S'entraîner** : quiz mélangés ou par catégorie. Pour le khmer, le bouton « Tableau des lettres » affiche un tableau des 33 consonnes, un tableau des voyelles pour la série A, un pour la série O, et les chiffres, colorés selon ce que l'enfant sait.
-- **Quiz, leçons et résultats** : l'écran tient sur une seule page. Les textes ne rétrécissent jamais : l'appli resserre les marges, réduit les images et masque les lignes d'aide ; elle ne laisse défiler que si c'est vraiment nécessaire.
-- **Professeur** : même cadre, même taille sur toutes les pages.
-- **Personnages** : 18 personnages à débloquer en gagnant des niveaux (1 niveau = 100 points).
+- **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Chaque cours a ses propres décors discrets : Cambodge (khmer), Égypte et Mésopotamie (histoire), instruments et formes (maths), Royaume-Uni et États-Unis (anglais).
+- **S'entraîner** : quiz mélangés ou par catégorie. Pour le khmer, le bouton « Tableau des lettres » affiche les consonnes, les voyelles (une table pour la série A, une pour la série O) et les chiffres, colorés selon ce que l'enfant sait.
+- **Quêtes** : série de jours d'affilée avec objectifs récompensés, calendrier des jours d'entraînement, 6 quêtes par semaine (elles changent chaque lundi) et un bonus quand elles sont toutes réussies. Les récompenses sont des points, donc des niveaux.
+- **Badges** : ceux de `data/badges.json` plus 21 badges supplémentaires définis dans `js/extra-badges.js`.
+- **Mode nuit** : bouton dans le profil (réglage conservé sur l'appareil).
+- **Quiz, leçons et résultats** : l'écran tient sur une seule page ; les textes ne rétrécissent jamais.
+- **Personnages** : 18 personnages à débloquer en gagnant des niveaux (1 niveau = 100 points), du niveau 1 au niveau 58.
 - **Hors ligne** : le service worker garde une copie de l'appli.
 - **Sauvegarde** : export et import des profils depuis l'écran « Qui joue ? ».
 
@@ -32,9 +34,9 @@ index.html
 sw.js
 manifest.webmanifest
 css/
-js/            ui.js, avatars.js, splash.js, khmer-decor.js, ...
+js/            ui.js, quests.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, splash.js, ...
 data/
-  config.json        cours, public, catégories, version
+  config.json        cours, public, catégories, décors, version
   avatars.json       personnages et niveaux de déblocage
   ids.lock.json      identifiants de questions déjà publiés
   decks/             questions
@@ -45,6 +47,12 @@ assets/
   prof-sheet.png     expressions du professeur
   avatars/           planches de personnages
 ```
+
+## Réglages utiles
+
+- **Quêtes et objectifs de série** : listes `QUESTS` et `GOALS` en haut de `js/quests.js`.
+- **Niveaux de déblocage des personnages** : champ `lvl` de chaque personnage dans `data/avatars.json`.
+- **Décor d'un cours** : champ `decor` du cours dans `data/config.json` (`khmer`, `egypte`, `maths`, `anglais`).
 
 ## Mise en ligne
 
@@ -64,17 +72,20 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
+### v0.1.13 · 2 décembre 2026
+- **Onglet Quêtes** dans le menu du bas : série de jours d'affilée, objectifs de série (3 à 100 jours) à encaisser, calendrier mensuel des jours d'entraînement, 6 quêtes hebdomadaires qui tournent chaque lundi, bonus de la semaine.
+- **Mode nuit** dans le profil.
+- **21 nouveaux badges** (séries, assiduité, bonnes réponses, cours, quêtes, niveaux, mode nuit…).
+- **Personnages plus difficiles à débloquer** : 3 personnages au niveau 1, puis du niveau 4 au niveau 58 (avant : du niveau 3 au niveau 31).
+- **Tableau des consonnes** : case vide après « vo » ; les deux dernières lignes comptent 4 lettres.
+- **Décors par cours** : Égypte et Mésopotamie (12 motifs), mathématiques (11), anglais (9), en plus du Cambodge.
+- Fichiers : `index.html`, `sw.js`, `js/ui.js`, `js/quests.js` (nouveau), `js/extra-badges.js` (nouveau), `js/decors.js` (nouveau), `data/config.json`, `data/tables/khmer.json`, `data/avatars.json`, `README.md`.
+
 ### v0.1.12 · 2 décembre 2026
-- **Unités du parcours** : les caractères khmers n'agrandissent plus le cadre d'une unité (unité 6 comprise).
-- **Quiz sur une page sans réduire les textes** : au lieu de zoomer, l'appli resserre les marges, réduit les images et le tracé, masque les lignes d'aide et, après une réponse, les choix écartés.
-- **Professeur** : cadre plus petit (76 px de haut), identique sur toutes les pages.
-- **Tableau des lettres** : un seul tableau pour les 33 consonnes, sur 5 colonnes de largeur égale (la dernière ligne laisse des cases vides), sans types de consonnes ; les tableaux de voyelles A et O et les chiffres sont inchangés.
-- **Cours de khmer** : le drapeau du Cambodge remplace la lettre ក.
-- **Décors du parcours khmer** : 13 motifs différents (singe, durian, apsara, lotus, palmier à sucre, éléphant, naga, tuk-tuk, barque en plus des 4 monuments), plus nombreux et sans répétition avant d'avoir tous servi.
-- Fichiers : `js/ui.js`, `js/khmer-decor.js`, `data/tables/khmer.json`, `data/config.json`, `sw.js`, `README.md`.
+- Quiz sur une page sans réduire les textes, professeur plus petit et identique partout, tableau des consonnes en un seul bloc, drapeau du Cambodge, 13 décors khmers.
 
 ### v0.1.11 · 2 décembre 2026
-- Monuments ondulés, professeur de nouveau visible, tableau des lettres refait (voyelles A / O), choix du cours en arborescence, quiz sur une seule page, galerie de personnages avec « image manquante ».
+- Monuments ondulés, professeur de nouveau visible, tableau des voyelles A / O, choix du cours en arborescence, galerie de personnages avec « image manquante ».
 
 ### v0.1.10 · 2 décembre 2026
 - Tableau des lettres (khmer), nouveau bouton retour, cadre du professeur, monuments dans le parcours khmer.

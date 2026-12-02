@@ -1,8 +1,9 @@
-// Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux) + profil (via l'avatar) + choix du personnage + leçons + quiz.
+// Interface : écrans à onglets (Parcours · S'entraîner · Quêtes · Badges · Cadeaux) + profil (via l'avatar) + choix du personnage + leçons + quiz.
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
 // Choix du cours : section (6e, CM1, Pour tous) → matières / cours → thèmes (config.json → sections, levels, subjects, decks).
-// Tableau des lettres : config.json → deck "table" (data/tables/<fichier>) ; décor du parcours : deck "decor": "khmer".
+// Tableau des lettres : config.json → deck "table" (data/tables/<fichier>) ; décor du parcours : deck "decor" (khmer, egypte, maths, anglais).
+// Quêtes, séries et calendrier : js/quests.js · badges en plus : js/extra-badges.js · décors : js/decors.js.
 // Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/).
 import { app, deckQs, catQs } from './config.js';
 import * as store from './store.js';
@@ -12,7 +13,9 @@ import { checkNew, distinct } from './badges.js';
 import { MASTERY, skillsOf, skillStats, masteryLevel, groupLevels } from './mastery.js';
 import * as audio from './audio.js';
 import { AV as AVC, loadAvatars, avatarList, avatarById, avatarImg, avatarLocked, defaultAvatarId, randomAvatarId, AVATARS_CSS } from './avatars.js';
-import { DECORS } from './khmer-decor.js';
+import { DECOR_SETS } from './decors.js';
+import * as Q from './quests.js';
+import { EXTRA, checkExtra } from './extra-badges.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
@@ -20,7 +23,8 @@ const kh = s => esc(s).replace(/[\u1780-\u17FF\u19E0-\u19FF]+/g, m => '<span cla
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');   // **gras** et *italique* dans les leçons
 const lvl = p => store.level(p, app.cfg.scoring.pointsPerLevel);
 const ctx = { deck: null, from: 'path' };
-let S = null, LS = null, AE = null, NEWAV = '', TBL = null;
+let S = null, LS = null, AE = null, NEWAV = '', TBL = null, QM = null;
+const allBadges = () => app.badges.concat(EXTRA.map(b => ({ id: b.id, icon: b.icon, name: b.name, desc: b.desc })));   // badges du fichier + badges supplémentaires
 
 const deckOf = id => app.cfg.decks.find(d => d.id === id);
 const levelOf = id => app.cfg.levels.find(l => l.id === id);
@@ -30,6 +34,21 @@ const decksOfLevel = id => app.cfg.decks.filter(d => d.level === id);
 const themeName = d => d.subject && d.theme ? d.theme : d.name;      // nom court affiché pour un thème
 const progressTxt = (p, qs) => done(p, qs) + ' / ' + qs.length + ' questions réussies';
 const noTrace = qs => qs.filter(q => q.t !== 'w');   // le tracé n'est proposé que dans sa catégorie / ses quiz
+
+/* ---------- mode nuit ---------- */
+const isDark = () => document.documentElement.classList.contains('dark');
+function applyTheme(dark) {
+  document.documentElement.classList.toggle('dark', dark);
+  try { localStorage.setItem('anatole-theme', dark ? 'dark' : 'light'); } catch (e) { /* stockage indisponible : le réglage ne sera pas conservé */ }
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = dark ? '#0b1a20' : '#1f7a8c';
+}
+function updThemeBtn() { const b = $('themeBtn'); if (b) b.textContent = isDark() ? '☀️ Mode jour' : '🌙 Mode nuit'; }
+function toggleTheme() {
+  const d = !isDark(); applyTheme(d);
+  const p = me();
+  if (p && d) { p.nightUsed = true; const g = checkExtra(p); save(); if (g.length) toast('🎉 Nouveau badge : ' + g[0].icon + ' ' + g[0].name); }
+  updThemeBtn();
+}
 
 /* ---------- personnage (images manga) ---------- */
 const unlockAll = () => !!(app.cfg.avatarBuilder && app.cfg.avatarBuilder.unlockAll);
@@ -176,15 +195,14 @@ function avatarInit() {
 const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great' : 'good') : 'bad');
 
 /* ---------- utilitaires d'écran ---------- */
-const TAB_VIEWS = ['v-path', 'v-train', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
+const TAB_VIEWS = ['v-path', 'v-train', 'v-quests', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
 const FIT_VIEWS = ['v-quiz', 'v-lesson', 'v-end'];                                // écrans qui doivent tenir sur une seule page (iPhone)
 const FIT_CLS = ['fit1', 'fit2', 'fit3'];                                         // niveaux de compactage (marges, images, lignes d'aide) : la taille des textes ne change jamais
 function updTopbar() {
   const p = me(); if (!p) return;
   $('tbAv').innerHTML = avHtml(p, 'head'); $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
   $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
-  let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
-  $('tbStreak').textContent = st;
+  $('tbStreak').textContent = Q.currentStreak(p, today());
 }
 // Tient sur une page sans réduire les textes : on resserre d'abord les marges, puis on masque les lignes secondaires ; si ce n'est
 // vraiment pas assez, on laisse défiler. Tant que tout tient, le défilement est bloqué (plus de « glissement » dans le vide).
@@ -214,7 +232,7 @@ function show(id) {
   window.scrollTo(0, 0);
   if (FIT_VIEWS.includes(id)) requestAnimationFrame(() => fitView(id));
 }
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2800); }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3200); }
 export { toast };
 function updSnd() { document.querySelectorAll('.snd').forEach(b => b.textContent = audio.isOn() ? '🔊' : '🔇'); }
 const card = (action, attrs, icon, title, sub, cls) =>
@@ -272,16 +290,16 @@ function renderPath() {
   const first = units[0];
   setBanner('UNITÉ 1 · ' + title, first ? first.cat.name : d.name);
 }
-// Décor discret du parcours (monuments, animaux et objets du Cambodge, formes ondulées) : uniquement pour les cours avec "decor": "khmer".
-// Les motifs se succèdent sans répétition avant d'avoir tous été utilisés ; au 2e tour l'ordre change.
+// Décor discret du parcours : motifs ondulés répartis le long du chemin, propres à chaque cours ("decor" dans config.json :
+// khmer, egypte, maths, anglais). Les motifs se succèdent sans répétition avant d'avoir tous été utilisés ; au 2e tour l'ordre change.
 function addDecor() {
   const box = $('pathBox'); if (!box) return;
   box.querySelectorAll('.decor').forEach(e => e.remove());
-  const d = deckOf(curDeckId()); if (!d || d.decor !== 'khmer') return;
-  const H = box.scrollHeight, step = 300, N = DECORS.length; let i = 0;
+  const d = deckOf(curDeckId()), set = d && DECOR_SETS[d.decor]; if (!set || !set.length) return;
+  const H = box.scrollHeight, step = 300, N = set.length; let i = 0;
   for (let y = 60; y < H - 70; y += step, i++) {
     const el = document.createElement('div'); el.className = 'decor ' + (i % 2 ? 'r' : 'l');
-    el.style.top = y + 'px'; el.innerHTML = DECORS[(i + Math.floor(i / N) * 5) % N]; box.appendChild(el);
+    el.style.top = y + 'px'; el.innerHTML = set[(i + Math.floor(i / N) * 5) % N]; box.appendChild(el);
   }
 }
 function updBanner() {
@@ -315,8 +333,8 @@ function openNode(el) {
   } else if (kind === 'chest') {
     if (state === 'opened') return toast('Coffre déjà ouvert ✅');
     const p = me(), rec = pathRec(p, deckId), b = PC().chestBonus;
-    rec.c[cat] = 1; p.points += b; save(); audio.snd('badge');
-    toast('🎁 Coffre ouvert : +' + b + ' points !'); renderPath(); addDecor(); updTopbar();
+    rec.c[cat] = 1; p.points += b; Q.track(p, today(), { type: 'chest' }); const g = checkExtra(p); save(); audio.snd('badge');
+    toast('🎁 Coffre ouvert : +' + b + ' points !' + (g.length ? ' · 🎉 Badge : ' + g.map(x => x.icon + ' ' + x.name).join(', ') : '')); renderPath(); addDecor(); updTopbar();
   }
 }
 
@@ -340,7 +358,7 @@ function renderSlide() {
 function lessonNext() {
   if (LS.i < LS.doc.slides.length - 1) { LS.i++; return renderSlide(); }
   const p = me(), rec = pathRec(p, LS.deck), first = !rec.r[LS.cat];
-  rec.r[LS.cat] = 1;
+  rec.r[LS.cat] = 1; Q.track(p, today(), { type: 'lesson' }); checkExtra(p);
   if (first) { const b = PC().lessonPoints; p.points += b; audio.snd('badge'); toast('📖 Leçon terminée : +' + b + ' points !'); } else audio.snd('ok');
   save(); LS = null; goPath();
 }
@@ -411,6 +429,56 @@ function goTrain() {
   show('v-train');
 }
 
+/* ---------- onglet QUÊTES : série, calendrier, quêtes de la semaine ---------- */
+function levelUpMsg(before) {                       // texte à ajouter quand des points font changer de niveau (et débloquent des personnages)
+  const after = lvl(me()); if (after <= before) return '';
+  const nw = avatarList().filter(a => (a.lvl || 1) > before && (a.lvl || 1) <= after);
+  audio.snd('badge');
+  return ' · 🆙 Niveau ' + after + (nw.length ? ' · nouveau personnage : ' + nw.map(a => a.name).join(', ') : '');
+}
+function reward(txt, before) {                       // après un encaissement : sauvegarde, badges éventuels, message
+  const p = me(), g = checkExtra(p); save(); updTopbar();
+  toast(txt + levelUpMsg(before) + (g.length ? ' · 🎉 Badge : ' + g.map(x => x.icon + ' ' + x.name).join(', ') : ''));
+  renderQuests();
+}
+function showQuests() { const d = new Date(); QM = { y: d.getFullYear(), m: d.getMonth() }; renderQuests(); show('v-quests'); }
+function renderQuests() {
+  const p = me(), t = today(), cur = Q.currentStreak(p, t), best = Math.max(p.bestStreak || 0, cur), days = Q.trainingDays(p).size;
+  const goals = Q.goalsState(p, t), claimable = goals.filter(g => g.reached && !g.claimed), nextG = goals.filter(g => !g.reached).slice(0, 2), got = goals.filter(g => g.claimed).length;
+  const goalRow = g => {
+    const v = Math.min(cur, g.d);
+    return `<div class="goal${g.reached ? ' ok' : ''}"><span class="gi">${g.reached ? '🏆' : '🎯'}</span><div class="gt"><b>${g.d} jours d'affilée</b>` +
+      (g.reached ? '' : `<div class="prog"><div style="width:${Math.round(v / g.d * 100)}%"></div></div><small>${v} / ${g.d}</small>`) + `</div>` +
+      (g.reached ? `<button class="p" data-action="goalClaim" data-d="${g.d}">+${g.pts} ⭐</button>` : `<span class="gr">+${g.pts} ⭐</span>`) + '</div>';
+  };
+  $('qsStreak').innerHTML = `<h1>🔥 Ma série</h1><div class="streakbig"><b>${cur}</b><span>jour${cur > 1 ? 's' : ''} d'affilée</span></div>` +
+    `<p class="sub">Record : ${best} jour${best > 1 ? 's' : ''} · ${days} jour${days > 1 ? 's' : ''} d'entraînement en tout${cur === 0 ? ' · Joue aujourd\'hui pour relancer ta série !' : (p.lastDay === t ? '' : ' · Joue aujourd\'hui pour la garder !')}</p>` +
+    '<h2>🎯 Objectifs de série</h2>' + claimable.map(goalRow).join('') + nextG.map(goalRow).join('') +
+    `<p class="sub small">${got} objectif${got > 1 ? 's' : ''} déjà obtenu${got > 1 ? 's' : ''} sur ${goals.length}.</p>`;
+  renderCal();
+  const list = Q.weeklyQuests(p, t), left = Q.daysLeftInWeek(t), w = Q.wk(p, t), allClaimed = list.every(q => q.claimed);
+  $('qsInfo').textContent = 'Nouvelles quêtes dans ' + left + ' jour' + (left > 1 ? 's' : '') + ' (lundi). Chaque quête donne des points, donc des niveaux.';
+  $('qsList').innerHTML = list.map(q =>
+    `<div class="qrow${q.claimed ? ' got' : ''}"><span class="qi">${q.icon}</span><div class="qt"><b>${esc(q.name)}</b><div class="prog"><div style="width:${Math.round(q.value / q.target * 100)}%"></div></div><small>${q.value} / ${q.target}</small></div>` +
+    (q.claimed ? '<span class="qr">✅</span>' : q.done ? `<button class="p" data-action="questClaim" data-id="${q.id}">+${q.pts} ⭐</button>` : `<span class="qr">+${q.pts} ⭐</span>`) + '</div>').join('');
+  $('qsBonus').innerHTML = w.bonus ? '<p class="sub center">👑 Bonus de la semaine obtenu !</p>' :
+    allClaimed ? `<button class="p full" data-action="bonusClaim">👑 Bonus de la semaine : +${Q.WEEK_BONUS} ⭐</button>` :
+    `<p class="sub small center">Encaisse les ${list.length} quêtes pour gagner un bonus de ${Q.WEEK_BONUS} ⭐ (${list.filter(q => q.claimed).length} / ${list.length}).</p>`;
+}
+function renderCal() {
+  const p = me(), t = today(), tr = Q.trainingDays(p), st = Q.streakDays(p, t), cells = Q.monthCells(QM.y, QM.m);
+  const title = new Date(QM.y, QM.m, 1, 12).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  $('calTitle').textContent = title;
+  $('calGrid').innerHTML = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => `<span class="calw">${d}</span>`).join('') +
+    cells.map(c => c ? `<span class="cal${st.has(c) ? ' st' : tr.has(c) ? ' on' : ''}${c === t ? ' today' : ''}">${+c.slice(8)}</span>` : '<span class="cal e"></span>').join('');
+  const n = cells.filter(c => c && tr.has(c)).length;
+  $('calNote').innerHTML = `<b>${n}</b> jour${n > 1 ? 's' : ''} d'entraînement ce mois-ci · <i class="cdot on"></i> entraîné · <i class="cdot st"></i> série en cours`;
+}
+function calMove(delta) { const d = new Date(QM.y, QM.m + delta, 1); QM = { y: d.getFullYear(), m: d.getMonth() }; renderCal(); }
+function questClaim(id) { const p = me(), b = lvl(p), n = Q.claimQuest(p, today(), id); if (n) { audio.snd('coin'); reward('⚔️ Quête réussie : +' + n + ' points', b); } }
+function bonusClaim() { const p = me(), b = lvl(p), n = Q.claimBonus(p, today()); if (n) { audio.snd('win'); reward('👑 Bonus de la semaine : +' + n + ' points', b); } }
+function goalClaim(d) { const p = me(), b = lvl(p), n = Q.claimGoal(p, today(), d); if (n) { audio.snd('coin'); reward('🏆 Objectif de série ' + d + ' jours : +' + n + ' points', b); } }
+
 /* ---------- tableau de bord ---------- */
 function showDash(deckId) {
   const p = me(), dash = app.dashboards[deckId]; ctx.deck = deckId;
@@ -429,6 +497,7 @@ function showDash(deckId) {
 /* ---------- tableau des lettres (consonnes, voyelles, chiffres) : couleur = ce que l'enfant sait ---------- */
 // Chaque case est reliée aux questions qui la concernent : consonne/chiffre = question dont le grand signe est cette lettre
 // (ou dont la bonne réponse est cette lettre) ; voyelle = question dont le signe ou l'énoncé contient ce signe, limitée à la série A ou O de la case.
+// Une case {"empty": true} dans le fichier du tableau laisse simplement un vide.
 function itemQs(deckId, it, tb) {
   const all = deckQs(deckId);
   if (!it.has) return all.filter(q => q.big === it.g || (q.kh && q.c && q.c[0] === it.g));
@@ -460,20 +529,23 @@ async function showTable(deckId) {
   const d = deckOf(deckId), tb = d && d.table ? await loadTable(d) : null;
   if (!tb) return toast('Tableau indisponible pour le moment');
   const p = me(); ctx.deck = deckId;
-  TBL = { deckId, groups: tb.groups.map(g => ({ ...g, items: g.items.map(it => { const qs = itemQs(deckId, it, tb); return { ...it, qs, level: itemLevel(p, qs) }; }) })) };
-  const all = TBL.groups.flatMap(g => g.items);
+  TBL = { deckId, groups: tb.groups.map(g => ({ ...g, items: g.items.map(it => { if (it.empty) return { ...it, qs: [], level: 0 }; const qs = itemQs(deckId, it, tb); return { ...it, qs, level: itemLevel(p, qs) }; }) })) };
+  const all = TBL.groups.flatMap(g => g.items).filter(x => !x.empty);
   $('tblTitle').textContent = '🔤 ' + (tb.title || 'Tableau');
   $('tblSub').textContent = all.filter(x => x.level === 4).length + ' / ' + all.length + ' maîtrisés · ' + all.filter(x => x.level > 0).length + ' déjà vus';
   $('tblLegend').innerHTML = MASTERY.map(m => `<span><i class="mst${m.k}"></i>${esc(m.label)}</span>`).join('');
   $('tblNote').textContent = 'Touche une case pour t\'entraîner. ' + (tb.note || '');
-  $('tblGroups').innerHTML = TBL.groups.map((g, gi) =>
-    `<div class="dgroup"><h2${g.bar ? ' class="bar' + g.bar + '"' : ''}>${esc(g.title)} <small>${g.items.filter(x => x.level === 4).length} / ${g.items.length}</small></h2>` +
-    `<div class="cells tcells" style="grid-template-columns:repeat(${g.cols || 5},minmax(0,1fr))">` +
-    g.items.map((it, ii) => `<button class="cell mst${it.level}${it.s ? ' s' + it.s : ''}" data-action="practiceItem" data-g="${gi}" data-i="${ii}"><span class="g">${esc(it.g)}</span><span class="l">${esc(it.l || '')}</span></button>`).join('') + '</div></div>').join('');
+  $('tblGroups').innerHTML = TBL.groups.map((g, gi) => {
+    const real = g.items.filter(x => !x.empty);
+    return `<div class="dgroup"><h2${g.bar ? ' class="bar' + g.bar + '"' : ''}>${esc(g.title)} <small>${real.filter(x => x.level === 4).length} / ${real.length}</small></h2>` +
+      `<div class="cells tcells" style="grid-template-columns:repeat(${g.cols || 5},minmax(0,1fr))">` +
+      g.items.map((it, ii) => it.empty ? '<span class="tempty"></span>' :
+        `<button class="cell mst${it.level}${it.s ? ' s' + it.s : ''}" data-action="practiceItem" data-g="${gi}" data-i="${ii}"><span class="g">${esc(it.g)}</span><span class="l">${esc(it.l || '')}</span></button>`).join('') + '</div></div>';
+  }).join('');
   show('v-table');
 }
 function practiceItem(gi, ii) {
-  const it = TBL && TBL.groups[gi] && TBL.groups[gi].items[ii]; if (!it) return;
+  const it = TBL && TBL.groups[gi] && TBL.groups[gi].items[ii]; if (!it || it.empty) return;
   if (!it.qs.length) return toast('Pas encore de question sur cet élément');
   startPool(TBL.deckId, it.qs, Math.min(10, it.qs.length), null, { origin: 'table' });
 }
@@ -652,6 +724,7 @@ function finish() {
   if (p.lastDay !== t) { p.streak = (p.lastDay && dayDiff(p.lastDay, t) === 1) ? p.streak + 1 : 1; p.lastDay = t; }
   p.bestStreak = Math.max(p.bestStreak, p.streak);
   p.history.push({ date: t, score: S.score, total: S.n, pts: total, deck: S.deck, cat: S.cat });
+  Q.track(p, t, { type: 'session', score: S.score, total: S.n, deck: S.deck, best: S.best });   // quêtes de la semaine + jours d'entraînement
   const r = S.score / S.n;
   let lessonMsg = '';
   if (S.lesson) {                                   // validation d'un quiz du parcours
@@ -663,10 +736,12 @@ function finish() {
     if (!was && unitComplete(p, S.deck, S.lesson.cat)) lessonMsg += '<p>🎉 Unité terminée ! Un coffre t\'attend dans le parcours.</p>';
   }
   if (lvl(p) > lvBefore) {
-    const nw = avatarList().filter(a => (a.lvl || 1) === lvl(p));
+    const nw = avatarList().filter(a => (a.lvl || 1) > lvBefore && (a.lvl || 1) <= lvl(p));
     lessonMsg += '<p>🆙 Niveau ' + lvl(p) + ' !' + (nw.length ? ' Nouveau personnage débloqué : <b>' + nw.map(a => esc(a.name)).join(', ') + '</b> 🎉' : '') + '</p>';
   }
-  const gained = checkNew(p); save();
+  const q1 = Q.weeklyQuests(p, t).filter(x => x.done && !x.claimed).length;
+  if (q1) lessonMsg += '<p>⚔️ ' + q1 + ' quête' + (q1 > 1 ? 's' : '') + ' à récupérer dans l\'onglet Quêtes !</p>';
+  const gained = checkNew(p).concat(checkExtra(p)); save();
   $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
   $('eTitle').textContent = r === 1 ? 'Sans faute !' : r >= .7 ? 'Bien joué !' : r >= .5 ? 'Pas mal !' : 'Continue, tu progresses !';
   $('eScore').textContent = 'Score : ' + S.score + ' / ' + S.n;
@@ -679,9 +754,9 @@ function finish() {
 
 /* ---------- badges, profil, récompenses ---------- */
 function showBadges() {
-  const p = me();
-  $('bSub').textContent = p.badges.length + ' / ' + app.badges.length + ' débloqués';
-  $('bList').innerHTML = app.badges.map(b => `<div class="badge${p.badges.includes(b.id) ? ' on' : ''}"><div class="ic">${b.icon}</div><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('');
+  const p = me(), list = allBadges();
+  $('bSub').textContent = p.badges.length + ' / ' + list.length + ' débloqués';
+  $('bList').innerHTML = list.map(b => `<div class="badge${p.badges.includes(b.id) ? ' on' : ''}"><div class="ic">${b.icon}</div><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('');
   show('v-badges');
 }
 function showProfile() {
@@ -690,12 +765,13 @@ function showProfile() {
   $('pfBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   const cell = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
   $('pfStats').innerHTML = cell(p.sessions, 'parties') + cell(p.totalCorrect, 'bonnes réponses') + cell(p.bestCombo, 'meilleur combo') +
-    cell(p.bestStreak, 'record de jours') + cell(p.perfect, 'sans faute') + cell(p.badges.length + '/' + app.badges.length, 'badges');
+    cell(Math.max(p.bestStreak, Q.currentStreak(p, today())), 'record de jours') + cell(p.perfect, 'sans faute') + cell(p.badges.length + '/' + allBadges().length, 'badges');
   const h = $('pfHist'); h.innerHTML = p.history.length ? '' : '<p class="sub">Pas encore de partie.</p>';
   p.history.slice(-8).reverse().forEach(x => {
     const dk = deckOf(x.deck || 'hist');
     h.insertAdjacentHTML('beforeend', `<div class="rw"><span>${x.date} · ${dk ? dk.icon + ' ' + esc(dk.name) : ''} · ${x.score}/${x.total}</span><b>+${x.pts} pts</b></div>`);
   });
+  updThemeBtn();
   show('v-profile');
 }
 function showRewards() {
@@ -747,10 +823,10 @@ function importText(t) {
 }
 
 /* ---------- actions (data-action) ---------- */
-const TAB_FN = { 'v-path': () => goPath(), 'v-train': () => goTrain(), 'v-badges': () => showBadges(), 'v-rewards': () => showRewards(), 'v-profile': () => showProfile() };
+const TAB_FN = { 'v-path': () => goPath(), 'v-train': () => goTrain(), 'v-quests': () => showQuests(), 'v-badges': () => showBadges(), 'v-rewards': () => showRewards(), 'v-profile': () => showProfile() };
 const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
-  goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, startWeakTable, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel, avRandom,
+  goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, startWeakTable, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel, avRandom, toggleTheme,
   goTab: el => { audio.snd('click'); TAB_FN[el.dataset.arg](); },
   avEdit: () => { NEWFLOW = false; openAvatar('profile'); },
   avPick: el => { avPick(el.dataset.arg); audio.snd('click'); },
@@ -765,6 +841,11 @@ const actions = {
   practiceSkill: el => practiceSkill(el.dataset.deck, el.dataset.skill),
   practiceItem: el => practiceItem(+el.dataset.g, +el.dataset.i),
   startQuiz: el => startQuiz(el.dataset.deck, +el.dataset.n, el.dataset.cat || null),
+  questClaim: el => questClaim(el.dataset.id),
+  goalClaim: el => goalClaim(+el.dataset.d),
+  bonusClaim: () => bonusClaim(),
+  calPrev: () => calMove(-1),
+  calNext: () => calMove(1),
   choose: el => choose(el),
   traceClear: () => { if (T && !S.answered) { T.strokes = []; paintTrace(); } },
   traceGuide: () => { if (T && !S.answered) { T.guide = !T.guide; paintTrace(); } },
@@ -775,12 +856,12 @@ const actions = {
   pickFile: () => $('impFile').click(),
   toggleImpBox: () => $('impBox').classList.toggle('hidden'),
   importPasted: () => importText($('impText').value),
-  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours) ?')) { const p = me(), av = p.avatarId; store.resetProfile(p); p.path = {}; p.course = null; if (av) p.avatarId = av; save(); goPath(); } },
+  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours, quêtes) ?')) { const p = me(), av = p.avatarId; store.resetProfile(p); p.path = {}; p.course = null; p.wk = null; p.days = []; p.goals = {}; p.questsDone = 0; p.weekPerfect = 0; p.nightUsed = false; if (av) p.avatarId = av; save(); goPath(); } },
   deleteProfile: () => { if (confirm('Supprimer définitivement ce profil ?')) { store.deleteProfile(DB.current); goProfiles(); } }
 };
 
 export function init() {
-  const st = document.createElement('style');   // styles des personnages, du tracé, du professeur, du bouton retour, du tableau, du décor et de l'affichage sur une page
+  const st = document.createElement('style');   // styles des personnages, du tracé, du professeur, du bouton retour, du tableau, du décor, des quêtes et de l'affichage sur une page
   st.textContent = AVATARS_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.khs{line-height:0}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
@@ -794,15 +875,23 @@ export function init() {
     '.backbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e5e5e5}' +
     '#pathBox{position:relative;overflow:hidden;isolation:isolate}#pathBox .node-row,#pathBox .unit-sep{position:relative;z-index:1}' +
     '.decor{position:absolute;width:min(34vw,150px);color:#1f7a8c;opacity:.16;pointer-events:none;z-index:0}.decor svg{display:block;width:100%;height:auto}.decor.l{left:0}.decor.r{right:0}' +
-    '.tcells{display:grid;gap:6px}#tblGroups .cell{min-width:0;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center}#tblGroups .cell .g{font-size:26px;line-height:1.25}#tblGroups .cell .l{font-size:11px;font-weight:800}' +
+    '.tcells{display:grid;gap:6px}#tblGroups .cell{min-width:0;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center}#tblGroups .cell .g{font-size:26px;line-height:1.25}#tblGroups .cell .l{font-size:11px;font-weight:800}.tempty{display:block}' +
     '.cell.sA{box-shadow:inset 0 4px 0 #6fa3d8}.cell.sO{box-shadow:inset 0 4px 0 #e0877e}#tblGroups h2.barA{border-left:6px solid #6fa3d8;padding-left:8px}#tblGroups h2.barO{border-left:6px solid #e0877e;padding-left:8px}' +
     '.serkey{display:flex;gap:16px;justify-content:center;font-size:13px;font-weight:800;color:#5b7a83;margin:6px 0 10px}.serkey i{display:inline-block;width:16px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}' +
+    '.streakbig{display:flex;align-items:baseline;gap:10px;margin:2px 0 6px}.streakbig b{font-size:56px;line-height:1;color:#ff9600}.streakbig span{font-size:18px;font-weight:800;color:#5b7a83}' +
+    '.goal,.qrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e5e5e5}.goal .gi,.qrow .qi{font-size:26px;flex:none}.goal .gt,.qrow .qt{flex:1;min-width:0}.goal .gt b,.qrow .qt b{display:block;font-size:15px}' +
+    '.goal small,.qrow small{font-size:12px;color:#7a8e96;font-weight:700}.goal .gr,.qrow .qr{font-weight:900;white-space:nowrap;color:#5b7a83}.goal button,.qrow button{padding:8px 12px;min-width:0;white-space:nowrap}.qrow.got{opacity:.6}' +
+    '.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.calhead h2{margin:0;text-transform:capitalize;font-size:18px}.calhead .backbtn{width:36px;height:36px;font-size:26px}' +
+    '.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calw{font-size:12px;font-weight:800;color:#8aa0a8;text-align:center}' +
+    '.cal{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;border-radius:10px;background:#f1f5f7;color:#6b7f87;font-weight:800;font-size:14px}.cal.e{background:transparent}.cal.on{background:#58cc02;color:#fff}.cal.st{background:#ff9600;color:#fff}.cal.today{outline:3px solid #1f7a8c;outline-offset:1px}' +
+    '.cdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:middle}.cdot.on{background:#58cc02}.cdot.st{background:#ff9600}' +
     'html.fit,html.fit body{overflow:hidden;overscroll-behavior:none}body.fit .foot{display:none}' +
     '.fit1 .card{padding-top:12px!important;padding-bottom:12px!important}.fit1 .choice{padding-top:10px!important;padding-bottom:10px!important;margin-top:5px!important;margin-bottom:5px!important}' +
     '.fit1 .glyph{font-size:56px!important;line-height:1.1!important;margin:0!important}.fit1 #combo{display:none!important}.fit1 .trace canvas{max-width:230px!important}' +
     '.fit2 .choice{padding-top:7px!important;padding-bottom:7px!important}.fit2 #qTag{display:none!important}.fit2 .fb{padding:8px 10px!important;margin:6px 0!important}.fit2 .why{margin-top:4px!important}.fit2 .lesson-ico{display:none!important}.fit2 .trace canvas{max-width:180px!important}.fit2 .trace .sub{display:none!important}' +
     '.fit3 .choice.x{display:none!important}.fit3 .card{padding-top:8px!important;padding-bottom:8px!important}.fit3 .prof-msg{display:none!important}.fit3 .trace canvas{max-width:140px!important}';
   (document.head || document.body).appendChild(st);
+  applyTheme(isDark());
   avatarInit();
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
