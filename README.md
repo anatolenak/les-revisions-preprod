@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.8**
+**Version actuelle : v0.1.9**
 
 ## Contenu
 
@@ -12,7 +12,7 @@ Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base d
 | 6e | Histoire | Ur, l'Égypte, les pyramides, les premières écritures, chronologie |
 | 6e | Anglais | La chambre de Julie, les loisirs, le présent simple, les routines, Thanksgiving |
 | CM1 | Mathématiques | Nombres, calcul, fractions, décimaux, grandeurs, géométrie, problèmes |
-| Pour tous | Khmer | Consonnes, voyelles, chiffres, écriture au doigt |
+| Pour tous | Khmer | Lire le khmer pas à pas : 16 unités (consonnes, voyelles, mots, sous-consonnes, chiffres) |
 
 ## Fonctionnement
 
@@ -52,23 +52,29 @@ L'application est publiée avec GitHub Pages :
 
 Règles à respecter :
 
-- Ne jamais supprimer un identifiant dans `data/ids.lock.json` : la progression des enfants en dépend.
+- Ne jamais supprimer un identifiant dans `data/ids.lock.json` : la progression des enfants en dépend. Un identifiant retiré d'un cours passe dans la liste `retired`.
 - Le paramètre `unlockAll` de `data/config.json` doit rester à `false` pour appliquer les niveaux de déblocage.
 
 ## Historique des versions
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
+### v0.1.9 · 2 décembre 2026
+- **Nouveau cours de khmer**, repris de zéro avec une méthode mixte : un noyau de 8 consonnes, puis des voyelles dans de vraies syllabes, des mots dès la 4e unité, des groupes de consonnes, les sous-consonnes, les voyelles indépendantes et les chiffres.
+- 16 unités, 439 questions (choix multiples, saisie et tracé au doigt), séries A et O présentes dans chaque unité de consonnes.
+- Le tableau de bord khmer est supprimé.
+- Les anciens identifiants khmers (`k…`, `kt…`) passent en « retired ».
+- Fichiers : `data/config.json`, `data/decks/khmer.json`, `data/lessons/khmer.json`, `data/ids.lock.json`, `sw.js`, `README.md`.
+- À supprimer : `data/decks/khmer-2.json`, `data/decks/khmer-chiffres.json`, `data/decks/khmer-trace.json`, `data/dashboards/khmer.json`.
+
 ### v0.1.8 · 2 décembre 2026
 - Les cours sont rangés par **public** : « 6e » (Histoire et Anglais), « CM1 » (Mathématiques) et « Pour tous » (Khmer).
-- Fichiers : `data/config.json`, `sw.js`, `README.md`.
 
 ### v0.1.7 (ex 1.7.0) · 2 décembre 2026
 - Ajout d'un **écran de démarrage** avec l'image d'accueil et une barre de chargement, puis ouverture automatique de l'appli.
 - Ajout de la **troisième planche** de personnages (6 héros) : 18 personnages au total, débloqués du niveau 1 au niveau 31.
 - Nouveau cours d'**Anglais** : 5 unités et 134 questions.
 - Nouvelle numérotation des versions (v0.x).
-- Fichiers : `index.html`, `sw.js`, `js/ui.js`, `data/config.json`, `data/ids.lock.json`, `js/splash.js`, `js/avatars.js`, `data/avatars.json`, `assets/avatars/sheet-1.png` à `sheet-3.png`, `data/decks/anglais.json`, `data/lessons/anglais.json`.
 - À supprimer : `js/avatar.js`.
 
 ### v0.1.6 (ex 1.6.0)
@@ -87,7 +93,6 @@ Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont 
 ### v0.1.3 (ex 1.3.1)
 - Cours d'Histoire enrichi.
 - Nouvelle unité **Chronologie** (22 questions).
-- Pour revenir à cette version : restaurer `index.html`, `js/ui.js`, `sw.js` et `data/config.json` depuis le commit correspondant.
 
 ### v0.1.2 et antérieures (ex 1.1.x à 1.3.0)
 - Mise en place de l'application : profils, quiz, badges, récompenses, parcours par unités, cours d'Histoire, de mathématiques et de khmer.
