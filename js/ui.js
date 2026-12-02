@@ -2,6 +2,7 @@
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
 // Matières et thèmes : config.json → subjects (ex. « Histoire ») ; chaque thème est un « deck » avec "subject": "<id de la matière>".
+// Tableau des lettres : config.json → deck "table" (data/tables/<fichier>) ; décor du parcours : deck "decor": "khmer".
 // Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/).
 import { app, deckQs, catQs } from './config.js';
 import * as store from './store.js';
@@ -11,13 +12,14 @@ import { checkNew, distinct } from './badges.js';
 import { MASTERY, skillsOf, skillStats, masteryLevel, groupLevels } from './mastery.js';
 import * as audio from './audio.js';
 import { loadAvatars, avatarList, avatarById, avatarImg, avatarLocked, defaultAvatarId, randomAvatarId, AVATARS_CSS } from './avatars.js';
+import { MONUMENTS } from './khmer-decor.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');   // **gras** et *italique* dans les leçons
 const lvl = p => store.level(p, app.cfg.scoring.pointsPerLevel);
 const ctx = { deck: null, from: 'path' };
-let S = null, LS = null, AE = null, NEWAV = '';
+let S = null, LS = null, AE = null, NEWAV = '', TBL = null;
 
 const deckOf = id => app.cfg.decks.find(d => d.id === id);
 const levelOf = id => app.cfg.levels.find(l => l.id === id);
@@ -126,13 +128,14 @@ const SAY = {
   wow: ['Oh !', 'Incroyable !', 'Un nouveau badge !']
 };
 let AV = { ok: false, refs: {}, last: {}, cfg: AVATAR_DEFAULT };
-function mkAvatarBox(id, parent) {
+function mkAvatarBox(id, parent, opt) {              // opt.before : élément devant lequel insérer · opt.cls : classe en plus (ex. « panel » = encadré à part)
   if (!parent) return;
-  const box = document.createElement('div'); box.id = id; box.className = 'prof-box hidden';
+  opt = opt || {};
+  const box = document.createElement('div'); box.id = id; box.className = 'prof-box hidden' + (opt.cls ? ' ' + opt.cls : '');
   const img = document.createElement('div'); img.className = 'prof-img';
   const msg = document.createElement('div'); msg.className = 'prof-msg';
   box.appendChild(img); box.appendChild(msg);
-  parent.insertBefore(box, parent.firstChild);
+  parent.insertBefore(box, opt.before || parent.firstChild);
   AV.refs[id] = { box, img, msg };
 }
 function paintAvatar(id) {
@@ -156,7 +159,7 @@ function say(id, state, msg) {
 function avatarInit() {
   AV = { ok: false, refs: {}, last: {}, cfg: { ...AVATAR_DEFAULT, ...(app.cfg.avatar || {}) } };
   AV.cfg.states = { ...AVATAR_DEFAULT.states, ...((app.cfg.avatar || {}).states || {}) };
-  mkAvatarBox('profQuiz', document.querySelector('#v-quiz .card'));
+  mkAvatarBox('profQuiz', $('v-quiz'), { before: document.querySelector('#v-quiz .card'), cls: 'panel' });   // le professeur a son propre encadré, au-dessus de la question
   mkAvatarBox('profEnd', document.querySelector('#v-end .card'));
   mkAvatarBox('profHome', document.querySelector('#v-path .profslot'));
   mkAvatarBox('profLesson', document.querySelector('#v-lesson .card'));
@@ -248,6 +251,17 @@ function renderPath() {
   const first = units[0];
   $('banUnit').textContent = 'UNITÉ 1 · ' + title; $('banName').textContent = first ? first.cat.name : d.name;
 }
+// Décor discret du parcours (monuments en traits fins, répartis le long du chemin) : uniquement pour les cours avec "decor": "khmer".
+function addDecor() {
+  const box = $('pathBox'); if (!box) return;
+  box.querySelectorAll('.decor').forEach(e => e.remove());
+  const d = deckOf(curDeckId()); if (!d || d.decor !== 'khmer') return;
+  const H = box.scrollHeight, step = 430; let i = 0;
+  for (let y = 80; y < H - 80; y += step, i++) {
+    const el = document.createElement('div'); el.className = 'decor ' + (i % 2 ? 'r' : 'l');
+    el.style.top = y + 'px'; el.innerHTML = MONUMENTS[i % MONUMENTS.length]; box.appendChild(el);
+  }
+}
 function updBanner() {
   const v = $('v-path'); if (!v || v.classList.contains('hidden')) return;
   const seps = Array.from(document.querySelectorAll('.unit-sep')); if (!seps.length) return;
@@ -258,7 +272,7 @@ function updBanner() {
 function goPath() {
   const p = me(); if (!p) return goProfiles();
   ctx.deck = curDeckId(); ctx.from = 'path';
-  renderPath(); show('v-path');
+  renderPath(); show('v-path'); addDecor();
   const fresh = p.totalCorrect === 0 && !Object.keys(p.path || {}).length;
   if (fresh) say('profHome', 'good', 'Bienvenue ! Commence par la première leçon.');
   else if (p.lastDay === today()) say('profHome', 'good', 'Beau travail aujourd\'hui, ' + p.name + ' !');
@@ -280,7 +294,7 @@ function openNode(el) {
     if (state === 'opened') return toast('Coffre déjà ouvert ✅');
     const p = me(), rec = pathRec(p, deckId), b = PC().chestBonus;
     rec.c[cat] = 1; p.points += b; save(); audio.snd('badge');
-    toast('🎁 Coffre ouvert : +' + b + ' points !'); renderPath(); updTopbar();
+    toast('🎁 Coffre ouvert : +' + b + ' points !'); renderPath(); addDecor(); updTopbar();
   }
 }
 
@@ -351,7 +365,8 @@ function goTrain() {
   $('trCourse').textContent = d.icon + ' ' + themeName(d) + ' ▾';
   $('trBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
   $('trProg').textContent = progressTxt(p, qs);
-  $('trDash').innerHTML = d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">📊 Tableau de bord</button>` : '';
+  $('trDash').innerHTML = (d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">📊 Tableau de bord</button>` : '') +
+    (d.table ? `<button class="p full" data-action="showTable" data-arg="${d.id}">🔤 Tableau des lettres</button>` : '');
   $('trSessions').innerHTML = app.cfg.sessions.map(s =>
     `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${esc(s.label)}</button>`).join('');
   $('trCats').innerHTML = (d.categories || []).map(c => {
@@ -375,6 +390,57 @@ function showDash(deckId) {
       items.map(it => `<button class="cell mst${it.level}" data-action="practiceSkill" data-deck="${deckId}" data-skill="${esc(it.g)}"><span class="g">${esc(it.g)}</span><span class="l">${esc(it.l || '')}</span></button>`).join('') + '</div></div>';
   }).join('');
   show('v-dash');
+}
+
+/* ---------- tableau des lettres (consonnes, voyelles, chiffres) : couleur = ce que l'enfant sait ---------- */
+// Chaque case est reliée aux questions qui la concernent : consonne/chiffre = question dont le grand signe est cette lettre
+// (ou dont la bonne réponse est cette lettre) ; voyelle = question dont le signe ou l'énoncé contient ce signe.
+function itemQs(deckId, it) {
+  return deckQs(deckId).filter(q => it.has
+    ? ((q.big && q.big.includes(it.has)) || (q.q && q.q.includes(it.has)))
+    : (q.big === it.g || (q.kh && q.c && q.c[0] === it.g)));
+}
+function itemLevel(p, qs) {                         // 0 pas vu · 1 à revoir · 2 en cours · 3 bien · 4 maîtrisé
+  let ok = 0, ko = 0, good = 0;
+  qs.forEach(q => { const s = p.st[q.id]; if (s) { ok += s.ok || 0; ko += s.ko || 0; if ((s.ok || 0) >= 1) good++; } });
+  if (!ok && !ko) return 0;
+  const rate = ok / (ok + ko), cover = qs.length ? good / qs.length : 0;
+  if (rate < 0.5) return 1;
+  if (rate < 0.75 || cover < 0.5) return 2;
+  if (rate >= 0.85 && cover >= 0.85) return 4;
+  return 3;
+}
+async function loadTable(d) {
+  app.tables = app.tables || {};
+  if (!app.tables[d.id]) { try { app.tables[d.id] = await (await fetch('data/tables/' + d.table, { cache: 'no-cache' })).json(); } catch (e) { return null; } }
+  return app.tables[d.id];
+}
+async function showTable(deckId) {
+  const d = deckOf(deckId), tb = d && d.table ? await loadTable(d) : null;
+  if (!tb) return toast('Tableau indisponible pour le moment');
+  const p = me(); ctx.deck = deckId;
+  TBL = { deckId, groups: tb.groups.map(g => ({ ...g, items: g.items.map(it => { const qs = itemQs(deckId, it); return { ...it, qs, level: itemLevel(p, qs) }; }) })) };
+  const all = TBL.groups.flatMap(g => g.items);
+  $('tblTitle').textContent = '🔤 ' + (tb.title || 'Tableau');
+  $('tblSub').textContent = all.filter(x => x.level === 4).length + ' / ' + all.length + ' maîtrisés · ' + all.filter(x => x.level > 0).length + ' déjà vus';
+  $('tblLegend').innerHTML = MASTERY.map(m => `<span><i class="mst${m.k}"></i>${esc(m.label)}</span>`).join('');
+  $('tblNote').textContent = 'Touche une case pour t\'entraîner. ' + (tb.note || '');
+  $('tblGroups').innerHTML = TBL.groups.map((g, gi) =>
+    `<div class="dgroup"><h2>${esc(g.title)} <small>${g.items.filter(x => x.level === 4).length} / ${g.items.length} maîtrisés</small></h2><div class="cells">` +
+    g.items.map((it, ii) => `<button class="cell mst${it.level}${it.s ? ' s' + it.s : ''}" data-action="practiceItem" data-g="${gi}" data-i="${ii}"><span class="g">${esc(it.g)}</span><span class="l">${esc(it.l || '')}</span></button>`).join('') + '</div></div>').join('');
+  show('v-table');
+}
+function practiceItem(gi, ii) {
+  const it = TBL && TBL.groups[gi] && TBL.groups[gi].items[ii]; if (!it) return;
+  if (!it.qs.length) return toast('Pas encore de question sur cet élément');
+  startPool(TBL.deckId, it.qs, Math.min(10, it.qs.length), null, { origin: 'table' });
+}
+function startWeakTable() {
+  if (!TBL) return;
+  const seen = new Set(), pool = [];
+  TBL.groups.forEach(g => g.items.forEach(it => { if (it.level === 1 || it.level === 2) it.qs.forEach(q => { if (!seen.has(q.id) && q.t !== 'w') { seen.add(q.id); pool.push(q); } }); }));
+  if (pool.length < 3) return toast('Rien à revoir pour l\'instant, continue à apprendre ! 🎉');
+  startPool(TBL.deckId, pool, 10, null, { origin: 'table' });
 }
 
 /* ---------- quiz ---------- */
@@ -403,7 +469,7 @@ function practiceSkill(deckId, skill) {
 }
 function leaveQuiz() {
   const o = S ? S.origin : 'train'; S = null;
-  if (o === 'path') goPath(); else if (o === 'dash') showDash(ctx.deck); else goTrain();
+  if (o === 'path') goPath(); else if (o === 'dash') showDash(ctx.deck); else if (o === 'table') showTable(ctx.deck); else goTrain();
 }
 function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) leaveQuiz(); }
 const curQ = () => S.qs[S.pos];
@@ -639,7 +705,7 @@ function importText(t) {
 const TAB_FN = { 'v-path': () => goPath(), 'v-train': () => goTrain(), 'v-badges': () => showBadges(), 'v-rewards': () => showRewards(), 'v-profile': () => showProfile() };
 const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
-  goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel, avRandom,
+  goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, startWeakTable, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel, avRandom,
   goTab: el => { audio.snd('click'); TAB_FN[el.dataset.arg](); },
   avEdit: () => { NEWFLOW = false; openAvatar('profile'); },
   avPick: el => { avPick(el.dataset.arg); audio.snd('click'); },
@@ -649,7 +715,9 @@ const actions = {
   pickCourse: el => { audio.snd('click'); pickCourse(el.dataset.arg); },
   openNode: el => openNode(el),
   showDash: el => { audio.snd('click'); showDash(el.dataset.arg); },
+  showTable: el => { audio.snd('click'); showTable(el.dataset.arg); },
   practiceSkill: el => practiceSkill(el.dataset.deck, el.dataset.skill),
+  practiceItem: el => practiceItem(+el.dataset.g, +el.dataset.i),
   startQuiz: el => startQuiz(el.dataset.deck, +el.dataset.n, el.dataset.cat || null),
   choose: el => choose(el),
   traceClear: () => { if (T && !S.answered) { T.strokes = []; paintTrace(); } },
@@ -666,13 +734,21 @@ const actions = {
 };
 
 export function init() {
-  const st = document.createElement('style');   // styles des personnages, du tracé et de l'avatar « professeur »
+  const st = document.createElement('style');   // styles des personnages, du tracé, du professeur, du bouton retour, du tableau et du décor
   st.textContent = AVATARS_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
+    '.prof-box.panel{background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:10px 14px;margin:0 0 12px;box-shadow:0 3px 0 #e5e5e5}' +
     '.prof-img{flex:none;border-radius:16px;border:2px solid #e5e5e5;background-color:#fff;background-repeat:no-repeat;overflow:hidden}' +
     '.prof-img.pop{animation:profpop .35s ease-out}@keyframes profpop{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}' +
     '.prof-msg{position:relative;background:#f3f6f9;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;color:#444}' +
-    '.prof-msg:empty{display:none}.prof-msg:before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#f3f6f9}';
+    '.prof-msg:empty{display:none}.prof-msg:before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#f3f6f9}' +
+    '.pagehead{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pagehead h1{margin:0;flex:1;font-size:22px;line-height:1.2}' +
+    '.backbtn{flex:none;width:42px;height:42px;min-width:0;padding:0 0 4px;border-radius:50%;border:2px solid #e5e5e5;background:#fff;box-shadow:0 3px 0 #e5e5e5;color:#1f7a8c;font-size:30px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
+    '.backbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e5e5e5}' +
+    '#pathBox{position:relative;overflow:hidden}#pathBox .node-row,#pathBox .unit-sep{position:relative;z-index:1}' +
+    '.decor{position:absolute;width:min(34vw,150px);color:#1f7a8c;opacity:.17;pointer-events:none;z-index:0}.decor svg{display:block;width:100%;height:auto}.decor.l{left:0}.decor.r{right:0}' +
+    '.cell.sA{box-shadow:inset 0 4px 0 #6fa3d8}.cell.sO{box-shadow:inset 0 4px 0 #e0877e}' +
+    '.serkey{display:flex;gap:16px;justify-content:center;font-size:13px;font-weight:800;color:#5b7a83;margin:6px 0 10px}.serkey i{display:inline-block;width:16px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}';
   (document.head || document.body).appendChild(st);
   avatarInit();
   document.addEventListener('click', e => {

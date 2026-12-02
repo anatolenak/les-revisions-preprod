@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.9**
+**Version actuelle : v0.1.10**
 
 ## Contenu
 
@@ -12,12 +12,12 @@ Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base d
 | 6e | Histoire | Ur, l'Égypte, les pyramides, les premières écritures, chronologie |
 | 6e | Anglais | La chambre de Julie, les loisirs, le présent simple, les routines, Thanksgiving |
 | CM1 | Mathématiques | Nombres, calcul, fractions, décimaux, grandeurs, géométrie, problèmes |
-| Pour tous | Khmer | Lire le khmer pas à pas : 16 unités (consonnes, voyelles, mots, sous-consonnes, chiffres) |
+| Pour tous | Khmer | Lire le khmer pas à pas : 16 unités, tableau des lettres coloré selon les progrès |
 
 ## Fonctionnement
 
-- **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre).
-- **S'entraîner** : quiz mélangés ou par catégorie.
+- **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Le parcours khmer est décoré de monuments discrets.
+- **S'entraîner** : quiz mélangés ou par catégorie. Pour le khmer, le bouton « Tableau des lettres » affiche les consonnes, les voyelles et les chiffres, colorés selon ce que l'enfant sait.
 - **Personnages** : 18 personnages à débloquer en gagnant des niveaux (1 niveau = 100 points).
 - **Hors ligne** : le service worker garde une copie de l'appli.
 - **Sauvegarde** : export et import des profils depuis l'écran « Qui joue ? ».
@@ -29,13 +29,14 @@ index.html
 sw.js
 manifest.webmanifest
 css/
-js/            ui.js, avatars.js, splash.js, ...
+js/            ui.js, avatars.js, splash.js, khmer-decor.js, ...
 data/
   config.json        cours, public, catégories, version
   avatars.json       personnages et niveaux de déblocage
   ids.lock.json      identifiants de questions déjà publiés
   decks/             questions
   lessons/           leçons à lire
+  tables/            tableaux de lettres (khmer)
 assets/
   hero.jpg           image de l'écran de démarrage
   avatars/           planches de personnages
@@ -59,12 +60,19 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
+### v0.1.10 · 2 décembre 2026
+- **Tableau des lettres** (khmer) : 33 consonnes classées par famille, 25 voyelles avec leur lecture en série A et O, et les 10 chiffres. Les cases changent de couleur selon les progrès (pas vu, à revoir, en cours, bien, maîtrisé) ; un liseré bleu ou rose indique la série. Une case touchée lance un quiz sur cet élément.
+- **Bouton retour** redessiné : rond, placé en haut à gauche du titre.
+- **Professeur** : il a maintenant son propre encadré, au-dessus de la question.
+- **Parcours khmer** : monuments en traits fins (Angkor Wat, Bayon, stûpa, prasat) répartis dans le fond.
+- Suppression d'une mention externe dans la leçon d'introduction du khmer.
+- Fichiers : `index.html`, `sw.js`, `js/ui.js`, `js/khmer-decor.js` (nouveau), `data/config.json`, `data/tables/khmer.json` (nouveau), `data/lessons/khmer.json`, `README.md`.
+
 ### v0.1.9 · 2 décembre 2026
 - **Nouveau cours de khmer**, repris de zéro avec une méthode mixte : un noyau de 8 consonnes, puis des voyelles dans de vraies syllabes, des mots dès la 4e unité, des groupes de consonnes, les sous-consonnes, les voyelles indépendantes et les chiffres.
-- 16 unités, 439 questions (choix multiples, saisie et tracé au doigt), séries A et O présentes dans chaque unité de consonnes.
+- 16 unités, 439 questions (choix multiples, saisie et tracé au doigt).
 - Le tableau de bord khmer est supprimé.
 - Les anciens identifiants khmers (`k…`, `kt…`) passent en « retired ».
-- Fichiers : `data/config.json`, `data/decks/khmer.json`, `data/lessons/khmer.json`, `data/ids.lock.json`, `sw.js`, `README.md`.
 - À supprimer : `data/decks/khmer-2.json`, `data/decks/khmer-chiffres.json`, `data/decks/khmer-trace.json`, `data/dashboards/khmer.json`.
 
 ### v0.1.8 · 2 décembre 2026

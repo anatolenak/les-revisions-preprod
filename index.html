@@ -81,7 +81,7 @@
 
 <!-- CHOIX DU COURS / DU THÈME -->
 <div id="v-courses" class="hidden">
-  <div class="card"><div class="row between"><h1 id="coTitle">📚 Choisis ton cours</h1><button class="s" id="coBack" data-action="leaveCourses">⬅ Retour</button></div>
+  <div class="card"><div class="pagehead"><button class="backbtn" id="coBack" data-action="leaveCourses" aria-label="Retour">‹</button><h1 id="coTitle">📚 Choisis ton cours</h1></div>
   <div id="coList"></div></div>
 </div>
 
@@ -96,10 +96,20 @@
 
 <!-- TABLEAU DE BORD -->
 <div id="v-dash" class="hidden">
-  <div class="card"><div class="row between"><h1 id="dTitle"></h1><button class="s" data-action="goTrain">⬅ Retour</button></div>
+  <div class="card"><div class="pagehead"><button class="backbtn" data-action="goTrain" aria-label="Retour">‹</button><h1 id="dTitle"></h1></div>
   <p class="sub" id="dSub"></p><div class="legend" id="dLegend"></div><div id="dGroups"></div>
   <button class="p full" data-action="startWeak">🎯 Réviser mes points faibles</button>
   <p class="sub small">Touche une case pour t'entraîner sur cet élément.</p></div>
+</div>
+
+<!-- TABLEAU DES LETTRES (consonnes, voyelles, chiffres) -->
+<div id="v-table" class="hidden">
+  <div class="card"><div class="pagehead"><button class="backbtn" data-action="goTrain" aria-label="Retour">‹</button><h1 id="tblTitle">🔤 Tableau des lettres</h1></div>
+  <p class="sub" id="tblSub"></p><div class="legend" id="tblLegend"></div>
+  <div class="serkey"><span><i style="background:#6fa3d8"></i>Série A</span><span><i style="background:#e0877e"></i>Série O</span></div>
+  <div id="tblGroups"></div>
+  <button class="p full" data-action="startWeakTable">🎯 Réviser mes points faibles</button>
+  <p class="sub small" id="tblNote">Touche une case pour t'entraîner sur cet élément.</p></div>
 </div>
 
 <!-- ONGLET BADGES -->

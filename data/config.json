@@ -1,7 +1,7 @@
 {
- "version": "0.1.9",
+ "version": "0.1.10",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau parcours de khmer : consonnes, voyelles et mots, pas à pas.",
+ "news": "Khmer : tableau des lettres colorés selon tes progrès, monuments dans le parcours et nouveau bouton retour.",
  "storageKey": "quizHistoire6e",
  "avatarBuilder": {
   "unlockAll": false
@@ -311,6 +311,8 @@
     "khmer.json"
    ],
    "lessons": "khmer.json",
+   "table": "khmer.json",
+   "decor": "khmer",
    "typedHint": "Écris simplement, sans accents (ex : kha)",
    "categories": [
     {

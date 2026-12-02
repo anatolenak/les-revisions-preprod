@@ -1,12 +1,12 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
 // Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
 // hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
-const VERSION = '0.1.9';
+const VERSION = '0.1.10';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'css/theme.css', 'css/style.css',
-  'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/mastery.js', 'js/avatars.js', 'js/splash.js', 'js/ui.js',
+  'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/mastery.js', 'js/avatars.js', 'js/splash.js', 'js/khmer-decor.js', 'js/ui.js',
   'data/config.json', 'data/badges.json',
   'assets/hero.jpg', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'
 ];
@@ -15,12 +15,13 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(CORE);
-    try { // questions, tableaux de bord et leçons sont déduits de config.json : rien à maintenir ici
+    try { // questions, tableaux, leçons : déduits de config.json, rien à maintenir ici
       const cfg = await (await fetch('data/config.json', { cache: 'no-cache' })).json();
       const list = [];
       cfg.decks.forEach(d => {
         (d.files || [d.file]).forEach(f => list.push('data/decks/' + f));
         if (d.dashboard) list.push('data/dashboards/' + d.dashboard);
+        if (d.table) list.push('data/tables/' + d.table);
         if (d.lessons) list.push('data/lessons/' + d.lessons);
       });
       await c.addAll(list);

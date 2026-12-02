@@ -34,12 +34,12 @@
     ]
    },
    {
-    "icon": "👂",
-    "h": "Écouter les sons",
+    "icon": "📊",
+    "h": "Le tableau des lettres",
     "p": [
-     "Les lectures de l'appli sont **simplifiées** (écriture latine approximative).",
-     "Pour entendre les vrais sons, utilise l'alphabet interactif de l'École khmère de Paris : ecolekhmereparis.fr/alphabet-khmer",
-     "Un adulte khmérophone peut aussi te faire répéter les syllabes."
+     "Dans l'onglet **S'entraîner**, le bouton **Tableau des lettres** réunit toutes les consonnes, les voyelles et les chiffres.",
+     "Chaque case change de couleur selon ce que tu sais : touche-la pour t'entraîner.",
+     "Les lectures de l'appli sont **simplifiées** (écriture latine approximative)."
     ]
    }
   ]
