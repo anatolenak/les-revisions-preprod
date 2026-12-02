@@ -12,10 +12,11 @@ import { checkNew, distinct } from './badges.js';
 import { MASTERY, skillsOf, skillStats, masteryLevel, groupLevels } from './mastery.js';
 import * as audio from './audio.js';
 import { AV as AVC, loadAvatars, avatarList, avatarById, avatarImg, avatarLocked, defaultAvatarId, randomAvatarId, AVATARS_CSS } from './avatars.js';
-import { MONUMENTS } from './khmer-decor.js';
+import { DECORS } from './khmer-decor.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+const kh = s => esc(s).replace(/[\u1780-\u17FF\u19E0-\u19FF]+/g, m => '<span class="khs">' + m + '</span>');   // le khmer ne doit pas agrandir la ligne qui le contient
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');   // **gras** et *italique* dans les leçons
 const lvl = p => store.level(p, app.cfg.scoring.pointsPerLevel);
 const ctx = { deck: null, from: 'path' };
@@ -117,9 +118,9 @@ function buildUnits(p, deckId) {
   return units.filter(u => u.lessons.length);
 }
 
-/* ---------- avatar « professeur » ---------- */
+/* ---------- avatar « professeur » : même cadre, même taille sur toutes les pages ---------- */
 const AVATAR_DEFAULT = {
-  enabled: true, sheet: 'assets/prof-sheet.png', cols: 3, rows: 2, zoom: 1.08, height: 104, shiftY: 0,
+  enabled: true, sheet: 'assets/prof-sheet.png', cols: 3, rows: 2, zoom: 1.08, height: 60, shiftY: 0,
   states: { think: [0, 0], good: [1, 0], great: [2, 0], bad: [0, 1], sad: [1, 1], wow: [2, 1] }
 };
 const SAY = {
@@ -131,10 +132,10 @@ const SAY = {
   wow: ['Oh !', 'Incroyable !', 'Un nouveau badge !']
 };
 let AV = { ok: false, refs: {}, last: {}, cfg: AVATAR_DEFAULT };
-function mkAvatarBox(id, parent, opt) {              // opt.before : élément devant lequel insérer · opt.cls : classe en plus (cadre à part)
+function mkAvatarBox(id, parent, opt) {              // opt.before : élément devant lequel insérer
   if (!parent) return;
   opt = opt || {};
-  const box = document.createElement('div'); box.id = id; box.className = 'prof-box hidden' + (opt.cls ? ' ' + opt.cls : '');
+  const box = document.createElement('div'); box.id = id; box.className = 'prof-box profframe hidden';
   const img = document.createElement('div'); img.className = 'prof-img';
   const msg = document.createElement('div'); msg.className = 'prof-msg';
   box.appendChild(img); box.appendChild(msg);
@@ -162,7 +163,7 @@ function say(id, state, msg) {
 function avatarInit() {
   AV = { ok: false, refs: {}, last: {}, cfg: { ...AVATAR_DEFAULT, ...(app.cfg.avatar || {}) } };
   AV.cfg.states = { ...AVATAR_DEFAULT.states, ...((app.cfg.avatar || {}).states || {}) };
-  mkAvatarBox('profQuiz', $('v-quiz'), { before: document.querySelector('#v-quiz .card'), cls: 'profframe' });   // le professeur a son propre cadre, au-dessus de la question
+  mkAvatarBox('profQuiz', $('v-quiz'), { before: document.querySelector('#v-quiz .card') });   // cadre à part, au-dessus de la question
   mkAvatarBox('profEnd', document.querySelector('#v-end .card'));
   mkAvatarBox('profHome', document.querySelector('#v-path .profslot'));
   mkAvatarBox('profLesson', document.querySelector('#v-lesson .card'));
@@ -177,6 +178,7 @@ const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great
 /* ---------- utilitaires d'écran ---------- */
 const TAB_VIEWS = ['v-path', 'v-train', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
 const FIT_VIEWS = ['v-quiz', 'v-lesson', 'v-end'];                                // écrans qui doivent tenir sur une seule page (iPhone)
+const FIT_CLS = ['fit1', 'fit2', 'fit3'];                                         // niveaux de compactage (marges, images, lignes d'aide) : la taille des textes ne change jamais
 function updTopbar() {
   const p = me(); if (!p) return;
   $('tbAv').innerHTML = avHtml(p, 'head'); $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
@@ -184,19 +186,20 @@ function updTopbar() {
   let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
   $('tbStreak').textContent = st;
 }
-// Tient sur une page : si le contenu dépasse la hauteur de l'écran, on le réduit (jusqu'à 60 %) ; sinon on bloque le défilement.
+// Tient sur une page sans réduire les textes : on resserre d'abord les marges, puis on masque les lignes secondaires ; si ce n'est
+// vraiment pas assez, on laisse défiler. Tant que tout tient, le défilement est bloqué (plus de « glissement » dans le vide).
 function fitView(id) {
   const el = $(id); if (!el || el.classList.contains('hidden')) return;
-  el.style.zoom = ''; document.body.classList.add('fit'); document.documentElement.classList.add('fit'); window.scrollTo(0, 0);
-  const room = window.innerHeight - el.getBoundingClientRect().top - 10, h = el.offsetHeight;
-  if (h <= room) return;
-  const z = room / h;
-  if (z < 0.6) { el.style.zoom = '0.6'; document.body.classList.remove('fit'); document.documentElement.classList.remove('fit'); return; }   // vraiment trop long : on laisse défiler
-  el.style.zoom = String(z);
+  FIT_CLS.forEach(c => el.classList.remove(c));
+  document.body.classList.add('fit'); document.documentElement.classList.add('fit'); window.scrollTo(0, 0);
+  const room = () => window.innerHeight - el.getBoundingClientRect().top - 8;
+  if (el.offsetHeight <= room()) return;
+  for (const c of FIT_CLS) { el.classList.add(c); if (el.offsetHeight <= room()) return; }
+  document.body.classList.remove('fit'); document.documentElement.classList.remove('fit');
 }
 function fitNow() { const v = FIT_VIEWS.find(i => $(i) && !$(i).classList.contains('hidden')); if (v) fitView(v); }
 function show(id) {
-  document.querySelectorAll('.app>div[id^=v-]').forEach(e => { e.classList.add('hidden'); e.style.zoom = ''; });
+  document.querySelectorAll('.app>div[id^=v-]').forEach(e => { e.classList.add('hidden'); FIT_CLS.forEach(c => e.classList.remove(c)); });
   document.body.classList.remove('fit'); document.documentElement.classList.remove('fit');
   $(id).classList.remove('hidden');
   const tab = TAB_VIEWS.includes(id);
@@ -251,11 +254,12 @@ function nodeHtml(kind, state, k, attrs, icon, label, stars, bubbleTxt) {
     `<button class="node ${kind === 'read' ? 'read ' : ''}${state}" data-action="openNode" data-kind="${kind}" data-state="${state}" ${attrs} aria-label="${esc(label)}">${icon}</button>` +
     `<div class="ncap">${esc(label)}</div>${st}</div></div>`;
 }
+function setBanner(unit, name) { $('banUnit').textContent = unit; $('banName').innerHTML = kh(name); }
 function renderPath() {
   const p = me(), deckId = curDeckId(), d = deckOf(deckId), units = buildUnits(p, deckId), title = d.subject ? d.name + ' · ' + themeName(d) : d.name;
   let k = 0, html = '';
   units.forEach((u, n) => {
-    html += `<div class="unit-sep" data-unit="UNITÉ ${n + 1} · ${esc(title)}" data-name="${esc(u.cat.name)}"><span>${u.cat.icon} ${esc(u.cat.name)}</span></div>`;
+    html += `<div class="unit-sep" data-unit="UNITÉ ${n + 1} · ${esc(title)}" data-name="${esc(u.cat.name)}"><span>${u.cat.icon} ${kh(u.cat.name)}</span></div>`;
     if (u.read) html += nodeHtml('read', u.read.state, k++, `data-cat="${u.cat.id}"`, u.read.state === 'done' ? '✓' : u.read.state === 'lock' ? '🔒' : '📖', 'Leçon', null, 'LEÇON');
     u.lessons.forEach(l => {
       const icon = l.state === 'done' ? '✓' : l.state === 'lock' ? '🔒' : '⭐';
@@ -266,17 +270,18 @@ function renderPath() {
   });
   $('pathBox').innerHTML = html || '<p class="sub">Pas encore de leçon dans ce cours.</p>';
   const first = units[0];
-  $('banUnit').textContent = 'UNITÉ 1 · ' + title; $('banName').textContent = first ? first.cat.name : d.name;
+  setBanner('UNITÉ 1 · ' + title, first ? first.cat.name : d.name);
 }
-// Décor discret du parcours (monuments ondulés, répartis le long du chemin) : uniquement pour les cours avec "decor": "khmer".
+// Décor discret du parcours (monuments, animaux et objets du Cambodge, formes ondulées) : uniquement pour les cours avec "decor": "khmer".
+// Les motifs se succèdent sans répétition avant d'avoir tous été utilisés ; au 2e tour l'ordre change.
 function addDecor() {
   const box = $('pathBox'); if (!box) return;
   box.querySelectorAll('.decor').forEach(e => e.remove());
   const d = deckOf(curDeckId()); if (!d || d.decor !== 'khmer') return;
-  const H = box.scrollHeight, step = 430; let i = 0;
-  for (let y = 80; y < H - 80; y += step, i++) {
+  const H = box.scrollHeight, step = 300, N = DECORS.length; let i = 0;
+  for (let y = 60; y < H - 70; y += step, i++) {
     const el = document.createElement('div'); el.className = 'decor ' + (i % 2 ? 'r' : 'l');
-    el.style.top = y + 'px'; el.innerHTML = MONUMENTS[i % MONUMENTS.length]; box.appendChild(el);
+    el.style.top = y + 'px'; el.innerHTML = DECORS[(i + Math.floor(i / N) * 5) % N]; box.appendChild(el);
   }
 }
 function updBanner() {
@@ -284,7 +289,7 @@ function updBanner() {
   const seps = Array.from(document.querySelectorAll('.unit-sep')); if (!seps.length) return;
   let a = seps[0];
   seps.forEach(s => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.5) a = s; });
-  $('banUnit').textContent = a.dataset.unit; $('banName').textContent = a.dataset.name;
+  setBanner(a.dataset.unit, a.dataset.name);
 }
 function goPath() {
   const p = me(); if (!p) return goProfiles();
@@ -324,7 +329,7 @@ function openLesson(deckId, cat) {
 function renderSlide() {
   const { doc, i } = LS, s = doc.slides[i], n = doc.slides.length, last = i === n - 1;
   $('lsFill').style.width = ((i + 1) / n * 100) + '%'; $('lsCount').textContent = (i + 1) + ' / ' + n;
-  $('lsIcon').textContent = s.icon || '📖'; $('lsUnit').textContent = 'Leçon · ' + doc.title; $('lsH').textContent = s.h;
+  $('lsIcon').textContent = s.icon || '📖'; $('lsUnit').innerHTML = 'Leçon · ' + kh(doc.title); $('lsH').textContent = s.h;
   $('lsBody').innerHTML = (s.p || []).map(t => '<li>' + md(t) + '</li>').join('');
   const k = $('lsKey'); if (s.key) { k.innerHTML = '💡 ' + md(s.key); k.classList.remove('hidden'); } else k.classList.add('hidden');
   $('lsPrev').style.visibility = i ? 'visible' : 'hidden';
@@ -362,7 +367,6 @@ function showSection(secId) {                        // 2e niveau : les matière
   $('coTitle').textContent = sec.icon + ' ' + sec.name;
   $('coBack').dataset.action = 'showCourses'; $('coBack').dataset.arg = ctx.from;
   $('coList').innerHTML = sec.levels.map(lid => {
-    const lv = levelOf(lid);
     const subs = (app.cfg.subjects || []).filter(sj => sj.level === lid).map(sj => {
       const ds = app.cfg.decks.filter(d => d.subject === sj.id), qs = ds.flatMap(d => deckQs(d.id));
       return card('openSubject', `data-arg="${sj.id}"`, sj.icon, esc(sj.name),
@@ -401,7 +405,7 @@ function goTrain() {
     `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${esc(s.label)}</button>`).join('');
   $('trCats').innerHTML = (d.categories || []).map(c => {
     const cq = catQs(id, c.id), cd = done(p, cq);
-    return `<div class="catcard"><b>${c.icon} ${esc(c.name)}</b><div class="prog"><div style="width:${cq.length ? Math.round(cd / cq.length * 100) : 0}%"></div></div><small class="sub flat">${cd} / ${cq.length} questions réussies</small>` +
+    return `<div class="catcard"><b>${c.icon} ${kh(c.name)}</b><div class="prog"><div style="width:${cq.length ? Math.round(cd / cq.length * 100) : 0}%"></div></div><small class="sub flat">${cd} / ${cq.length} questions réussies</small>` +
       `<div class="row"><button class="p" data-action="startQuiz" data-deck="${d.id}" data-cat="${c.id}" data-n="${app.cfg.categorySize}">▶ Jouer</button></div></div>`;
   }).join('') || '<p class="sub">Pas de catégories pour ce cours.</p>';
   show('v-train');
@@ -520,7 +524,7 @@ function render() {
   $('fill').style.width = (S.pos / S.n * 100) + '%';
   $('count').textContent = (S.pos + 1) + ' / ' + S.n;
   $('qPts').textContent = '⭐ ' + S.pts + '  ';
-  $('qTag').textContent = dk.icon + ' ' + dk.name + (cat ? ' · ' + cat.name : '') + ' · ' + typeLabel(q.t);
+  $('qTag').innerHTML = esc(dk.icon) + ' ' + esc(dk.name) + (cat ? ' · ' + kh(cat.name) : '') + ' · ' + typeLabel(q.t);
   $('combo').textContent = S.combo >= 2 ? '🔥 Combo x' + S.combo : (q.t === 'm' ? 'Choisis la bonne réponse' : q.t === 'w' ? 'Trace avec ton doigt' : (dk.typedHint || 'Écris ta réponse'));
   say('profQuiz', 'think');
   const g = $('glyph');
@@ -567,6 +571,7 @@ function choose(b) {
   const q = curQ(), good = b.dataset.ok === '1';
   document.querySelectorAll('.choice').forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); });
   if (!good) b.classList.add('ko');
+  document.querySelectorAll('.choice').forEach(x => { if (x !== b && x.dataset.ok !== '1') x.classList.add('x'); });   // choix écartés : masqués en mode très serré
   stat(q, good); const m = award(q, good); reactAnswer(good, S.combo);
   showFb(good ? 'good' : 'bad', (good ? m : '❌ Pas tout à fait. Bonne réponse : <strong class="' + (q.kh ? 'kh' : '') + '">' + esc(q.c[0]) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
 }
@@ -777,11 +782,12 @@ const actions = {
 export function init() {
   const st = document.createElement('style');   // styles des personnages, du tracé, du professeur, du bouton retour, du tableau, du décor et de l'affichage sur une page
   st.textContent = AVATARS_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
+    '.khs{line-height:0}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
-    '.prof-box.profframe{background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:10px 14px;margin:0 0 12px;box-shadow:0 3px 0 #e5e5e5}' +
-    '.prof-img{flex:none;border-radius:16px;border:2px solid #e5e5e5;background-color:#fff;background-repeat:no-repeat;overflow:hidden}' +
+    '.prof-box.profframe{box-sizing:border-box;height:76px;overflow:hidden;background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:6px 12px;margin:0 0 10px;box-shadow:0 3px 0 #e5e5e5}' +
+    '.prof-img{flex:none;border-radius:14px;border:2px solid #e5e5e5;background-color:#fff;background-repeat:no-repeat;overflow:hidden}' +
     '.prof-img.pop{animation:profpop .35s ease-out}@keyframes profpop{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}' +
-    '.prof-msg{position:relative;background:#f3f6f9;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;color:#444}' +
+    '.prof-msg{position:relative;flex:1;min-width:0;max-height:2.6em;overflow:hidden;background:#f3f6f9;border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px;line-height:1.25;color:#444}' +
     '.prof-msg:empty{display:none}.prof-msg:before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#f3f6f9}' +
     '.pagehead{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pagehead h1{margin:0;flex:1;font-size:22px;line-height:1.2}' +
     '.backbtn{flex:none;width:42px;height:42px;min-width:0;padding:0 0 4px;border-radius:50%;border:2px solid #e5e5e5;background:#fff;box-shadow:0 3px 0 #e5e5e5;color:#1f7a8c;font-size:30px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
@@ -791,7 +797,11 @@ export function init() {
     '.tcells{display:grid;gap:6px}#tblGroups .cell{min-width:0;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center}#tblGroups .cell .g{font-size:26px;line-height:1.25}#tblGroups .cell .l{font-size:11px;font-weight:800}' +
     '.cell.sA{box-shadow:inset 0 4px 0 #6fa3d8}.cell.sO{box-shadow:inset 0 4px 0 #e0877e}#tblGroups h2.barA{border-left:6px solid #6fa3d8;padding-left:8px}#tblGroups h2.barO{border-left:6px solid #e0877e;padding-left:8px}' +
     '.serkey{display:flex;gap:16px;justify-content:center;font-size:13px;font-weight:800;color:#5b7a83;margin:6px 0 10px}.serkey i{display:inline-block;width:16px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}' +
-    'html.fit,html.fit body{overflow:hidden;overscroll-behavior:none}body.fit .foot{display:none}';
+    'html.fit,html.fit body{overflow:hidden;overscroll-behavior:none}body.fit .foot{display:none}' +
+    '.fit1 .card{padding-top:12px!important;padding-bottom:12px!important}.fit1 .choice{padding-top:10px!important;padding-bottom:10px!important;margin-top:5px!important;margin-bottom:5px!important}' +
+    '.fit1 .glyph{font-size:56px!important;line-height:1.1!important;margin:0!important}.fit1 #combo{display:none!important}.fit1 .trace canvas{max-width:230px!important}' +
+    '.fit2 .choice{padding-top:7px!important;padding-bottom:7px!important}.fit2 #qTag{display:none!important}.fit2 .fb{padding:8px 10px!important;margin:6px 0!important}.fit2 .why{margin-top:4px!important}.fit2 .lesson-ico{display:none!important}.fit2 .trace canvas{max-width:180px!important}.fit2 .trace .sub{display:none!important}' +
+    '.fit3 .choice.x{display:none!important}.fit3 .card{padding-top:8px!important;padding-bottom:8px!important}.fit3 .prof-msg{display:none!important}.fit3 .trace canvas{max-width:140px!important}';
   (document.head || document.body).appendChild(st);
   avatarInit();
   document.addEventListener('click', e => {

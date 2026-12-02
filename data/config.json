@@ -1,7 +1,7 @@
 {
- "version": "0.1.11",
+ "version": "0.1.12",
  "name": "Les révisions d'Anatole",
- "news": "Choix du cours en arborescence, tableau des lettres refait, monuments ondulés et questions sur une seule page.",
+ "news": "Cadre du professeur plus petit et identique partout, quiz sans réduction du texte, tableau des lettres simplifié, drapeau du Cambodge et nouveaux décors.",
  "storageKey": "quizHistoire6e",
  "avatarBuilder": {
   "unlockAll": false
@@ -12,7 +12,7 @@
   "cols": 3,
   "rows": 2,
   "zoom": 1.08,
-  "height": 104,
+  "height": 60,
   "shiftY": 0,
   "states": {
    "think": [
@@ -304,7 +304,7 @@
   {
    "id": "khmer",
    "level": "tous",
-   "icon": "ក",
+   "icon": "🇰🇭",
    "name": "Lire le khmer",
    "desc": "Consonnes, voyelles, mots et chiffres, pas à pas",
    "files": [

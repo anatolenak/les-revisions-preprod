@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.11**
+**Version actuelle : v0.1.12**
 
 ## Contenu
 
@@ -17,9 +17,10 @@ Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base d
 ## Fonctionnement
 
 - **Choix du cours** : arborescence en 3 niveaux (6e, CM1, Pour tous → matières → thèmes).
-- **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Le parcours khmer est décoré de monuments ondulés et discrets.
-- **S'entraîner** : quiz mélangés ou par catégorie. Pour le khmer, le bouton « Tableau des lettres » affiche les consonnes (une famille par ligne), les voyelles (un tableau par série) et les chiffres, colorés selon ce que l'enfant sait.
-- **Quiz et leçons** : l'écran tient sur une seule page, sans défilement inutile, y compris sur iPhone.
+- **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Le parcours khmer est décoré d'une douzaine de motifs du Cambodge, discrets et ondulés (Angkor Wat, singe, lotus, Bayon, durian, apsara, palmier à sucre, éléphant, stûpa, naga, tuk-tuk, prasat, barque).
+- **S'entraîner** : quiz mélangés ou par catégorie. Pour le khmer, le bouton « Tableau des lettres » affiche un tableau des 33 consonnes, un tableau des voyelles pour la série A, un pour la série O, et les chiffres, colorés selon ce que l'enfant sait.
+- **Quiz, leçons et résultats** : l'écran tient sur une seule page. Les textes ne rétrécissent jamais : l'appli resserre les marges, réduit les images et masque les lignes d'aide ; elle ne laisse défiler que si c'est vraiment nécessaire.
+- **Professeur** : même cadre, même taille sur toutes les pages.
 - **Personnages** : 18 personnages à débloquer en gagnant des niveaux (1 niveau = 100 points).
 - **Hors ligne** : le service worker garde une copie de l'appli.
 - **Sauvegarde** : export et import des profils depuis l'écran « Qui joue ? ».
@@ -63,14 +64,17 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
-### v0.1.11 · 2 décembre 2026
-- **Monuments** du parcours khmer redessinés en formes pleines et ondulées (style sak yant), toujours très discrets.
-- **Professeur** de nouveau visible dans les questions : son cadre ne peut plus être masqué par une autre règle de style.
-- **Tableau des lettres** refait : une famille de consonnes par ligne ; un tableau des voyelles pour les consonnes de série A et un autre pour la série O, avec des couleurs de progression propres à chaque série.
-- **Choix du cours** en arborescence : niveau (6e, CM1, Pour tous) → matières ou cours → thèmes.
-- **Quiz, leçons et résultats** tenant sur une seule page : plus de défilement quand il n'y a rien dessous, et réduction automatique du contenu quand il est trop grand.
-- **Personnages** : la galerie affiche maintenant tous les personnages de `data/avatars.json`, avec « image manquante » et le nom de la planche concernée quand une image ne se charge pas.
+### v0.1.12 · 2 décembre 2026
+- **Unités du parcours** : les caractères khmers n'agrandissent plus le cadre d'une unité (unité 6 comprise).
+- **Quiz sur une page sans réduire les textes** : au lieu de zoomer, l'appli resserre les marges, réduit les images et le tracé, masque les lignes d'aide et, après une réponse, les choix écartés.
+- **Professeur** : cadre plus petit (76 px de haut), identique sur toutes les pages.
+- **Tableau des lettres** : un seul tableau pour les 33 consonnes, sur 5 colonnes de largeur égale (la dernière ligne laisse des cases vides), sans types de consonnes ; les tableaux de voyelles A et O et les chiffres sont inchangés.
+- **Cours de khmer** : le drapeau du Cambodge remplace la lettre ក.
+- **Décors du parcours khmer** : 13 motifs différents (singe, durian, apsara, lotus, palmier à sucre, éléphant, naga, tuk-tuk, barque en plus des 4 monuments), plus nombreux et sans répétition avant d'avoir tous servi.
 - Fichiers : `js/ui.js`, `js/khmer-decor.js`, `data/tables/khmer.json`, `data/config.json`, `sw.js`, `README.md`.
+
+### v0.1.11 · 2 décembre 2026
+- Monuments ondulés, professeur de nouveau visible, tableau des lettres refait (voyelles A / O), choix du cours en arborescence, quiz sur une seule page, galerie de personnages avec « image manquante ».
 
 ### v0.1.10 · 2 décembre 2026
 - Tableau des lettres (khmer), nouveau bouton retour, cadre du professeur, monuments dans le parcours khmer.

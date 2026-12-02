@@ -7,7 +7,7 @@
  },
  "groups": [
   {
-   "title": "Consonnes · Gutturales",
+   "title": "Consonnes",
    "cols": 5,
    "items": [
     {
@@ -34,13 +34,7 @@
      "g": "ង",
      "l": "ngo",
      "s": "O"
-    }
-   ]
-  },
-  {
-   "title": "Consonnes · Palatales",
-   "cols": 5,
-   "items": [
+    },
     {
      "g": "ច",
      "l": "cha",
@@ -65,13 +59,7 @@
      "g": "ញ",
      "l": "nho",
      "s": "O"
-    }
-   ]
-  },
-  {
-   "title": "Consonnes · Rétroflexes",
-   "cols": 5,
-   "items": [
+    },
     {
      "g": "ដ",
      "l": "da",
@@ -96,13 +84,7 @@
      "g": "ណ",
      "l": "na",
      "s": "A"
-    }
-   ]
-  },
-  {
-   "title": "Consonnes · Dentales",
-   "cols": 5,
-   "items": [
+    },
     {
      "g": "ត",
      "l": "ta",
@@ -127,13 +109,7 @@
      "g": "ន",
      "l": "no",
      "s": "O"
-    }
-   ]
-  },
-  {
-   "title": "Consonnes · Labiales",
-   "cols": 5,
-   "items": [
+    },
     {
      "g": "ប",
      "l": "ba",
@@ -158,13 +134,7 @@
      "g": "ម",
      "l": "mo",
      "s": "O"
-    }
-   ]
-  },
-  {
-   "title": "Consonnes · Semi-voyelles",
-   "cols": 4,
-   "items": [
+    },
     {
      "g": "យ",
      "l": "yo",
@@ -184,13 +154,7 @@
      "g": "វ",
      "l": "vo",
      "s": "O"
-    }
-   ]
-  },
-  {
-   "title": "Consonnes · Divers",
-   "cols": 4,
-   "items": [
+    },
     {
      "g": "ស",
      "l": "sa",
