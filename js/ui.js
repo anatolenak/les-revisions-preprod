@@ -1,7 +1,7 @@
 // Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux) + profil (via l'avatar) + choix du personnage + leçons + quiz.
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
-// Matières et thèmes : config.json → subjects (ex. « Histoire ») ; chaque thème est un « deck » avec "subject": "<id de la matière>".
+// Choix du cours : section (6e, CM1, Pour tous) → matières / cours → thèmes (config.json → sections, levels, subjects, decks).
 // Tableau des lettres : config.json → deck "table" (data/tables/<fichier>) ; décor du parcours : deck "decor": "khmer".
 // Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/).
 import { app, deckQs, catQs } from './config.js';
@@ -11,7 +11,7 @@ import { judge, pick, shuffle, gain } from './engine.js';
 import { checkNew, distinct } from './badges.js';
 import { MASTERY, skillsOf, skillStats, masteryLevel, groupLevels } from './mastery.js';
 import * as audio from './audio.js';
-import { loadAvatars, avatarList, avatarById, avatarImg, avatarLocked, defaultAvatarId, randomAvatarId, AVATARS_CSS } from './avatars.js';
+import { AV as AVC, loadAvatars, avatarList, avatarById, avatarImg, avatarLocked, defaultAvatarId, randomAvatarId, AVATARS_CSS } from './avatars.js';
 import { MONUMENTS } from './khmer-decor.js';
 
 const $ = id => document.getElementById(id);
@@ -44,14 +44,17 @@ function openAvatar(from) {
   renderGallery(); show('v-avatar');
 }
 function renderGallery() {
-  const list = avatarList(), cur = avatarById(AE.sel);
+  const all = AVC.list || [], cur = avatarById(AE.sel), ready = all.filter(a => a.img).length;
   $('avPrev').innerHTML = cur ? `<img class="avimg full" src="${cur.img.full}" alt="">` : '<span class="avemoji">🙂</span>';
   $('avName').textContent = cur ? cur.name : '';
-  $('avGrid').innerHTML = list.map(a => {
+  $('avGrid').innerHTML = all.map(a => {
+    if (!a.img) return `<div class="av-ch locked"><span class="th"><span class="avemoji">❓</span></span><small>${esc(a.name)}<br>image manquante</small></div>`;   // personnage listé mais dont l'image n'a pas pu être lue
     const lock = avatarLocked(a, AE.level, unlockAll());
     return `<button class="av-ch${a.id === AE.sel ? ' sel' : ''}${lock ? ' locked' : ''}" data-action="avPick" data-arg="${esc(a.id)}"><span class="th"><img class="avimg" src="${a.img.thumb}" alt=""></span><small>${esc(a.name)}${lock ? '<br>🔒 Niv. ' + (a.lvl || 1) : ''}</small></button>`;
   }).join('');
-  $('avInfo').textContent = list.length ? '' : 'Les images des personnages ne sont pas encore en ligne (dossier assets/avatars/).';
+  const sheets = AVC.cfg ? AVC.cfg.sheets.length : 0, miss = [...new Set(all.filter(a => !a.img).map(a => 'assets/avatars/sheet-' + (a.sheet + 1) + '.png'))];
+  $('avInfo').textContent = !all.length ? 'Aucun personnage trouvé : vérifie data/avatars.json et le dossier assets/avatars/.' :
+    miss.length ? ready + ' personnage(s) sur ' + all.length + ' affichés (' + sheets + ' planche(s) dans avatars.json). À vérifier : ' + miss.join(', ') + '.' : '';
 }
 function avPick(id) {
   const a = avatarById(id); if (!a || !AE) return;
@@ -128,7 +131,7 @@ const SAY = {
   wow: ['Oh !', 'Incroyable !', 'Un nouveau badge !']
 };
 let AV = { ok: false, refs: {}, last: {}, cfg: AVATAR_DEFAULT };
-function mkAvatarBox(id, parent, opt) {              // opt.before : élément devant lequel insérer · opt.cls : classe en plus (ex. « panel » = encadré à part)
+function mkAvatarBox(id, parent, opt) {              // opt.before : élément devant lequel insérer · opt.cls : classe en plus (cadre à part)
   if (!parent) return;
   opt = opt || {};
   const box = document.createElement('div'); box.id = id; box.className = 'prof-box hidden' + (opt.cls ? ' ' + opt.cls : '');
@@ -142,7 +145,7 @@ function paintAvatar(id) {
   const r = AV.refs[id], l = AV.last[id]; if (!r || !l || !AV.ok) return;
   const a = AV.cfg, [c, row] = a.states[l.state] || a.states.think;
   const cw = AV.nw / a.cols, ch = AV.nh / a.rows, H = a.height, sc = H * a.zoom / ch, W = Math.round(cw * H / ch);
-  r.box.classList.remove('hidden');
+  r.box.classList.remove('hidden'); r.box.style.display = 'flex';   // affichage forcé : aucune autre règle de style ne peut le masquer
   Object.assign(r.img.style, {
     width: W + 'px', height: H + 'px', backgroundImage: 'url("' + a.sheet + '")',
     backgroundSize: (AV.nw * sc) + 'px ' + (AV.nh * sc) + 'px',
@@ -159,13 +162,13 @@ function say(id, state, msg) {
 function avatarInit() {
   AV = { ok: false, refs: {}, last: {}, cfg: { ...AVATAR_DEFAULT, ...(app.cfg.avatar || {}) } };
   AV.cfg.states = { ...AVATAR_DEFAULT.states, ...((app.cfg.avatar || {}).states || {}) };
-  mkAvatarBox('profQuiz', $('v-quiz'), { before: document.querySelector('#v-quiz .card'), cls: 'panel' });   // le professeur a son propre encadré, au-dessus de la question
+  mkAvatarBox('profQuiz', $('v-quiz'), { before: document.querySelector('#v-quiz .card'), cls: 'profframe' });   // le professeur a son propre cadre, au-dessus de la question
   mkAvatarBox('profEnd', document.querySelector('#v-end .card'));
   mkAvatarBox('profHome', document.querySelector('#v-path .profslot'));
   mkAvatarBox('profLesson', document.querySelector('#v-lesson .card'));
   if (AV.cfg.enabled === false || typeof Image === 'undefined') return;
   const im = new Image();   // tant que l'image n'est pas chargée (ou absente), l'avatar reste caché
-  im.onload = () => { AV.nw = im.naturalWidth; AV.nh = im.naturalHeight; AV.ok = true; Object.keys(AV.refs).forEach(paintAvatar); };
+  im.onload = () => { AV.nw = im.naturalWidth; AV.nh = im.naturalHeight; AV.ok = true; Object.keys(AV.refs).forEach(paintAvatar); fitNow(); };
   im.onerror = () => { AV.ok = false; };
   im.src = AV.cfg.sheet;
 }
@@ -173,6 +176,7 @@ const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great
 
 /* ---------- utilitaires d'écran ---------- */
 const TAB_VIEWS = ['v-path', 'v-train', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
+const FIT_VIEWS = ['v-quiz', 'v-lesson', 'v-end'];                                // écrans qui doivent tenir sur une seule page (iPhone)
 function updTopbar() {
   const p = me(); if (!p) return;
   $('tbAv').innerHTML = avHtml(p, 'head'); $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
@@ -180,8 +184,20 @@ function updTopbar() {
   let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
   $('tbStreak').textContent = st;
 }
+// Tient sur une page : si le contenu dépasse la hauteur de l'écran, on le réduit (jusqu'à 60 %) ; sinon on bloque le défilement.
+function fitView(id) {
+  const el = $(id); if (!el || el.classList.contains('hidden')) return;
+  el.style.zoom = ''; document.body.classList.add('fit'); document.documentElement.classList.add('fit'); window.scrollTo(0, 0);
+  const room = window.innerHeight - el.getBoundingClientRect().top - 10, h = el.offsetHeight;
+  if (h <= room) return;
+  const z = room / h;
+  if (z < 0.6) { el.style.zoom = '0.6'; document.body.classList.remove('fit'); document.documentElement.classList.remove('fit'); return; }   // vraiment trop long : on laisse défiler
+  el.style.zoom = String(z);
+}
+function fitNow() { const v = FIT_VIEWS.find(i => $(i) && !$(i).classList.contains('hidden')); if (v) fitView(v); }
 function show(id) {
-  document.querySelectorAll('.app>div[id^=v-]').forEach(e => e.classList.add('hidden'));
+  document.querySelectorAll('.app>div[id^=v-]').forEach(e => { e.classList.add('hidden'); e.style.zoom = ''; });
+  document.body.classList.remove('fit'); document.documentElement.classList.remove('fit');
   $(id).classList.remove('hidden');
   const tab = TAB_VIEWS.includes(id);
   $('topbar').classList.toggle('hidden', !tab); $('tabbar').classList.toggle('hidden', !tab);
@@ -193,6 +209,7 @@ function show(id) {
     const h = $('topbar').offsetHeight; if (h) document.documentElement.style.setProperty('--tb', h + 'px');   // la bannière se cale sous la barre fixe
   }
   window.scrollTo(0, 0);
+  if (FIT_VIEWS.includes(id)) requestAnimationFrame(() => fitView(id));
 }
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2800); }
 export { toast };
@@ -251,7 +268,7 @@ function renderPath() {
   const first = units[0];
   $('banUnit').textContent = 'UNITÉ 1 · ' + title; $('banName').textContent = first ? first.cat.name : d.name;
 }
-// Décor discret du parcours (monuments en traits fins, répartis le long du chemin) : uniquement pour les cours avec "decor": "khmer".
+// Décor discret du parcours (monuments ondulés, répartis le long du chemin) : uniquement pour les cours avec "decor": "khmer".
 function addDecor() {
   const box = $('pathBox'); if (!box) return;
   box.querySelectorAll('.decor').forEach(e => e.remove());
@@ -313,7 +330,7 @@ function renderSlide() {
   $('lsPrev').style.visibility = i ? 'visible' : 'hidden';
   $('lsNext').textContent = last ? '✅ J\'ai compris' : 'Suivant ➡';
   say('profLesson', last ? 'good' : 'think', last ? 'Tu as tout lu ! Place au quiz ?' : (i === 0 ? 'Lis bien, un quiz t\'attend ensuite.' : 'Retiens bien ça !'));
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); fitNow();
 }
 function lessonNext() {
   if (LS.i < LS.doc.slides.length - 1) { LS.i++; return renderSlide(); }
@@ -325,31 +342,44 @@ function lessonNext() {
 function lessonPrev() { if (LS && LS.i > 0) { LS.i--; renderSlide(); } }
 function closeLesson() { LS = null; goPath(); }
 
-/* ---------- choix du cours, des matières et des thèmes ---------- */
-function showCourses(from) {
+/* ---------- choix du cours : section → matières / cours → thèmes ---------- */
+const sectionOfLevel = lid => app.cfg.sections.find(s => s.levels.includes(lid));
+const curSectionId = () => { const d = deckOf(curDeckId()), s = d && sectionOfLevel(d.level); return s ? s.id : ''; };
+function showCourses(from) {                         // 1er niveau : 6e · CM1 · Pour tous
   ctx.from = from || 'path';
-  const p = me(), cur = curDeckId();
-  $('coTitle').textContent = '📚 Choisis ton cours';
+  const p = me(), cur = curSectionId();
+  $('coTitle').textContent = '📚 Choisis ton niveau';
   $('coBack').dataset.action = 'leaveCourses'; delete $('coBack').dataset.arg;
-  $('coList').innerHTML = app.cfg.sections.map(s =>
-    `<h2 class="mt">${s.icon} ${esc(s.name)}</h2>` + s.levels.map(lid => {
-      const lv = levelOf(lid);
-      const decks = decksOfLevel(lid).filter(d => !d.subject).map(d => card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(d.name),
-        esc(lv.name) + ' · ' + esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '')).join('');
-      const subs = (app.cfg.subjects || []).filter(sj => sj.level === lid).map(sj => {
-        const ds = app.cfg.decks.filter(d => d.subject === sj.id), qs = ds.flatMap(d => deckQs(d.id));
-        return card('openSubject', `data-arg="${sj.id}"`, sj.icon, esc(sj.name),
-          esc(lv.name) + ' · ' + ds.length + ' thème' + (ds.length > 1 ? 's' : '') + ' au choix<br>' + progressTxt(p, qs), ds.some(d => d.id === cur) ? 'sel' : '');
-      }).join('');
-      return subs + decks;
-    }).join('')).join('');
+  $('coList').innerHTML = app.cfg.sections.map(s => {
+    const qs = app.cfg.decks.filter(d => s.levels.includes(d.level)).flatMap(d => deckQs(d.id));
+    return card('openSection', `data-arg="${s.id}"`, s.icon, esc(s.name), esc(s.sub || '') + '<br>' + progressTxt(p, qs), s.id === cur ? 'sel' : '');
+  }).join('');
   show('v-courses');
 }
-function showThemes(subjectId) {
+function showSection(secId) {                        // 2e niveau : les matières / cours de la section
+  const p = me(), sec = app.cfg.sections.find(s => s.id === secId), cur = curDeckId();
+  if (!sec) return showCourses(ctx.from);
+  $('coTitle').textContent = sec.icon + ' ' + sec.name;
+  $('coBack').dataset.action = 'showCourses'; $('coBack').dataset.arg = ctx.from;
+  $('coList').innerHTML = sec.levels.map(lid => {
+    const lv = levelOf(lid);
+    const subs = (app.cfg.subjects || []).filter(sj => sj.level === lid).map(sj => {
+      const ds = app.cfg.decks.filter(d => d.subject === sj.id), qs = ds.flatMap(d => deckQs(d.id));
+      return card('openSubject', `data-arg="${sj.id}"`, sj.icon, esc(sj.name),
+        ds.length + ' thème' + (ds.length > 1 ? 's' : '') + ' au choix<br>' + progressTxt(p, qs), ds.some(d => d.id === cur) ? 'sel' : '');
+    }).join('');
+    const decks = decksOfLevel(lid).filter(d => !d.subject).map(d => card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(d.name),
+      esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '')).join('');
+    return subs + decks;
+  }).join('') || '<p class="sub">Aucun cours pour l\'instant.</p>';
+  show('v-courses');
+}
+function showThemes(subjectId) {                     // 3e niveau : les thèmes d'une matière
   const p = me(), sj = subjectOf(subjectId), cur = curDeckId();
   if (!sj) return showCourses(ctx.from);
+  const sec = sectionOfLevel(sj.level);
   $('coTitle').textContent = sj.icon + ' ' + sj.name + ' : choisis un thème';
-  $('coBack').dataset.action = 'showCourses'; $('coBack').dataset.arg = ctx.from;
+  $('coBack').dataset.action = 'openSection'; $('coBack').dataset.arg = sec ? sec.id : '';
   $('coList').innerHTML = app.cfg.decks.filter(d => d.subject === subjectId).map(d =>
     card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(themeName(d)), esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '')).join('')
     || '<p class="sub">Aucun thème pour l\'instant.</p>';
@@ -394,11 +424,18 @@ function showDash(deckId) {
 
 /* ---------- tableau des lettres (consonnes, voyelles, chiffres) : couleur = ce que l'enfant sait ---------- */
 // Chaque case est reliée aux questions qui la concernent : consonne/chiffre = question dont le grand signe est cette lettre
-// (ou dont la bonne réponse est cette lettre) ; voyelle = question dont le signe ou l'énoncé contient ce signe.
-function itemQs(deckId, it) {
-  return deckQs(deckId).filter(q => it.has
-    ? ((q.big && q.big.includes(it.has)) || (q.q && q.q.includes(it.has)))
-    : (q.big === it.g || (q.kh && q.c && q.c[0] === it.g)));
+// (ou dont la bonne réponse est cette lettre) ; voyelle = question dont le signe ou l'énoncé contient ce signe, limitée à la série A ou O de la case.
+function itemQs(deckId, it, tb) {
+  const all = deckQs(deckId);
+  if (!it.has) return all.filter(q => q.big === it.g || (q.kh && q.c && q.c[0] === it.g));
+  return all.filter(q => {
+    if (!((q.big && q.big.includes(it.has)) || (q.q && q.q.includes(it.has)))) return false;
+    if (!it.ser) return true;
+    const m = q.q && q.q.match(/série ([AO])/);
+    if (m) return m[1] === it.ser;
+    if (q.big && tb.series && tb.series[it.ser]) return tb.series[it.ser].includes(q.big[0]);
+    return true;
+  });
 }
 function itemLevel(p, qs) {                         // 0 pas vu · 1 à revoir · 2 en cours · 3 bien · 4 maîtrisé
   let ok = 0, ko = 0, good = 0;
@@ -419,14 +456,15 @@ async function showTable(deckId) {
   const d = deckOf(deckId), tb = d && d.table ? await loadTable(d) : null;
   if (!tb) return toast('Tableau indisponible pour le moment');
   const p = me(); ctx.deck = deckId;
-  TBL = { deckId, groups: tb.groups.map(g => ({ ...g, items: g.items.map(it => { const qs = itemQs(deckId, it); return { ...it, qs, level: itemLevel(p, qs) }; }) })) };
+  TBL = { deckId, groups: tb.groups.map(g => ({ ...g, items: g.items.map(it => { const qs = itemQs(deckId, it, tb); return { ...it, qs, level: itemLevel(p, qs) }; }) })) };
   const all = TBL.groups.flatMap(g => g.items);
   $('tblTitle').textContent = '🔤 ' + (tb.title || 'Tableau');
   $('tblSub').textContent = all.filter(x => x.level === 4).length + ' / ' + all.length + ' maîtrisés · ' + all.filter(x => x.level > 0).length + ' déjà vus';
   $('tblLegend').innerHTML = MASTERY.map(m => `<span><i class="mst${m.k}"></i>${esc(m.label)}</span>`).join('');
   $('tblNote').textContent = 'Touche une case pour t\'entraîner. ' + (tb.note || '');
   $('tblGroups').innerHTML = TBL.groups.map((g, gi) =>
-    `<div class="dgroup"><h2>${esc(g.title)} <small>${g.items.filter(x => x.level === 4).length} / ${g.items.length} maîtrisés</small></h2><div class="cells">` +
+    `<div class="dgroup"><h2${g.bar ? ' class="bar' + g.bar + '"' : ''}>${esc(g.title)} <small>${g.items.filter(x => x.level === 4).length} / ${g.items.length}</small></h2>` +
+    `<div class="cells tcells" style="grid-template-columns:repeat(${g.cols || 5},minmax(0,1fr))">` +
     g.items.map((it, ii) => `<button class="cell mst${it.level}${it.s ? ' s' + it.s : ''}" data-action="practiceItem" data-g="${gi}" data-i="${ii}"><span class="g">${esc(it.g)}</span><span class="l">${esc(it.l || '')}</span></button>`).join('') + '</div></div>').join('');
   show('v-table');
 }
@@ -505,6 +543,7 @@ function render() {
     $('check').classList.remove('hidden'); $('skip').classList.remove('hidden');
     setTimeout(() => i.focus(), 50);
   }
+  fitNow();
 }
 function stat(q, ok) { const s = me().st[q.id] || (me().st[q.id] = { ok: 0, ko: 0 }); ok ? s.ok++ : s.ko++; }
 function award(q, good, kind) {
@@ -521,6 +560,7 @@ function award(q, good, kind) {
 function showFb(cls, html) {
   const f = $('fb'); f.className = 'fb ' + cls; f.style.display = 'block'; f.innerHTML = html;
   $('check').classList.add('hidden'); $('skip').classList.add('hidden'); $('next').classList.remove('hidden'); $('next').focus();
+  fitNow();
 }
 function choose(b) {
   if (S.answered) return; S.answered = true;
@@ -711,6 +751,7 @@ const actions = {
   avPick: el => { avPick(el.dataset.arg); audio.snd('click'); },
   pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goPath(); },
   showCourses: el => { audio.snd('click'); showCourses(el.dataset.arg); },
+  openSection: el => { audio.snd('click'); showSection(el.dataset.arg); },
   openSubject: el => { audio.snd('click'); showThemes(el.dataset.arg); },
   pickCourse: el => { audio.snd('click'); pickCourse(el.dataset.arg); },
   openNode: el => openNode(el),
@@ -734,10 +775,10 @@ const actions = {
 };
 
 export function init() {
-  const st = document.createElement('style');   // styles des personnages, du tracé, du professeur, du bouton retour, du tableau et du décor
+  const st = document.createElement('style');   // styles des personnages, du tracé, du professeur, du bouton retour, du tableau, du décor et de l'affichage sur une page
   st.textContent = AVATARS_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
-    '.prof-box.panel{background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:10px 14px;margin:0 0 12px;box-shadow:0 3px 0 #e5e5e5}' +
+    '.prof-box.profframe{background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:10px 14px;margin:0 0 12px;box-shadow:0 3px 0 #e5e5e5}' +
     '.prof-img{flex:none;border-radius:16px;border:2px solid #e5e5e5;background-color:#fff;background-repeat:no-repeat;overflow:hidden}' +
     '.prof-img.pop{animation:profpop .35s ease-out}@keyframes profpop{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}' +
     '.prof-msg{position:relative;background:#f3f6f9;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;color:#444}' +
@@ -745,10 +786,12 @@ export function init() {
     '.pagehead{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pagehead h1{margin:0;flex:1;font-size:22px;line-height:1.2}' +
     '.backbtn{flex:none;width:42px;height:42px;min-width:0;padding:0 0 4px;border-radius:50%;border:2px solid #e5e5e5;background:#fff;box-shadow:0 3px 0 #e5e5e5;color:#1f7a8c;font-size:30px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
     '.backbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e5e5e5}' +
-    '#pathBox{position:relative;overflow:hidden}#pathBox .node-row,#pathBox .unit-sep{position:relative;z-index:1}' +
-    '.decor{position:absolute;width:min(34vw,150px);color:#1f7a8c;opacity:.17;pointer-events:none;z-index:0}.decor svg{display:block;width:100%;height:auto}.decor.l{left:0}.decor.r{right:0}' +
-    '.cell.sA{box-shadow:inset 0 4px 0 #6fa3d8}.cell.sO{box-shadow:inset 0 4px 0 #e0877e}' +
-    '.serkey{display:flex;gap:16px;justify-content:center;font-size:13px;font-weight:800;color:#5b7a83;margin:6px 0 10px}.serkey i{display:inline-block;width:16px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}';
+    '#pathBox{position:relative;overflow:hidden;isolation:isolate}#pathBox .node-row,#pathBox .unit-sep{position:relative;z-index:1}' +
+    '.decor{position:absolute;width:min(34vw,150px);color:#1f7a8c;opacity:.16;pointer-events:none;z-index:0}.decor svg{display:block;width:100%;height:auto}.decor.l{left:0}.decor.r{right:0}' +
+    '.tcells{display:grid;gap:6px}#tblGroups .cell{min-width:0;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center}#tblGroups .cell .g{font-size:26px;line-height:1.25}#tblGroups .cell .l{font-size:11px;font-weight:800}' +
+    '.cell.sA{box-shadow:inset 0 4px 0 #6fa3d8}.cell.sO{box-shadow:inset 0 4px 0 #e0877e}#tblGroups h2.barA{border-left:6px solid #6fa3d8;padding-left:8px}#tblGroups h2.barO{border-left:6px solid #e0877e;padding-left:8px}' +
+    '.serkey{display:flex;gap:16px;justify-content:center;font-size:13px;font-weight:800;color:#5b7a83;margin:6px 0 10px}.serkey i{display:inline-block;width:16px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}' +
+    'html.fit,html.fit body{overflow:hidden;overscroll-behavior:none}body.fit .foot{display:none}';
   (document.head || document.body).appendChild(st);
   avatarInit();
   document.addEventListener('click', e => {
@@ -756,6 +799,7 @@ export function init() {
     if (el && actions[el.dataset.action] && !(el.disabled)) actions[el.dataset.action](el);
   });
   window.addEventListener('scroll', updBanner, { passive: true });
+  window.addEventListener('resize', fitNow);
   $('check').onclick = check; $('skip').onclick = skip; $('next').onclick = next;
   $('lsNext').onclick = lessonNext; $('lsPrev').onclick = lessonPrev;
   $('answer').addEventListener('keydown', e => { if (e.key === 'Enter') S.answered ? next() : check(); });

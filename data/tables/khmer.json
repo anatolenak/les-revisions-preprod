@@ -1,9 +1,14 @@
 {
  "title": "Tableau des lettres",
  "note": "Lectures simplifiées et approximatives.",
+ "series": {
+  "A": "កខចឆដឋណតថបផសហឡអ",
+  "O": "គឃងជឈញឌឍទធនពភមយរលវ"
+ },
  "groups": [
   {
    "title": "Consonnes · Gutturales",
+   "cols": 5,
    "items": [
     {
      "g": "ក",
@@ -34,6 +39,7 @@
   },
   {
    "title": "Consonnes · Palatales",
+   "cols": 5,
    "items": [
     {
      "g": "ច",
@@ -64,6 +70,7 @@
   },
   {
    "title": "Consonnes · Rétroflexes",
+   "cols": 5,
    "items": [
     {
      "g": "ដ",
@@ -94,6 +101,7 @@
   },
   {
    "title": "Consonnes · Dentales",
+   "cols": 5,
    "items": [
     {
      "g": "ត",
@@ -124,6 +132,7 @@
   },
   {
    "title": "Consonnes · Labiales",
+   "cols": 5,
    "items": [
     {
      "g": "ប",
@@ -154,6 +163,7 @@
   },
   {
    "title": "Consonnes · Semi-voyelles",
+   "cols": 4,
    "items": [
     {
      "g": "យ",
@@ -179,6 +189,7 @@
   },
   {
    "title": "Consonnes · Divers",
+   "cols": 4,
    "items": [
     {
      "g": "ស",
@@ -203,137 +214,322 @@
    ]
   },
   {
-   "title": "Voyelles · lecture série A | série O",
+   "title": "Voyelles · avec une consonne de série A",
+   "cols": 5,
+   "bar": "A",
    "items": [
     {
      "g": "◌ា",
-     "l": "aa | ea",
-     "has": "ា"
+     "l": "aa",
+     "has": "ា",
+     "ser": "A"
     },
     {
      "g": "◌ិ",
-     "l": "e | i",
-     "has": "ិ"
+     "l": "e",
+     "has": "ិ",
+     "ser": "A"
     },
     {
      "g": "◌ី",
-     "l": "ei | ii",
-     "has": "ី"
+     "l": "ei",
+     "has": "ី",
+     "ser": "A"
     },
     {
      "g": "◌ឹ",
-     "l": "oe | eu",
-     "has": "ឹ"
+     "l": "oe",
+     "has": "ឹ",
+     "ser": "A"
     },
     {
      "g": "◌ឺ",
-     "l": "oeu | euu",
-     "has": "ឺ"
+     "l": "oeu",
+     "has": "ឺ",
+     "ser": "A"
     },
     {
      "g": "◌ុ",
-     "l": "o | u",
-     "has": "ុ"
+     "l": "o",
+     "has": "ុ",
+     "ser": "A"
     },
     {
      "g": "◌ូ",
-     "l": "ou | uu",
-     "has": "ូ"
+     "l": "ou",
+     "has": "ូ",
+     "ser": "A"
     },
     {
      "g": "◌ួ",
-     "l": "uo | uo",
-     "has": "ួ"
+     "l": "uo",
+     "has": "ួ",
+     "ser": "A"
     },
     {
      "g": "◌ើ",
-     "l": "aeu | eu",
-     "has": "ើ"
+     "l": "aeu",
+     "has": "ើ",
+     "ser": "A"
     },
     {
      "g": "◌ឿ",
-     "l": "oea | oea",
-     "has": "ឿ"
+     "l": "oea",
+     "has": "ឿ",
+     "ser": "A"
     },
     {
      "g": "◌ៀ",
-     "l": "ie | ie",
-     "has": "ៀ"
+     "l": "ie",
+     "has": "ៀ",
+     "ser": "A"
     },
     {
      "g": "◌េ",
-     "l": "ee | ee",
-     "has": "េ"
+     "l": "ee",
+     "has": "េ",
+     "ser": "A"
     },
     {
      "g": "◌ែ",
-     "l": "ae | ae",
-     "has": "ែ"
+     "l": "ae",
+     "has": "ែ",
+     "ser": "A"
     },
     {
      "g": "◌ៃ",
-     "l": "ai | ey",
-     "has": "ៃ"
+     "l": "ai",
+     "has": "ៃ",
+     "ser": "A"
     },
     {
      "g": "◌ោ",
-     "l": "ao | ou",
-     "has": "ោ"
+     "l": "ao",
+     "has": "ោ",
+     "ser": "A"
     },
     {
      "g": "◌ៅ",
-     "l": "au | eu",
-     "has": "ៅ"
+     "l": "au",
+     "has": "ៅ",
+     "ser": "A"
     },
     {
      "g": "◌ុំ",
-     "l": "om | um",
-     "has": "ុំ"
+     "l": "om",
+     "has": "ុំ",
+     "ser": "A"
     },
     {
      "g": "◌ំ",
-     "l": "am | um",
-     "has": "ំ"
+     "l": "am",
+     "has": "ំ",
+     "ser": "A"
     },
     {
      "g": "◌ាំ",
-     "l": "am | oam",
-     "has": "ាំ"
+     "l": "am",
+     "has": "ាំ",
+     "ser": "A"
     },
     {
      "g": "◌ះ",
-     "l": "ah | eah",
-     "has": "ះ"
+     "l": "ah",
+     "has": "ះ",
+     "ser": "A"
     },
     {
      "g": "◌ិះ",
-     "l": "eh | ih",
-     "has": "ិះ"
+     "l": "eh",
+     "has": "ិះ",
+     "ser": "A"
     },
     {
      "g": "◌ុះ",
-     "l": "oh | uh",
-     "has": "ុះ"
+     "l": "oh",
+     "has": "ុះ",
+     "ser": "A"
     },
     {
      "g": "◌េះ",
-     "l": "eh | eh",
-     "has": "េះ"
+     "l": "eh",
+     "has": "េះ",
+     "ser": "A"
     },
     {
      "g": "◌ោះ",
-     "l": "ah | uah",
-     "has": "ោះ"
+     "l": "ah",
+     "has": "ោះ",
+     "ser": "A"
     },
     {
      "g": "◌ឹះ",
-     "l": "oeh | uh",
-     "has": "ឹះ"
+     "l": "oeh",
+     "has": "ឹះ",
+     "ser": "A"
+    }
+   ]
+  },
+  {
+   "title": "Voyelles · avec une consonne de série O",
+   "cols": 5,
+   "bar": "O",
+   "items": [
+    {
+     "g": "◌ា",
+     "l": "ea",
+     "has": "ា",
+     "ser": "O"
+    },
+    {
+     "g": "◌ិ",
+     "l": "i",
+     "has": "ិ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ី",
+     "l": "ii",
+     "has": "ី",
+     "ser": "O"
+    },
+    {
+     "g": "◌ឹ",
+     "l": "eu",
+     "has": "ឹ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ឺ",
+     "l": "euu",
+     "has": "ឺ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ុ",
+     "l": "u",
+     "has": "ុ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ូ",
+     "l": "uu",
+     "has": "ូ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ួ",
+     "l": "uo",
+     "has": "ួ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ើ",
+     "l": "eu",
+     "has": "ើ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ឿ",
+     "l": "oea",
+     "has": "ឿ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ៀ",
+     "l": "ie",
+     "has": "ៀ",
+     "ser": "O"
+    },
+    {
+     "g": "◌េ",
+     "l": "ee",
+     "has": "េ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ែ",
+     "l": "ae",
+     "has": "ែ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ៃ",
+     "l": "ey",
+     "has": "ៃ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ោ",
+     "l": "ou",
+     "has": "ោ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ៅ",
+     "l": "eu",
+     "has": "ៅ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ុំ",
+     "l": "um",
+     "has": "ុំ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ំ",
+     "l": "um",
+     "has": "ំ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ាំ",
+     "l": "oam",
+     "has": "ាំ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ះ",
+     "l": "eah",
+     "has": "ះ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ិះ",
+     "l": "ih",
+     "has": "ិះ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ុះ",
+     "l": "uh",
+     "has": "ុះ",
+     "ser": "O"
+    },
+    {
+     "g": "◌េះ",
+     "l": "eh",
+     "has": "េះ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ោះ",
+     "l": "uah",
+     "has": "ោះ",
+     "ser": "O"
+    },
+    {
+     "g": "◌ឹះ",
+     "l": "uh",
+     "has": "ឹះ",
+     "ser": "O"
     }
    ]
   },
   {
    "title": "Chiffres",
+   "cols": 5,
    "items": [
     {
      "g": "០",

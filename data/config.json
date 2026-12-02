@@ -1,7 +1,7 @@
 {
- "version": "0.1.10",
+ "version": "0.1.11",
  "name": "Les révisions d'Anatole",
- "news": "Khmer : tableau des lettres colorés selon tes progrès, monuments dans le parcours et nouveau bouton retour.",
+ "news": "Choix du cours en arborescence, tableau des lettres refait, monuments ondulés et questions sur une seule page.",
  "storageKey": "quizHistoire6e",
  "avatarBuilder": {
   "unlockAll": false
