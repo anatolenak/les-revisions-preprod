@@ -1,16 +1,16 @@
 {
- "version": "0.1.22",
+ "version": "0.1.23",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.22",
+  "version": "0.1.23",
   "date": "3 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Nouveau fil d'actualité au milieu de la barre du bas.",
-   "Un journal de toute ton activité, du plus récent au plus ancien : quiz et scores, badges, niveaux, personnages, récompenses, quêtes et séries.",
-   "Chaque entrée indique la date et l'heure.",
-   "Le point sur le fil signale les nouveautés non lues."
+   "Le professeur revient, flottant sur tous les écrans.",
+   "Touche-le pour qu'il parle, ou fais-le glisser pour le déplacer.",
+   "Pendant les quiz, il commente tes réponses et taquine un peu.",
+   "Un deuxième toucher ferme sa bulle."
   ]
  },
  "storageKey": "quizHistoire6e",
@@ -54,6 +54,11 @@
     1
    ]
   }
+ },
+ "professor": {
+  "idleMin": 15,
+  "idleMax": 28,
+  "reactChance": 0.7
  },
  "path": {
   "lessonSize": 10,
