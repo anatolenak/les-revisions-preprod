@@ -1,7 +1,7 @@
 {
- "version": "0.1.15",
+ "version": "0.1.16",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau parcours khmer en 8 thèmes (consonnes, voyelles, signes, chiffres, se présenter, le temps, famille, monde).",
+ "news": "Nouveau parcours khmer en 23 chapitres : alphabet, voyelles, séries, écriture, puis thèmes de la vie quotidienne jusqu'au business. Toutes les unités sont déverrouillées pour tester.",
  "storageKey": "quizHistoire6e",
  "courseFiles": [
   "data/khmer/course.json"
@@ -50,7 +50,7 @@
   "chestBonus": 30,
   "reviewSize": 10,
   "lessonPoints": 10,
-  "locked": true
+  "locked": false
  },
  "scoring": {
   "mcq": 10,

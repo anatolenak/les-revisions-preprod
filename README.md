@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.15**
+**Version actuelle : v0.1.16**
 
 ## Contenu
 
@@ -12,30 +12,45 @@ Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base d
 | 6e | Histoire | Ur, l'Égypte, les pyramides, les premières écritures, chronologie |
 | 6e | Anglais | La chambre de Julie, les loisirs, le présent simple, les routines, Thanksgiving |
 | CM1 | Mathématiques | Nombres, calcul, fractions, décimaux, grandeurs, géométrie, problèmes |
-| Pour tous | Khmer | 8 thèmes, 32 unités, plus de 1 000 questions |
+| Pour tous | Khmer | 23 chapitres, 57 unités, 1 723 questions |
 
 ### Le parcours khmer
 
-Chaque thème a son parcours : leçon à lire, quiz, révision et coffre pour chaque unité.
+Un seul parcours, organisé du plus simple au plus avancé. Chaque unité a une leçon à lire, un quiz, une révision et un coffre. Pour tester, **toutes les unités sont déverrouillées** (`path.locked = false`) : on peut commencer par n'importe quel thème.
 
-| Thème | Unités |
+| Chapitre | Unités |
 |---|---|
-| Les consonnes | 3 groupes de consonnes · binômes « or » / « oi » · reconnaître la série |
-| Les voyelles | voyelles dépendantes (3 parties) · lire des syllabes · voyelles indépendantes |
-| Signes et écriture | signes (vannak-yut) · pieds de consonnes · écrire un mot · syllabes superposées |
-| Chiffres et nombres | chiffres 0 à 9 · 10 à 20 · dizaines |
-| Se présenter | saluer · dire son nom · habiter et travailler · aller et acheter |
+| L'alphabet : les consonnes | consonnes en 3 groupes |
+| L'alphabet : les voyelles | voyelles dépendantes (3 parties) · lire des syllabes · voyelles indépendantes |
+| Séries et jumelles | couples de consonnes · signes qui changent la série |
+| Signes et écriture | signes · pieds de consonnes · écrire un mot · syllabes superposées |
+| Premiers mots | saluer · politesse |
+| Se présenter | pronoms · dire son nom · pays et langues |
+| Les nombres | chiffres 0 à 9 · 10 à 20 · dizaines |
+| La famille | parents et enfants · frères, sœurs, proches |
+| Manger et boire | repas · fruits · boissons · goûts |
+| Au marché | marché · prix et grands nombres · vêtements |
+| Couleurs et adjectifs | couleurs · décrire |
+| La maison | maison · dans la pièce |
+| Le corps et la santé | corps · santé |
 | Le temps | jours · mois · heures · 12 années |
-| Famille et directions | famille · directions |
-| Le monde | continents · pays · voyager · lire une carte · système solaire |
+| Météo et saisons | météo et saisons |
+| En ville | lieux · directions |
+| Se déplacer | transports · aller et venir |
+| Voyager | voyage · phrases utiles |
+| Au restaurant | au restaurant |
+| Activités du quotidien | verbes du quotidien · loisirs |
+| Le travail | métiers · au bureau |
+| Le monde | continents · système solaire |
+| Business | entreprise · finance et commerce |
 
-Le **tableau des lettres** reste accessible dans S'entraîner, quel que soit le thème choisi : ses couleurs tiennent compte de toutes les questions du khmer.
+Le **tableau des lettres** reste accessible dans S'entraîner, quel que soit le chapitre choisi : ses couleurs tiennent compte de toutes les questions du khmer.
 
 ## Fonctionnement
 
-- **Barre du haut** : l'avatar ouvre le profil ; ⭐ (points) ouvre le choix du cours et du thème ; 🎁 (solde de récompenses) ouvre les récompenses ; 🔥 (série) ouvre le calendrier, les objectifs de série et les quêtes de la semaine.
+- **Barre du haut** : l'avatar ouvre le profil ; ⭐ (points) ouvre le choix du cours et du chapitre ; 🎁 (solde de récompenses) ouvre les récompenses ; 🔥 (série) ouvre le calendrier, les objectifs de série et les quêtes de la semaine.
 - **Menu du bas** : Parcours, S'entraîner, Badges, Cadeaux.
-- **Choix du cours** : arborescence en 3 niveaux (6e, CM1, Pour tous → matières → thèmes).
+- **Choix du cours** : arborescence en 3 niveaux (6e, CM1, Pour tous → matières → chapitres).
 - **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre), avec des décors propres à chaque cours.
 - **Quêtes** : série de jours d'affilée avec objectifs récompensés, calendrier mensuel, 6 quêtes par semaine et un bonus quand elles sont toutes réussies.
 - **Professeur** : sans cadre, avec une bulle de BD.
@@ -46,7 +61,7 @@ Le **tableau des lettres** reste accessible dans S'entraîner, quel que soit le 
 | Personnage | Condition |
 |---|---|
 | Roi singe | Terminer les 2 premières unités de khmer |
-| Apsara | Terminer tout le parcours khmer (les 8 thèmes) |
+| Apsara | Terminer tout le parcours khmer (les 23 chapitres) |
 | Momie | Terminer la 1re unité d'histoire |
 | Sphinx | Terminer le parcours d'histoire |
 | Soldat anglais | Terminer la 1re unité d'anglais |
@@ -69,7 +84,7 @@ data/
   ids.lock.json      identifiants de questions déjà publiés
   decks/             questions (histoire, anglais, maths)
   lessons/           leçons à lire (histoire, anglais)
-  khmer/course.json  tout le cours de khmer : thèmes, unités, leçons et questions
+  khmer/course.json  tout le cours de khmer : chapitres, unités, leçons et questions
   tables/            tableaux de lettres (khmer)
 assets/
   hero.jpg           image de l'écran de démarrage
@@ -79,7 +94,7 @@ assets/
 
 ## Réglages utiles
 
-- **Ajouter un cours en un seul fichier** : le décrire comme `data/khmer/course.json` (matière, thèmes, unités, leçons, questions) puis l'ajouter à `courseFiles` dans `data/config.json`.
+- **Ajouter un cours en un seul fichier** : le décrire comme `data/khmer/course.json` (matière, chapitres, unités, leçons, questions) puis l'ajouter à `courseFiles` dans `data/config.json`.
 - **Quêtes et objectifs de série** : listes `QUESTS` et `GOALS` en haut de `js/quests.js`.
 - **Personnages** : dans `data/avatars.json`, `lvl` = niveau de déblocage ; `need` = `{ "deck": "hist", "units": 1 }` ou `{ "subject": "khmer", "units": "all" }` pour gagner un personnage en terminant des unités ; `hint` = texte du cadenas.
 - **Décor d'un cours** : champ `decor` (`khmer`, `egypte`, `maths`, `anglais`).
@@ -103,14 +118,21 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
-### v0.1.15 · 3 décembre 2026
-- **Nouveau parcours khmer en 8 thèmes**, construit d'après le manuel d'apprentissage du khmer fourni : consonnes, voyelles, signes et écriture, chiffres, se présenter, le temps, famille et directions, le monde. 32 unités, 1 002 questions, une leçon à lire par unité.
-- **Réorganisation** par rapport au manuel : les consonnes sont réparties en trois groupes, les binômes « or » / « oi » (séries A et O) arrivent avant les voyelles, la lecture de syllabes est ajoutée comme exercice, les chiffres forment un thème à part, et les textes du second tome sont remplacés par des thèmes de vocabulaire (continents, pays, carte, planètes).
-- Le **tableau des lettres** est conservé et alimenté par tous les thèmes de khmer.
+### v0.1.16 · 3 décembre 2026
+- **Nouveau parcours khmer en 23 chapitres et 57 unités** (1 723 questions), réorganisé du plus simple au plus avancé : alphabet, voyelles, séries et jumelles, signes et écriture, puis thèmes de la vie quotidienne jusqu'au business.
+- **Séries A / O** : remplace les explications « or » / « oi » du manuel. Une consonne de série A se lit avec un « a » caché (ក = ka), une consonne de série O avec un « o » caché (គ = ko). Les binômes sont désormais appelés « jumelles » et arrivent après les voyelles.
+- **Transcription repensée** : remplace les transcriptions du manuel par une transcription plus lisible pour un francophone (ex. ខ្ញុំ = knhom, បាយ = baay, ទឹក = tuk).
+- **Leçons réécrites** : explications plus courtes et plus claires, avec des exemples et des repères culturels.
+- **Nouveaux thèmes de la vie quotidienne** : politesse, pronoms, famille, repas, fruits, boissons, goûts, marché, prix, vêtements, couleurs, maison, corps, santé, météo, ville, transports, voyage, restaurant, loisirs, métiers, bureau, continents, planètes, business.
+- **Toutes les unités sont déverrouillées** pour tester (`path.locked = false`).
+- Le **tableau des lettres** est conservé et alimenté par tous les chapitres de khmer.
 - **Avatars** : l'apsara se gagne avec tout le parcours khmer, le roi singe avec les 2 premières unités.
-- **Badges** : « Khmer en herbe » (5 unités) et « Khmer confirmé » (20 unités) comptent désormais sur tous les thèmes.
-- Le cours khmer est chargé depuis `data/khmer/course.json` par `js/course-loader.js`. Les profils qui avaient choisi l'ancien cours « khmer » arrivent sur le thème « Les consonnes ».
+- **Badges** : « Khmer en herbe » (5 unités) et « Khmer confirmé » (20 unités) comptent désormais sur tous les chapitres.
+- Le cours khmer est chargé depuis `data/khmer/course.json` par `js/course-loader.js`. Les profils qui avaient choisi l'ancien cours « khmer » arrivent sur le premier chapitre.
 - Fichiers : `index.html` inchangé ; `js/ui.js`, `js/course-loader.js` (nouveau), `js/extra-badges.js`, `data/khmer/course.json` (nouveau), `data/config.json`, `data/avatars.json`, `sw.js`, `README.md`.
+
+### v0.1.15 · 3 décembre 2026
+- Premier parcours khmer en 8 thèmes, 32 unités, 1 002 questions, construit d'après le manuel fourni.
 
 ### v0.1.14 · 2 décembre 2026
 - Barre du haut cliquable (cours, solde, série), quatrième planche de personnages à mériter, professeur en bulle de BD.
