@@ -15,6 +15,7 @@
 import { app } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
+import { progress } from './levels.js';
 import { judge, pick, shuffle, gain } from './engine.js';
 import { checkNew, distinct } from './badges.js';
 import { MASTERY, skillsOf, skillStats, masteryLevel, groupLevels } from './mastery.js';
@@ -311,7 +312,7 @@ function updTopbar() {
   const p = me(); if (!p) return;
   checkAlerts(p);
   $('tbAv').innerHTML = avHtml(p, 'head'); $('tbBal').textContent = p.points - p.spent; $('tbLvl').textContent = 'Niv. ' + lvl(p);
-  $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
+  $('tbBar').style.width = progress(p.points).pct + '%';
   $('tbStreak').textContent = Q.currentStreak(p, today());
   updChrome(alertState(p));                          // bouton du cours, points d'alerte, avatar qui gigote
 }
