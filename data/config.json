@@ -1,18 +1,16 @@
 {
- "version": "0.1.20",
+ "version": "0.1.21",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.20",
+  "version": "0.1.21",
   "date": "3 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Notifications : personnage, récompense, quête et badge débloqués s'affichent en haut de l'écran.",
-   "Points d'alerte sur les onglets Quêtes et Badges, sur le cadeau et sur la flamme.",
-   "Ton avatar gigote quand un nouveau personnage est disponible.",
-   "Deux nouveaux personnages à gagner : 10 et 20 quiz sans faute.",
-   "Le Géant vert se débloque à 10 000 points.",
-   "Icônes sobres partout, gravées dans les ronds du parcours."
+   "Nouvelle cloche en haut à droite : le centre de notifications.",
+   "Retrouve tes points, personnages, badges, récompenses et quêtes avec la date et l'heure.",
+   "Tes derniers quiz s'y affichent avec leur score.",
+   "Le panneau glisse depuis la droite : touche à côté ou fais-le glisser pour le fermer."
   ]
  },
  "storageKey": "quizHistoire6e",

@@ -1,9 +1,11 @@
 // Notifications : bandeaux qui descendent en haut de l'écran (personnage, récompense, quête, badge…) et fenêtre des nouveautés au centre.
+// onNotify(fn) : branche le journal (js/inbox.js) pour garder une trace de chaque notification importante.
 import { ic } from './icons.js';
 const esc = s => { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
-let box = null, queue = [], shown = 0;
+let box = null, queue = [], shown = 0, hook = null;
+export const onNotify = fn => { hook = fn; };
 const ensure = () => box || (box = Object.assign(document.createElement('div'), { id: 'ntf' }), document.body.appendChild(box), box);
-export function notify(o) { queue.push(o); pump(); }          // o : { kind, icon, title, text, ms }
+export function notify(o) { if (hook) { try { hook(o); } catch (e) { /* le journal ne doit jamais bloquer une notification */ } } queue.push(o); pump(); }          // o : { kind, icon, title, text, ms }
 function pump() { ensure(); while (shown < 3 && queue.length) display(queue.shift()); }
 function display(o) {
   shown++;

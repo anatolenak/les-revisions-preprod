@@ -1,9 +1,11 @@
 // Barres de navigation : icônes sobres et arrondies (en bas et en haut), bouton du cours avec sa progression et menu qui descend.
 // Tout est construit ici (le HTML d'index.html n'a pas besoin de changer). Les points d'alerte (nouveautés à récupérer) et l'avatar
 // qui gigote sont pilotés par updChrome(état) : { quests, badges, rewards, flame, avatar } (booléens).
+// La cloche (en haut à droite) ouvre le centre de notifications : js/inbox.js.
 import { app } from './config.js';
 import { me, save } from './store.js';
 import { ic } from './icons.js';
+import { initInbox, syncInbox, hasUnread } from './inbox.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
@@ -61,6 +63,8 @@ export function initChrome() {
   btn.id = 'tbCourse'; btn.className = 'cbtn'; btn.setAttribute('data-action', 'toggleCourseMenu'); btn.setAttribute('aria-label', 'Choisir un cours');
   btn.innerHTML = `<span class="ring"><svg viewBox="0 0 36 36" width="40" height="40" aria-hidden="true"><circle class="rb" cx="18" cy="18" r="15" fill="none" stroke-width="3"/><circle class="rf" id="tbRing" cx="18" cy="18" r="15" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="${RING}" stroke-dashoffset="${RING}" transform="rotate(-90 18 18)"/></svg><span class="rico" id="tbCourseIco"></span></span><b id="tbCoursePct">0%</b>`;
   if (old) old.replaceWith(btn); else if (top) { prof ? prof.after(btn) : top.prepend(btn); }
+  if (top) top.insertAdjacentHTML('beforeend', `<button class="tbi bell" data-action="toggleInbox" aria-label="Notifications">${ic('bell', 22)}<span class="adot hidden" id="dotN"></span></button>`);   // tout à droite
+  initInbox();
   const ov = document.createElement('div'); ov.id = 'cmOverlay'; ov.className = 'cmo hidden'; document.body.appendChild(ov);
   const menu = document.createElement('div'); menu.id = 'courseMenu'; menu.className = 'cm hidden'; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
   ov.addEventListener('click', closeMenu);
@@ -80,8 +84,9 @@ export function updChrome(a) {
   const ico = $('tbCourseIco'); if (ico) ico.textContent = d.icon;
   const ring = $('tbRing'); if (ring) ring.setAttribute('stroke-dashoffset', String(RING * (1 - pct / 100)));
   const lab = $('tbCoursePct'); if (lab) lab.textContent = pct + '%';
+  syncInbox(p);                                                              // journal : quiz terminés depuis la dernière fois
   const dot = (id, on) => { const e = $(id); if (e) e.classList.toggle('hidden', !on); };
-  dot('dotQ', a.quests); dot('dotB', a.badges); dot('dotG', a.rewards); dot('dotF', a.flame); dot('dotA', a.avatar);
+  dot('dotQ', a.quests); dot('dotB', a.badges); dot('dotG', a.rewards); dot('dotF', a.flame); dot('dotA', a.avatar); dot('dotN', hasUnread(p));
   const av = $('tbAv'); if (av) av.classList.toggle('wig', !!a.avatar);       // l'avatar gigote : un nouveau personnage est disponible
 }
 export function markTab(id) {
@@ -126,6 +131,7 @@ body.with-tabs{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important
 .tbi svg{display:block}.tbi b{font:800 14px/1 system-ui,sans-serif;color:inherit}.tbi:active{transform:scale(.95)}
 .tbi.on{background:rgba(31,122,140,.2)}
 .tbi.flame{color:#f08a00;background:rgba(255,150,0,.13)}.tbi.flame.on{background:rgba(255,150,0,.24)}
+.tbi.bell{width:40px;padding:0;justify-content:center;margin-left:auto}
 #tbAv.wig{display:inline-block;transform-origin:50% 85%;animation:avwig 2.6s ease-in-out infinite}
 @keyframes avwig{0%,55%,100%{transform:rotate(0)}6%{transform:rotate(-16deg)}14%{transform:rotate(14deg)}22%{transform:rotate(-11deg)}30%{transform:rotate(9deg)}38%{transform:rotate(-5deg)}46%{transform:rotate(3deg)}}
 .cbtn{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0 9px 0 3px;border:0;border-radius:22px;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
