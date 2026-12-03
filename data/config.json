@@ -1,16 +1,16 @@
 {
- "version": "0.1.24",
+ "version": "0.1.25",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.24",
+  "version": "0.1.25",
   "date": "3 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Le professeur est maintenant dans une petite bulle ronde qui flotte.",
-   "Touche-le : son commentaire apparaît dans une bulle de BD juste au-dessus de lui.",
-   "Touche-le encore (ou touche la bulle) pour la fermer.",
-   "Tu peux toujours le déplacer avec le doigt."
+   "Profil refait : touche le petit crayon en bas à droite de l'avatar pour le modifier.",
+   "Statistiques détaillées : temps de jeu, temps moyen de réponse, réussite, séries…",
+   "Nouvelle fenêtre Paramètres : son, professeur, mode nuit, changer de profil, export et journal des mises à jour.",
+   "Tu peux maintenant discuter avec le professeur."
   ]
  },
  "storageKey": "quizHistoire6e",

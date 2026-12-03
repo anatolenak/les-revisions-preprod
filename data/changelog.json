@@ -1,0 +1,184 @@
+[
+ {
+  "version": "0.1.25",
+  "date": "3 décembre 2026",
+  "items": [
+   "Profil refait : petit bouton crayon en bas à droite de l'avatar pour le modifier.",
+   "Statistiques détaillées : temps de jeu total, temps moyen de réponse, réponse la plus rapide, quiz, réussite, séries, jours d'entraînement, badges…",
+   "Les dernières parties sont retirées du profil : elles sont dans le fil d'actualité.",
+   "Nouvelle fenêtre « Paramètres » : son, professeur, mode nuit, changer de profil, exporter / importer, journal des mises à jour.",
+   "Nouveau mode discussion avec le professeur (chatbot sans internet)."
+  ]
+ },
+ {
+  "version": "0.1.24",
+  "date": "3 décembre 2026",
+  "items": [
+   "Correction du professeur : conflit de styles avec le reste de l'application.",
+   "Le professeur est dans une bulle ronde et son commentaire apparaît dans une bulle de BD."
+  ]
+ },
+ {
+  "version": "0.1.23",
+  "date": "3 décembre 2026",
+  "items": [
+   "Retour du professeur flottant sur tous les écrans, déplaçable.",
+   "Messages adaptés à chaque écran, remarques spontanées et réactions pendant les quiz."
+  ]
+ },
+ {
+  "version": "0.1.22",
+  "date": "3 décembre 2026",
+  "items": [
+   "Fil d'actualité au milieu de la barre du bas : journal de toute l'activité, du plus récent au plus ancien, avec date et heure.",
+   "La cloche du haut disparaît."
+  ]
+ },
+ {
+  "version": "0.1.21",
+  "date": "3 décembre 2026",
+  "items": [
+   "Centre de notifications en panneau latéral (remplacé en 0.1.22 par le fil d'actualité)."
+  ]
+ },
+ {
+  "version": "0.1.20",
+  "date": "3 décembre 2026",
+  "items": [
+   "Notifications en bandeau, fenêtre des nouveautés au centre.",
+   "Points d'alerte à la place des compteurs, avatar qui gigote.",
+   "Trois personnages à mériter : Maître des quiz, Légende, Géant vert (10 000 points).",
+   "Icônes sobres partout, gravées dans les ronds du parcours."
+  ]
+ },
+ {
+  "version": "0.1.19",
+  "date": "3 décembre 2026",
+  "items": [
+   "Titres des unités khmères harmonisés (« Voyelles : ◌ា à ◌ឿ »…).",
+   "Quêtes de la semaine et du mois, flamme = série, objectifs de série et calendrier."
+  ]
+ },
+ {
+  "version": "0.1.18",
+  "date": "3 décembre 2026",
+  "items": [
+   "Barre du bas en icônes sobres, sans libellés.",
+   "Bouton du cours avec anneau de progression et menu qui descend."
+  ]
+ },
+ {
+  "version": "0.1.17",
+  "date": "3 décembre 2026",
+  "items": [
+   "Un seul parcours khmer en 23 chapitres, progression verrouillée.",
+   "Zoom désactivé, khmer rangé dans data/khmer/."
+  ]
+ },
+ {
+  "version": "0.1.16",
+  "date": "3 décembre 2026",
+  "items": [
+   "Nouveau parcours khmer : 23 chapitres, 57 unités, séries A / O, leçons réécrites."
+  ]
+ },
+ {
+  "version": "0.1.15",
+  "date": "3 décembre 2026",
+  "items": [
+   "Premier parcours khmer en 8 thèmes (32 unités, 1 002 questions)."
+  ]
+ },
+ {
+  "version": "0.1.14",
+  "date": "2 décembre 2026",
+  "items": [
+   "Barre du haut cliquable (cours, solde, série).",
+   "Quatrième planche de personnages à mériter, professeur en bulle de BD."
+  ]
+ },
+ {
+  "version": "0.1.13",
+  "date": "2 décembre 2026",
+  "items": [
+   "Onglet Quêtes, mode nuit, 21 badges, décors par cours."
+  ]
+ },
+ {
+  "version": "0.1.12",
+  "date": "2 décembre 2026",
+  "items": [
+   "Quiz sur une page sans réduire les textes, tableau des consonnes en un seul bloc, 13 décors khmers."
+  ]
+ },
+ {
+  "version": "0.1.11",
+  "date": "2 décembre 2026",
+  "items": [
+   "Tableau des voyelles A / O, choix du cours en arborescence, galerie de personnages."
+  ]
+ },
+ {
+  "version": "0.1.10",
+  "date": "2 décembre 2026",
+  "items": [
+   "Tableau des lettres (khmer), nouveau bouton retour, monuments dans le parcours khmer."
+  ]
+ },
+ {
+  "version": "0.1.9",
+  "date": "2 décembre 2026",
+  "items": [
+   "Cours de khmer repris de zéro (16 unités, 439 questions)."
+  ]
+ },
+ {
+  "version": "0.1.8",
+  "date": "2 décembre 2026",
+  "items": [
+   "Cours rangés par public : 6e, CM1, Pour tous."
+  ]
+ },
+ {
+  "version": "0.1.7",
+  "date": "2 décembre 2026",
+  "items": [
+   "Écran de démarrage, troisième planche de personnages, cours d'anglais (5 unités, 134 questions)."
+  ]
+ },
+ {
+  "version": "0.1.6",
+  "date": null,
+  "items": [
+   "Galerie de personnages pré-dessinés."
+  ]
+ },
+ {
+  "version": "0.1.5",
+  "date": null,
+  "items": [
+   "Version non installée (avatars dessinés par code, rendu refusé)."
+  ]
+ },
+ {
+  "version": "0.1.4",
+  "date": "2 décembre 2026",
+  "items": [
+   "Premier éditeur d'avatars dessinés par code (rendu jugé insatisfaisant)."
+  ]
+ },
+ {
+  "version": "0.1.3",
+  "date": null,
+  "items": [
+   "Cours d'histoire enrichi, unité Chronologie (22 questions)."
+  ]
+ },
+ {
+  "version": "0.1.2",
+  "date": null,
+  "items": [
+   "Versions antérieures : profils, quiz, badges, récompenses, parcours, cours d'histoire, de maths et de khmer."
+  ]
+ }
+]

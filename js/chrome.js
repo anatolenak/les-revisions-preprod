@@ -2,12 +2,14 @@
 // Barre du bas : maison (parcours) · livre ouvert (apprendre) · fil d'actualité (au milieu, journal de toute l'activité) · quêtes · badges.
 // Tout est construit ici (le HTML d'index.html n'a pas besoin de changer). Les points d'alerte (nouveautés à récupérer) et l'avatar
 // qui gigote sont pilotés par updChrome(état) : { quests, badges, rewards, flame, avatar } (booléens).
-// Le fil d'actualité est construit par js/feed.js, le professeur flottant par js/prof.js, les notifications par js/notify.js.
+// Le fil d'actualité est construit par js/feed.js, le professeur flottant par js/prof.js, le profil (stats, paramètres, discussion) par js/profile.js,
+// les notifications par js/notify.js.
 import { app } from './config.js';
 import { me, save } from './store.js';
 import { ic } from './icons.js';
 import { initInbox, syncInbox, hasUnread } from './feed.js';
 import { initProf } from './prof.js';
+import { initProfile } from './profile.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
@@ -77,6 +79,7 @@ export function initChrome() {
   });
   window.addEventListener('resize', () => { if (menuOpen()) placeMenu(); });
   initProf();                                                         // professeur flottant (tous les écrans)
+  initProfile();                                                      // écran du profil : statistiques, paramètres, discussion
 }
 
 /* ---------- mise à jour (appelée à chaque affichage d'un écran à onglets) ---------- */

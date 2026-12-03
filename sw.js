@@ -1,14 +1,15 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
 // Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
 // hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
-const VERSION = '0.1.24';
+const VERSION = '0.1.25';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'css/theme.css', 'css/style.css',
   'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/mastery.js', 'js/avatars.js', 'js/splash.js',
-  'js/khmer-decor.js', 'js/decors.js', 'js/quests.js', 'js/monthly.js', 'js/extra-badges.js', 'js/course-loader.js', 'js/icons.js', 'js/notify.js', 'js/feed.js', 'js/prof.js', 'js/chrome.js', 'js/ui.js',
-  'data/config.json', 'data/badges.json',
+  'js/khmer-decor.js', 'js/decors.js', 'js/quests.js', 'js/monthly.js', 'js/extra-badges.js', 'js/course-loader.js', 'js/icons.js', 'js/notify.js', 'js/feed.js', 'js/prof.js',
+  'js/stats.js', 'js/chat.js', 'js/profile.js', 'js/chrome.js', 'js/ui.js',
+  'data/config.json', 'data/badges.json', 'data/changelog.json',
   'assets/hero.jpg', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'
 ];
 
