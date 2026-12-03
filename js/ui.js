@@ -3,10 +3,11 @@
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
 // Choix du cours : section (6e, CM1, Pour tous) → matières / cours → thèmes (config.json → sections, levels, subjects, decks).
-// Tableau des lettres : config.json → deck "table" (data/tables/<fichier>) ; décor du parcours : deck "decor" (khmer, egypte, maths, anglais).
+// Cours en un seul fichier (ex. khmer) : config.json → courseFiles, chargés par js/course-loader.js (matière + thèmes + leçons + questions).
+// Tableau des lettres : deck "table" (data/tables/<fichier>), alimenté par toutes les questions de la matière ; décor : deck "decor".
 // Quêtes, séries et calendrier : js/quests.js · badges en plus : js/extra-badges.js · décors : js/decors.js.
 // Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/). Un personnage avec "need" se gagne en terminant des unités.
-import { app, deckQs, catQs } from './config.js';
+import { app } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
 import { judge, pick, shuffle, gain } from './engine.js';
@@ -17,6 +18,7 @@ import { AV as AVC, loadAvatars, avatarList, avatarById, avatarImg, avatarLocked
 import { DECOR_SETS } from './decors.js';
 import * as Q from './quests.js';
 import { EXTRA, checkExtra } from './extra-badges.js';
+import { loadCourses } from './course-loader.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
@@ -27,7 +29,14 @@ const ctx = { deck: null, from: 'path' };
 let S = null, LS = null, AE = null, NEWAV = '', TBL = null, QM = null;
 const allBadges = () => app.badges.concat(EXTRA.map(b => ({ id: b.id, icon: b.icon, name: b.name, desc: b.desc })));   // badges du fichier + badges supplémentaires
 
+// Questions : lues directement dans app.questions (les cours chargés par course-loader.js y sont ajoutés)
+const deckQs = id => app.questions.filter(q => q.deck === id);
+const catQs = (id, cat) => app.questions.filter(q => q.deck === id && q.cat === cat);
 const deckOf = id => app.cfg.decks.find(d => d.id === id);
+const subjectQs = deckId => {                          // toutes les questions de la matière du cours (ex. tout le khmer)
+  const d = deckOf(deckId), ids = d && d.subject ? app.cfg.decks.filter(x => x.subject === d.subject).map(x => x.id) : [deckId];
+  return app.questions.filter(q => ids.includes(q.deck));
+};
 const levelOf = id => app.cfg.levels.find(l => l.id === id);
 const subjectOf = id => (app.cfg.subjects || []).find(s => s.id === id);
 const done = (p, qs) => qs.filter(q => ((p.st[q.id] || {}).ok || 0) >= 1).length;
@@ -59,10 +68,12 @@ const avImg = (id, kind, emoji) => {                 // image du personnage, ou 
 };
 function avId(p) { if (!p.avatarId) { const id = defaultAvatarId(p.name); if (id) p.avatarId = id; } return p.avatarId || ''; }
 const avHtml = (p, kind) => avImg(avId(p), kind, p.avatar);
-// Personnages « à mériter » : "need": { deck, units } dans data/avatars.json → les `units` premières unités du cours (ou toutes avec "all") doivent être terminées.
+// Personnages « à mériter » : "need": { deck | subject, units } dans data/avatars.json → les `units` premières unités du thème
+// (ou de tous les thèmes de la matière, dans l'ordre) doivent être terminées ; "all" = tout le parcours.
 function specialOk(a, p) {
   const n = a.need; if (!n) return true;
-  const us = buildUnits(p, n.deck); if (!us.length) return false;
+  const ids = n.subject ? app.cfg.decks.filter(d => d.subject === n.subject).map(d => d.id) : [n.deck];
+  const us = ids.flatMap(id => buildUnits(p, id)); if (!us.length) return false;
   return n.units === 'all' ? us.every(u => u.complete) : us.length >= n.units && us.slice(0, n.units).every(u => u.complete);
 }
 const avLocked = (a, level) => unlockAll() ? false : a.need ? !specialOk(a, me()) : avatarLocked(a, level, false);
@@ -113,7 +124,12 @@ function repaintAvatars() {                          // appelé quand les images
 
 /* ---------- réglages du parcours ---------- */
 const PC = () => ({ lessonSize: 10, passScore: 0.6, chestBonus: 30, reviewSize: 10, lessonPoints: 10, locked: true, ...(app.cfg.path || {}) });
-const curDeckId = () => { const p = me(); return p && p.course && deckOf(p.course) ? p.course : app.cfg.decks[0].id; };
+const curDeckId = () => {
+  const p = me(); if (!p || !p.course) return app.cfg.decks[0].id;
+  if (deckOf(p.course)) return p.course;
+  const first = p.course === 'khmer' ? app.cfg.decks.find(d => d.subject === 'khmer') : null;   // ancien profil : le cours « khmer » est devenu une matière à thèmes
+  return first ? first.id : app.cfg.decks[0].id;
+};
 const lessonDoc = (deckId, catId) => ((app.lessons || {})[deckId] || {})[catId] || null;
 function pathRec(p, deckId) {
   p.path = p.path || {};
@@ -418,9 +434,10 @@ function showThemes(subjectId) {                     // 3e niveau : les thèmes 
   const sec = sectionOfLevel(sj.level);
   $('coTitle').textContent = sj.icon + ' ' + sj.name + ' : choisis un thème';
   $('coBack').dataset.action = 'openSection'; $('coBack').dataset.arg = sec ? sec.id : '';
-  $('coList').innerHTML = app.cfg.decks.filter(d => d.subject === subjectId).map(d =>
-    card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(themeName(d)), esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '')).join('')
-    || '<p class="sub">Aucun thème pour l\'instant.</p>';
+  $('coList').innerHTML = app.cfg.decks.filter(d => d.subject === subjectId).map(d => {
+    const us = buildUnits(p, d.id), fin = us.filter(u => u.complete).length;
+    return card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(themeName(d)), esc(d.desc || '') + '<br>' + (us.length ? fin + ' / ' + us.length + ' unités terminées · ' : '') + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '');
+  }).join('') || '<p class="sub">Aucun thème pour l\'instant.</p>';
   show('v-courses');
 }
 function pickCourse(id) { const p = me(); p.course = id; save(); ctx.deck = id; ctx.from === 'train' ? goTrain() : goPath(); }
@@ -511,11 +528,11 @@ function showDash(deckId) {
 }
 
 /* ---------- tableau des lettres (consonnes, voyelles, chiffres) : couleur = ce que l'enfant sait ---------- */
-// Chaque case est reliée aux questions qui la concernent : consonne/chiffre = question dont le grand signe est cette lettre
-// (ou dont la bonne réponse est cette lettre) ; voyelle = question dont le signe ou l'énoncé contient ce signe, limitée à la série A ou O de la case.
+// Chaque case est reliée aux questions qui la concernent, dans TOUS les thèmes de la matière : consonne/chiffre = question dont le grand signe
+// est cette lettre (ou dont la bonne réponse est cette lettre) ; voyelle = question dont le signe ou l'énoncé contient ce signe, limitée à la série A ou O de la case.
 // Une case {"empty": true} dans le fichier du tableau laisse simplement un vide.
 function itemQs(deckId, it, tb) {
-  const all = deckQs(deckId);
+  const all = subjectQs(deckId);
   if (!it.has) return all.filter(q => q.big === it.g || (q.kh && q.c && q.c[0] === it.g));
   return all.filter(q => {
     if (!((q.big && q.big.includes(it.has)) || (q.q && q.q.includes(it.has)))) return false;
@@ -612,7 +629,7 @@ function render() {
   $('fill').style.width = (S.pos / S.n * 100) + '%';
   $('count').textContent = (S.pos + 1) + ' / ' + S.n;
   $('qPts').textContent = '⭐ ' + S.pts + '  ';
-  $('qTag').innerHTML = esc(dk.icon) + ' ' + esc(dk.name) + (cat ? ' · ' + kh(cat.name) : '') + ' · ' + typeLabel(q.t);
+  $('qTag').innerHTML = esc(dk.icon) + ' ' + esc(themeName(dk)) + (cat ? ' · ' + kh(cat.name) : '') + ' · ' + typeLabel(q.t);
   $('combo').textContent = S.combo >= 2 ? '🔥 Combo x' + S.combo : (q.t === 'm' ? 'Choisis la bonne réponse' : q.t === 'w' ? 'Trace avec ton doigt' : (dk.typedHint || 'Écris ta réponse'));
   say('profQuiz', 'think');
   const g = $('glyph');
@@ -787,7 +804,7 @@ function showProfile() {
   const h = $('pfHist'); h.innerHTML = p.history.length ? '' : '<p class="sub">Pas encore de partie.</p>';
   p.history.slice(-8).reverse().forEach(x => {
     const dk = deckOf(x.deck || 'hist');
-    h.insertAdjacentHTML('beforeend', `<div class="rw"><span>${x.date} · ${dk ? dk.icon + ' ' + esc(dk.name) : ''} · ${x.score}/${x.total}</span><b>+${x.pts} pts</b></div>`);
+    h.insertAdjacentHTML('beforeend', `<div class="rw"><span>${x.date} · ${dk ? dk.icon + ' ' + esc(themeName(dk)) : ''} · ${x.score}/${x.total}</span><b>+${x.pts} pts</b></div>`);
   });
   updThemeBtn();
   show('v-profile');
@@ -880,7 +897,8 @@ const actions = {
   deleteProfile: () => { if (confirm('Supprimer définitivement ce profil ?')) { store.deleteProfile(DB.current); goProfiles(); } }
 };
 
-export function init() {
+export async function init() {
+  await loadCourses(app);                      // cours décrits dans un seul fichier (khmer) : ajoutés avant l'affichage
   const st = document.createElement('style');   // styles des personnages, du tracé, du professeur (bulle de BD), du bouton retour, du tableau, du décor, des quêtes et de l'affichage sur une page
   st.textContent = AVATARS_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.khs{line-height:0}' +

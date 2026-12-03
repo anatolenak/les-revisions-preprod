@@ -1,8 +1,11 @@
 {
- "version": "0.1.14",
+ "version": "0.1.15",
  "name": "Les révisions d'Anatole",
- "news": "Barre du haut cliquable (cours, solde, série), 6 nouveaux personnages à mériter, professeur en bulle de BD.",
+ "news": "Nouveau parcours khmer en 8 thèmes (consonnes, voyelles, signes, chiffres, se présenter, le temps, famille, monde).",
  "storageKey": "quizHistoire6e",
+ "courseFiles": [
+  "data/khmer/course.json"
+ ],
  "avatarBuilder": {
   "unlockAll": false
  },
@@ -301,102 +304,6 @@
      "id": "problemes",
      "icon": "🧩",
      "name": "Problèmes"
-    }
-   ]
-  },
-  {
-   "id": "khmer",
-   "level": "tous",
-   "icon": "🇰🇭",
-   "name": "Lire le khmer",
-   "desc": "Consonnes, voyelles, mots et chiffres, pas à pas",
-   "files": [
-    "khmer.json"
-   ],
-   "lessons": "khmer.json",
-   "table": "khmer.json",
-   "decor": "khmer",
-   "typedHint": "Écris simplement, sans accents (ex : kha)",
-   "categories": [
-    {
-     "id": "u01",
-     "icon": "🧭",
-     "name": "Comment lire le khmer ?"
-    },
-    {
-     "id": "u02",
-     "icon": "🔤",
-     "name": "Premières consonnes"
-    },
-    {
-     "id": "u03",
-     "icon": "🅰️",
-     "name": "Premières voyelles"
-    },
-    {
-     "id": "u04",
-     "icon": "📖",
-     "name": "Lire des mots (1)"
-    },
-    {
-     "id": "u05",
-     "icon": "🔤",
-     "name": "Consonnes : groupe 2"
-    },
-    {
-     "id": "u06",
-     "icon": "↔️",
-     "name": "Voyelles : េ ែ ោ"
-    },
-    {
-     "id": "u07",
-     "icon": "📖",
-     "name": "Lire des mots (2)"
-    },
-    {
-     "id": "u08",
-     "icon": "🔤",
-     "name": "Consonnes : groupe 3"
-    },
-    {
-     "id": "u09",
-     "icon": "🔤",
-     "name": "Consonnes : groupe 4"
-    },
-    {
-     "id": "u10",
-     "icon": "🔤",
-     "name": "Consonnes : groupe 5"
-    },
-    {
-     "id": "u11",
-     "icon": "🔤",
-     "name": "Consonnes : groupe 6"
-    },
-    {
-     "id": "u12",
-     "icon": "📖",
-     "name": "Lire des mots (3)"
-    },
-    {
-     "id": "u13",
-     "icon": "➕",
-     "name": "Autres voyelles courantes"
-    },
-    {
-     "id": "u14",
-     "icon": "⬇️",
-     "name": "Les sous-consonnes"
-    },
-    {
-     "id": "u15",
-     "icon": "🔣",
-     "name": "Voyelles indépendantes"
-    },
-    {
-     "id": "u16",
-     "icon": "🔢",
-     "name": "Les chiffres khmers"
     }
    ]
   }

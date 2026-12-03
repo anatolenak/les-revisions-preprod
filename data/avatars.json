@@ -1,5 +1,5 @@
 {
- "_aide": "Une planche = une image en grille (3 colonnes × 2 lignes). 'cell' = [colonne, ligne] en partant de 0. 'lvl' = niveau qui débloque le personnage (1 niveau = 100 points). Les personnages avec 'need' se débloquent en terminant des unités d'un cours ('units' : un nombre d'unités depuis le début, ou 'all' pour tout le parcours) ; 'hint' est le texte affiché sur le cadenas.",
+ "_aide": "Une planche = une image en grille (3 colonnes × 2 lignes). 'cell' = [colonne, ligne] en partant de 0. 'lvl' = niveau qui débloque le personnage (1 niveau = 100 points). Les personnages avec 'need' se gagnent en terminant des unités : 'deck' (un thème) ou 'subject' (tous les thèmes d'une matière) ; 'units' = nombre d'unités depuis le début, ou 'all' pour tout le parcours ; 'hint' = texte du cadenas.",
  "sheets": [
   {
    "file": "assets/avatars/sheet-1.png",
@@ -213,10 +213,10 @@
    ],
    "lvl": 999,
    "need": {
-    "deck": "khmer",
+    "subject": "khmer",
     "units": "all"
    },
-   "hint": "Terminer le parcours khmer"
+   "hint": "Terminer tout le parcours khmer"
   },
   {
    "id": "roi-singe",
@@ -228,7 +228,7 @@
    ],
    "lvl": 999,
    "need": {
-    "deck": "khmer",
+    "subject": "khmer",
     "units": 2
    },
    "hint": "Terminer les 2 premières unités de khmer"
