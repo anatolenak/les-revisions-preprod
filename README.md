@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.23**
+**Version actuelle : v0.1.24**
 
 ## Contenu
 
@@ -48,7 +48,7 @@ Le **tableau des lettres** reste accessible dans Apprendre : ses couleurs tienne
 
 ## Fonctionnement
 
-- **Professeur flottant** : il est visible sur tous les écrans, flotte doucement et se déplace avec le doigt (sa place est mémorisée pour les écrans à onglets, pour les quiz et leçons, et pour les autres écrans). Un toucher le fait parler avec un message lié à l'écran en cours (parcours, apprendre, fil d'actualité, quêtes, série, badges, récompenses, profil, leçon, résultat…) ; un second toucher ferme la bulle. S'il est chatouillé trop souvent, il râle. Pendant un quiz, il parle tout seul, commente les bonnes et mauvaises réponses et taquine un peu. Si l'image de ses expressions (`assets/prof-sheet.png`) est introuvable, une icône prend sa place. Réglages : `professor` dans `data/config.json`.
+- **Professeur flottant** : son visage est dans une petite **bulle ronde** qui flotte doucement sur tous les écrans et qu'on peut déplacer avec le doigt (sa place est mémorisée pour les écrans à onglets, pour les quiz et leçons, et pour les autres écrans). Un toucher fait apparaître son **commentaire dans une bulle de BD** au-dessus de lui, avec un message lié à l'écran en cours (parcours, apprendre, fil d'actualité, quêtes, série, badges, récompenses, profil, leçon, résultat…) ; un second toucher (ou un toucher sur la bulle) la ferme. S'il est chatouillé trop souvent, il râle. Pendant un quiz, il parle tout seul, commente les bonnes et mauvaises réponses et taquine un peu. Si l'image de ses expressions (`assets/prof-sheet.png`) est introuvable, une icône prend sa place. Réglages : `professor` dans `data/config.json`.
 - **Barre du bas** (icônes arrondies, sans texte, 5 onglets) : maison (parcours) · livre ouvert (apprendre) · **cloche : fil d'actualité, au milieu** · quêtes · badges. Le fil est un peu plus large que les autres onglets.
 - **Fil d'actualité** : un journal de toute l'activité, du plus récent au plus ancien, groupé par jour (Aujourd'hui, Hier, puis « Mardi 1 décembre »), avec l'heure de chaque entrée. Il montre les quiz terminés avec leur score et les points, les badges, les niveaux, les personnages, les récompenses, les quêtes, les séries et les points gagnés (leçons, coffres, quêtes). Un badge de couleur indique le score (or = sans faute, vert = 80 % ou plus, orange = 60 % ou plus, gris = moins de 60 %). Un point orange sur l'onglet signale les nouveautés non lues. La corbeille efface le journal, après confirmation. Le journal est conservé dans le profil (150 entrées au plus) ; les quiz faits avant la v0.1.21 apparaissent sans heure (40 au plus).
 - **Barre du haut** (icônes sobres et arrondies) : l'avatar ouvre le profil et montre l'expérience ; le **bouton du cours** (icône du cours avec un anneau de progression et le pourcentage) ouvre un menu qui descend pour choisir son cours ; le **cadeau** affiche le solde de récompenses ; la **flamme** affiche la série et ouvre la série, les objectifs de série et le calendrier.
@@ -102,11 +102,11 @@ assets/
   avatars/           planches de personnages (sheet-1.png à sheet-5.png)
 ```
 
-`js/chrome.js` construit la barre du bas (avec le fil au milieu), les boutons du haut, les points d'alerte et le menu qui descend, et lance le professeur. `js/prof.js` gère le professeur flottant et ses messages. `js/feed.js` crée l'écran du fil d'actualité et gère son journal. `js/notify.js` gère les bandeaux de notification et la fenêtre des nouveautés. `js/icons.js` contient toutes les icônes. `index.html` n'a pas besoin d'être modifié pour changer l'apparence de la navigation.
+`js/chrome.js` construit la barre du bas (avec le fil au milieu), les boutons du haut, les points d'alerte et le menu qui descend, et lance le professeur. `js/prof.js` gère le professeur flottant et ses messages ; toutes ses classes CSS commencent par `tch` pour ne jamais être mélangées avec celles du reste de l'application. `js/feed.js` crée l'écran du fil d'actualité et gère son journal. `js/notify.js` gère les bandeaux de notification et la fenêtre des nouveautés. `js/icons.js` contient toutes les icônes. `index.html` n'a pas besoin d'être modifié pour changer l'apparence de la navigation.
 
 ## Réglages utiles
 
-- **Professeur** : bloc `professor` de `data/config.json` (`idleMin` et `idleMax` = secondes entre deux remarques spontanées pendant un quiz, `reactChance` = probabilité de commenter une réponse, de 0 à 1). Les phrases se trouvent dans `js/prof.js` (`TEASE`, `GOOD`, `BAD`, `GRUMPY` et `MSG`). Les expressions viennent de `avatar.states` (colonne, ligne) dans `data/config.json`.
+- **Professeur** : bloc `professor` de `data/config.json` : `idleMin` et `idleMax` (secondes entre deux remarques spontanées pendant un quiz), `reactChance` (probabilité de commenter une réponse, de 0 à 1), `size` (diamètre de la bulle ronde, en pixels), `zoom` (taille du visage dans la bulle) et `faceY` (hauteur du visage dans une case de la planche, de 0 = haut à 1 = bas : à ajuster si le visage est mal cadré). Les phrases se trouvent dans `js/prof.js` (`TEASE`, `GOOD`, `BAD`, `GRUMPY` et `MSG`). Les expressions viennent de `avatar.states` (colonne, ligne) dans `data/config.json`.
 - **Nouveautés** : bloc `release` de `data/config.json` (`version`, `date`, `title`, `items`). Changer `version` fait réapparaître la fenêtre une fois. Le champ `news` est laissé vide.
 - **Journal du fil** : taille maximale `MAX` et nombre d'anciens quiz repris `OLD` en haut de `js/feed.js`.
 - **Verrouillage du parcours** : `path.locked` (`true` = unités dans l'ordre, `false` = tout ouvert pour tester).
@@ -133,9 +133,13 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
+### v0.1.24 · 3 décembre 2026
+- **Correction du professeur** : dans la v0.1.23, ses classes CSS (`prof`, `fb`) étaient déjà utilisées ailleurs dans l'application (cartes de profils, cadre de correction), ce qui le transformait en grand rectangle et empêchait son texte de s'afficher. Toutes ses classes commencent désormais par `tch`.
+- **Nouvelle présentation** : le professeur est dans une petite **bulle ronde** qui flotte ; un toucher fait apparaître son commentaire dans une **bulle de BD** juste au-dessus de lui, un second toucher (ou un toucher sur la bulle) la ferme. Le déplacement avec le doigt reste possible.
+- Nouveaux réglages `size`, `zoom` et `faceY` dans le bloc `professor`. Fichiers modifiés : `js/prof.js`, `data/config.json`, `sw.js`, `README.md`.
+
 ### v0.1.23 · 3 décembre 2026
-- **Professeur flottant** : il revient sur tous les écrans, flotte doucement et se déplace avec le doigt. Un toucher le fait parler avec un message lié à l'écran en cours ; un second toucher ferme la bulle. Pendant les quiz, il parle tout seul, commente les réponses et taquine un peu ; trop de touchers le font râler. Une icône remplace son image si la planche d'expressions est introuvable.
-- Nouveau fichier `js/prof.js`. Les anciennes boîtes du professeur intégrées aux pages sont masquées. Fichiers modifiés : `js/chrome.js`, `data/config.json` (bloc `professor`), `sw.js`, `README.md`.
+- Retour du professeur flottant sur tous les écrans (déplaçable, messages adaptés à chaque écran, remarques spontanées et réactions pendant les quiz). Nouveau fichier `js/prof.js`.
 
 ### v0.1.22 · 3 décembre 2026
 - **Fil d'actualité** : la cloche du haut disparaît. Le fil devient l'onglet du **milieu de la barre du bas**, avec un journal de toute l'activité groupé par jour et avec l'heure (quiz et scores, badges, niveaux, personnages, récompenses, quêtes, séries, points). Nouveau fichier `js/feed.js` (remplace `js/inbox.js`).
