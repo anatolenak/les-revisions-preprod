@@ -1,7 +1,20 @@
 {
- "version": "0.1.19",
+ "version": "0.1.20",
  "name": "Les révisions d'Anatole",
- "news": "Quêtes de la semaine et du mois, série et calendrier sur la flamme, icônes du haut harmonisées.",
+ "news": "",
+ "release": {
+  "version": "0.1.20",
+  "date": "3 décembre 2026",
+  "title": "Nouveautés",
+  "items": [
+   "Notifications : personnage, récompense, quête et badge débloqués s'affichent en haut de l'écran.",
+   "Points d'alerte sur les onglets Quêtes et Badges, sur le cadeau et sur la flamme.",
+   "Ton avatar gigote quand un nouveau personnage est disponible.",
+   "Deux nouveaux personnages à gagner : 10 et 20 quiz sans faute.",
+   "Le Géant vert se débloque à 10 000 points.",
+   "Icônes sobres partout, gravées dans les ronds du parcours."
+  ]
+ },
  "storageKey": "quizHistoire6e",
  "courseFiles": [
   "data/khmer/course.json"
@@ -63,7 +76,7 @@
  "sessions": [
   {
    "n": 10,
-   "label": "▶ Quiz de 10 questions",
+   "label": "Quiz de 10 questions",
    "primary": true
   },
   {

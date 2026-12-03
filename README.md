@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.19**
+**Version actuelle : v0.1.20**
 
 ## Contenu
 
@@ -48,17 +48,20 @@ Le **tableau des lettres** reste accessible dans Apprendre : ses couleurs tienne
 
 ## Fonctionnement
 
-- **Barre du haut** (icônes sobres et arrondies) : l'avatar ouvre le profil et montre l'expérience ; le **bouton du cours** (icône du cours avec un anneau de progression et le pourcentage) ouvre un menu qui descend pour choisir son cours ; le **cadeau** affiche le solde de récompenses et ouvre les récompenses ; la **flamme** affiche la série et ouvre la série, les objectifs de série et le calendrier.
-- **Barre du bas** (icônes arrondies, sans texte) : maison (parcours), livre ouvert (apprendre), quêtes et badges. Un compteur indique les quêtes réalisées (semaine + mois, en orange quand une récompense est à encaisser) et le nombre de badges obtenus.
-- **Quêtes** : uniquement les quêtes. 6 quêtes de la semaine avec un bonus de semaine, et 6 quêtes du mois (objectifs plus longs, récompenses plus grosses) avec un bonus du mois.
+- **Barre du haut** (icônes sobres et arrondies) : l'avatar ouvre le profil et montre l'expérience ; le **bouton du cours** (icône du cours avec un anneau de progression et le pourcentage) ouvre un menu qui descend pour choisir son cours ; le **cadeau** affiche le solde de récompenses ; la **flamme** affiche la série et ouvre la série, les objectifs de série et le calendrier.
+- **Barre du bas** (icônes arrondies, sans texte) : maison (parcours), livre ouvert (apprendre), quêtes et badges.
+- **Points d'alerte** : un petit point orange apparaît sur Quêtes (quête ou bonus à encaisser), Badges (nouveau badge pas encore vu), le cadeau (récompense devenue accessible), la flamme (objectif de série à récupérer) et l'avatar (nouveau personnage, avec un effet qui gigote). Chaque point s'éteint quand on ouvre l'écran concerné.
+- **Notifications** : un bandeau arrondi descend en haut de l'écran quand on débloque un personnage, une récompense, une quête, un badge ou un niveau. Un toucher le ferme ; les suivantes attendent leur tour (3 à l'écran au maximum).
+- **Nouveautés** : une fenêtre arrondie, au centre de l'écran, avec le numéro de version et la liste des changements, s'affiche une fois par version (bloc `release` de `data/config.json`). Toucher le numéro de version en bas de page la rouvre.
+- **Quêtes** : 6 quêtes de la semaine avec un bonus de semaine, et 6 quêtes du mois avec un bonus du mois.
 - **Série (flamme)** : jours d'affilée, record, objectifs de série récompensés et calendrier mensuel.
-- **Choix du cours** : menu du bouton du cours, qui reste sur l'écran en cours (parcours ou apprendre). Le bouton du cours de l'onglet Apprendre ouvre le même menu.
-- **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre), avec des décors propres à chaque cours.
+- **Choix du cours** : menu du bouton du cours, qui reste sur l'écran en cours (parcours ou apprendre).
+- **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Les icônes des ronds sont gravées dans le rond (effet incrusté).
+- **Icônes** : les icônes de l'interface sont des tracés SVG sobres (`js/icons.js`). Les emojis qui restent (icônes des unités, des badges…) passent en tons de gris ; les drapeaux gardent leurs couleurs.
 - **Professeur** : sans cadre, avec une bulle de BD.
 - **Badges** : ceux de `data/badges.json` plus 22 badges supplémentaires définis dans `js/extra-badges.js`.
-- **Mode nuit** : bouton dans le profil.
-- **Zoom** : le pincement et le double toucher sont désactivés (voir `lockZoom` dans `js/ui.js`).
-- **Personnages** : 24 personnages. 18 se débloquent par niveau (du niveau 1 au niveau 58). 6 se gagnent en terminant des unités :
+- **Mode nuit** : bouton dans le profil. **Zoom** : pincement et double toucher désactivés (`lockZoom` dans `js/ui.js`).
+- **Personnages** : 26 personnages. 17 se débloquent par niveau (niveau 1 à 54), 9 se gagnent autrement :
 
 | Personnage | Condition |
 |---|---|
@@ -68,9 +71,11 @@ Le **tableau des lettres** reste accessible dans Apprendre : ses couleurs tienne
 | Sphinx | Terminer le parcours d'histoire |
 | Soldat anglais | Terminer la 1re unité d'anglais |
 | Reine | Terminer le parcours d'anglais |
+| Maître des quiz | Réussir 10 quiz sans faute (8 questions ou plus) |
+| Légende | Réussir 20 quiz sans faute (8 questions ou plus) |
+| Géant vert | Atteindre 10 000 points |
 
-- **Hors ligne** : le service worker garde une copie de l'appli.
-- **Sauvegarde** : export et import des profils depuis l'écran « Qui joue ? ».
+- **Hors ligne** : le service worker garde une copie de l'appli. **Sauvegarde** : export et import des profils depuis l'écran « Qui joue ? ».
 
 ## Organisation des fichiers
 
@@ -79,9 +84,9 @@ index.html
 sw.js
 manifest.webmanifest
 css/
-js/                  ui.js, chrome.js, course-loader.js, quests.js, monthly.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, ...
+js/                  ui.js, chrome.js, icons.js, notify.js, course-loader.js, quests.js, monthly.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, ...
 data/
-  config.json        cours, niveaux, réglages du parcours, fichiers de cours, version
+  config.json        cours, niveaux, réglages du parcours, nouveautés (release), fichiers de cours, version
   avatars.json       personnages, niveaux et conditions de déblocage
   badges.json        badges de base
   ids.lock.json      identifiants de questions déjà publiés (ne jamais en retirer)
@@ -93,22 +98,19 @@ data/
 assets/
   hero.jpg           image de l'écran de démarrage
   prof-sheet.png     expressions du professeur
-  avatars/           planches de personnages (sheet-1.png à sheet-4.png)
+  avatars/           planches de personnages (sheet-1.png à sheet-5.png)
 ```
 
-Le cours de khmer est **autonome** : tout ce qui le concerne est dans `data/khmer/`. Les autres cours pourront être rangés de la même façon (un dossier par cours avec un `course.json`).
-
-`js/chrome.js` construit la barre du bas, les boutons du haut et le menu qui descend (icônes, compteurs, styles) : `index.html` n'a pas besoin d'être modifié pour changer l'apparence de la navigation. Les écrans « Quêtes » et « Série » sont construits par `js/ui.js` (`buildQuestScreens`).
+`js/chrome.js` construit la barre du bas, les boutons du haut, les points d'alerte et le menu qui descend. `js/notify.js` gère les notifications et la fenêtre des nouveautés. `js/icons.js` contient toutes les icônes. `index.html` n'a pas besoin d'être modifié pour changer l'apparence de la navigation.
 
 ## Réglages utiles
 
-- **Verrouillage du parcours** : `path.locked` dans `data/config.json` (`true` = les unités se débloquent dans l'ordre, `false` = tout est ouvert, pratique pour tester).
-- **Ajouter un cours en un seul fichier** : le décrire comme `data/khmer/course.json` (cours, chapitres, unités, leçons, questions) puis l'ajouter à `courseFiles` dans `data/config.json`.
-- **Quêtes de la semaine et objectifs de série** : listes `QUESTS` et `GOALS` en haut de `js/quests.js`.
-- **Quêtes du mois** : liste `MONTHLY` et constante `MONTH_BONUS` en haut de `js/monthly.js` (les compteurs sont enregistrés dans le profil, champ `mo`, et repartent à zéro chaque mois).
-- **Personnages** : dans `data/avatars.json`, `lvl` = niveau de déblocage ; `need` = `{ "deck": "khmer", "units": 2 }` pour gagner un personnage en terminant des unités (`"all"` = tout le parcours) ; `hint` = texte du cadenas.
-- **Décor d'un cours** : champ `decor` (`khmer`, `egypte`, `maths`, `anglais`).
-- **Icônes des barres** : constante `ICONS` de `js/chrome.js` (tracés SVG arrondis) ; onglets du bas dans `TABS`.
+- **Nouveautés** : bloc `release` de `data/config.json` (`version`, `date`, `title`, `items`). Changer `version` fait réapparaître la fenêtre une fois. Le champ `news` est laissé vide.
+- **Verrouillage du parcours** : `path.locked` (`true` = unités dans l'ordre, `false` = tout ouvert pour tester).
+- **Ajouter un cours en un seul fichier** : le décrire comme `data/khmer/course.json` puis l'ajouter à `courseFiles`.
+- **Quêtes de la semaine et objectifs de série** : `QUESTS` et `GOALS` dans `js/quests.js`. **Quêtes du mois** : `MONTHLY` et `MONTH_BONUS` dans `js/monthly.js`.
+- **Personnages** : dans `data/avatars.json`, `lvl` = niveau de déblocage ; `need` = `{ "deck": "khmer", "units": 2 }` (unités terminées, `"all"` = tout le parcours), `{ "perfect": 10 }` (quiz sans faute) ou `{ "points": 10000 }` ; `hint` = texte du cadenas. `sheet` = numéro de planche en partant de 0 (4 = `sheet-5.png`).
+- **Décor d'un cours** : champ `decor`. **Icônes** : constante `P` de `js/icons.js` ; onglets du bas dans `TABS` de `js/chrome.js`.
 
 ## Mise en ligne
 
@@ -128,25 +130,22 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
+### v0.1.20 · 3 décembre 2026
+- **Notifications** : bandeau arrondi en haut de l'écran pour un personnage, une récompense, une quête, un badge ou un niveau débloqué.
+- **Nouveautés** : fenêtre arrondie au centre de l'écran avec le numéro de version et la liste des changements, une fois par version.
+- **Points d'alerte** à la place des compteurs sur les onglets Quêtes et Badges ; points aussi sur le cadeau, la flamme et l'avatar. L'avatar gigote quand un nouveau personnage est disponible.
+- **Trois personnages à mériter** : Maître des quiz (10 quiz sans faute), Légende (20 quiz sans faute) et Géant vert (10 000 points, au lieu du niveau 58). Nouvelle planche `assets/avatars/sheet-5.png`.
+- **Icônes** : icônes du parcours gravées dans les ronds, icônes sobres pour tous les boutons et messages de l'interface, emojis restants en tons de gris.
+- Nouveaux fichiers : `js/icons.js`, `js/notify.js`. Fichiers modifiés : `js/ui.js`, `js/chrome.js`, `data/config.json`, `data/avatars.json`, `sw.js`, `README.md`.
+
 ### v0.1.19 · 3 décembre 2026
-- **Titres des unités khmères harmonisés** : « Consonnes : ក à ញ », « Voyelles : ◌ា à ◌ឿ », « Voyelles : ◌ៀ à ◌ៅ », « Voyelles : ◌ុំ à ◌ឹះ ». Les titres des leçons correspondantes suivent.
-- **Barre du haut** : le cadeau et la flamme reprennent les icônes sobres et arrondies de la barre du bas (le solde et la série restent affichés à côté).
-- **Quêtes** : l'onglet du bas ne contient plus que les quêtes. Il regroupe les quêtes de la semaine (avec leur bonus) et les nouvelles **quêtes du mois** (6 objectifs et un bonus du mois). Le compteur de l'onglet additionne les deux.
-- **Flamme** : ouvre un écran dédié avec la série, les objectifs de série et le calendrier.
-- Nouveau fichier `js/monthly.js` (quêtes du mois).
-- Fichiers : `js/ui.js`, `js/chrome.js`, `js/monthly.js` (nouveau), `data/khmer/course.json`, `data/config.json`, `sw.js`, `README.md`.
+- Titres des unités khmères harmonisés (« Voyelles : ◌ា à ◌ឿ »…), icônes du haut harmonisées, onglet Quêtes (semaine et mois), flamme = série, objectifs de série et calendrier. Nouveau fichier `js/monthly.js`.
 
 ### v0.1.18 · 3 décembre 2026
-- **Barre du bas** : icônes sobres et arrondies, sans texte, avec compteurs de quêtes et de badges.
-- **Barre du haut** : l'étoile est remplacée par le bouton du cours (anneau de progression, menu qui descend). Nouveau fichier `js/chrome.js`.
-- L'encadré bleu de chapitre du parcours khmer est supprimé ; le chapitre reste indiqué dans le bandeau vert.
+- Barre du bas en icônes sobres, bouton du cours avec anneau de progression et menu qui descend. Nouveau fichier `js/chrome.js`.
 
 ### v0.1.17 · 3 décembre 2026
-- **Un seul parcours khmer** : plus de sous-menu. Le cours « Khmer » est un cours comme les autres ; ses 23 chapitres s'enchaînent dans le parcours.
-- **Apprendre** : les unités sont classées par chapitre, pour jouer directement n'importe quel thème.
-- **Progression de nouveau verrouillée** (`path.locked = true`). **Zoom désactivé**.
-- **Rangement du projet** : le khmer vit dans `data/khmer/` (cours et tableau des lettres). Les anciens fichiers khmers de `data/decks/`, `data/lessons/`, `data/dashboards/` et `data/tables/` ne sont plus utilisés et peuvent être supprimés.
-- **Avatars et badges** : l'apsara et le roi singe, « Khmer en herbe » et « Khmer confirmé » sont rattachés au cours « khmer ».
+- Un seul parcours khmer en 23 chapitres, progression verrouillée, zoom désactivé, rangement du khmer dans `data/khmer/`.
 
 ### v0.1.16 · 3 décembre 2026
 - Nouveau parcours khmer en 23 chapitres et 57 unités, séries A / O, transcription repensée, leçons réécrites, thèmes de la vie quotidienne jusqu'au business.

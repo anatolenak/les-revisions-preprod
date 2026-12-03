@@ -1,6 +1,7 @@
 // Interface : écrans à onglets (Accueil · Apprendre · Quêtes · Badges) + profil (via l'avatar) + choix du personnage + leçons + quiz.
 // Barre du haut : avatar = profil · bouton du cours (progression + menu qui descend) · cadeau = solde de récompenses · flamme = série et calendrier.
-// Barre du bas, boutons du haut et menu du cours : js/chrome.js (icônes sobres, compteurs de quêtes et de badges).
+// Barre du bas, boutons du haut et menu du cours : js/chrome.js. Icônes : js/icons.js. Notifications et fenêtre des nouveautés : js/notify.js.
+// Points d'alerte : quêtes à encaisser, nouveaux badges, récompense accessible, objectif de série à récupérer, nouveau personnage (l'avatar gigote).
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
 // Cours découpé en chapitres (ex. khmer) : chaque catégorie porte "ch" = son chapitre ; le bandeau vert du parcours indique le chapitre en cours,
@@ -9,7 +10,8 @@
 // Cours en un seul fichier (ex. khmer) : config.json → courseFiles, chargés par js/course-loader.js (cours + chapitres + leçons + questions).
 // Tableau des lettres : deck "table" (data/tables/<fichier> ou chemin complet), alimenté par les questions du cours ; décor : deck "decor".
 // Badges en plus : js/extra-badges.js · décors : js/decors.js.
-// Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/). Un personnage avec "need" se gagne en terminant des unités.
+// Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/). Un personnage avec "need" se gagne :
+//   { deck | subject, units } = terminer des unités · { perfect: N } = N quiz sans faute · { points: N } = atteindre N points.
 import { app } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
@@ -24,6 +26,8 @@ import * as M from './monthly.js';
 import { EXTRA, checkExtra } from './extra-badges.js';
 import { loadCourses } from './course-loader.js';
 import { initChrome, updChrome, markTab } from './chrome.js';
+import { ic, initSober } from './icons.js';
+import { notify, showRelease } from './notify.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
@@ -61,7 +65,7 @@ function updThemeBtn() { const b = $('themeBtn'); if (b) b.textContent = isDark(
 function toggleTheme() {
   const d = !isDark(); applyTheme(d);
   const p = me();
-  if (p && d) { p.nightUsed = true; const g = checkExtra(p); save(); if (g.length) toast('🎉 Nouveau badge : ' + g[0].icon + ' ' + g[0].name); }
+  if (p && d) { p.nightUsed = true; checkExtra(p); save(); checkAlerts(p); }
   updThemeBtn();
 }
 
@@ -81,33 +85,37 @@ const avImg = (id, kind, emoji) => {                 // image du personnage, ou 
 };
 function avId(p) { if (!p.avatarId) { const id = defaultAvatarId(p.name); if (id) p.avatarId = id; } return p.avatarId || ''; }
 const avHtml = (p, kind) => avImg(avId(p), kind, p.avatar);
-// Personnages « à mériter » : "need": { deck | subject, units } dans data/avatars.json → les `units` premières unités du cours
-// (ou de tous les thèmes de la matière, dans l'ordre) doivent être terminées ; "all" = tout le parcours.
+// Personnages « à mériter » ("need" dans data/avatars.json) :
+//   { deck | subject, units } : terminer les `units` premières unités (ou "all") · { perfect: N } : N quiz sans faute · { points: N } : N points gagnés.
 function specialOk(a, p) {
   const n = a.need; if (!n) return true;
+  if (n.points) return p.points >= n.points;
+  if (n.perfect) return (p.perfectQ || 0) >= n.perfect;
   const ids = n.subject ? app.cfg.decks.filter(d => d.subject === n.subject).map(d => d.id) : [n.deck];
   const us = ids.flatMap(id => buildUnits(p, id)); if (!us.length) return false;
   return n.units === 'all' ? us.every(u => u.complete) : us.length >= n.units && us.slice(0, n.units).every(u => u.complete);
 }
-const avLocked = (a, level) => unlockAll() ? false : a.need ? !specialOk(a, me()) : avatarLocked(a, level, false);
-function checkSpecialAvatars(p) {                    // personnages tout juste gagnés (pour les annoncer une seule fois)
-  p.avSpecial = p.avSpecial || []; const out = [];
-  (AVC.list || []).forEach(a => { if (a.need && a.img && !p.avSpecial.includes(a.id) && specialOk(a, p)) { p.avSpecial.push(a.id); out.push(a); } });
-  return out;
+function needInfo(a, p) {                            // progression affichée sous un personnage verrouillé
+  const n = a.need || {};
+  if (n.points) return Math.min(p.points, n.points) + ' / ' + n.points + ' points';
+  if (n.perfect) return Math.min(p.perfectQ || 0, n.perfect) + ' / ' + n.perfect + ' quiz sans faute';
+  return '';
 }
+const avLocked = (a, level) => unlockAll() ? false : a.need ? !specialOk(a, me()) : avatarLocked(a, level, false);
 function openAvatar(from) {
   const p = me();
-  AE = { from, sel: avId(p), level: lvl(p) };
+  AE = { from, sel: avId(p), level: lvl(p), fresh: (p.avNew || []).slice() };
+  p.avNew = []; save(); updTopbar();                 // le tour d'horizon est fait : l'avatar arrête de gigoter
   renderGallery(); show('v-avatar');
 }
 function renderGallery() {
-  const all = AVC.list || [], cur = avatarById(AE.sel), ready = all.filter(a => a.img).length;
+  const p = me(), all = AVC.list || [], cur = avatarById(AE.sel), ready = all.filter(a => a.img).length;
   $('avPrev').innerHTML = cur ? `<img class="avimg full" src="${cur.img.full}" alt="">` : '<span class="avemoji">🙂</span>';
   $('avName').textContent = cur ? cur.name : '';
   $('avGrid').innerHTML = all.map(a => {
     if (!a.img) return `<div class="av-ch locked"><span class="th"><span class="avemoji">❓</span></span><small>${esc(a.name)}<br>image manquante</small></div>`;   // personnage listé mais dont l'image n'a pas pu être lue
-    const lock = avLocked(a, AE.level);
-    return `<button class="av-ch${a.id === AE.sel ? ' sel' : ''}${lock ? ' locked' : ''}" data-action="avPick" data-arg="${esc(a.id)}"><span class="th"><img class="avimg" src="${a.img.thumb}" alt=""></span><small>${esc(a.name)}${lock ? '<br>🔒 ' + (a.need ? esc(a.hint || 'À mériter') : 'Niv. ' + (a.lvl || 1)) : ''}</small></button>`;
+    const lock = avLocked(a, AE.level), prog = lock && a.need ? needInfo(a, p) : '';
+    return `<button class="av-ch${a.id === AE.sel ? ' sel' : ''}${lock ? ' locked' : ''}${AE.fresh.includes(a.id) ? ' fresh' : ''}" data-action="avPick" data-arg="${esc(a.id)}"><span class="th"><img class="avimg" src="${a.img.thumb}" alt=""></span><small>${esc(a.name)}${lock ? '<br>' + ic('lock', 13) + ' ' + (a.need ? esc(a.hint || 'À mériter') + (prog ? '<br>' + prog : '') : 'Niv. ' + (a.lvl || 1)) : ''}</small></button>`;
   }).join('');
   const sheets = AVC.cfg ? AVC.cfg.sheets.length : 0, miss = [...new Set(all.filter(a => !a.img).map(a => 'assets/avatars/sheet-' + (a.sheet + 1) + '.png'))];
   $('avInfo').textContent = !all.length ? 'Aucun personnage trouvé : vérifie data/avatars.json et le dossier assets/avatars/.' :
@@ -115,13 +123,13 @@ function renderGallery() {
 }
 function avPick(id) {
   const a = avatarById(id); if (!a || !AE) return;
-  if (avLocked(a, AE.level)) return toast('🔒 ' + (a.need ? (a.hint || 'À mériter en progressant') : 'Ce personnage se débloque au niveau ' + (a.lvl || 1)) + ' !');
+  if (avLocked(a, AE.level)) return toast((a.need ? (a.hint || 'À mériter en progressant') : 'Ce personnage se débloque au niveau ' + (a.lvl || 1)) + ' !');
   AE.sel = id; renderGallery();
 }
 function avRandom() { if (!AE) return; const id = randomAvatarId(AE.level, unlockAll()); if (id) { AE.sel = id; renderGallery(); } }
 let NEWFLOW = false;
 function avDone() {
-  const p = me(); if (AE && AE.sel) p.avatarId = AE.sel; save(); AE = null; audio.snd('ok'); toast('Personnage enregistré ✅');
+  const p = me(); if (AE && AE.sel) p.avatarId = AE.sel; save(); AE = null; audio.snd('ok'); toast('Personnage enregistré');
   NEWFLOW ? (NEWFLOW = false, goPath()) : showProfile();
 }
 function avCancel() { AE = null; NEWFLOW ? (NEWFLOW = false, goPath()) : showProfile(); }
@@ -177,6 +185,63 @@ function buildUnits(p, deckId) {
     return { cat: c, read, lessons, complete, review: complete ? 'ready' : 'lock', chest: complete ? (rec.c[c.id] ? 'opened' : 'ready') : 'lock' };
   });
   return units.filter(u => u.lessons.length);
+}
+
+/* ---------- notifications et points d'alerte ---------- */
+// Chaque famille d'événements est mémorisée dans le profil (p.ntf) pour n'être annoncée qu'une fois. À la toute première vérification d'un
+// profil existant, l'état actuel est simplement enregistré sans notification (pour ne pas annoncer d'un coup tout ce qui était déjà acquis).
+const weekKey = t => { const d = new Date(t + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+const affordable = p => (p.rewards || []).filter(r => p.points - p.spent >= r.cost);
+function checkAlerts(p) {
+  p = p || me(); if (!p) return;
+  const t = today(), n = p.ntf = p.ntf || { init: {}, q: {}, r: [], b: [], a: [], lv: 0 };
+  n.init = n.init || {}; n.q = n.q || {}; n.r = n.r || []; n.b = n.b || []; n.a = n.a || [];
+  const first = k => !n.init[k] && (n.init[k] = 1, true);
+  let dirty = false;
+  // quêtes accomplies (semaine et mois)
+  const silentQ = first('q'), wk = 'w' + weekKey(t), mk = 'm' + t.slice(0, 7);
+  Object.keys(n.q).forEach(k => { if (!k.startsWith(wk) && !k.startsWith(mk)) { delete n.q[k]; dirty = true; } });
+  Q.weeklyQuests(p, t).map(q => ({ q, k: wk + q.id })).concat(M.monthlyQuests(p, t).map(q => ({ q, k: mk + q.id }))).forEach(({ q, k }) => {
+    if (q.done && !n.q[k]) { n.q[k] = 1; dirty = true; if (!silentQ && !q.claimed) notify({ kind: 'quest', icon: 'target', title: 'Quête accomplie', text: q.name + ' — à récupérer dans l\'onglet Quêtes' }); }
+  });
+  // récompenses accessibles
+  const silentR = first('r'), aff = affordable(p).map(r => r.id);
+  const gone = n.r.length; n.r = n.r.filter(id => aff.includes(id)); if (n.r.length !== gone) dirty = true;
+  affordable(p).forEach(r => { if (!n.r.includes(r.id)) { n.r.push(r.id); dirty = true; if (!silentR) notify({ kind: 'reward', icon: 'gift', title: 'Récompense accessible', text: r.name + ' · ' + r.cost + ' points' }); } });
+  if (silentR && p.rwSeen === undefined) p.rwSeen = aff.slice();
+  p.rwSeen = (p.rwSeen || []).filter(id => aff.includes(id));
+  // badges
+  const silentB = first('b');
+  allBadges().forEach(b => { if (p.badges.includes(b.id) && !n.b.includes(b.id)) { n.b.push(b.id); dirty = true; if (!silentB) notify({ kind: 'badge', icon: 'badges', title: 'Nouveau badge', text: b.name + ' — ' + b.desc }); } });
+  if (p.bdgSeen === undefined) p.bdgSeen = p.badges.length;
+  // niveau
+  const L = lvl(p); if (!n.init.lv) { n.init.lv = 1; n.lv = L; dirty = true; } else if (L > n.lv) { n.lv = L; dirty = true; notify({ kind: 'info', icon: 'level', title: 'Niveau ' + L, text: 'Bravo, tu montes en niveau !' }); }
+  // personnages (seulement quand la liste des images est prête)
+  const list = (AVC.list || []).filter(a => a.img);
+  if (list.length) {
+    const silentA = first('a'); p.avNew = p.avNew || [];
+    list.forEach(a => { if (!avLocked(a, lvl(p)) && !n.a.includes(a.id)) { n.a.push(a.id); dirty = true; if (!silentA) { p.avNew.push(a.id); notify({ kind: 'avatar', icon: 'user', title: 'Nouveau personnage', text: a.name + ' est débloqué !', ms: 6000 }); audio.snd('badge'); } } });
+  }
+  if (dirty) save();
+}
+function alertState(p) {
+  const t = today();
+  const claimable = q => q.done && !q.claimed, wq = Q.weeklyQuests(p, t), mq = M.monthlyQuests(p, t);
+  return {
+    quests: wq.some(claimable) || mq.some(claimable) || (wq.every(q => q.claimed) && !Q.wk(p, t).bonus) || (mq.every(q => q.claimed) && !M.monthBonusDone(p, t)),
+    badges: p.badges.length > (p.bdgSeen === undefined ? p.badges.length : p.bdgSeen),
+    rewards: affordable(p).some(r => !(p.rwSeen || []).includes(r.id)),
+    flame: Q.goalsState(p, t).some(g => g.reached && !g.claimed),
+    avatar: (p.avNew || []).length > 0
+  };
+}
+let RELEASE_DONE = false;
+function maybeRelease(force) {                       // fenêtre des nouveautés : une fois par version
+  const r = app.cfg.release; if (!r || (RELEASE_DONE && !force)) return;
+  let seen = ''; try { seen = localStorage.getItem('anatole-release') || ''; } catch (e) { /* stockage indisponible */ }
+  if (!force && seen === r.version) return;
+  RELEASE_DONE = true;
+  showRelease({ ...r, version: r.version || app.cfg.version }, () => { try { localStorage.setItem('anatole-release', r.version); } catch (e) { /* ignoré */ } });
 }
 
 /* ---------- avatar « professeur » : sans cadre, avec une bulle de BD ---------- */
@@ -244,10 +309,11 @@ const FIT_VIEWS = ['v-quiz', 'v-lesson', 'v-end'];                              
 const FIT_CLS = ['fit1', 'fit2', 'fit3'];                                         // niveaux de compactage (marges, images, lignes d'aide) : la taille des textes ne change jamais
 function updTopbar() {
   const p = me(); if (!p) return;
+  checkAlerts(p);
   $('tbAv').innerHTML = avHtml(p, 'head'); $('tbBal').textContent = p.points - p.spent; $('tbLvl').textContent = 'Niv. ' + lvl(p);
   $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   $('tbStreak').textContent = Q.currentStreak(p, today());
-  updChrome();                                       // bouton du cours + compteurs de quêtes et de badges
+  updChrome(alertState(p));                          // bouton du cours, points d'alerte, avatar qui gigote
 }
 // Tient sur une page sans réduire les textes : on resserre d'abord les marges, puis on masque les lignes secondaires ; si ce n'est
 // vraiment pas assez, on laisse défiler. Tant que tout tient, le défilement est bloqué (plus de « glissement » dans le vide).
@@ -277,7 +343,7 @@ function show(id) {
   window.scrollTo(0, 0);
   if (FIT_VIEWS.includes(id)) requestAnimationFrame(() => fitView(id));
 }
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3200); }
+function toast(msg) { notify({ kind: 'info', icon: 'info', text: msg }); }
 export { toast };
 function updSnd() { document.querySelectorAll('.snd').forEach(b => b.textContent = audio.isOn() ? '🔊' : '🔇'); }
 const card = (action, attrs, icon, title, sub, cls) =>
@@ -314,7 +380,7 @@ function nodeHtml(kind, state, k, attrs, icon, label, stars, bubbleTxt) {
   const bubble = state === 'cur' ? `<div class="bubble">${bubbleTxt || 'COMMENCER'}</div>` : '';
   const st = stars != null ? `<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>` : '';
   return `<div class="node-row${state === 'cur' ? ' curRow' : ''}"><div class="node-wrap" style="transform:translateX(${XS[k % XS.length]}px)">${bubble}` +
-    `<button class="node ${kind === 'read' ? 'read ' : ''}${state}" data-action="openNode" data-kind="${kind}" data-state="${state}" ${attrs} aria-label="${esc(label)}">${icon}</button>` +
+    `<button class="node ${kind === 'read' ? 'read ' : ''}${state}" data-action="openNode" data-kind="${kind}" data-state="${state}" ${attrs} aria-label="${esc(label)}">${ic(icon, 30)}</button>` +   // icône gravée dans le rond (voir chrome.js)
     `<div class="ncap">${esc(label)}</div>${st}</div></div>`;
 }
 function setBanner(unit, name) { $('banUnit').textContent = unit; $('banName').innerHTML = kh(name); }
@@ -327,13 +393,13 @@ function renderPath() {
     const label = ch ? 'CHAPITRE ' + (ci + 1) + ' · ' + ch.name : 'UNITÉ ' + (n + 1) + ' · ' + title;   // le chapitre s'affiche dans le bandeau vert du haut
     if (!n) firstLabel = label;
     html += `<div class="unit-sep" data-unit="${esc(label)}" data-name="${esc(u.cat.name)}"><span>${u.cat.icon} ${kh(u.cat.name)}</span></div>`;
-    if (u.read) html += nodeHtml('read', u.read.state, k++, `data-cat="${u.cat.id}"`, u.read.state === 'done' ? '✓' : u.read.state === 'lock' ? '🔒' : '📖', 'Leçon', null, 'LEÇON');
+    if (u.read) html += nodeHtml('read', u.read.state, k++, `data-cat="${u.cat.id}"`, u.read.state === 'done' ? 'check' : u.read.state === 'lock' ? 'lock' : 'book', 'Leçon', null, 'LEÇON');
     u.lessons.forEach(l => {
-      const icon = l.state === 'done' ? '✓' : l.state === 'lock' ? '🔒' : '⭐';
+      const icon = l.state === 'done' ? 'check' : l.state === 'lock' ? 'lock' : 'star';
       html += nodeHtml('lesson', l.state, k++, `data-cat="${u.cat.id}" data-i="${l.i}"`, icon, u.lessons.length > 1 ? 'Quiz ' + (l.i + 1) : 'Quiz', l.state === 'done' ? l.stars : null);
     });
-    html += nodeHtml('review', u.review, k++, `data-cat="${u.cat.id}"`, u.review === 'lock' ? '🔒' : '🏋️', 'Révision');
-    html += nodeHtml('chest', u.chest, k++, `data-cat="${u.cat.id}"`, u.chest === 'lock' ? '🔒' : u.chest === 'opened' ? '✅' : '🎁', 'Coffre');
+    html += nodeHtml('review', u.review, k++, `data-cat="${u.cat.id}"`, u.review === 'lock' ? 'lock' : 'repeat', 'Révision');
+    html += nodeHtml('chest', u.chest, k++, `data-cat="${u.cat.id}"`, u.chest === 'lock' ? 'lock' : u.chest === 'opened' ? 'check' : 'gift', 'Coffre');
   });
   $('pathBox').innerHTML = html || '<p class="sub">Pas encore de leçon dans ce cours.</p>';
   const first = units[0];
@@ -367,10 +433,11 @@ function goPath() {
   else if (p.lastDay === today()) say('profHome', 'good', 'Beau travail aujourd\'hui, ' + p.name + ' !');
   else say('profHome', 'think', 'Prêt pour une leçon, ' + p.name + ' ?');
   setTimeout(() => { const cur = document.querySelector('.node.cur'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'center' }); updBanner(); }, 60);
+  maybeRelease();
 }
 function openNode(el) {
   const kind = el.dataset.kind, state = el.dataset.state, cat = el.dataset.cat, deckId = curDeckId();
-  if (state === 'lock') return toast(kind === 'read' || kind === 'lesson' ? 'Termine d\'abord l\'étape précédente 🔒' : 'Termine tous les quiz de l\'unité 🔒');
+  if (state === 'lock') return toast(kind === 'read' || kind === 'lesson' ? 'Termine d\'abord l\'étape précédente' : 'Termine tous les quiz de l\'unité');
   audio.unlock();
   if (kind === 'read') {
     openLesson(deckId, cat);
@@ -380,10 +447,10 @@ function openNode(el) {
   } else if (kind === 'review') {
     startPool(deckId, catQs(deckId, cat), PC().reviewSize, cat, { origin: 'path' });
   } else if (kind === 'chest') {
-    if (state === 'opened') return toast('Coffre déjà ouvert ✅');
+    if (state === 'opened') return toast('Coffre déjà ouvert');
     const p = me(), rec = pathRec(p, deckId), b = PC().chestBonus;
-    rec.c[cat] = 1; p.points += b; Q.track(p, today(), { type: 'chest' }); M.track(p, today(), { type: 'chest' }); const g = checkExtra(p); save(); audio.snd('badge');
-    toast('🎁 Coffre ouvert : +' + b + ' points !' + (g.length ? ' · 🎉 Badge : ' + g.map(x => x.icon + ' ' + x.name).join(', ') : '')); renderPath(); addDecor(); updTopbar();
+    rec.c[cat] = 1; p.points += b; Q.track(p, today(), { type: 'chest' }); M.track(p, today(), { type: 'chest' }); checkExtra(p); save(); audio.snd('badge');
+    notify({ kind: 'reward', icon: 'gift', title: 'Coffre ouvert', text: '+' + b + ' points' }); renderPath(); addDecor(); updTopbar();
   }
 }
 
@@ -398,9 +465,9 @@ function renderSlide() {
   $('lsFill').style.width = ((i + 1) / n * 100) + '%'; $('lsCount').textContent = (i + 1) + ' / ' + n;
   $('lsIcon').textContent = s.icon || '📖'; $('lsUnit').innerHTML = 'Leçon · ' + kh(doc.title); $('lsH').textContent = s.h;
   $('lsBody').innerHTML = (s.p || []).map(t => '<li>' + md(t) + '</li>').join('');
-  const k = $('lsKey'); if (s.key) { k.innerHTML = '💡 ' + md(s.key); k.classList.remove('hidden'); } else k.classList.add('hidden');
+  const k = $('lsKey'); if (s.key) { k.innerHTML = ic('sparkle', 16) + ' ' + md(s.key); k.classList.remove('hidden'); } else k.classList.add('hidden');
   $('lsPrev').style.visibility = i ? 'visible' : 'hidden';
-  $('lsNext').textContent = last ? '✅ J\'ai compris' : 'Suivant ➡';
+  $('lsNext').innerHTML = last ? ic('check', 18) + ' J\'ai compris' : 'Suivant ' + ic('next', 18);
   say('profLesson', last ? 'good' : 'think', last ? 'Tu as tout lu ! Place au quiz ?' : (i === 0 ? 'Lis bien, un quiz t\'attend ensuite.' : 'Retiens bien ça !'));
   window.scrollTo(0, 0); fitNow();
 }
@@ -408,7 +475,7 @@ function lessonNext() {
   if (LS.i < LS.doc.slides.length - 1) { LS.i++; return renderSlide(); }
   const p = me(), rec = pathRec(p, LS.deck), first = !rec.r[LS.cat];
   rec.r[LS.cat] = 1; Q.track(p, today(), { type: 'lesson' }); M.track(p, today(), { type: 'lesson' }); checkExtra(p);
-  if (first) { const b = PC().lessonPoints; p.points += b; audio.snd('badge'); toast('📖 Leçon terminée : +' + b + ' points !'); } else audio.snd('ok');
+  if (first) { const b = PC().lessonPoints; p.points += b; audio.snd('badge'); toast('Leçon terminée : +' + b + ' points'); } else audio.snd('ok');
   save(); LS = null; goPath();
 }
 function lessonPrev() { if (LS && LS.i > 0) { LS.i--; renderSlide(); } }
@@ -432,7 +499,7 @@ function sectionEntries(sec) {                       // éléments à proposer d
 function showCourses(from) {                         // 1er niveau : 6e · CM1 · Pour tous
   ctx.from = from || 'path';
   const p = me(), cur = curSectionId();
-  $('coTitle').textContent = '📚 Choisis ton niveau';
+  $('coTitle').textContent = 'Choisis ton niveau';
   $('coBack').dataset.action = 'leaveCourses'; delete $('coBack').dataset.arg;
   $('coList').innerHTML = app.cfg.sections.map(s => {
     const qs = app.cfg.decks.filter(d => s.levels.includes(d.level)).flatMap(d => deckQs(d.id));
@@ -479,10 +546,10 @@ function goTrain() {
   $('trCourse').textContent = d.icon + ' ' + themeName(d) + ' ▾'; $('trCourse').dataset.action = 'toggleCourseMenu';   // même menu qui descend que celui du haut
   $('trBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
   $('trProg').textContent = progressTxt(p, qs);
-  $('trDash').innerHTML = (d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">📊 Tableau de bord</button>` : '') +
-    (d.table ? `<button class="p full" data-action="showTable" data-arg="${d.id}">🔤 Tableau des lettres</button>` : '');
+  $('trDash').innerHTML = (d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">Tableau de bord</button>` : '') +
+    (d.table ? `<button class="p full" data-action="showTable" data-arg="${d.id}">Tableau des lettres</button>` : '');
   $('trSessions').innerHTML = app.cfg.sessions.map(s =>
-    `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${esc(s.label)}</button>`).join('');
+    `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${s.primary ? ic('play', 16) + ' ' : ''}${esc(s.label.replace(/^▶\s*/, ''))}</button>`).join('');
   let html = '', last = null;
   (d.categories || []).forEach(c => {
     if (chs.length && c.ch !== last) {              // titre de chapitre : on retrouve tous les thèmes d'un coup d'œil
@@ -492,23 +559,18 @@ function goTrain() {
     }
     const cq = catQs(id, c.id), cd = done(p, cq);
     html += `<div class="catcard"><b>${c.icon} ${kh(c.name)}</b><div class="prog"><div style="width:${cq.length ? Math.round(cd / cq.length * 100) : 0}%"></div></div><small class="sub flat">${cd} / ${cq.length} questions réussies</small>` +
-      `<div class="row"><button class="p" data-action="startQuiz" data-deck="${d.id}" data-cat="${c.id}" data-n="${app.cfg.categorySize}">▶ Jouer</button></div></div>`;
+      `<div class="row"><button class="p" data-action="startQuiz" data-deck="${d.id}" data-cat="${c.id}" data-n="${app.cfg.categorySize}">${ic('play', 16)} Jouer</button></div></div>`;
   });
   $('trCats').innerHTML = html || '<p class="sub">Pas de catégories pour ce cours.</p>';
   show('v-train');
 }
 
 /* ---------- quêtes (onglet du bas) et série / calendrier (flamme du haut) ---------- */
-function levelUpMsg(before) {                       // texte à ajouter quand des points font changer de niveau (et débloquent des personnages)
-  const after = lvl(me()); if (after <= before) return '';
-  const nw = avatarList().filter(a => !a.need && (a.lvl || 1) > before && (a.lvl || 1) <= after);
-  audio.snd('badge');
-  return ' · 🆙 Niveau ' + after + (nw.length ? ' · nouveau personnage : ' + nw.map(a => a.name).join(', ') : '');
-}
-function reward(txt, before, again) {                // après un encaissement : sauvegarde, badges éventuels, message, puis on rafraîchit l'écran
-  const p = me(), g = checkExtra(p); save(); updTopbar();
-  toast(txt + levelUpMsg(before) + (g.length ? ' · 🎉 Badge : ' + g.map(x => x.icon + ' ' + x.name).join(', ') : ''));
-  again();
+function reward(txt, before, again) {                // après un encaissement : sauvegarde, notification, puis on rafraîchit l'écran
+  const p = me(); checkExtra(p); save();
+  notify({ kind: 'reward', icon: 'gift', title: 'Récompense récupérée', text: txt });
+  if (lvl(p) > before) audio.snd('badge');
+  again(); updTopbar();
 }
 // Les deux écrans sont construits ici : « Quêtes » (semaine + mois) et « Série » (série de jours, objectifs, calendrier).
 function buildQuestScreens() {
@@ -520,24 +582,25 @@ function buildQuestScreens() {
     '<div class="card"><div class="calhead"><button class="backbtn" data-action="calPrev" aria-label="Mois précédent">‹</button><h2 id="calTitle"></h2><button class="backbtn" data-action="calNext" aria-label="Mois suivant">›</button></div><div class="calgrid" id="calGrid"></div><p class="sub small" id="calNote"></p></div>';
 }
 function showQuests() { renderQuests(); show('v-quests'); }
+const ptsBtn = (n, action, attrs) => `<button class="p" data-action="${action}" ${attrs}>+${n} ${ic('star', 14)}</button>`;
 function questRow(q, action) {
   return `<div class="qrow${q.claimed ? ' got' : ''}"><span class="qi">${q.icon}</span><div class="qt"><b>${esc(q.name)}</b><div class="prog"><div style="width:${Math.round(q.value / q.target * 100)}%"></div></div><small>${q.value} / ${q.target}</small></div>` +
-    (q.claimed ? '<span class="qr">✅</span>' : q.done ? `<button class="p" data-action="${action}" data-id="${q.id}">+${q.pts} ⭐</button>` : `<span class="qr">+${q.pts} ⭐</span>`) + '</div>';
+    (q.claimed ? '<span class="qr">' + ic('check', 18) + '</span>' : q.done ? ptsBtn(q.pts, action, `data-id="${q.id}"`) : `<span class="qr">+${q.pts} ${ic('star', 14)}</span>`) + '</div>';
 }
 function renderQuests() {
   const p = me(), t = today();
   const list = Q.weeklyQuests(p, t), left = Q.daysLeftInWeek(t), w = Q.wk(p, t), allClaimed = list.every(q => q.claimed);
   $('qsInfo').textContent = 'Nouvelles quêtes dans ' + left + ' jour' + (left > 1 ? 's' : '') + ' (lundi). Chaque quête donne des points, donc des niveaux.';
   $('qsList').innerHTML = list.map(q => questRow(q, 'questClaim')).join('');
-  $('qsBonus').innerHTML = w.bonus ? '<p class="sub center">👑 Bonus de la semaine obtenu !</p>' :
-    allClaimed ? `<button class="p full" data-action="bonusClaim">👑 Bonus de la semaine : +${Q.WEEK_BONUS} ⭐</button>` :
-    `<p class="sub small center">Encaisse les ${list.length} quêtes pour gagner un bonus de ${Q.WEEK_BONUS} ⭐ (${list.filter(q => q.claimed).length} / ${list.length}).</p>`;
+  $('qsBonus').innerHTML = w.bonus ? '<p class="sub center">' + ic('crown', 16) + ' Bonus de la semaine obtenu !</p>' :
+    allClaimed ? `<button class="p full" data-action="bonusClaim">${ic('crown', 18)} Bonus de la semaine : +${Q.WEEK_BONUS} ${ic('star', 14)}</button>` :
+    `<p class="sub small center">Encaisse les ${list.length} quêtes pour gagner un bonus de ${Q.WEEK_BONUS} points (${list.filter(q => q.claimed).length} / ${list.length}).</p>`;
   const ml = M.monthlyQuests(p, t), mleft = M.daysLeftInMonth(t), mAll = ml.every(q => q.claimed);
   $('qsMInfo').textContent = 'Nouvelles quêtes dans ' + mleft + ' jour' + (mleft > 1 ? 's' : '') + ' (1er du mois). Objectifs plus longs, récompenses plus grosses.';
   $('qsMList').innerHTML = ml.map(q => questRow(q, 'monthClaim')).join('');
-  $('qsMBonus').innerHTML = M.monthBonusDone(p, t) ? '<p class="sub center">👑 Bonus du mois obtenu !</p>' :
-    mAll ? `<button class="p full" data-action="monthBonusClaim">👑 Bonus du mois : +${M.MONTH_BONUS} ⭐</button>` :
-    `<p class="sub small center">Encaisse les ${ml.length} quêtes pour gagner un bonus de ${M.MONTH_BONUS} ⭐ (${ml.filter(q => q.claimed).length} / ${ml.length}).</p>`;
+  $('qsMBonus').innerHTML = M.monthBonusDone(p, t) ? '<p class="sub center">' + ic('crown', 16) + ' Bonus du mois obtenu !</p>' :
+    mAll ? `<button class="p full" data-action="monthBonusClaim">${ic('crown', 18)} Bonus du mois : +${M.MONTH_BONUS} ${ic('star', 14)}</button>` :
+    `<p class="sub small center">Encaisse les ${ml.length} quêtes pour gagner un bonus de ${M.MONTH_BONUS} points (${ml.filter(q => q.claimed).length} / ${ml.length}).</p>`;
 }
 function showStreak() { const d = new Date(); QM = { y: d.getFullYear(), m: d.getMonth() }; renderStreak(); show('v-streak'); }
 function renderStreak() {
@@ -545,9 +608,9 @@ function renderStreak() {
   const goals = Q.goalsState(p, t), claimable = goals.filter(g => g.reached && !g.claimed), nextG = goals.filter(g => !g.reached).slice(0, 2), got = goals.filter(g => g.claimed).length;
   const goalRow = g => {
     const v = Math.min(cur, g.d);
-    return `<div class="goal${g.reached ? ' ok' : ''}"><span class="gi">${g.reached ? '🏆' : '🎯'}</span><div class="gt"><b>${g.d} jours d'affilée</b>` +
+    return `<div class="goal${g.reached ? ' ok' : ''}"><span class="gi">${ic(g.reached ? 'trophy' : 'target', 24)}</span><div class="gt"><b>${g.d} jours d'affilée</b>` +
       (g.reached ? '' : `<div class="prog"><div style="width:${Math.round(v / g.d * 100)}%"></div></div><small>${v} / ${g.d}</small>`) + `</div>` +
-      (g.reached ? `<button class="p" data-action="goalClaim" data-d="${g.d}">+${g.pts} ⭐</button>` : `<span class="gr">+${g.pts} ⭐</span>`) + '</div>';
+      (g.reached ? ptsBtn(g.pts, 'goalClaim', `data-d="${g.d}"`) : `<span class="gr">+${g.pts} ${ic('star', 14)}</span>`) + '</div>';
   };
   $('qsStreak').innerHTML = `<h1>Ma série</h1><div class="streakbig"><b>${cur}</b><span>jour${cur > 1 ? 's' : ''} d'affilée</span></div>` +
     `<p class="sub">Record : ${best} jour${best > 1 ? 's' : ''} · ${days} jour${days > 1 ? 's' : ''} d'entraînement en tout${cur === 0 ? ' · Joue aujourd\'hui pour relancer ta série !' : (p.lastDay === t ? '' : ' · Joue aujourd\'hui pour la garder !')}</p>` +
@@ -565,16 +628,16 @@ function renderCal() {
   $('calNote').innerHTML = `<b>${n}</b> jour${n > 1 ? 's' : ''} d'entraînement ce mois-ci · <i class="cdot on"></i> entraîné · <i class="cdot st"></i> série en cours`;
 }
 function calMove(delta) { const d = new Date(QM.y, QM.m + delta, 1); QM = { y: d.getFullYear(), m: d.getMonth() }; renderCal(); }
-function questClaim(id) { const p = me(), b = lvl(p), n = Q.claimQuest(p, today(), id); if (n) { audio.snd('coin'); reward('⚔️ Quête réussie : +' + n + ' points', b, renderQuests); } }
-function bonusClaim() { const p = me(), b = lvl(p), n = Q.claimBonus(p, today()); if (n) { audio.snd('win'); reward('👑 Bonus de la semaine : +' + n + ' points', b, renderQuests); } }
-function monthClaim(id) { const p = me(), b = lvl(p), n = M.claimMonthly(p, today(), id); if (n) { audio.snd('coin'); reward('📅 Quête du mois réussie : +' + n + ' points', b, renderQuests); } }
-function monthBonusClaim() { const p = me(), b = lvl(p), n = M.claimMonthBonus(p, today()); if (n) { audio.snd('win'); reward('👑 Bonus du mois : +' + n + ' points', b, renderQuests); } }
-function goalClaim(d) { const p = me(), b = lvl(p), n = Q.claimGoal(p, today(), d); if (n) { audio.snd('coin'); reward('🏆 Objectif de série ' + d + ' jours : +' + n + ' points', b, renderStreak); } }
+function questClaim(id) { const p = me(), b = lvl(p), n = Q.claimQuest(p, today(), id); if (n) { audio.snd('coin'); reward('Quête de la semaine : +' + n + ' points', b, renderQuests); } }
+function bonusClaim() { const p = me(), b = lvl(p), n = Q.claimBonus(p, today()); if (n) { audio.snd('win'); reward('Bonus de la semaine : +' + n + ' points', b, renderQuests); } }
+function monthClaim(id) { const p = me(), b = lvl(p), n = M.claimMonthly(p, today(), id); if (n) { audio.snd('coin'); reward('Quête du mois : +' + n + ' points', b, renderQuests); } }
+function monthBonusClaim() { const p = me(), b = lvl(p), n = M.claimMonthBonus(p, today()); if (n) { audio.snd('win'); reward('Bonus du mois : +' + n + ' points', b, renderQuests); } }
+function goalClaim(d) { const p = me(), b = lvl(p), n = Q.claimGoal(p, today(), d); if (n) { audio.snd('coin'); reward('Objectif de série ' + d + ' jours : +' + n + ' points', b, renderStreak); } }
 
 /* ---------- tableau de bord ---------- */
 function showDash(deckId) {
   const p = me(), dash = app.dashboards[deckId]; ctx.deck = deckId;
-  $('dTitle').textContent = '📊 ' + (dash.title || 'Tableau de bord');
+  $('dTitle').textContent = dash.title || 'Tableau de bord';
   const all = dash.groups.flatMap(g => groupLevels(p, deckId, g));
   $('dSub').textContent = all.filter(x => x.level === 4).length + ' / ' + all.length + ' éléments maîtrisés';
   $('dLegend').innerHTML = MASTERY.map(m => `<span><i class="mst${m.k}"></i>${m.label}</span>`).join('');
@@ -626,7 +689,7 @@ async function showTable(deckId) {
   const p = me(); ctx.deck = deckId;
   TBL = { deckId, groups: tb.groups.map(g => ({ ...g, items: g.items.map(it => { if (it.empty) return { ...it, qs: [], level: 0 }; const qs = itemQs(deckId, it, tb); return { ...it, qs, level: itemLevel(p, qs) }; }) })) };
   const all = TBL.groups.flatMap(g => g.items).filter(x => !x.empty);
-  $('tblTitle').textContent = '🔤 ' + (tb.title || 'Tableau');
+  $('tblTitle').textContent = tb.title || 'Tableau';
   $('tblSub').textContent = all.filter(x => x.level === 4).length + ' / ' + all.length + ' maîtrisés · ' + all.filter(x => x.level > 0).length + ' déjà vus';
   $('tblLegend').innerHTML = MASTERY.map(m => `<span><i class="mst${m.k}"></i>${esc(m.label)}</span>`).join('');
   $('tblNote').textContent = 'Touche une case pour t\'entraîner. ' + (tb.note || '');
@@ -648,7 +711,7 @@ function startWeakTable() {
   if (!TBL) return;
   const seen = new Set(), pool = [];
   TBL.groups.forEach(g => g.items.forEach(it => { if (it.level === 1 || it.level === 2) it.qs.forEach(q => { if (!seen.has(q.id) && q.t !== 'w') { seen.add(q.id); pool.push(q); } }); }));
-  if (pool.length < 3) return toast('Rien à revoir pour l\'instant, continue à apprendre ! 🎉');
+  if (pool.length < 3) return toast('Rien à revoir pour l\'instant, continue à apprendre !');
   startPool(TBL.deckId, pool, 10, null, { origin: 'table' });
 }
 
@@ -668,7 +731,7 @@ function startWeak() {
   const st = skillStats(p, deckId), weak = new Set();
   dash.groups.forEach(g => g.items.forEach(it => { if (masteryLevel(st[it.g]) < 3) weak.add(it.g); }));
   const pool = noTrace(deckQs(deckId)).filter(q => skillsOf(q).some(s => weak.has(s)));
-  if (pool.length < 3) return toast('Bravo, tout est déjà bien maîtrisé ! 🎉');
+  if (pool.length < 3) return toast('Bravo, tout est déjà bien maîtrisé !');
   startPool(deckId, pool, 10, null, { origin: 'dash' });
 }
 function practiceSkill(deckId, skill) {
@@ -690,9 +753,9 @@ function render() {
   $('question').textContent = q.q;
   $('fill').style.width = (S.pos / S.n * 100) + '%';
   $('count').textContent = (S.pos + 1) + ' / ' + S.n;
-  $('qPts').textContent = '⭐ ' + S.pts + '  ';
+  $('qPts').innerHTML = ic('star', 15) + ' ' + S.pts + '  ';
   $('qTag').innerHTML = esc(dk.icon) + ' ' + esc(themeName(dk)) + (cat ? ' · ' + kh(cat.name) : '') + ' · ' + typeLabel(q.t);
-  $('combo').textContent = S.combo >= 2 ? '🔥 Combo x' + S.combo : (q.t === 'm' ? 'Choisis la bonne réponse' : q.t === 'w' ? 'Trace avec ton doigt' : (dk.typedHint || 'Écris ta réponse'));
+  $('combo').innerHTML = S.combo >= 2 ? ic('flame', 15) + ' Combo x' + S.combo : (q.t === 'm' ? 'Choisis la bonne réponse' : q.t === 'w' ? 'Trace avec ton doigt' : esc(dk.typedHint || 'Écris ta réponse'));
   say('profQuiz', 'think');
   const g = $('glyph');
   if (q.big && q.t !== 'w') { g.textContent = q.big; g.classList.remove('hidden'); } else g.classList.add('hidden');
@@ -722,10 +785,10 @@ function award(q, good, kind) {
   if (good) {
     S.score++; S.combo++; S.best = Math.max(S.best, S.combo);
     const g = gain(app.cfg.scoring, q, S.combo); S.pts += g.total;
-    msg = '✅ Bravo ! +' + g.total + ' points' + (g.bonus ? ' (combo 🔥)' : '');
+    msg = ic('check', 18) + ' Bravo ! +' + g.total + ' points' + (g.bonus ? ' (combo)' : '');
     audio.snd(g.bonus ? 'combo' : 'ok');
   } else { S.combo = 0; audio.snd(kind === 'accent' ? 'warn' : 'ko'); }
-  $('qPts').textContent = '⭐ ' + S.pts + '  ';
+  $('qPts').innerHTML = ic('star', 15) + ' ' + S.pts + '  ';
   return msg;
 }
 function showFb(cls, html) {
@@ -740,7 +803,7 @@ function choose(b) {
   if (!good) b.classList.add('ko');
   document.querySelectorAll('.choice').forEach(x => { if (x !== b && x.dataset.ok !== '1') x.classList.add('x'); });   // choix écartés : masqués en mode très serré
   stat(q, good); const m = award(q, good); reactAnswer(good, S.combo);
-  showFb(good ? 'good' : 'bad', (good ? m : '❌ Pas tout à fait. Bonne réponse : <strong class="' + (q.kh ? 'kh' : '') + '">' + esc(q.c[0]) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
+  showFb(good ? 'good' : 'bad', (good ? m : ic('x', 18) + ' Pas tout à fait. Bonne réponse : <strong class="' + (q.kh ? 'kh' : '') + '">' + esc(q.c[0]) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
 }
 function check() {
   if (S.answered) return;
@@ -752,14 +815,14 @@ function check() {
   if (r === 'accent') say('profQuiz', 'sad', 'Presque ! Surveille les accents.'); else reactAnswer(good, S.combo);
   const why = '<div class="why">' + esc(q.why) + '</div>';
   if (good) showFb('good', m + why);
-  else if (r === 'accent') showFb('warn', '⚠️ Presque ! Attention aux accents : écris <strong>' + esc(q.show) + '</strong>' + why);
-  else showFb('bad', '❌ Pas tout à fait. Réponse attendue : <strong>' + esc(q.show) + '</strong>' + why);
+  else if (r === 'accent') showFb('warn', ic('info', 18) + ' Presque ! Attention aux accents : écris <strong>' + esc(q.show) + '</strong>' + why);
+  else showFb('bad', ic('x', 18) + ' Pas tout à fait. Réponse attendue : <strong>' + esc(q.show) + '</strong>' + why);
 }
 function skip() {
   if (S.answered) return; S.answered = true;
   const q = curQ(); S.combo = 0; stat(q, false); say('profQuiz', 'sad');
   $('answer').disabled = true; $('answer').className = 'answer wrong'; audio.snd('ko');
-  showFb('bad', '⏭️ Question passée. Réponse attendue : <strong>' + esc(q.show || q.c[0]) + '</strong><div class="why">' + esc(q.why) + '</div>');
+  showFb('bad', ic('next', 18) + ' Question passée. Réponse attendue : <strong>' + esc(q.show || q.c[0]) + '</strong><div class="why">' + esc(q.why) + '</div>');
 }
 function next() { audio.snd('click'); S.pos++; S.pos >= S.n ? finish() : render(); }
 
@@ -770,9 +833,9 @@ function renderTrace(q) {
   $('txt').classList.add('hidden'); $('check').classList.add('hidden'); $('skip').classList.add('hidden');
   const wrap = document.createElement('div'); wrap.className = 'trace';
   wrap.innerHTML = '<canvas id="tc" width="320" height="320"></canvas>' +
-    '<div class="row center"><button class="s" data-action="traceClear">🧽 Effacer</button><button class="s" data-action="traceGuide">👁 Modèle</button></div>' +
+    `<div class="row center"><button class="s" data-action="traceClear">${ic('eraser', 16)} Effacer</button><button class="s" data-action="traceGuide">${ic('eye', 16)} Modèle</button></div>` +
     '<p class="sub small center">Trace avec ton doigt, puis dis honnêtement si c\'est réussi.</p>' +
-    '<div class="row" id="traceBtns"><button class="p grow" data-action="traceOk">✅ Je l\'ai réussi</button><button class="s grow" data-action="traceKo">🔁 À revoir</button></div>';
+    `<div class="row" id="traceBtns"><button class="p grow" data-action="traceOk">${ic('check', 16)} Je l'ai réussi</button><button class="s grow" data-action="traceKo">${ic('repeat', 16)} À revoir</button></div>`;
   $('mcq').appendChild(wrap);
   const cv = $('tc');
   T = { q, guide: true, strokes: [], cur: null, cv, c: cv.getContext('2d') };
@@ -800,18 +863,18 @@ function paintTrace() {
 }
 function traceDone(ok) {
   if (S.answered) return;
-  if (ok && !T.strokes.length) return toast('Trace d\'abord le caractère ✍️');
+  if (ok && !T.strokes.length) return toast('Trace d\'abord le caractère');
   S.answered = true; const q = curQ();
   stat(q, ok); const m = award(q, ok);
   if (ok) reactAnswer(true, S.combo); else say('profQuiz', 'sad');
   T.guide = true; paintTrace(); $('traceBtns').classList.add('hidden');
-  showFb(ok ? 'good' : 'bad', (ok ? m : '🔁 On le refera plus tard. Modèle : <strong class="kh">' + esc(q.big) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
+  showFb(ok ? 'good' : 'bad', (ok ? m : ic('repeat', 18) + ' On le refera plus tard. Modèle : <strong class="kh">' + esc(q.big) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
 }
 
 function finish() {
   const p = me(), t = today(), sc = app.cfg.scoring, lvBefore = lvl(p);
   let bonus = 0;
-  if (S.score === S.n) { bonus = sc.perfectPerQuestion * S.n; p.perfect++; }
+  if (S.score === S.n) { bonus = sc.perfectPerQuestion * S.n; p.perfect++; if (S.n >= 8) p.perfectQ = (p.perfectQ || 0) + 1; }   // perfectQ : quiz sans faute d'au moins 8 questions (missions de personnages)
   const total = S.pts + bonus;
   p.points += total; p.sessions++; p.totalCorrect += S.score; p.bestCombo = Math.max(p.bestCombo, S.best);
   const marathon = app.cfg.sessions.find(s => s.marathon);
@@ -828,31 +891,24 @@ function finish() {
     const was = unitComplete(p, S.deck, S.lesson.cat);
     const stars = r >= 1 ? 3 : r >= .8 ? 2 : r >= cfg.passScore ? 1 : 0, old = (rec.l[key] || {}).stars || 0;
     rec.l[key] = { stars: Math.max(stars, old), best: Math.max(S.score, (rec.l[key] || {}).best || 0) };
-    lessonMsg = stars ? '<p>Quiz validé : ' + '⭐'.repeat(stars) + '</p>' : '<p>Il faut au moins ' + Math.round(cfg.passScore * 100) + ' % pour valider le quiz. Réessaie !</p>';
-    if (!was && unitComplete(p, S.deck, S.lesson.cat)) lessonMsg += '<p>🎉 Unité terminée ! Un coffre t\'attend dans le parcours.</p>';
+    lessonMsg = stars ? '<p>Quiz validé : <span class="stars">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</span></p>' : '<p>Il faut au moins ' + Math.round(cfg.passScore * 100) + ' % pour valider le quiz. Réessaie !</p>';
+    if (!was && unitComplete(p, S.deck, S.lesson.cat)) lessonMsg += '<p>' + ic('gift', 16) + ' Unité terminée ! Un coffre t\'attend dans le parcours.</p>';
   }
-  if (lvl(p) > lvBefore) {
-    const nw = avatarList().filter(a => !a.need && (a.lvl || 1) > lvBefore && (a.lvl || 1) <= lvl(p));
-    lessonMsg += '<p>🆙 Niveau ' + lvl(p) + ' !' + (nw.length ? ' Nouveau personnage débloqué : <b>' + nw.map(a => esc(a.name)).join(', ') + '</b> 🎉' : '') + '</p>';
-  }
-  const sp = checkSpecialAvatars(p);                // personnages gagnés en terminant des unités
-  if (sp.length) lessonMsg += '<p>🌟 Nouveau personnage gagné : <b>' + sp.map(a => esc(a.name)).join(', ') + '</b> !</p>';
-  const q1 = Q.weeklyQuests(p, t).concat(M.monthlyQuests(p, t)).filter(x => x.done && !x.claimed).length;
-  if (q1) lessonMsg += '<p>⚔️ ' + q1 + ' quête' + (q1 > 1 ? 's' : '') + ' à récupérer : onglet Quêtes, en bas !</p>';
-  const gained = checkNew(p).concat(checkExtra(p)); save();
-  $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
+  checkNew(p); checkExtra(p); save();
+  $('eEmoji').innerHTML = ic(r === 1 ? 'trophy' : r >= .7 ? 'sparkle' : r >= .5 ? 'target' : 'book', 56);
   $('eTitle').textContent = r === 1 ? 'Sans faute !' : r >= .7 ? 'Bien joué !' : r >= .5 ? 'Pas mal !' : 'Continue, tu progresses !';
   $('eScore').textContent = 'Score : ' + S.score + ' / ' + S.n;
-  $('ePts').innerHTML = '⭐ +' + total + ' points' + (bonus ? ' (dont +' + bonus + ' bonus sans faute)' : '') + '<br>🔥 Série : ' + p.streak + ' jour' + (p.streak > 1 ? 's' : '');
-  $('eNew').innerHTML = lessonMsg + gained.map(b => '<p>🎉 Nouveau badge : <b>' + b.icon + ' ' + esc(b.name) + '</b></p>').join('');
-  if (gained.length || sp.length) say('profEnd', 'wow', sp.length ? 'Un nouveau personnage !' : 'Un nouveau badge !');
-  else say('profEnd', r === 1 ? 'great' : r >= .7 ? 'good' : r >= .5 ? 'wow' : 'sad', r === 1 ? 'Sans faute, bravo !' : r >= .7 ? 'Très bien joué !' : r >= .5 ? 'Pas mal, on continue !' : 'On recommence, tu vas y arriver !');
-  show('v-end'); audio.snd('win'); if (gained.length || sp.length) setTimeout(() => audio.snd('badge'), 900);
+  $('ePts').innerHTML = ic('star', 16) + ' +' + total + ' points' + (bonus ? ' (dont +' + bonus + ' bonus sans faute)' : '') + '<br>' + ic('flame', 16) + ' Série : ' + p.streak + ' jour' + (p.streak > 1 ? 's' : '');
+  $('eNew').innerHTML = lessonMsg;
+  say('profEnd', r === 1 ? 'great' : r >= .7 ? 'good' : r >= .5 ? 'wow' : 'sad', r === 1 ? 'Sans faute, bravo !' : r >= .7 ? 'Très bien joué !' : r >= .5 ? 'Pas mal, on continue !' : 'On recommence, tu vas y arriver !');
+  show('v-end'); audio.snd('win');
+  checkAlerts(p);                                   // notifications : badge, personnage, quête accomplie, récompense accessible, niveau
 }
 
 /* ---------- badges, profil, récompenses ---------- */
 function showBadges() {
   const p = me(), list = allBadges();
+  p.bdgSeen = p.badges.length; save();
   $('bSub').textContent = p.badges.length + ' / ' + list.length + ' débloqués';
   $('bList').innerHTML = list.map(b => `<div class="badge${p.badges.includes(b.id) ? ' on' : ''}"><div class="ic">${b.icon}</div><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('');
   show('v-badges');
@@ -874,9 +930,10 @@ function showProfile() {
 }
 function showRewards() {
   const p = me(), bal = p.points - p.spent;
+  p.rwSeen = affordable(p).map(r => r.id); save();   // le point d'alerte du cadeau s'éteint
   $('rBal').textContent = 'Ton solde : ' + bal + ' points (tes points totaux et ton niveau ne baissent pas).';
   p.rewards.sort((a, b) => a.cost - b.cost);
-  $('rList').innerHTML = p.rewards.map(r => `<div class="rw"><span>🎁 ${esc(r.name)}<br><small>${r.cost} points</small></span><div class="row"><button class="p" data-action="claim" data-id="${esc(r.id)}" ${bal < r.cost ? 'disabled' : ''}>Échanger</button><button class="s" data-action="delReward" data-id="${esc(r.id)}">🗑</button></div></div>`).join('');
+  $('rList').innerHTML = p.rewards.map(r => `<div class="rw"><span>${ic('gift', 16)} ${esc(r.name)}<br><small>${r.cost} points</small></span><div class="row"><button class="p" data-action="claim" data-id="${esc(r.id)}" ${bal < r.cost ? 'disabled' : ''}>Échanger</button><button class="s" data-action="delReward" data-id="${esc(r.id)}" aria-label="Supprimer">${ic('trash', 16)}</button></div></div>`).join('');
   $('rHist').innerHTML = p.claimed.length ? p.claimed.slice().reverse().map(c => c.date + ' · ' + esc(c.name) + ' (−' + c.cost + ')').join('<br>') : 'Aucun échange pour l\'instant.';
   show('v-rewards');
 }
@@ -885,7 +942,7 @@ function claim(id) {
   if (!r || p.points - p.spent < r.cost) return;
   if (!confirm('Échanger ' + r.cost + ' points contre « ' + r.name + ' » ?')) return;
   p.spent += r.cost; p.claimed.push({ name: r.name, cost: r.cost, date: today() }); save();
-  audio.snd('coin'); toast('🎉 Récompense obtenue : ' + r.name); showRewards();
+  audio.snd('coin'); notify({ kind: 'reward', icon: 'gift', title: 'Récompense obtenue', text: r.name }); showRewards();
 }
 function addReward() {
   const p = me(), n = $('rName').value.trim(), c = parseInt($('rCost').value, 10);
@@ -899,24 +956,24 @@ async function exportFile() {
   const txt = store.payload(), name = 'revisions-anatole-profils-' + today() + '.json';
   try {
     const f = new File([txt], name, { type: 'application/json' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Sauvegarde ' + app.cfg.name }); return toast('Sauvegarde partagée ✅'); }
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Sauvegarde ' + app.cfg.name }); return toast('Sauvegarde partagée'); }
   } catch (e) { if (e && e.name === 'AbortError') return; }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  toast('Fichier de sauvegarde créé ✅');
+  toast('Fichier de sauvegarde créé');
 }
 async function exportCopy() {
   const txt = store.payload();
-  try { await navigator.clipboard.writeText(txt); toast('Code copié ✅ (colle-le dans une note)'); }
+  try { await navigator.clipboard.writeText(txt); toast('Code copié (colle-le dans une note)'); }
   catch (e) { $('impBox').classList.remove('hidden'); $('impText').value = txt; toast('Copie manuelle : sélectionne le texte ci-dessous'); }
 }
 function importText(t) {
   const r = store.parseImport(t);
-  if (r.error) return toast(r.error + ' ❌');
+  if (r.error) return toast(r.error);
   if (!confirm('Importer ' + r.profiles.length + ' profil(s) ?')) return;
   const m = store.mergeProfiles(r.profiles);
-  toast('Import terminé : ' + m.add + ' ajouté(s), ' + m.upd + ' mis à jour ✅');
+  toast('Import terminé : ' + m.add + ' ajouté(s), ' + m.upd + ' mis à jour');
   $('impText').value = ''; $('impBox').classList.add('hidden'); goProfiles();
 }
 
@@ -958,7 +1015,8 @@ const actions = {
   pickFile: () => $('impFile').click(),
   toggleImpBox: () => $('impBox').classList.toggle('hidden'),
   importPasted: () => importText($('impText').value),
-  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours, quêtes) ?')) { const p = me(), av = p.avatarId; store.resetProfile(p); p.path = {}; p.course = null; p.wk = null; p.mo = null; p.days = []; p.goals = {}; p.questsDone = 0; p.weekPerfect = 0; p.nightUsed = false; p.avSpecial = []; if (av) p.avatarId = av; save(); goPath(); } },
+  showRelease: () => maybeRelease(true),
+  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours, quêtes) ?')) { const p = me(), av = p.avatarId; store.resetProfile(p); p.path = {}; p.course = null; p.wk = null; p.mo = null; p.days = []; p.goals = {}; p.questsDone = 0; p.weekPerfect = 0; p.nightUsed = false; p.perfectQ = 0; p.ntf = null; p.avNew = []; p.rwSeen = undefined; p.bdgSeen = undefined; if (av) p.avatarId = av; save(); goPath(); } },
   deleteProfile: () => { if (confirm('Supprimer définitivement ce profil ?')) { store.deleteProfile(DB.current); goProfiles(); } }
 };
 
@@ -969,7 +1027,8 @@ export async function init() {
   initChrome();                                // barre du bas, boutons du haut et menu du cours
   const st = document.createElement('style');   // styles des personnages, du tracé, du professeur (bulle de BD), du bouton retour, du tableau, du décor, des quêtes et de l'affichage sur une page
   st.textContent = AVATARS_CSS + 'html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
-    '.khs{line-height:0}' +
+    '.khs{line-height:0}button .ico,.fb .ico,.qr .ico{vertical-align:-.22em}.p .ico,.s .ico{margin-right:2px}' +
+    '.av-ch.fresh .th{box-shadow:0 0 0 3px #ff7a1a;border-radius:16px}' +
     '.chhead{margin:22px 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#1f7a8c}.chhead small{font-size:12px;font-weight:800;color:#7a8e96;white-space:nowrap}' +
     '.topbar{gap:6px!important}.topbar .tprof{min-width:0;flex:1 1 auto}.topbar .tlvl{min-width:0}.topbar .tlvl b{font-size:12px;white-space:nowrap}.topbar .tlvl .lvl{min-width:34px;max-width:64px}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
@@ -993,7 +1052,7 @@ export async function init() {
     '.cell.sA{box-shadow:inset 0 4px 0 #6fa3d8}.cell.sO{box-shadow:inset 0 4px 0 #e0877e}#tblGroups h2.barA{border-left:6px solid #6fa3d8;padding-left:8px}#tblGroups h2.barO{border-left:6px solid #e0877e;padding-left:8px}' +
     '.serkey{display:flex;gap:16px;justify-content:center;font-size:13px;font-weight:800;color:#5b7a83;margin:6px 0 10px}.serkey i{display:inline-block;width:16px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}' +
     '.streakbig{display:flex;align-items:baseline;gap:10px;margin:2px 0 6px}.streakbig b{font-size:56px;line-height:1;color:#ff9600}.streakbig span{font-size:18px;font-weight:800;color:#5b7a83}' +
-    '.goal,.qrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e5e5e5}.goal .gi,.qrow .qi{font-size:26px;flex:none}.goal .gt,.qrow .qt{flex:1;min-width:0}.goal .gt b,.qrow .qt b{display:block;font-size:15px}' +
+    '.goal,.qrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e5e5e5}.goal .gi,.qrow .qi{font-size:26px;flex:none;color:#1f7a8c}.goal .gt,.qrow .qt{flex:1;min-width:0}.goal .gt b,.qrow .qt b{display:block;font-size:15px}' +
     '.goal small,.qrow small{font-size:12px;color:#7a8e96;font-weight:700}.goal .gr,.qrow .qr{font-weight:900;white-space:nowrap;color:#5b7a83}.goal button,.qrow button{padding:8px 12px;min-width:0;white-space:nowrap}.qrow.got{opacity:.6}' +
     '.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.calhead h2{margin:0;text-transform:capitalize;font-size:18px}.calhead .backbtn{width:36px;height:36px;font-size:26px}' +
     '.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calw{font-size:12px;font-weight:800;color:#8aa0a8;text-align:center}' +
@@ -1007,6 +1066,7 @@ export async function init() {
   (document.head || document.body).appendChild(st);
   applyTheme(isDark());
   avatarInit();
+  initSober();                                 // emojis restants en tons de gris (les drapeaux gardent leurs couleurs)
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
     if (el && actions[el.dataset.action] && !(el.disabled)) actions[el.dataset.action](el);
@@ -1023,8 +1083,8 @@ export async function init() {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader(); r.onload = () => importText(r.result); r.readAsText(f); e.target.value = '';
   });
-  $('foot').textContent = app.cfg.name + ' · v' + app.cfg.version;
+  $('foot').textContent = app.cfg.name + ' · v' + app.cfg.version; $('foot').dataset.action = 'showRelease';   // toucher la version rouvre les nouveautés
   updSnd();
-  loadAvatars().then(repaintAvatars);          // les images des personnages se préparent en arrière-plan
+  loadAvatars().then(() => { repaintAvatars(); if (me()) { checkAlerts(me()); const v = TAB_VIEWS.find(i => !$(i).classList.contains('hidden')); if (v) updTopbar(); } });   // les images des personnages se préparent en arrière-plan
   if (DB.current && me()) goPath(); else goProfiles();
 }

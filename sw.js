@@ -1,13 +1,13 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
 // Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
 // hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
-const VERSION = '0.1.19';
+const VERSION = '0.1.20';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'css/theme.css', 'css/style.css',
   'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/mastery.js', 'js/avatars.js', 'js/splash.js',
-  'js/khmer-decor.js', 'js/decors.js', 'js/quests.js', 'js/monthly.js', 'js/extra-badges.js', 'js/course-loader.js', 'js/chrome.js', 'js/ui.js',
+  'js/khmer-decor.js', 'js/decors.js', 'js/quests.js', 'js/monthly.js', 'js/extra-badges.js', 'js/course-loader.js', 'js/icons.js', 'js/notify.js', 'js/chrome.js', 'js/ui.js',
   'data/config.json', 'data/badges.json',
   'assets/hero.jpg', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'
 ];
@@ -31,7 +31,7 @@ self.addEventListener('install', e => {
       });
       await c.addAll(list);
     } catch (_) {}
-    try {   // personnages : liste + planches (facultatif)
+    try {   // personnages : liste + planches (facultatif : une planche absente est simplement ignorée)
       await c.add('data/avatars.json');
       const av = await (await fetch('data/avatars.json', { cache: 'no-cache' })).json();
       for (const s of av.sheets) { try { await c.add(s.file); } catch (_) {} }
