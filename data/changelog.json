@@ -1,5 +1,15 @@
 [
  {
+  "version": "0.1.26",
+  "date": "3 décembre 2026",
+  "items": [
+   "L'icône des paramètres est maintenant une vraie roue dentée (elle ressemblait à un soleil).",
+   "Bonus de connexion par jour : de 10 points le premier jour à 50 points le septième, puis le cycle recommence.",
+   "Boutons d'action (Passer, Vérifier, Continuer, Précédent, Suivant) dans une barre fixe en bas de l'écran.",
+   "Les réponses sont calées en bas de la carte et la place de la correction est réservée : plus rien ne bouge selon la taille du texte."
+  ]
+ },
+ {
   "version": "0.1.25",
   "date": "3 décembre 2026",
   "items": [

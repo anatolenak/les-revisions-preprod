@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.25**
+**Version actuelle : v0.1.26**
 
 ## Contenu
 
@@ -48,22 +48,24 @@ Le **tableau des lettres** reste accessible dans Apprendre : ses couleurs tienne
 
 ## Fonctionnement
 
-- **Profil** (on l'ouvre en touchant l'avatar en haut à gauche) : l'avatar est dans un rond avec un **petit bouton crayon en bas à droite** pour le modifier ; en dessous, le niveau et la barre d'expérience ; en haut à droite, deux boutons : **discuter avec le professeur** et **paramètres**. Plus bas, les **statistiques** : temps de jeu total, temps moyen de réponse, réponse la plus rapide, quiz joués (et durée moyenne), bonnes réponses et taux de réussite, quiz sans faute, série en cours et record, meilleur combo, jours d'entraînement, points gagnés et solde, badges, cours préféré. Les dernières parties ne sont plus listées dans le profil : elles sont dans le fil d'actualité.
-- **Temps mesurés** : le temps de jeu est compté quand l'écran est visible et que le doigt a bougé dans la dernière minute (il est enregistré dans le profil, champ `stats`). Le temps de réponse est le temps entre l'affichage d'une question et l'apparition de la correction (les réponses de moins d'un quart de seconde ou de plus de deux minutes sont ignorées). Ces mesures démarrent avec la v0.1.25 : les parties plus anciennes n'ont pas de durée.
+- **Bonus de connexion** : à la première ouverture du parcours de la journée, une fenêtre propose un bonus à récupérer (il n'est pas encaissé automatiquement). Il augmente chaque jour de connexion consécutif : 10, 15, 20, 25, 30, 40 puis 50 points au 7e jour, puis le cycle recommence. Si on saute un jour, on repart du jour 1. « Plus tard » ferme la fenêtre jusqu'à la prochaine ouverture de l'application. Le bonus ne dépend pas de la série d'entraînement (flamme) : il suffit d'ouvrir l'application. Il est noté dans le fil d'actualité. Il est enregistré dans le profil (champs `daily` et `lastDaily`).
+- **Boutons toujours au même endroit** : les boutons d'action du quiz (Passer, Vérifier, Continuer), des leçons (Précédent, Suivant) et de l'écran de fin sont dans une barre fixe en bas de l'écran. Pendant un quiz, les réponses sont calées en bas de la carte et la place du message de correction est réservée : la longueur du texte ne déplace plus rien. Réglage : `layout.fixedActions` dans `data/config.json` (`false` = ancien comportement).
+- **Profil** (on l'ouvre en touchant l'avatar en haut à gauche) : l'avatar est dans un rond avec un **petit bouton crayon en bas à droite** pour le modifier ; en dessous, le niveau et la barre d'expérience ; en haut à droite, deux boutons : **discuter avec le professeur** et **paramètres** (roue dentée). Plus bas, les **statistiques** : temps de jeu total, temps moyen de réponse, réponse la plus rapide, quiz joués (et durée moyenne), bonnes réponses et taux de réussite, quiz sans faute, série en cours et record, meilleur combo, jours d'entraînement, points gagnés et solde, badges, cours préféré. Les dernières parties sont dans le fil d'actualité.
+- **Temps mesurés** : le temps de jeu est compté quand l'écran est visible et que le doigt a bougé dans la dernière minute (enregistré dans le profil, champ `stats`). Le temps de réponse est le temps entre l'affichage d'une question et l'apparition de la correction (les réponses de moins d'un quart de seconde ou de plus de deux minutes sont ignorées). Ces mesures démarrent avec la v0.1.25.
 - **Paramètres** (petite fenêtre) : interrupteurs **son**, **professeur** et **mode nuit** ; **changer de profil** ; **exporter** et **importer** un profil ; **discuter avec le professeur** ; **journal des mises à jour** (toutes les versions avec leur date, lues dans `data/changelog.json`) ; zone sensible : remettre le profil à zéro ou le supprimer.
-- **Discussion avec le professeur** : un petit chatbot qui répond tout seul, sans internet ni service extérieur. Il comprend des mots-clés (« mes stats », « mon temps de jeu », « ma série », « mes points », « mes badges », « une blague », « un mot de khmer », « motivation », « aide », la date…). La conversation (30 derniers messages) est gardée dans le profil. Les réponses se règlent dans `js/chat.js`.
-- **Professeur flottant** : son visage est dans une petite **bulle ronde** qui flotte doucement sur tous les écrans et qu'on peut déplacer avec le doigt (sa place est mémorisée pour les écrans à onglets, pour les quiz et leçons, et pour les autres écrans). Un toucher fait apparaître son **commentaire dans une bulle de BD** au-dessus de lui, avec un message lié à l'écran en cours ; un second toucher (ou un toucher sur la bulle) la ferme. S'il est chatouillé trop souvent, il râle. Pendant un quiz, il parle tout seul, commente les bonnes et mauvaises réponses et taquine un peu. On peut le désactiver dans les paramètres. Si l'image de ses expressions (`assets/prof-sheet.png`) est introuvable, une icône prend sa place.
-- **Barre du bas** (icônes arrondies, sans texte, 5 onglets) : maison (parcours) · livre ouvert (apprendre) · **cloche : fil d'actualité, au milieu** · quêtes · badges. Le fil est un peu plus large que les autres onglets.
-- **Fil d'actualité** : un journal de toute l'activité, du plus récent au plus ancien, groupé par jour, avec l'heure de chaque entrée : quiz terminés avec leur score et les points, badges, niveaux, personnages, récompenses, quêtes, séries et points gagnés. Un badge de couleur indique le score (or = sans faute, vert = 80 % ou plus, orange = 60 % ou plus, gris = moins de 60 %). Un point orange sur l'onglet signale les nouveautés non lues. Le journal est conservé dans le profil (150 entrées au plus).
+- **Discussion avec le professeur** : un petit chatbot qui répond tout seul, sans internet ni service extérieur, à partir de mots-clés (« mes stats », « mon temps de jeu », « ma série », « une blague », « un mot de khmer », « motivation », « aide »…). La conversation (30 derniers messages) est gardée dans le profil. Les réponses se règlent dans `js/chat.js`.
+- **Professeur flottant** : son visage est dans une petite **bulle ronde** qui flotte sur tous les écrans et qu'on peut déplacer avec le doigt. Un toucher fait apparaître son **commentaire dans une bulle de BD**, avec un message lié à l'écran en cours ; un second toucher (ou un toucher sur la bulle) la ferme. Pendant un quiz, il parle tout seul, commente les réponses et taquine un peu. On peut le désactiver dans les paramètres.
+- **Barre du bas** (icônes arrondies, sans texte, 5 onglets) : maison (parcours) · livre ouvert (apprendre) · **cloche : fil d'actualité, au milieu** · quêtes · badges.
+- **Fil d'actualité** : un journal de toute l'activité, du plus récent au plus ancien, groupé par jour, avec l'heure de chaque entrée : quiz terminés avec leur score et les points, badges, niveaux, personnages, récompenses, quêtes, séries, points gagnés et bonus de connexion. Un badge de couleur indique le score (or = sans faute, vert = 80 % ou plus, orange = 60 % ou plus, gris = moins de 60 %). Un point orange sur l'onglet signale les nouveautés non lues. Le journal est conservé dans le profil (150 entrées au plus).
 - **Barre du haut** (icônes sobres et arrondies) : l'avatar ouvre le profil et montre l'expérience ; le **bouton du cours** (icône du cours avec un anneau de progression et le pourcentage) ouvre un menu qui descend pour choisir son cours ; le **cadeau** affiche le solde de récompenses ; la **flamme** affiche la série et ouvre la série, les objectifs de série et le calendrier.
-- **Points d'alerte** : un petit point orange apparaît sur Quêtes (quête ou bonus à encaisser), Badges (nouveau badge pas encore vu), le cadeau (récompense devenue accessible), la flamme (objectif de série à récupérer), le fil d'actualité (notification non lue) et l'avatar (nouveau personnage, avec un effet qui gigote). Chaque point s'éteint quand on ouvre l'écran concerné.
-- **Notifications** : un bandeau arrondi descend en haut de l'écran quand on débloque un personnage, une récompense, une quête, un badge ou un niveau. Un toucher le ferme ; les suivantes attendent leur tour (3 à l'écran au maximum). Chaque notification importante est aussi gardée dans le fil d'actualité.
+- **Points d'alerte** : un petit point orange apparaît sur Quêtes (quête ou bonus à encaisser), Badges (nouveau badge pas encore vu), le cadeau (récompense devenue accessible), la flamme (objectif de série à récupérer), le fil d'actualité (notification non lue) et l'avatar (nouveau personnage, avec un effet qui gigote).
+- **Notifications** : un bandeau arrondi descend en haut de l'écran quand on débloque un personnage, une récompense, une quête, un badge ou un niveau. Chaque notification importante est aussi gardée dans le fil d'actualité.
 - **Nouveautés** : une fenêtre arrondie, au centre de l'écran, avec le numéro de version et la liste des changements, s'affiche une fois par version (bloc `release` de `data/config.json`). Toucher le numéro de version en bas de page la rouvre.
 - **Quêtes** : 6 quêtes de la semaine avec un bonus de semaine, et 6 quêtes du mois avec un bonus du mois.
 - **Série (flamme)** : jours d'affilée, record, objectifs de série récompensés et calendrier mensuel.
 - **Choix du cours** : menu du bouton du cours, qui reste sur l'écran en cours (parcours ou apprendre).
 - **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Les icônes des ronds sont gravées dans le rond (effet incrusté).
-- **Icônes** : les icônes de l'interface sont des tracés SVG sobres (`js/icons.js`). Les emojis qui restent (icônes des unités, des badges…) passent en tons de gris ; les drapeaux gardent leurs couleurs.
+- **Icônes** : les icônes de l'interface sont des tracés SVG sobres (`js/icons.js`). Les emojis qui restent passent en tons de gris ; les drapeaux gardent leurs couleurs.
 - **Badges** : ceux de `data/badges.json` plus 22 badges supplémentaires définis dans `js/extra-badges.js`.
 - **Zoom** : pincement et double toucher désactivés (`lockZoom` dans `js/ui.js`).
 - **Personnages** : 26 personnages. 17 se débloquent par niveau (niveau 1 à 54), 9 se gagnent autrement :
@@ -89,9 +91,9 @@ index.html
 sw.js
 manifest.webmanifest
 css/
-js/                  ui.js, chrome.js, profile.js, stats.js, chat.js, feed.js, prof.js, icons.js, notify.js, course-loader.js, quests.js, monthly.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, ...
+js/                  ui.js, chrome.js, layout.js, daily.js, profile.js, stats.js, chat.js, feed.js, prof.js, icons.js, notify.js, course-loader.js, quests.js, monthly.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, ...
 data/
-  config.json        cours, niveaux, réglages du parcours, professeur, nouveautés (release), fichiers de cours, version
+  config.json        cours, niveaux, réglages du parcours, professeur, mise en page, nouveautés (release), fichiers de cours, version
   changelog.json     journal des mises à jour affiché dans les paramètres (version, date, changements)
   avatars.json       personnages, niveaux et conditions de déblocage
   badges.json        badges de base
@@ -107,13 +109,15 @@ assets/
   avatars/           planches de personnages (sheet-1.png à sheet-5.png)
 ```
 
-`js/chrome.js` construit la barre du bas (avec le fil au milieu), les boutons du haut, les points d'alerte et le menu qui descend, et lance le professeur et le profil. `js/profile.js` remplace l'affichage de l'écran du profil (l'ancien contenu reste dans la page, masqué, pour que `js/ui.js` continue de fonctionner) ; il gère aussi la fenêtre des paramètres. `js/stats.js` mesure le temps de jeu et le temps de réponse et calcule les statistiques. `js/chat.js` contient le chatbot. `js/prof.js` gère le professeur flottant (toutes ses classes CSS commencent par `tch`). `js/feed.js` crée l'écran du fil d'actualité. `js/notify.js` gère les bandeaux de notification et la fenêtre des nouveautés. `js/icons.js` contient les icônes.
+`js/chrome.js` construit la barre du bas (avec le fil au milieu), les boutons du haut, les points d'alerte et le menu qui descend, et lance les autres modules : le professeur (`js/prof.js`), le profil (`js/profile.js`), la mise en page des boutons (`js/layout.js`) et le bonus de connexion (`js/daily.js`). `js/stats.js` mesure le temps de jeu et de réponse. `js/chat.js` contient le chatbot. `js/feed.js` crée l'écran du fil d'actualité. `js/notify.js` gère les bandeaux de notification et la fenêtre des nouveautés. `js/icons.js` contient les icônes.
 
 ## Réglages utiles
 
-- **Journal des mises à jour** : `data/changelog.json` (une entrée par version : `version`, `date` ou `null` si inconnue, `items`). À compléter à chaque version, en même temps que ce fichier et que `release` dans `data/config.json`.
-- **Professeur** : bloc `professor` de `data/config.json` : `idleMin` et `idleMax` (secondes entre deux remarques spontanées pendant un quiz), `reactChance` (probabilité de commenter une réponse), `size`, `zoom` et `faceY` (taille de la bulle ronde et cadrage du visage). Les phrases se trouvent dans `js/prof.js`.
-- **Nouveautés** : bloc `release` de `data/config.json` (`version`, `date`, `title`, `items`). Changer `version` fait réapparaître la fenêtre une fois. Le champ `news` est laissé vide.
+- **Bonus de connexion** : paliers `LADDER` en haut de `js/daily.js` (10, 15, 20, 25, 30, 40, 50).
+- **Mise en page des boutons** : `layout.fixedActions` dans `data/config.json`.
+- **Journal des mises à jour** : `data/changelog.json` (une entrée par version : `version`, `date` ou `null` si inconnue, `items`). À compléter à chaque version, en même temps que `release` dans `data/config.json`.
+- **Professeur** : bloc `professor` de `data/config.json` : `idleMin` et `idleMax`, `reactChance`, `size`, `zoom` et `faceY`. Les phrases se trouvent dans `js/prof.js`.
+- **Nouveautés** : bloc `release` de `data/config.json`. Changer `version` fait réapparaître la fenêtre une fois. Le champ `news` est laissé vide.
 - **Journal du fil** : taille maximale `MAX` et nombre d'anciens quiz repris `OLD` en haut de `js/feed.js`.
 - **Verrouillage du parcours** : `path.locked` (`true` = unités dans l'ordre, `false` = tout ouvert pour tester).
 - **Ajouter un cours en un seul fichier** : le décrire comme `data/khmer/course.json` puis l'ajouter à `courseFiles`.
@@ -139,30 +143,32 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues. Le détail de chaque version est aussi consultable dans l'application (Profil, Paramètres, Journal des mises à jour).
 
+### v0.1.26 · 3 décembre 2026
+- **Icône des paramètres** : une vraie roue dentée remplace le tracé qui ressemblait à un soleil.
+- **Bonus de connexion** : une fois par jour, une fenêtre propose de récupérer des points (10 le premier jour, jusqu'à 50 le septième, puis le cycle recommence ; on repart de 1 si on saute un jour).
+- **Boutons toujours au même endroit** : barre d'actions fixe en bas de l'écran pour le quiz, les leçons et l'écran de fin ; réponses calées en bas de la carte ; place de la correction réservée.
+- Nouveaux fichiers : `js/daily.js`, `js/layout.js`. Fichiers modifiés : `js/chrome.js`, `js/profile.js`, `data/config.json` (bloc `layout`), `data/changelog.json`, `sw.js`, `README.md`.
+
 ### v0.1.25 · 3 décembre 2026
-- **Profil refait** : le grand bandeau vert disparaît. Un petit bouton crayon, en bas à droite de l'avatar, permet de le modifier. Le niveau et l'expérience restent sous l'avatar.
-- **Statistiques détaillées** : temps de jeu total, temps moyen de réponse, réponse la plus rapide, quiz joués, bonnes réponses et taux de réussite, quiz sans faute, série, meilleur combo, jours d'entraînement, points, badges, cours préféré. Les dernières parties sont retirées du profil (elles sont dans le fil d'actualité).
-- **Paramètres** (petite fenêtre) : son, professeur, mode nuit, changer de profil, exporter et importer, journal des mises à jour avec leurs dates, remise à zéro et suppression du profil.
-- **Discussion avec le professeur** : chatbot local (stats, série, points, blagues, mots de khmer, motivation, aide).
-- Nouveaux fichiers : `js/profile.js`, `js/stats.js`, `js/chat.js`, `data/changelog.json`. Fichiers modifiés : `js/chrome.js`, `data/config.json`, `sw.js`, `README.md`.
+- Profil refait : bouton crayon sur l'avatar, statistiques détaillées (temps de jeu, temps moyen de réponse…), fenêtre Paramètres, discussion avec le professeur. Nouveaux fichiers `js/profile.js`, `js/stats.js`, `js/chat.js`, `data/changelog.json`.
 
 ### v0.1.24 · 3 décembre 2026
 - Correction du professeur (conflit de styles avec le reste de l'application) : il est dans une bulle ronde et son commentaire apparaît dans une bulle de BD. Toutes ses classes CSS commencent par `tch`.
 
 ### v0.1.23 · 3 décembre 2026
-- Retour du professeur flottant sur tous les écrans (déplaçable, messages adaptés à chaque écran, remarques spontanées et réactions pendant les quiz). Nouveau fichier `js/prof.js`.
+- Retour du professeur flottant sur tous les écrans. Nouveau fichier `js/prof.js`.
 
 ### v0.1.22 · 3 décembre 2026
-- Fil d'actualité au milieu de la barre du bas : journal de toute l'activité groupé par jour et avec l'heure. Nouveau fichier `js/feed.js` (remplace `js/inbox.js`).
+- Fil d'actualité au milieu de la barre du bas. Nouveau fichier `js/feed.js` (remplace `js/inbox.js`).
 
 ### v0.1.21 · 3 décembre 2026
-- Centre de notifications : cloche en haut à droite, panneau qui glisse depuis la droite. Remplacé par le fil d'actualité en v0.1.22.
+- Centre de notifications en panneau latéral. Remplacé par le fil d'actualité en v0.1.22.
 
 ### v0.1.20 · 3 décembre 2026
-- Notifications en bandeau, fenêtre des nouveautés, points d'alerte à la place des compteurs, avatar qui gigote, trois personnages à mériter (Maître des quiz, Légende, Géant vert), icônes sobres partout et gravées dans les ronds du parcours. Nouveaux fichiers `js/icons.js` et `js/notify.js`.
+- Notifications en bandeau, fenêtre des nouveautés, points d'alerte, avatar qui gigote, trois personnages à mériter, icônes sobres partout. Nouveaux fichiers `js/icons.js` et `js/notify.js`.
 
 ### v0.1.19 · 3 décembre 2026
-- Titres des unités khmères harmonisés (« Voyelles : ◌ា à ◌ឿ »…), icônes du haut harmonisées, onglet Quêtes (semaine et mois), flamme = série, objectifs de série et calendrier. Nouveau fichier `js/monthly.js`.
+- Titres des unités khmères harmonisés, icônes du haut harmonisées, quêtes de la semaine et du mois, flamme = série et calendrier. Nouveau fichier `js/monthly.js`.
 
 ### v0.1.18 · 3 décembre 2026
 - Barre du bas en icônes sobres, bouton du cours avec anneau de progression et menu qui descend. Nouveau fichier `js/chrome.js`.
