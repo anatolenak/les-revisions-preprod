@@ -1,10 +1,11 @@
-// Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux) + profil (via l'avatar) + choix du personnage + leçons + quiz.
-// Barre du haut : avatar = profil · ⭐ = changer de cours · 🎁 = solde de récompenses · 🔥 = série, calendrier et quêtes.
+// Interface : écrans à onglets (Accueil · Apprendre · Missions · Badges) + profil (via l'avatar) + choix du personnage + leçons + quiz.
+// Barre du haut : avatar = profil · bouton du cours (drapeau + progression, menu qui descend) · 🎁 = solde de récompenses · 🔥 = série, calendrier et quêtes.
+// Barre du bas et menu du cours : js/chrome.js (icônes sobres, compteurs de missions et de badges).
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
-// Cours découpé en chapitres (ex. khmer) : chaque catégorie porte "ch" = son chapitre ; le parcours affiche les chapitres à la suite,
-// et l'onglet S'entraîner permet de jouer directement n'importe quelle unité.
-// Choix du cours : section (6e, CM1, Pour tous) → cours (config.json → sections, levels, subjects, decks).
+// Cours découpé en chapitres (ex. khmer) : chaque catégorie porte "ch" = son chapitre ; le bandeau vert du parcours indique le chapitre en cours,
+// et l'onglet Apprendre permet de jouer directement n'importe quelle unité.
+// Choix du cours : menu du haut (tous les cours) ou section (6e, CM1, Pour tous) → cours (config.json → sections, levels, subjects, decks).
 // Cours en un seul fichier (ex. khmer) : config.json → courseFiles, chargés par js/course-loader.js (cours + chapitres + leçons + questions).
 // Tableau des lettres : deck "table" (data/tables/<fichier> ou chemin complet), alimenté par les questions du cours ; décor : deck "decor".
 // Quêtes, séries et calendrier : js/quests.js · badges en plus : js/extra-badges.js · décors : js/decors.js.
@@ -21,6 +22,7 @@ import { DECOR_SETS } from './decors.js';
 import * as Q from './quests.js';
 import { EXTRA, checkExtra } from './extra-badges.js';
 import { loadCourses } from './course-loader.js';
+import { initChrome, updChrome, markTab } from './chrome.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
@@ -241,9 +243,10 @@ const FIT_VIEWS = ['v-quiz', 'v-lesson', 'v-end'];                              
 const FIT_CLS = ['fit1', 'fit2', 'fit3'];                                         // niveaux de compactage (marges, images, lignes d'aide) : la taille des textes ne change jamais
 function updTopbar() {
   const p = me(); if (!p) return;
-  $('tbAv').innerHTML = avHtml(p, 'head'); $('tbPts').textContent = p.points; $('tbBal').textContent = p.points - p.spent; $('tbLvl').textContent = 'Niv. ' + lvl(p);
+  $('tbAv').innerHTML = avHtml(p, 'head'); $('tbBal').textContent = p.points - p.spent; $('tbLvl').textContent = 'Niv. ' + lvl(p);
   $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   $('tbStreak').textContent = Q.currentStreak(p, today());
+  updChrome();                                       // bouton du cours + compteurs de missions et de badges
 }
 // Tient sur une page sans réduire les textes : on resserre d'abord les marges, puis on masque les lignes secondaires ; si ce n'est
 // vraiment pas assez, on laisse défiler. Tant que tout tient, le défilement est bloqué (plus de « glissement » dans le vide).
@@ -264,7 +267,7 @@ function show(id) {
   const tab = TAB_VIEWS.includes(id);
   $('topbar').classList.toggle('hidden', !tab); $('tabbar').classList.toggle('hidden', !tab);
   document.body.classList.toggle('with-tabs', tab);
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.arg === id));
+  markTab(id);                                        // icône active de la barre du bas (ferme aussi le menu du cours)
   $('tbProf').classList.toggle('on', id === 'v-profile');
   if (tab) {
     updTopbar();
@@ -317,11 +320,10 @@ function setBanner(unit, name) { $('banUnit').textContent = unit; $('banName').i
 function renderPath() {
   const p = me(), deckId = curDeckId(), d = deckOf(deckId), units = buildUnits(p, deckId), title = d.subject ? d.name + ' · ' + themeName(d) : d.name;
   const chs = d.chapters || [];
-  let k = 0, html = '', lastCh = null, firstLabel = '';
+  let k = 0, html = '', firstLabel = '';
   units.forEach((u, n) => {
     const ci = chs.findIndex(c => c.id === u.cat.ch), ch = ci >= 0 ? chs[ci] : null;
-    if (ch && ch.id !== lastCh) { html += `<div class="chap-sep"><small>CHAPITRE ${ci + 1}</small><b>${ch.icon} ${kh(ch.name)}</b></div>`; lastCh = ch.id; }
-    const label = ch ? 'CHAPITRE ' + (ci + 1) + ' · ' + ch.name : 'UNITÉ ' + (n + 1) + ' · ' + title;
+    const label = ch ? 'CHAPITRE ' + (ci + 1) + ' · ' + ch.name : 'UNITÉ ' + (n + 1) + ' · ' + title;   // le chapitre s'affiche dans le bandeau vert du haut
     if (!n) firstLabel = label;
     html += `<div class="unit-sep" data-unit="${esc(label)}" data-name="${esc(u.cat.name)}"><span>${u.cat.icon} ${kh(u.cat.name)}</span></div>`;
     if (u.read) html += nodeHtml('read', u.read.state, k++, `data-cat="${u.cat.id}"`, u.read.state === 'done' ? '✓' : u.read.state === 'lock' ? '🔒' : '📖', 'Leçon', null, 'LEÇON');
@@ -411,7 +413,7 @@ function lessonNext() {
 function lessonPrev() { if (LS && LS.i > 0) { LS.i--; renderSlide(); } }
 function closeLesson() { LS = null; goPath(); }
 
-/* ---------- choix du cours : section → cours ---------- */
+/* ---------- choix du cours : section → cours (le menu du haut, dans chrome.js, est le chemin le plus court) ---------- */
 // Un cours s'affiche directement ; une matière qui n'a qu'un seul thème aussi. Une section qui ne contient qu'un cours l'ouvre sans écran intermédiaire.
 const sectionOfLevel = lid => app.cfg.sections.find(s => s.levels.includes(lid));
 const curSectionId = () => { const d = deckOf(curDeckId()), s = d && sectionOfLevel(d.level); return s ? s.id : ''; };
@@ -450,7 +452,7 @@ function showSection(secId) {                        // 2e niveau : les cours de
       return card('openSubject', `data-arg="${sj.id}"`, sj.icon, esc(sj.name), ds.length + ' thèmes au choix<br>' + progressTxt(p, qs), ds.some(d => d.id === cur) ? 'sel' : '');
     }
     const d = deckOf(e.id);
-    return card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(d.subject ? d.name : d.name), esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '');
+    return card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(d.name), esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '');
   }).join('') || '<p class="sub">Aucun cours pour l\'instant.</p>';
   show('v-courses');
 }
@@ -469,11 +471,11 @@ function showThemes(subjectId) {                     // 3e niveau (matières à 
 function pickCourse(id) { const p = me(); p.course = id; save(); ctx.deck = id; ctx.from === 'train' ? goTrain() : goPath(); }
 const leaveCourses = () => ctx.from === 'train' ? goTrain() : goPath();
 
-/* ---------- onglet S'ENTRAÎNER ---------- */
+/* ---------- onglet APPRENDRE ---------- */
 function goTrain() {
   const p = me(), id = curDeckId(), d = deckOf(id); ctx.deck = id; ctx.from = 'train';
   const qs = deckQs(id), dn = done(p, qs), chs = d.chapters || [];
-  $('trCourse').textContent = d.icon + ' ' + themeName(d) + ' ▾';
+  $('trCourse').textContent = d.icon + ' ' + themeName(d) + ' ▾'; $('trCourse').dataset.action = 'toggleCourseMenu';   // même menu qui descend que celui du haut
   $('trBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
   $('trProg').textContent = progressTxt(p, qs);
   $('trDash').innerHTML = (d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">📊 Tableau de bord</button>` : '') +
@@ -495,7 +497,7 @@ function goTrain() {
   show('v-train');
 }
 
-/* ---------- série, calendrier et quêtes (ouverts avec la flamme 🔥) ---------- */
+/* ---------- missions : série, calendrier et quêtes (onglet Missions, ou flamme 🔥 en haut) ---------- */
 function levelUpMsg(before) {                       // texte à ajouter quand des points font changer de niveau (et débloquent des personnages)
   const after = lvl(me()); if (after <= before) return '';
   const nw = avatarList().filter(a => !a.need && (a.lvl || 1) > before && (a.lvl || 1) <= after);
@@ -589,7 +591,7 @@ function itemLevel(p, qs) {                         // 0 pas vu · 1 à revoir �
 async function loadTable(d) {
   app.tables = app.tables || {};
   if (!app.tables[d.id]) {
-    const url = d.table.includes('/') ? d.table : 'data/tables/' + d.table;      // « khmer/table.json » : chemin complet ; sinon dossier data/tables/
+    const url = d.table.includes('/') ? d.table : 'data/tables/' + d.table;      // « data/khmer/table.json » : chemin complet ; sinon dossier data/tables/
     try { app.tables[d.id] = await (await fetch(url, { cache: 'no-cache' })).json(); } catch (e) { return null; }
   }
   return app.tables[d.id];
@@ -811,7 +813,7 @@ function finish() {
   const sp = checkSpecialAvatars(p);                // personnages gagnés en terminant des unités
   if (sp.length) lessonMsg += '<p>🌟 Nouveau personnage gagné : <b>' + sp.map(a => esc(a.name)).join(', ') + '</b> !</p>';
   const q1 = Q.weeklyQuests(p, t).filter(x => x.done && !x.claimed).length;
-  if (q1) lessonMsg += '<p>⚔️ ' + q1 + ' quête' + (q1 > 1 ? 's' : '') + ' à récupérer : touche la flamme 🔥 en haut !</p>';
+  if (q1) lessonMsg += '<p>⚔️ ' + q1 + ' quête' + (q1 > 1 ? 's' : '') + ' à récupérer : onglet Missions ou flamme 🔥 en haut !</p>';
   const gained = checkNew(p).concat(checkExtra(p)); save();
   $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
   $('eTitle').textContent = r === 1 ? 'Sans faute !' : r >= .7 ? 'Bien joué !' : r >= .5 ? 'Pas mal !' : 'Continue, tu progresses !';
@@ -899,7 +901,7 @@ const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
   goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, startWeakTable, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel, avRandom, toggleTheme,
   goTab: el => { audio.snd('click'); TAB_FN[el.dataset.arg](); },
-  topCourses: () => { audio.snd('click'); showCourses($('v-train').classList.contains('hidden') ? 'path' : 'train'); },   // ⭐ : changer de cours
+  topCourses: () => { audio.snd('click'); showCourses($('v-train').classList.contains('hidden') ? 'path' : 'train'); },   // ancien accès au choix du cours (écran à niveaux)
   topQuests: () => { audio.snd('click'); showQuests(); },                                                                 // 🔥 : série, calendrier, quêtes
   avEdit: () => { NEWFLOW = false; openAvatar('profile'); },
   avPick: el => { avPick(el.dataset.arg); audio.snd('click'); },
@@ -936,10 +938,10 @@ const actions = {
 export async function init() {
   await loadCourses(app);                      // cours décrits dans un seul fichier (khmer) : ajoutés avant l'affichage
   lockZoom();
+  initChrome();                                // barre du bas, bouton du cours et menu qui descend
   const st = document.createElement('style');   // styles des personnages, du tracé, du professeur (bulle de BD), du bouton retour, du tableau, du décor, des quêtes et de l'affichage sur une page
   st.textContent = AVATARS_CSS + 'html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.khs{line-height:0}' +
-    '.chap-sep{position:relative;z-index:1;margin:26px 0 4px;padding:10px 14px;border-radius:16px;background:#1f7a8c;color:#fff;text-align:center}.chap-sep small{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;opacity:.8}.chap-sep b{font-size:17px}' +
     '.chhead{margin:22px 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#1f7a8c}.chhead small{font-size:12px;font-weight:800;color:#7a8e96;white-space:nowrap}' +
     '.topbar{gap:6px!important}.topbar .chip{padding:5px 8px!important;font-size:13px!important;cursor:pointer;white-space:nowrap}.topbar .tprof{min-width:0;flex:1 1 auto}.topbar .tlvl{min-width:0}.topbar .tlvl b{font-size:12px;white-space:nowrap}.topbar .tlvl .lvl{min-width:34px;max-width:64px}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +

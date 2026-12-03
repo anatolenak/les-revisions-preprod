@@ -1,7 +1,7 @@
 {
- "version": "0.1.17",
+ "version": "0.1.18",
  "name": "Les révisions d'Anatole",
- "news": "Parcours khmer en un seul bloc, choix des chapitres dans S'entraîner, progression verrouillée.",
+ "news": "Nouvelle barre de navigation : icônes sobres, bouton du cours avec progression et menu qui descend.",
  "storageKey": "quizHistoire6e",
  "courseFiles": [
   "data/khmer/course.json"
