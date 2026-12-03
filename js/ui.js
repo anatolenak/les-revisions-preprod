@@ -2,9 +2,11 @@
 // Barre du haut : avatar = profil · ⭐ = changer de cours · 🎁 = solde de récompenses · 🔥 = série, calendrier et quêtes.
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
-// Choix du cours : section (6e, CM1, Pour tous) → matières / cours → thèmes (config.json → sections, levels, subjects, decks).
-// Cours en un seul fichier (ex. khmer) : config.json → courseFiles, chargés par js/course-loader.js (matière + thèmes + leçons + questions).
-// Tableau des lettres : deck "table" (data/tables/<fichier>), alimenté par toutes les questions de la matière ; décor : deck "decor".
+// Cours découpé en chapitres (ex. khmer) : chaque catégorie porte "ch" = son chapitre ; le parcours affiche les chapitres à la suite,
+// et l'onglet S'entraîner permet de jouer directement n'importe quelle unité.
+// Choix du cours : section (6e, CM1, Pour tous) → cours (config.json → sections, levels, subjects, decks).
+// Cours en un seul fichier (ex. khmer) : config.json → courseFiles, chargés par js/course-loader.js (cours + chapitres + leçons + questions).
+// Tableau des lettres : deck "table" (data/tables/<fichier> ou chemin complet), alimenté par les questions du cours ; décor : deck "decor".
 // Quêtes, séries et calendrier : js/quests.js · badges en plus : js/extra-badges.js · décors : js/decors.js.
 // Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/). Un personnage avec "need" se gagne en terminant des unités.
 import { app } from './config.js';
@@ -33,7 +35,7 @@ const allBadges = () => app.badges.concat(EXTRA.map(b => ({ id: b.id, icon: b.ic
 const deckQs = id => app.questions.filter(q => q.deck === id);
 const catQs = (id, cat) => app.questions.filter(q => q.deck === id && q.cat === cat);
 const deckOf = id => app.cfg.decks.find(d => d.id === id);
-const subjectQs = deckId => {                          // toutes les questions de la matière du cours (ex. tout le khmer)
+const subjectQs = deckId => {                          // toutes les questions de la matière du cours (ex. tous les thèmes d'histoire)
   const d = deckOf(deckId), ids = d && d.subject ? app.cfg.decks.filter(x => x.subject === d.subject).map(x => x.id) : [deckId];
   return app.questions.filter(q => ids.includes(q.deck));
 };
@@ -60,6 +62,14 @@ function toggleTheme() {
   updThemeBtn();
 }
 
+/* ---------- pas de zoom (pincement, double toucher) : l'appli est pensée pour tenir à l'écran ---------- */
+function lockZoom() {
+  const vp = document.querySelector('meta[name=viewport]');
+  if (vp) vp.content = 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));   // Safari iPhone ignore user-scalable : on bloque le geste
+  document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+}
+
 /* ---------- personnage (images manga) ---------- */
 const unlockAll = () => !!(app.cfg.avatarBuilder && app.cfg.avatarBuilder.unlockAll);
 const avImg = (id, kind, emoji) => {                 // image du personnage, ou petit emoji tant que les planches ne sont pas en ligne
@@ -68,7 +78,7 @@ const avImg = (id, kind, emoji) => {                 // image du personnage, ou 
 };
 function avId(p) { if (!p.avatarId) { const id = defaultAvatarId(p.name); if (id) p.avatarId = id; } return p.avatarId || ''; }
 const avHtml = (p, kind) => avImg(avId(p), kind, p.avatar);
-// Personnages « à mériter » : "need": { deck | subject, units } dans data/avatars.json → les `units` premières unités du thème
+// Personnages « à mériter » : "need": { deck | subject, units } dans data/avatars.json → les `units` premières unités du cours
 // (ou de tous les thèmes de la matière, dans l'ordre) doivent être terminées ; "all" = tout le parcours.
 function specialOk(a, p) {
   const n = a.need; if (!n) return true;
@@ -127,8 +137,7 @@ const PC = () => ({ lessonSize: 10, passScore: 0.6, chestBonus: 30, reviewSize: 
 const curDeckId = () => {
   const p = me(); if (!p || !p.course) return app.cfg.decks[0].id;
   if (deckOf(p.course)) return p.course;
-  const first = p.course === 'khmer' ? app.cfg.decks.find(d => d.subject === 'khmer') : null;   // ancien profil : le cours « khmer » est devenu une matière à thèmes
-  return first ? first.id : app.cfg.decks[0].id;
+  return deckOf('khmer') ? 'khmer' : app.cfg.decks[0].id;   // ancien réglage (cours supprimé ou renommé) : on retombe sur le khmer
 };
 const lessonDoc = (deckId, catId) => ((app.lessons || {})[deckId] || {})[catId] || null;
 function pathRec(p, deckId) {
@@ -307,9 +316,14 @@ function nodeHtml(kind, state, k, attrs, icon, label, stars, bubbleTxt) {
 function setBanner(unit, name) { $('banUnit').textContent = unit; $('banName').innerHTML = kh(name); }
 function renderPath() {
   const p = me(), deckId = curDeckId(), d = deckOf(deckId), units = buildUnits(p, deckId), title = d.subject ? d.name + ' · ' + themeName(d) : d.name;
-  let k = 0, html = '';
+  const chs = d.chapters || [];
+  let k = 0, html = '', lastCh = null, firstLabel = '';
   units.forEach((u, n) => {
-    html += `<div class="unit-sep" data-unit="UNITÉ ${n + 1} · ${esc(title)}" data-name="${esc(u.cat.name)}"><span>${u.cat.icon} ${kh(u.cat.name)}</span></div>`;
+    const ci = chs.findIndex(c => c.id === u.cat.ch), ch = ci >= 0 ? chs[ci] : null;
+    if (ch && ch.id !== lastCh) { html += `<div class="chap-sep"><small>CHAPITRE ${ci + 1}</small><b>${ch.icon} ${kh(ch.name)}</b></div>`; lastCh = ch.id; }
+    const label = ch ? 'CHAPITRE ' + (ci + 1) + ' · ' + ch.name : 'UNITÉ ' + (n + 1) + ' · ' + title;
+    if (!n) firstLabel = label;
+    html += `<div class="unit-sep" data-unit="${esc(label)}" data-name="${esc(u.cat.name)}"><span>${u.cat.icon} ${kh(u.cat.name)}</span></div>`;
     if (u.read) html += nodeHtml('read', u.read.state, k++, `data-cat="${u.cat.id}"`, u.read.state === 'done' ? '✓' : u.read.state === 'lock' ? '🔒' : '📖', 'Leçon', null, 'LEÇON');
     u.lessons.forEach(l => {
       const icon = l.state === 'done' ? '✓' : l.state === 'lock' ? '🔒' : '⭐';
@@ -320,7 +334,7 @@ function renderPath() {
   });
   $('pathBox').innerHTML = html || '<p class="sub">Pas encore de leçon dans ce cours.</p>';
   const first = units[0];
-  setBanner('UNITÉ 1 · ' + title, first ? first.cat.name : d.name);
+  setBanner(firstLabel || ('UNITÉ 1 · ' + title), first ? first.cat.name : d.name);
 }
 // Décor discret du parcours : motifs ondulés répartis le long du chemin, propres à chaque cours ("decor" dans config.json :
 // khmer, egypte, maths, anglais). Les motifs se succèdent sans répétition avant d'avoir tous été utilisés ; au 2e tour l'ordre change.
@@ -397,9 +411,21 @@ function lessonNext() {
 function lessonPrev() { if (LS && LS.i > 0) { LS.i--; renderSlide(); } }
 function closeLesson() { LS = null; goPath(); }
 
-/* ---------- choix du cours : section → matières / cours → thèmes ---------- */
+/* ---------- choix du cours : section → cours ---------- */
+// Un cours s'affiche directement ; une matière qui n'a qu'un seul thème aussi. Une section qui ne contient qu'un cours l'ouvre sans écran intermédiaire.
 const sectionOfLevel = lid => app.cfg.sections.find(s => s.levels.includes(lid));
 const curSectionId = () => { const d = deckOf(curDeckId()), s = d && sectionOfLevel(d.level); return s ? s.id : ''; };
+function sectionEntries(sec) {                       // éléments à proposer dans une section : { type: 'deck' | 'subject', id }
+  const out = [];
+  sec.levels.forEach(lid => {
+    (app.cfg.subjects || []).filter(sj => sj.level === lid).forEach(sj => {
+      const ds = app.cfg.decks.filter(d => d.subject === sj.id);
+      if (ds.length === 1) out.push({ type: 'deck', id: ds[0].id }); else if (ds.length) out.push({ type: 'subject', id: sj.id });
+    });
+    decksOfLevel(lid).filter(d => !d.subject).forEach(d => out.push({ type: 'deck', id: d.id }));
+  });
+  return out;
+}
 function showCourses(from) {                         // 1er niveau : 6e · CM1 · Pour tous
   ctx.from = from || 'path';
   const p = me(), cur = curSectionId();
@@ -411,24 +437,24 @@ function showCourses(from) {                         // 1er niveau : 6e · CM1 �
   }).join('');
   show('v-courses');
 }
-function showSection(secId) {                        // 2e niveau : les matières / cours de la section
+function showSection(secId) {                        // 2e niveau : les cours de la section
   const p = me(), sec = app.cfg.sections.find(s => s.id === secId), cur = curDeckId();
   if (!sec) return showCourses(ctx.from);
+  const entries = sectionEntries(sec);
+  if (entries.length === 1 && entries[0].type === 'deck') return pickCourse(entries[0].id);   // un seul cours : on l'ouvre directement
   $('coTitle').textContent = sec.icon + ' ' + sec.name;
   $('coBack').dataset.action = 'showCourses'; $('coBack').dataset.arg = ctx.from;
-  $('coList').innerHTML = sec.levels.map(lid => {
-    const subs = (app.cfg.subjects || []).filter(sj => sj.level === lid).map(sj => {
-      const ds = app.cfg.decks.filter(d => d.subject === sj.id), qs = ds.flatMap(d => deckQs(d.id));
-      return card('openSubject', `data-arg="${sj.id}"`, sj.icon, esc(sj.name),
-        ds.length + ' thème' + (ds.length > 1 ? 's' : '') + ' au choix<br>' + progressTxt(p, qs), ds.some(d => d.id === cur) ? 'sel' : '');
-    }).join('');
-    const decks = decksOfLevel(lid).filter(d => !d.subject).map(d => card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(d.name),
-      esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '')).join('');
-    return subs + decks;
+  $('coList').innerHTML = entries.map(e => {
+    if (e.type === 'subject') {
+      const sj = subjectOf(e.id), ds = app.cfg.decks.filter(d => d.subject === sj.id), qs = ds.flatMap(d => deckQs(d.id));
+      return card('openSubject', `data-arg="${sj.id}"`, sj.icon, esc(sj.name), ds.length + ' thèmes au choix<br>' + progressTxt(p, qs), ds.some(d => d.id === cur) ? 'sel' : '');
+    }
+    const d = deckOf(e.id);
+    return card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(d.subject ? d.name : d.name), esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '');
   }).join('') || '<p class="sub">Aucun cours pour l\'instant.</p>';
   show('v-courses');
 }
-function showThemes(subjectId) {                     // 3e niveau : les thèmes d'une matière
+function showThemes(subjectId) {                     // 3e niveau (matières à plusieurs thèmes seulement)
   const p = me(), sj = subjectOf(subjectId), cur = curDeckId();
   if (!sj) return showCourses(ctx.from);
   const sec = sectionOfLevel(sj.level);
@@ -446,7 +472,7 @@ const leaveCourses = () => ctx.from === 'train' ? goTrain() : goPath();
 /* ---------- onglet S'ENTRAÎNER ---------- */
 function goTrain() {
   const p = me(), id = curDeckId(), d = deckOf(id); ctx.deck = id; ctx.from = 'train';
-  const qs = deckQs(id), dn = done(p, qs);
+  const qs = deckQs(id), dn = done(p, qs), chs = d.chapters || [];
   $('trCourse').textContent = d.icon + ' ' + themeName(d) + ' ▾';
   $('trBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
   $('trProg').textContent = progressTxt(p, qs);
@@ -454,11 +480,18 @@ function goTrain() {
     (d.table ? `<button class="p full" data-action="showTable" data-arg="${d.id}">🔤 Tableau des lettres</button>` : '');
   $('trSessions').innerHTML = app.cfg.sessions.map(s =>
     `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${esc(s.label)}</button>`).join('');
-  $('trCats').innerHTML = (d.categories || []).map(c => {
+  let html = '', last = null;
+  (d.categories || []).forEach(c => {
+    if (chs.length && c.ch !== last) {              // titre de chapitre : on retrouve tous les thèmes d'un coup d'œil
+      const ch = chs.find(x => x.id === c.ch);
+      if (ch) { const cq = d.categories.filter(x => x.ch === c.ch).flatMap(x => catQs(id, x.id)); html += `<h2 class="chhead">${ch.icon} ${kh(ch.name)} <small>${done(p, cq)} / ${cq.length}</small></h2>`; }
+      last = c.ch;
+    }
     const cq = catQs(id, c.id), cd = done(p, cq);
-    return `<div class="catcard"><b>${c.icon} ${kh(c.name)}</b><div class="prog"><div style="width:${cq.length ? Math.round(cd / cq.length * 100) : 0}%"></div></div><small class="sub flat">${cd} / ${cq.length} questions réussies</small>` +
+    html += `<div class="catcard"><b>${c.icon} ${kh(c.name)}</b><div class="prog"><div style="width:${cq.length ? Math.round(cd / cq.length * 100) : 0}%"></div></div><small class="sub flat">${cd} / ${cq.length} questions réussies</small>` +
       `<div class="row"><button class="p" data-action="startQuiz" data-deck="${d.id}" data-cat="${c.id}" data-n="${app.cfg.categorySize}">▶ Jouer</button></div></div>`;
-  }).join('') || '<p class="sub">Pas de catégories pour ce cours.</p>';
+  });
+  $('trCats').innerHTML = html || '<p class="sub">Pas de catégories pour ce cours.</p>';
   show('v-train');
 }
 
@@ -528,7 +561,7 @@ function showDash(deckId) {
 }
 
 /* ---------- tableau des lettres (consonnes, voyelles, chiffres) : couleur = ce que l'enfant sait ---------- */
-// Chaque case est reliée aux questions qui la concernent, dans TOUS les thèmes de la matière : consonne/chiffre = question dont le grand signe
+// Chaque case est reliée aux questions qui la concernent : consonne/chiffre = question dont le grand signe
 // est cette lettre (ou dont la bonne réponse est cette lettre) ; voyelle = question dont le signe ou l'énoncé contient ce signe, limitée à la série A ou O de la case.
 // Une case {"empty": true} dans le fichier du tableau laisse simplement un vide.
 function itemQs(deckId, it, tb) {
@@ -555,7 +588,10 @@ function itemLevel(p, qs) {                         // 0 pas vu · 1 à revoir �
 }
 async function loadTable(d) {
   app.tables = app.tables || {};
-  if (!app.tables[d.id]) { try { app.tables[d.id] = await (await fetch('data/tables/' + d.table, { cache: 'no-cache' })).json(); } catch (e) { return null; } }
+  if (!app.tables[d.id]) {
+    const url = d.table.includes('/') ? d.table : 'data/tables/' + d.table;      // « khmer/table.json » : chemin complet ; sinon dossier data/tables/
+    try { app.tables[d.id] = await (await fetch(url, { cache: 'no-cache' })).json(); } catch (e) { return null; }
+  }
   return app.tables[d.id];
 }
 async function showTable(deckId) {
@@ -863,7 +899,7 @@ const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
   goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, startWeakTable, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel, avRandom, toggleTheme,
   goTab: el => { audio.snd('click'); TAB_FN[el.dataset.arg](); },
-  topCourses: () => { audio.snd('click'); showCourses($('v-train').classList.contains('hidden') ? 'path' : 'train'); },   // ⭐ : changer de cours / de thème
+  topCourses: () => { audio.snd('click'); showCourses($('v-train').classList.contains('hidden') ? 'path' : 'train'); },   // ⭐ : changer de cours
   topQuests: () => { audio.snd('click'); showQuests(); },                                                                 // 🔥 : série, calendrier, quêtes
   avEdit: () => { NEWFLOW = false; openAvatar('profile'); },
   avPick: el => { avPick(el.dataset.arg); audio.snd('click'); },
@@ -899,9 +935,12 @@ const actions = {
 
 export async function init() {
   await loadCourses(app);                      // cours décrits dans un seul fichier (khmer) : ajoutés avant l'affichage
+  lockZoom();
   const st = document.createElement('style');   // styles des personnages, du tracé, du professeur (bulle de BD), du bouton retour, du tableau, du décor, des quêtes et de l'affichage sur une page
-  st.textContent = AVATARS_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
+  st.textContent = AVATARS_CSS + 'html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.khs{line-height:0}' +
+    '.chap-sep{position:relative;z-index:1;margin:26px 0 4px;padding:10px 14px;border-radius:16px;background:#1f7a8c;color:#fff;text-align:center}.chap-sep small{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;opacity:.8}.chap-sep b{font-size:17px}' +
+    '.chhead{margin:22px 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#1f7a8c}.chhead small{font-size:12px;font-weight:800;color:#7a8e96;white-space:nowrap}' +
     '.topbar{gap:6px!important}.topbar .chip{padding:5px 8px!important;font-size:13px!important;cursor:pointer;white-space:nowrap}.topbar .tprof{min-width:0;flex:1 1 auto}.topbar .tlvl{min-width:0}.topbar .tlvl b{font-size:12px;white-space:nowrap}.topbar .tlvl .lvl{min-width:34px;max-width:64px}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
     '.prof-box.profframe{box-sizing:border-box;height:76px;overflow:visible;gap:26px;background:none;border:0;box-shadow:none;padding:4px 4px 4px 2px;margin:0 0 10px}' +

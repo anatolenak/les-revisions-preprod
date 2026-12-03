@@ -1,7 +1,7 @@
 {
- "version": "0.1.16",
+ "version": "0.1.17",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau parcours khmer en 23 chapitres : alphabet, voyelles, séries, écriture, puis thèmes de la vie quotidienne jusqu'au business. Toutes les unités sont déverrouillées pour tester.",
+ "news": "Parcours khmer en un seul bloc, choix des chapitres dans S'entraîner, progression verrouillée.",
  "storageKey": "quizHistoire6e",
  "courseFiles": [
   "data/khmer/course.json"
@@ -50,7 +50,7 @@
   "chestBonus": 30,
   "reviewSize": 10,
   "lessonPoints": 10,
-  "locked": false
+  "locked": true
  },
  "scoring": {
   "mcq": 10,

@@ -1,14 +1,14 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
 // Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
 // hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
-const VERSION = '0.1.16';
+const VERSION = '0.1.17';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'css/theme.css', 'css/style.css',
   'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/mastery.js', 'js/avatars.js', 'js/splash.js',
   'js/khmer-decor.js', 'js/decors.js', 'js/quests.js', 'js/extra-badges.js', 'js/course-loader.js', 'js/ui.js',
-  'data/config.json', 'data/badges.json', 'data/tables/khmer.json',
+  'data/config.json', 'data/badges.json',
   'assets/hero.jpg', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'
 ];
 
@@ -16,13 +16,17 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(CORE);
-    try { // questions, tableaux, leçons, cours : déduits de config.json, rien à maintenir ici
+    try { // cours en un fichier, questions, tableaux, leçons : déduits de config.json, rien à maintenir ici
       const cfg = await (await fetch('data/config.json', { cache: 'no-cache' })).json();
-      const list = [...(cfg.courseFiles || [])];
+      const list = [];
+      for (const f of (cfg.courseFiles || [])) {
+        list.push(f);
+        try { const cf = await (await fetch(f, { cache: 'no-cache' })).json(); if (cf.deck && cf.deck.table) list.push(cf.deck.table); } catch (_) {}
+      }
       cfg.decks.forEach(d => {
         (d.files || [d.file]).forEach(f => f && list.push('data/decks/' + f));
         if (d.dashboard) list.push('data/dashboards/' + d.dashboard);
-        if (d.table) list.push('data/tables/' + d.table);
+        if (d.table) list.push(d.table.includes('/') ? d.table : 'data/tables/' + d.table);
         if (d.lessons) list.push('data/lessons/' + d.lessons);
       });
       await c.addAll(list);
