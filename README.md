@@ -1,9 +1,9 @@
 # Les révisions d'Anatole
 
-Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, missions, badges, récompenses et plusieurs profils.
+Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.18**
+**Version actuelle : v0.1.19**
 
 ## Contenu
 
@@ -20,8 +20,8 @@ Un seul parcours, du plus simple au plus avancé. Chaque unité a une leçon à 
 
 | Chapitre | Unités |
 |---|---|
-| L'alphabet : les consonnes | consonnes en 3 groupes |
-| L'alphabet : les voyelles | voyelles (3 parties) · lire des syllabes · voyelles indépendantes |
+| L'alphabet : les consonnes | Consonnes : ក à ញ · ដ à ន · ប à អ |
+| L'alphabet : les voyelles | Voyelles : ◌ា à ◌ឿ · ◌ៀ à ◌ៅ · ◌ុំ à ◌ឹះ · lire des syllabes · voyelles indépendantes |
 | Séries et jumelles | couples de consonnes · reconnaître la série |
 | Signes et écriture | signes · pieds de consonnes · écrire un mot · syllabes superposées |
 | Premiers mots | saluer · politesse |
@@ -48,11 +48,12 @@ Le **tableau des lettres** reste accessible dans Apprendre : ses couleurs tienne
 
 ## Fonctionnement
 
-- **Barre du haut** : l'avatar ouvre le profil et montre l'expérience ; le **bouton du cours** (drapeau ou icône du cours, avec un anneau de progression et le pourcentage) ouvre un menu qui descend pour choisir son cours ; 🎁 (solde de récompenses) ouvre les récompenses ; 🔥 (série) ouvre les missions.
-- **Barre du bas** (icônes arrondies, sans texte) : maison (parcours), livre ouvert (apprendre), missions (série, calendrier et quêtes, avec le nombre de quêtes réalisées cette semaine) et badges (avec le nombre de badges obtenus).
-- **Choix du cours** : menu du bouton du cours, qui reste ouvert sur l'écran en cours (parcours ou apprendre). Le bouton du cours de l'onglet Apprendre ouvre le même menu.
+- **Barre du haut** (icônes sobres et arrondies) : l'avatar ouvre le profil et montre l'expérience ; le **bouton du cours** (icône du cours avec un anneau de progression et le pourcentage) ouvre un menu qui descend pour choisir son cours ; le **cadeau** affiche le solde de récompenses et ouvre les récompenses ; la **flamme** affiche la série et ouvre la série, les objectifs de série et le calendrier.
+- **Barre du bas** (icônes arrondies, sans texte) : maison (parcours), livre ouvert (apprendre), quêtes et badges. Un compteur indique les quêtes réalisées (semaine + mois, en orange quand une récompense est à encaisser) et le nombre de badges obtenus.
+- **Quêtes** : uniquement les quêtes. 6 quêtes de la semaine avec un bonus de semaine, et 6 quêtes du mois (objectifs plus longs, récompenses plus grosses) avec un bonus du mois.
+- **Série (flamme)** : jours d'affilée, record, objectifs de série récompensés et calendrier mensuel.
+- **Choix du cours** : menu du bouton du cours, qui reste sur l'écran en cours (parcours ou apprendre). Le bouton du cours de l'onglet Apprendre ouvre le même menu.
 - **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre), avec des décors propres à chaque cours.
-- **Missions** : série de jours d'affilée avec objectifs récompensés, calendrier mensuel, 6 quêtes par semaine et un bonus quand elles sont toutes réussies.
 - **Professeur** : sans cadre, avec une bulle de BD.
 - **Badges** : ceux de `data/badges.json` plus 22 badges supplémentaires définis dans `js/extra-badges.js`.
 - **Mode nuit** : bouton dans le profil.
@@ -78,7 +79,7 @@ index.html
 sw.js
 manifest.webmanifest
 css/
-js/                  ui.js, chrome.js, course-loader.js, quests.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, ...
+js/                  ui.js, chrome.js, course-loader.js, quests.js, monthly.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, ...
 data/
   config.json        cours, niveaux, réglages du parcours, fichiers de cours, version
   avatars.json       personnages, niveaux et conditions de déblocage
@@ -97,16 +98,17 @@ assets/
 
 Le cours de khmer est **autonome** : tout ce qui le concerne est dans `data/khmer/`. Les autres cours pourront être rangés de la même façon (un dossier par cours avec un `course.json`).
 
-`js/chrome.js` construit la barre du bas, le bouton du cours et le menu qui descend (icônes, compteurs, styles) : `index.html` n'a pas besoin d'être modifié pour changer l'apparence de la navigation.
+`js/chrome.js` construit la barre du bas, les boutons du haut et le menu qui descend (icônes, compteurs, styles) : `index.html` n'a pas besoin d'être modifié pour changer l'apparence de la navigation. Les écrans « Quêtes » et « Série » sont construits par `js/ui.js` (`buildQuestScreens`).
 
 ## Réglages utiles
 
 - **Verrouillage du parcours** : `path.locked` dans `data/config.json` (`true` = les unités se débloquent dans l'ordre, `false` = tout est ouvert, pratique pour tester).
 - **Ajouter un cours en un seul fichier** : le décrire comme `data/khmer/course.json` (cours, chapitres, unités, leçons, questions) puis l'ajouter à `courseFiles` dans `data/config.json`.
-- **Quêtes et objectifs de série** : listes `QUESTS` et `GOALS` en haut de `js/quests.js`.
+- **Quêtes de la semaine et objectifs de série** : listes `QUESTS` et `GOALS` en haut de `js/quests.js`.
+- **Quêtes du mois** : liste `MONTHLY` et constante `MONTH_BONUS` en haut de `js/monthly.js` (les compteurs sont enregistrés dans le profil, champ `mo`, et repartent à zéro chaque mois).
 - **Personnages** : dans `data/avatars.json`, `lvl` = niveau de déblocage ; `need` = `{ "deck": "khmer", "units": 2 }` pour gagner un personnage en terminant des unités (`"all"` = tout le parcours) ; `hint` = texte du cadenas.
 - **Décor d'un cours** : champ `decor` (`khmer`, `egypte`, `maths`, `anglais`).
-- **Icônes de la barre du bas** : constante `ICONS` de `js/chrome.js` (tracés SVG arrondis) ; onglets dans `TABS`.
+- **Icônes des barres** : constante `ICONS` de `js/chrome.js` (tracés SVG arrondis) ; onglets du bas dans `TABS`.
 
 ## Mise en ligne
 
@@ -126,26 +128,28 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
+### v0.1.19 · 3 décembre 2026
+- **Titres des unités khmères harmonisés** : « Consonnes : ក à ញ », « Voyelles : ◌ា à ◌ឿ », « Voyelles : ◌ៀ à ◌ៅ », « Voyelles : ◌ុំ à ◌ឹះ ». Les titres des leçons correspondantes suivent.
+- **Barre du haut** : le cadeau et la flamme reprennent les icônes sobres et arrondies de la barre du bas (le solde et la série restent affichés à côté).
+- **Quêtes** : l'onglet du bas ne contient plus que les quêtes. Il regroupe les quêtes de la semaine (avec leur bonus) et les nouvelles **quêtes du mois** (6 objectifs et un bonus du mois). Le compteur de l'onglet additionne les deux.
+- **Flamme** : ouvre un écran dédié avec la série, les objectifs de série et le calendrier.
+- Nouveau fichier `js/monthly.js` (quêtes du mois).
+- Fichiers : `js/ui.js`, `js/chrome.js`, `js/monthly.js` (nouveau), `data/khmer/course.json`, `data/config.json`, `sw.js`, `README.md`.
+
 ### v0.1.18 · 3 décembre 2026
-- **Barre du bas** : icônes sobres et arrondies, sans texte. Maison (parcours), livre ouvert (apprendre), missions (quêtes, série et calendrier) et badges. Les missions affichent le nombre de quêtes réalisées cette semaine (en orange quand une récompense est à encaisser), les badges le nombre de badges obtenus.
-- **Barre du haut** : l'étoile est remplacée par le **bouton du cours** (drapeau ou icône du cours, anneau de progression et pourcentage du cours). Il ouvre un menu qui descend, à la manière de Duolingo, pour choisir son cours. L'avatar avec son niveau, 🎁 et 🔥 restent inchangés.
-- Le bouton du cours de l'onglet Apprendre ouvre le même menu.
-- **Parcours khmer** : l'encadré bleu de chapitre est supprimé ; le chapitre en cours reste indiqué dans le bandeau vert.
-- Nouveau fichier `js/chrome.js` (barre du bas, bouton du cours et menu). `index.html` inchangé.
-- Fichiers : `js/ui.js`, `js/chrome.js` (nouveau), `data/config.json`, `sw.js`, `README.md`.
+- **Barre du bas** : icônes sobres et arrondies, sans texte, avec compteurs de quêtes et de badges.
+- **Barre du haut** : l'étoile est remplacée par le bouton du cours (anneau de progression, menu qui descend). Nouveau fichier `js/chrome.js`.
+- L'encadré bleu de chapitre du parcours khmer est supprimé ; le chapitre reste indiqué dans le bandeau vert.
 
 ### v0.1.17 · 3 décembre 2026
 - **Un seul parcours khmer** : plus de sous-menu. Le cours « Khmer » est un cours comme les autres ; ses 23 chapitres s'enchaînent dans le parcours.
-- **Choix du cours** : une section qui ne contient qu'un cours l'ouvre directement, et une matière à un seul thème (Histoire) aussi.
 - **Apprendre** : les unités sont classées par chapitre, pour jouer directement n'importe quel thème.
-- **Progression de nouveau verrouillée** (`path.locked = true`).
-- **Zoom désactivé** : pincement et double toucher.
+- **Progression de nouveau verrouillée** (`path.locked = true`). **Zoom désactivé**.
 - **Rangement du projet** : le khmer vit dans `data/khmer/` (cours et tableau des lettres). Les anciens fichiers khmers de `data/decks/`, `data/lessons/`, `data/dashboards/` et `data/tables/` ne sont plus utilisés et peuvent être supprimés.
-- **Avatars** : l'apsara se gagne avec tout le parcours khmer, le roi singe avec les 2 premières unités (condition par cours `deck: khmer`).
-- **Badges** : « Khmer en herbe » et « Khmer confirmé » comptent les coffres du cours khmer.
+- **Avatars et badges** : l'apsara et le roi singe, « Khmer en herbe » et « Khmer confirmé » sont rattachés au cours « khmer ».
 
 ### v0.1.16 · 3 décembre 2026
-- Nouveau parcours khmer en 23 chapitres et 57 unités, séries A / O, transcription repensée, leçons réécrites, thèmes de la vie quotidienne jusqu'au business. Progression déverrouillée pour les tests.
+- Nouveau parcours khmer en 23 chapitres et 57 unités, séries A / O, transcription repensée, leçons réécrites, thèmes de la vie quotidienne jusqu'au business.
 
 ### v0.1.15 · 3 décembre 2026
 - Premier parcours khmer en 8 thèmes, 32 unités, 1 002 questions, construit d'après le manuel fourni.

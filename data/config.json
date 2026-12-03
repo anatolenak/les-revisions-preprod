@@ -1,7 +1,7 @@
 {
- "version": "0.1.18",
+ "version": "0.1.19",
  "name": "Les révisions d'Anatole",
- "news": "Nouvelle barre de navigation : icônes sobres, bouton du cours avec progression et menu qui descend.",
+ "news": "Quêtes de la semaine et du mois, série et calendrier sur la flamme, icônes du haut harmonisées.",
  "storageKey": "quizHistoire6e",
  "courseFiles": [
   "data/khmer/course.json"

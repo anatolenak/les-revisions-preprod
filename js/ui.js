@@ -1,14 +1,14 @@
-// Interface : écrans à onglets (Accueil · Apprendre · Missions · Badges) + profil (via l'avatar) + choix du personnage + leçons + quiz.
-// Barre du haut : avatar = profil · bouton du cours (drapeau + progression, menu qui descend) · 🎁 = solde de récompenses · 🔥 = série, calendrier et quêtes.
-// Barre du bas et menu du cours : js/chrome.js (icônes sobres, compteurs de missions et de badges).
+// Interface : écrans à onglets (Accueil · Apprendre · Quêtes · Badges) + profil (via l'avatar) + choix du personnage + leçons + quiz.
+// Barre du haut : avatar = profil · bouton du cours (progression + menu qui descend) · cadeau = solde de récompenses · flamme = série et calendrier.
+// Barre du bas, boutons du haut et menu du cours : js/chrome.js (icônes sobres, compteurs de quêtes et de badges).
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
 // Cours découpé en chapitres (ex. khmer) : chaque catégorie porte "ch" = son chapitre ; le bandeau vert du parcours indique le chapitre en cours,
 // et l'onglet Apprendre permet de jouer directement n'importe quelle unité.
-// Choix du cours : menu du haut (tous les cours) ou section (6e, CM1, Pour tous) → cours (config.json → sections, levels, subjects, decks).
+// Quêtes (onglet du bas) : quêtes de la semaine (js/quests.js) et du mois (js/monthly.js). Flamme du haut : série, objectifs de série et calendrier.
 // Cours en un seul fichier (ex. khmer) : config.json → courseFiles, chargés par js/course-loader.js (cours + chapitres + leçons + questions).
 // Tableau des lettres : deck "table" (data/tables/<fichier> ou chemin complet), alimenté par les questions du cours ; décor : deck "decor".
-// Quêtes, séries et calendrier : js/quests.js · badges en plus : js/extra-badges.js · décors : js/decors.js.
+// Badges en plus : js/extra-badges.js · décors : js/decors.js.
 // Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/). Un personnage avec "need" se gagne en terminant des unités.
 import { app } from './config.js';
 import * as store from './store.js';
@@ -20,6 +20,7 @@ import * as audio from './audio.js';
 import { AV as AVC, loadAvatars, avatarList, avatarById, avatarImg, avatarLocked, defaultAvatarId, randomAvatarId, AVATARS_CSS } from './avatars.js';
 import { DECOR_SETS } from './decors.js';
 import * as Q from './quests.js';
+import * as M from './monthly.js';
 import { EXTRA, checkExtra } from './extra-badges.js';
 import { loadCourses } from './course-loader.js';
 import { initChrome, updChrome, markTab } from './chrome.js';
@@ -238,7 +239,7 @@ function avatarInit() {
 const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great' : 'good') : 'bad');
 
 /* ---------- utilitaires d'écran ---------- */
-const TAB_VIEWS = ['v-path', 'v-train', 'v-quests', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
+const TAB_VIEWS = ['v-path', 'v-train', 'v-quests', 'v-streak', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
 const FIT_VIEWS = ['v-quiz', 'v-lesson', 'v-end'];                                // écrans qui doivent tenir sur une seule page (iPhone)
 const FIT_CLS = ['fit1', 'fit2', 'fit3'];                                         // niveaux de compactage (marges, images, lignes d'aide) : la taille des textes ne change jamais
 function updTopbar() {
@@ -246,7 +247,7 @@ function updTopbar() {
   $('tbAv').innerHTML = avHtml(p, 'head'); $('tbBal').textContent = p.points - p.spent; $('tbLvl').textContent = 'Niv. ' + lvl(p);
   $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   $('tbStreak').textContent = Q.currentStreak(p, today());
-  updChrome();                                       // bouton du cours + compteurs de missions et de badges
+  updChrome();                                       // bouton du cours + compteurs de quêtes et de badges
 }
 // Tient sur une page sans réduire les textes : on resserre d'abord les marges, puis on masque les lignes secondaires ; si ce n'est
 // vraiment pas assez, on laisse défiler. Tant que tout tient, le défilement est bloqué (plus de « glissement » dans le vide).
@@ -267,7 +268,7 @@ function show(id) {
   const tab = TAB_VIEWS.includes(id);
   $('topbar').classList.toggle('hidden', !tab); $('tabbar').classList.toggle('hidden', !tab);
   document.body.classList.toggle('with-tabs', tab);
-  markTab(id);                                        // icône active de la barre du bas (ferme aussi le menu du cours)
+  markTab(id);                                        // icône active des barres (ferme aussi le menu du cours)
   $('tbProf').classList.toggle('on', id === 'v-profile');
   if (tab) {
     updTopbar();
@@ -381,7 +382,7 @@ function openNode(el) {
   } else if (kind === 'chest') {
     if (state === 'opened') return toast('Coffre déjà ouvert ✅');
     const p = me(), rec = pathRec(p, deckId), b = PC().chestBonus;
-    rec.c[cat] = 1; p.points += b; Q.track(p, today(), { type: 'chest' }); const g = checkExtra(p); save(); audio.snd('badge');
+    rec.c[cat] = 1; p.points += b; Q.track(p, today(), { type: 'chest' }); M.track(p, today(), { type: 'chest' }); const g = checkExtra(p); save(); audio.snd('badge');
     toast('🎁 Coffre ouvert : +' + b + ' points !' + (g.length ? ' · 🎉 Badge : ' + g.map(x => x.icon + ' ' + x.name).join(', ') : '')); renderPath(); addDecor(); updTopbar();
   }
 }
@@ -406,7 +407,7 @@ function renderSlide() {
 function lessonNext() {
   if (LS.i < LS.doc.slides.length - 1) { LS.i++; return renderSlide(); }
   const p = me(), rec = pathRec(p, LS.deck), first = !rec.r[LS.cat];
-  rec.r[LS.cat] = 1; Q.track(p, today(), { type: 'lesson' }); checkExtra(p);
+  rec.r[LS.cat] = 1; Q.track(p, today(), { type: 'lesson' }); M.track(p, today(), { type: 'lesson' }); checkExtra(p);
   if (first) { const b = PC().lessonPoints; p.points += b; audio.snd('badge'); toast('📖 Leçon terminée : +' + b + ' points !'); } else audio.snd('ok');
   save(); LS = null; goPath();
 }
@@ -497,20 +498,49 @@ function goTrain() {
   show('v-train');
 }
 
-/* ---------- missions : série, calendrier et quêtes (onglet Missions, ou flamme 🔥 en haut) ---------- */
+/* ---------- quêtes (onglet du bas) et série / calendrier (flamme du haut) ---------- */
 function levelUpMsg(before) {                       // texte à ajouter quand des points font changer de niveau (et débloquent des personnages)
   const after = lvl(me()); if (after <= before) return '';
   const nw = avatarList().filter(a => !a.need && (a.lvl || 1) > before && (a.lvl || 1) <= after);
   audio.snd('badge');
   return ' · 🆙 Niveau ' + after + (nw.length ? ' · nouveau personnage : ' + nw.map(a => a.name).join(', ') : '');
 }
-function reward(txt, before) {                       // après un encaissement : sauvegarde, badges éventuels, message
+function reward(txt, before, again) {                // après un encaissement : sauvegarde, badges éventuels, message, puis on rafraîchit l'écran
   const p = me(), g = checkExtra(p); save(); updTopbar();
   toast(txt + levelUpMsg(before) + (g.length ? ' · 🎉 Badge : ' + g.map(x => x.icon + ' ' + x.name).join(', ') : ''));
-  renderQuests();
+  again();
 }
-function showQuests() { const d = new Date(); QM = { y: d.getFullYear(), m: d.getMonth() }; renderQuests(); show('v-quests'); }
+// Les deux écrans sont construits ici : « Quêtes » (semaine + mois) et « Série » (série de jours, objectifs, calendrier).
+function buildQuestScreens() {
+  const vq = $('v-quests'); if (!vq || $('v-streak')) return;
+  vq.innerHTML = '<div class="card"><h1>Quêtes</h1><h2>De la semaine</h2><p class="sub small" id="qsInfo"></p><div id="qsList"></div><div id="qsBonus"></div></div>' +
+    '<div class="card"><h2>Du mois</h2><p class="sub small" id="qsMInfo"></p><div id="qsMList"></div><div id="qsMBonus"></div></div>';
+  const vs = document.createElement('div'); vs.id = 'v-streak'; vs.className = 'hidden'; vq.after(vs);
+  vs.innerHTML = '<div class="card" id="qsStreak"></div>' +
+    '<div class="card"><div class="calhead"><button class="backbtn" data-action="calPrev" aria-label="Mois précédent">‹</button><h2 id="calTitle"></h2><button class="backbtn" data-action="calNext" aria-label="Mois suivant">›</button></div><div class="calgrid" id="calGrid"></div><p class="sub small" id="calNote"></p></div>';
+}
+function showQuests() { renderQuests(); show('v-quests'); }
+function questRow(q, action) {
+  return `<div class="qrow${q.claimed ? ' got' : ''}"><span class="qi">${q.icon}</span><div class="qt"><b>${esc(q.name)}</b><div class="prog"><div style="width:${Math.round(q.value / q.target * 100)}%"></div></div><small>${q.value} / ${q.target}</small></div>` +
+    (q.claimed ? '<span class="qr">✅</span>' : q.done ? `<button class="p" data-action="${action}" data-id="${q.id}">+${q.pts} ⭐</button>` : `<span class="qr">+${q.pts} ⭐</span>`) + '</div>';
+}
 function renderQuests() {
+  const p = me(), t = today();
+  const list = Q.weeklyQuests(p, t), left = Q.daysLeftInWeek(t), w = Q.wk(p, t), allClaimed = list.every(q => q.claimed);
+  $('qsInfo').textContent = 'Nouvelles quêtes dans ' + left + ' jour' + (left > 1 ? 's' : '') + ' (lundi). Chaque quête donne des points, donc des niveaux.';
+  $('qsList').innerHTML = list.map(q => questRow(q, 'questClaim')).join('');
+  $('qsBonus').innerHTML = w.bonus ? '<p class="sub center">👑 Bonus de la semaine obtenu !</p>' :
+    allClaimed ? `<button class="p full" data-action="bonusClaim">👑 Bonus de la semaine : +${Q.WEEK_BONUS} ⭐</button>` :
+    `<p class="sub small center">Encaisse les ${list.length} quêtes pour gagner un bonus de ${Q.WEEK_BONUS} ⭐ (${list.filter(q => q.claimed).length} / ${list.length}).</p>`;
+  const ml = M.monthlyQuests(p, t), mleft = M.daysLeftInMonth(t), mAll = ml.every(q => q.claimed);
+  $('qsMInfo').textContent = 'Nouvelles quêtes dans ' + mleft + ' jour' + (mleft > 1 ? 's' : '') + ' (1er du mois). Objectifs plus longs, récompenses plus grosses.';
+  $('qsMList').innerHTML = ml.map(q => questRow(q, 'monthClaim')).join('');
+  $('qsMBonus').innerHTML = M.monthBonusDone(p, t) ? '<p class="sub center">👑 Bonus du mois obtenu !</p>' :
+    mAll ? `<button class="p full" data-action="monthBonusClaim">👑 Bonus du mois : +${M.MONTH_BONUS} ⭐</button>` :
+    `<p class="sub small center">Encaisse les ${ml.length} quêtes pour gagner un bonus de ${M.MONTH_BONUS} ⭐ (${ml.filter(q => q.claimed).length} / ${ml.length}).</p>`;
+}
+function showStreak() { const d = new Date(); QM = { y: d.getFullYear(), m: d.getMonth() }; renderStreak(); show('v-streak'); }
+function renderStreak() {
   const p = me(), t = today(), cur = Q.currentStreak(p, t), best = Math.max(p.bestStreak || 0, cur), days = Q.trainingDays(p).size;
   const goals = Q.goalsState(p, t), claimable = goals.filter(g => g.reached && !g.claimed), nextG = goals.filter(g => !g.reached).slice(0, 2), got = goals.filter(g => g.claimed).length;
   const goalRow = g => {
@@ -519,19 +549,11 @@ function renderQuests() {
       (g.reached ? '' : `<div class="prog"><div style="width:${Math.round(v / g.d * 100)}%"></div></div><small>${v} / ${g.d}</small>`) + `</div>` +
       (g.reached ? `<button class="p" data-action="goalClaim" data-d="${g.d}">+${g.pts} ⭐</button>` : `<span class="gr">+${g.pts} ⭐</span>`) + '</div>';
   };
-  $('qsStreak').innerHTML = `<h1>🔥 Ma série</h1><div class="streakbig"><b>${cur}</b><span>jour${cur > 1 ? 's' : ''} d'affilée</span></div>` +
+  $('qsStreak').innerHTML = `<h1>Ma série</h1><div class="streakbig"><b>${cur}</b><span>jour${cur > 1 ? 's' : ''} d'affilée</span></div>` +
     `<p class="sub">Record : ${best} jour${best > 1 ? 's' : ''} · ${days} jour${days > 1 ? 's' : ''} d'entraînement en tout${cur === 0 ? ' · Joue aujourd\'hui pour relancer ta série !' : (p.lastDay === t ? '' : ' · Joue aujourd\'hui pour la garder !')}</p>` +
-    '<h2>🎯 Objectifs de série</h2>' + claimable.map(goalRow).join('') + nextG.map(goalRow).join('') +
+    '<h2>Objectifs de série</h2>' + claimable.map(goalRow).join('') + nextG.map(goalRow).join('') +
     `<p class="sub small">${got} objectif${got > 1 ? 's' : ''} déjà obtenu${got > 1 ? 's' : ''} sur ${goals.length}.</p>`;
   renderCal();
-  const list = Q.weeklyQuests(p, t), left = Q.daysLeftInWeek(t), w = Q.wk(p, t), allClaimed = list.every(q => q.claimed);
-  $('qsInfo').textContent = 'Nouvelles quêtes dans ' + left + ' jour' + (left > 1 ? 's' : '') + ' (lundi). Chaque quête donne des points, donc des niveaux.';
-  $('qsList').innerHTML = list.map(q =>
-    `<div class="qrow${q.claimed ? ' got' : ''}"><span class="qi">${q.icon}</span><div class="qt"><b>${esc(q.name)}</b><div class="prog"><div style="width:${Math.round(q.value / q.target * 100)}%"></div></div><small>${q.value} / ${q.target}</small></div>` +
-    (q.claimed ? '<span class="qr">✅</span>' : q.done ? `<button class="p" data-action="questClaim" data-id="${q.id}">+${q.pts} ⭐</button>` : `<span class="qr">+${q.pts} ⭐</span>`) + '</div>').join('');
-  $('qsBonus').innerHTML = w.bonus ? '<p class="sub center">👑 Bonus de la semaine obtenu !</p>' :
-    allClaimed ? `<button class="p full" data-action="bonusClaim">👑 Bonus de la semaine : +${Q.WEEK_BONUS} ⭐</button>` :
-    `<p class="sub small center">Encaisse les ${list.length} quêtes pour gagner un bonus de ${Q.WEEK_BONUS} ⭐ (${list.filter(q => q.claimed).length} / ${list.length}).</p>`;
 }
 function renderCal() {
   const p = me(), t = today(), tr = Q.trainingDays(p), st = Q.streakDays(p, t), cells = Q.monthCells(QM.y, QM.m);
@@ -543,9 +565,11 @@ function renderCal() {
   $('calNote').innerHTML = `<b>${n}</b> jour${n > 1 ? 's' : ''} d'entraînement ce mois-ci · <i class="cdot on"></i> entraîné · <i class="cdot st"></i> série en cours`;
 }
 function calMove(delta) { const d = new Date(QM.y, QM.m + delta, 1); QM = { y: d.getFullYear(), m: d.getMonth() }; renderCal(); }
-function questClaim(id) { const p = me(), b = lvl(p), n = Q.claimQuest(p, today(), id); if (n) { audio.snd('coin'); reward('⚔️ Quête réussie : +' + n + ' points', b); } }
-function bonusClaim() { const p = me(), b = lvl(p), n = Q.claimBonus(p, today()); if (n) { audio.snd('win'); reward('👑 Bonus de la semaine : +' + n + ' points', b); } }
-function goalClaim(d) { const p = me(), b = lvl(p), n = Q.claimGoal(p, today(), d); if (n) { audio.snd('coin'); reward('🏆 Objectif de série ' + d + ' jours : +' + n + ' points', b); } }
+function questClaim(id) { const p = me(), b = lvl(p), n = Q.claimQuest(p, today(), id); if (n) { audio.snd('coin'); reward('⚔️ Quête réussie : +' + n + ' points', b, renderQuests); } }
+function bonusClaim() { const p = me(), b = lvl(p), n = Q.claimBonus(p, today()); if (n) { audio.snd('win'); reward('👑 Bonus de la semaine : +' + n + ' points', b, renderQuests); } }
+function monthClaim(id) { const p = me(), b = lvl(p), n = M.claimMonthly(p, today(), id); if (n) { audio.snd('coin'); reward('📅 Quête du mois réussie : +' + n + ' points', b, renderQuests); } }
+function monthBonusClaim() { const p = me(), b = lvl(p), n = M.claimMonthBonus(p, today()); if (n) { audio.snd('win'); reward('👑 Bonus du mois : +' + n + ' points', b, renderQuests); } }
+function goalClaim(d) { const p = me(), b = lvl(p), n = Q.claimGoal(p, today(), d); if (n) { audio.snd('coin'); reward('🏆 Objectif de série ' + d + ' jours : +' + n + ' points', b, renderStreak); } }
 
 /* ---------- tableau de bord ---------- */
 function showDash(deckId) {
@@ -796,6 +820,7 @@ function finish() {
   p.bestStreak = Math.max(p.bestStreak, p.streak);
   p.history.push({ date: t, score: S.score, total: S.n, pts: total, deck: S.deck, cat: S.cat });
   Q.track(p, t, { type: 'session', score: S.score, total: S.n, deck: S.deck, best: S.best });   // quêtes de la semaine + jours d'entraînement
+  M.track(p, t, { type: 'session', score: S.score, total: S.n });                              // quêtes du mois
   const r = S.score / S.n;
   let lessonMsg = '';
   if (S.lesson) {                                   // validation d'un quiz du parcours
@@ -812,8 +837,8 @@ function finish() {
   }
   const sp = checkSpecialAvatars(p);                // personnages gagnés en terminant des unités
   if (sp.length) lessonMsg += '<p>🌟 Nouveau personnage gagné : <b>' + sp.map(a => esc(a.name)).join(', ') + '</b> !</p>';
-  const q1 = Q.weeklyQuests(p, t).filter(x => x.done && !x.claimed).length;
-  if (q1) lessonMsg += '<p>⚔️ ' + q1 + ' quête' + (q1 > 1 ? 's' : '') + ' à récupérer : onglet Missions ou flamme 🔥 en haut !</p>';
+  const q1 = Q.weeklyQuests(p, t).concat(M.monthlyQuests(p, t)).filter(x => x.done && !x.claimed).length;
+  if (q1) lessonMsg += '<p>⚔️ ' + q1 + ' quête' + (q1 > 1 ? 's' : '') + ' à récupérer : onglet Quêtes, en bas !</p>';
   const gained = checkNew(p).concat(checkExtra(p)); save();
   $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
   $('eTitle').textContent = r === 1 ? 'Sans faute !' : r >= .7 ? 'Bien joué !' : r >= .5 ? 'Pas mal !' : 'Continue, tu progresses !';
@@ -896,13 +921,13 @@ function importText(t) {
 }
 
 /* ---------- actions (data-action) ---------- */
-const TAB_FN = { 'v-path': () => goPath(), 'v-train': () => goTrain(), 'v-quests': () => showQuests(), 'v-badges': () => showBadges(), 'v-rewards': () => showRewards(), 'v-profile': () => showProfile() };
+const TAB_FN = { 'v-path': () => goPath(), 'v-train': () => goTrain(), 'v-quests': () => showQuests(), 'v-streak': () => showStreak(), 'v-badges': () => showBadges(), 'v-rewards': () => showRewards(), 'v-profile': () => showProfile() };
 const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
   goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, startWeakTable, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel, avRandom, toggleTheme,
   goTab: el => { audio.snd('click'); TAB_FN[el.dataset.arg](); },
   topCourses: () => { audio.snd('click'); showCourses($('v-train').classList.contains('hidden') ? 'path' : 'train'); },   // ancien accès au choix du cours (écran à niveaux)
-  topQuests: () => { audio.snd('click'); showQuests(); },                                                                 // 🔥 : série, calendrier, quêtes
+  topQuests: () => { audio.snd('click'); showStreak(); },                                                                 // flamme : série, objectifs de série, calendrier
   avEdit: () => { NEWFLOW = false; openAvatar('profile'); },
   avPick: el => { avPick(el.dataset.arg); audio.snd('click'); },
   pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goPath(); },
@@ -917,8 +942,10 @@ const actions = {
   practiceItem: el => practiceItem(+el.dataset.g, +el.dataset.i),
   startQuiz: el => startQuiz(el.dataset.deck, +el.dataset.n, el.dataset.cat || null),
   questClaim: el => questClaim(el.dataset.id),
+  monthClaim: el => monthClaim(el.dataset.id),
   goalClaim: el => goalClaim(+el.dataset.d),
   bonusClaim: () => bonusClaim(),
+  monthBonusClaim: () => monthBonusClaim(),
   calPrev: () => calMove(-1),
   calNext: () => calMove(1),
   choose: el => choose(el),
@@ -931,19 +958,20 @@ const actions = {
   pickFile: () => $('impFile').click(),
   toggleImpBox: () => $('impBox').classList.toggle('hidden'),
   importPasted: () => importText($('impText').value),
-  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours, quêtes) ?')) { const p = me(), av = p.avatarId; store.resetProfile(p); p.path = {}; p.course = null; p.wk = null; p.days = []; p.goals = {}; p.questsDone = 0; p.weekPerfect = 0; p.nightUsed = false; p.avSpecial = []; if (av) p.avatarId = av; save(); goPath(); } },
+  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours, quêtes) ?')) { const p = me(), av = p.avatarId; store.resetProfile(p); p.path = {}; p.course = null; p.wk = null; p.mo = null; p.days = []; p.goals = {}; p.questsDone = 0; p.weekPerfect = 0; p.nightUsed = false; p.avSpecial = []; if (av) p.avatarId = av; save(); goPath(); } },
   deleteProfile: () => { if (confirm('Supprimer définitivement ce profil ?')) { store.deleteProfile(DB.current); goProfiles(); } }
 };
 
 export async function init() {
   await loadCourses(app);                      // cours décrits dans un seul fichier (khmer) : ajoutés avant l'affichage
   lockZoom();
-  initChrome();                                // barre du bas, bouton du cours et menu qui descend
+  buildQuestScreens();                         // écrans « Quêtes » et « Série »
+  initChrome();                                // barre du bas, boutons du haut et menu du cours
   const st = document.createElement('style');   // styles des personnages, du tracé, du professeur (bulle de BD), du bouton retour, du tableau, du décor, des quêtes et de l'affichage sur une page
   st.textContent = AVATARS_CSS + 'html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.khs{line-height:0}' +
     '.chhead{margin:22px 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#1f7a8c}.chhead small{font-size:12px;font-weight:800;color:#7a8e96;white-space:nowrap}' +
-    '.topbar{gap:6px!important}.topbar .chip{padding:5px 8px!important;font-size:13px!important;cursor:pointer;white-space:nowrap}.topbar .tprof{min-width:0;flex:1 1 auto}.topbar .tlvl{min-width:0}.topbar .tlvl b{font-size:12px;white-space:nowrap}.topbar .tlvl .lvl{min-width:34px;max-width:64px}' +
+    '.topbar{gap:6px!important}.topbar .tprof{min-width:0;flex:1 1 auto}.topbar .tlvl{min-width:0}.topbar .tlvl b{font-size:12px;white-space:nowrap}.topbar .tlvl .lvl{min-width:34px;max-width:64px}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
     '.prof-box.profframe{box-sizing:border-box;height:76px;overflow:visible;gap:26px;background:none;border:0;box-shadow:none;padding:4px 4px 4px 2px;margin:0 0 10px}' +
     '.prof-img{flex:none;border:0;border-radius:0;background-color:transparent;background-repeat:no-repeat;overflow:hidden}' +
@@ -982,9 +1010,6 @@ export async function init() {
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
     if (el && actions[el.dataset.action] && !(el.disabled)) actions[el.dataset.action](el);
-  });
-  document.addEventListener('keydown', e => {      // les compteurs du haut se touchent aussi au clavier (Entrée / espace)
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('chip') && e.target.dataset.action) { e.preventDefault(); e.target.click(); }
   });
   window.addEventListener('scroll', updBanner, { passive: true });
   window.addEventListener('resize', fitNow);
