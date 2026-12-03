@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.21**
+**Version actuelle : v0.1.22**
 
 ## Contenu
 
@@ -48,14 +48,14 @@ Le **tableau des lettres** reste accessible dans Apprendre : ses couleurs tienne
 
 ## Fonctionnement
 
-- **Barre du haut** (icônes sobres et arrondies) : l'avatar ouvre le profil et montre l'expérience ; le **bouton du cours** (icône du cours avec un anneau de progression et le pourcentage) ouvre un menu qui descend pour choisir son cours ; le **cadeau** affiche le solde de récompenses ; la **flamme** affiche la série et ouvre la série, les objectifs de série et le calendrier ; la **cloche**, tout à droite, ouvre le centre de notifications.
-- **Centre de notifications** : un panneau glisse depuis la droite (il laisse voir le bord de l'écran derrière lui). Il liste, du plus récent au plus ancien et regroupé par jour, avec l'heure : personnages débloqués, badges, récompenses, quêtes accomplies, niveaux, points gagnés (leçons, coffres, quêtes) et derniers quiz avec leur score. On le ferme en touchant à côté, avec la croix ou en le faisant glisser vers la droite. La corbeille efface le journal. Un point orange sur la cloche signale les nouveautés non lues. Le journal est conservé dans le profil (150 entrées au plus) ; les quiz faits avant la v0.1.21 apparaissent sans heure.
-- **Barre du bas** (icônes arrondies, sans texte) : maison (parcours), livre ouvert (apprendre), quêtes et badges.
-- **Points d'alerte** : un petit point orange apparaît sur Quêtes (quête ou bonus à encaisser), Badges (nouveau badge pas encore vu), le cadeau (récompense devenue accessible), la flamme (objectif de série à récupérer), la cloche (notification non lue) et l'avatar (nouveau personnage, avec un effet qui gigote). Chaque point s'éteint quand on ouvre l'écran concerné.
-- **Notifications** : un bandeau arrondi descend en haut de l'écran quand on débloque un personnage, une récompense, une quête, un badge ou un niveau. Un toucher le ferme ; les suivantes attendent leur tour (3 à l'écran au maximum). Chaque notification importante est aussi gardée dans le centre de notifications.
+- **Barre du bas** (icônes arrondies, sans texte, 5 onglets) : maison (parcours) · livre ouvert (apprendre) · **cloche : fil d'actualité, au milieu** · quêtes · badges. Le fil est un peu plus large que les autres onglets.
+- **Fil d'actualité** : un journal de toute l'activité, du plus récent au plus ancien, groupé par jour (Aujourd'hui, Hier, puis « Mardi 1 décembre »), avec l'heure de chaque entrée. Il montre les quiz terminés avec leur score et les points, les badges, les niveaux, les personnages, les récompenses, les quêtes, les séries et les points gagnés (leçons, coffres, quêtes). Un badge de couleur indique le score (or = sans faute, vert = 80 % ou plus, orange = 60 % ou plus, gris = moins de 60 %). Un point orange sur l'onglet signale les nouveautés non lues. La corbeille efface le journal, après confirmation. Le journal est conservé dans le profil (150 entrées au plus) ; les quiz faits avant la v0.1.21 apparaissent sans heure (40 au plus).
+- **Barre du haut** (icônes sobres et arrondies) : l'avatar ouvre le profil et montre l'expérience ; le **bouton du cours** (icône du cours avec un anneau de progression et le pourcentage) ouvre un menu qui descend pour choisir son cours ; le **cadeau** affiche le solde de récompenses ; la **flamme** affiche la série et ouvre la série, les objectifs de série et le calendrier.
+- **Points d'alerte** : un petit point orange apparaît sur Quêtes (quête ou bonus à encaisser), Badges (nouveau badge pas encore vu), le cadeau (récompense devenue accessible), la flamme (objectif de série à récupérer), le fil d'actualité (notification non lue) et l'avatar (nouveau personnage, avec un effet qui gigote). Chaque point s'éteint quand on ouvre l'écran concerné.
+- **Notifications** : un bandeau arrondi descend en haut de l'écran quand on débloque un personnage, une récompense, une quête, un badge ou un niveau. Un toucher le ferme ; les suivantes attendent leur tour (3 à l'écran au maximum). Chaque notification importante est aussi gardée dans le fil d'actualité.
 - **Nouveautés** : une fenêtre arrondie, au centre de l'écran, avec le numéro de version et la liste des changements, s'affiche une fois par version (bloc `release` de `data/config.json`). Toucher le numéro de version en bas de page la rouvre.
 - **Quêtes** : 6 quêtes de la semaine avec un bonus de semaine, et 6 quêtes du mois avec un bonus du mois.
-- **Série (flamme)** : jours d'affilée, record, objectifs de série récompensés et calendrier mensuel.
+- **Série (flamme)** : jours d'affilée, record, objectifs de série récompensés et calendrier mensuel. Une montée de série est ajoutée au fil d'actualité.
 - **Choix du cours** : menu du bouton du cours, qui reste sur l'écran en cours (parcours ou apprendre).
 - **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Les icônes des ronds sont gravées dans le rond (effet incrusté).
 - **Icônes** : les icônes de l'interface sont des tracés SVG sobres (`js/icons.js`). Les emojis qui restent (icônes des unités, des badges…) passent en tons de gris ; les drapeaux gardent leurs couleurs.
@@ -85,7 +85,7 @@ index.html
 sw.js
 manifest.webmanifest
 css/
-js/                  ui.js, chrome.js, inbox.js, icons.js, notify.js, course-loader.js, quests.js, monthly.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, ...
+js/                  ui.js, chrome.js, feed.js, icons.js, notify.js, course-loader.js, quests.js, monthly.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, ...
 data/
   config.json        cours, niveaux, réglages du parcours, nouveautés (release), fichiers de cours, version
   avatars.json       personnages, niveaux et conditions de déblocage
@@ -102,12 +102,12 @@ assets/
   avatars/           planches de personnages (sheet-1.png à sheet-5.png)
 ```
 
-`js/chrome.js` construit la barre du bas, les boutons du haut (dont la cloche), les points d'alerte et le menu qui descend. `js/inbox.js` gère le centre de notifications et son journal. `js/notify.js` gère les bandeaux de notification et la fenêtre des nouveautés. `js/icons.js` contient toutes les icônes. `index.html` n'a pas besoin d'être modifié pour changer l'apparence de la navigation.
+`js/chrome.js` construit la barre du bas (avec le fil au milieu), les boutons du haut, les points d'alerte et le menu qui descend. `js/feed.js` crée l'écran du fil d'actualité et gère son journal. `js/notify.js` gère les bandeaux de notification et la fenêtre des nouveautés. `js/icons.js` contient toutes les icônes. `index.html` n'a pas besoin d'être modifié pour changer l'apparence de la navigation.
 
 ## Réglages utiles
 
 - **Nouveautés** : bloc `release` de `data/config.json` (`version`, `date`, `title`, `items`). Changer `version` fait réapparaître la fenêtre une fois. Le champ `news` est laissé vide.
-- **Journal de notifications** : taille maximale `MAX` en haut de `js/inbox.js`.
+- **Journal du fil** : taille maximale `MAX` et nombre d'anciens quiz repris `OLD` en haut de `js/feed.js`.
 - **Verrouillage du parcours** : `path.locked` (`true` = unités dans l'ordre, `false` = tout ouvert pour tester).
 - **Ajouter un cours en un seul fichier** : le décrire comme `data/khmer/course.json` puis l'ajouter à `courseFiles`.
 - **Quêtes de la semaine et objectifs de série** : `QUESTS` et `GOALS` dans `js/quests.js`. **Quêtes du mois** : `MONTHLY` et `MONTH_BONUS` dans `js/monthly.js`.
@@ -132,10 +132,12 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues.
 
+### v0.1.22 · 3 décembre 2026
+- **Fil d'actualité** : la cloche du haut disparaît. Le fil devient l'onglet du **milieu de la barre du bas** (un peu plus large que les autres), avec un journal de toute l'activité, du plus récent au plus ancien, groupé par jour et avec l'heure : quiz et scores, badges, niveaux, personnages, récompenses, quêtes, séries et points gagnés. Le score est marqué par une couleur (or = sans faute, vert = 80 % ou plus, orange = 60 % ou plus, gris = moins de 60 %). Un résumé du jour s'affiche en haut. Un point orange signale les nouveautés non lues ; la corbeille efface le journal.
+- Nouveau fichier `js/feed.js` (remplace `js/inbox.js`). Fichiers modifiés : `js/chrome.js`, `js/notify.js`, `data/config.json`, `sw.js`, `README.md`.
+
 ### v0.1.21 · 3 décembre 2026
-- **Centre de notifications** : nouvelle cloche en haut à droite. Un panneau glisse depuis la droite sans tout recouvrir et montre, avec la date et l'heure, les points gagnés, personnages, badges, récompenses, quêtes et niveaux, ainsi que les derniers quiz avec leur score. Point orange sur la cloche pour les nouveautés non lues ; fermeture en touchant à côté, avec la croix ou en glissant ; bouton pour tout effacer.
-- Chaque notification importante et chaque quiz terminé est gardé dans le journal du profil.
-- Nouveau fichier `js/inbox.js`. Fichiers modifiés : `js/chrome.js`, `js/notify.js`, `data/config.json`, `sw.js`, `README.md`.
+- Centre de notifications : cloche en haut à droite, panneau qui glisse depuis la droite. Remplacé par le fil d'actualité en v0.1.22.
 
 ### v0.1.20 · 3 décembre 2026
 - Notifications en bandeau, fenêtre des nouveautés, points d'alerte à la place des compteurs, avatar qui gigote, trois personnages à mériter (Maître des quiz, Légende, Géant vert), icônes sobres partout et gravées dans les ronds du parcours. Nouveaux fichiers `js/icons.js` et `js/notify.js`.

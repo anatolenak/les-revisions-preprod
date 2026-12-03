@@ -1,16 +1,16 @@
 {
- "version": "0.1.21",
+ "version": "0.1.22",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.21",
+  "version": "0.1.22",
   "date": "3 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Nouvelle cloche en haut à droite : le centre de notifications.",
-   "Retrouve tes points, personnages, badges, récompenses et quêtes avec la date et l'heure.",
-   "Tes derniers quiz s'y affichent avec leur score.",
-   "Le panneau glisse depuis la droite : touche à côté ou fais-le glisser pour le fermer."
+   "Nouveau fil d'actualité au milieu de la barre du bas.",
+   "Un journal de toute ton activité, du plus récent au plus ancien : quiz et scores, badges, niveaux, personnages, récompenses, quêtes et séries.",
+   "Chaque entrée indique la date et l'heure.",
+   "Le point sur le fil signale les nouveautés non lues."
   ]
  },
  "storageKey": "quizHistoire6e",
