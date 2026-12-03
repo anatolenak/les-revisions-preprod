@@ -4,6 +4,7 @@
 // Paramètres : son · professeur · mode nuit · changer de profil · exporter / importer · journal des mises à jour (data/changelog.json) · zone sensible.
 import { app } from './config.js';
 import { me } from './store.js';
+import { levelOf, progress } from './levels.js';
 import { isOn } from './audio.js';
 import { EXTRA } from './extra-badges.js';
 import { ic } from './icons.js';
@@ -45,11 +46,11 @@ function build() {
 const card = (icon, label, value, sub) => `<div class="pn-st"><span class="pn-si">${icon}</span><div><small>${esc(label)}</small><b>${esc(value)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div></div>`;
 function render() {
   const p = me(); if (!p || !$('pfNew')) return;
-  const ppl = (app.cfg.scoring || {}).pointsPerLevel || 100, s = summary(p);
+  const pr = progress(p.points), s = summary(p);
   const av = $('pfAv'); if (av) $('pnAv').innerHTML = av.innerHTML;
   $('pnName').textContent = p.name || '';
-  $('pnLvl').textContent = 'Niveau ' + (Math.floor(p.points / ppl) + 1) + ' · ' + p.points + ' points';
-  $('pnBar').style.width = (p.points % ppl) + '%';
+  $('pnLvl').textContent = 'Niveau ' + pr.level + ' · ' + p.points + ' points · encore ' + pr.need + ' pour le niveau ' + (pr.level + 1);
+  $('pnBar').style.width = pr.pct + '%';
   $('pnGrid').innerHTML =
     card(L.clock, 'Temps de jeu total', s.playMs ? fmtDur(s.playMs) : '—', s.quizMs ? 'dont ' + fmtDur(s.quizMs) + ' en quiz' : 'chronométré dès maintenant') +
     card(L.bolt, 'Temps moyen de réponse', s.answers ? fmtSec(s.avgMs) : '—', s.answers ? s.answers + ' réponses mesurées' : 'à mesurer au prochain quiz') +
