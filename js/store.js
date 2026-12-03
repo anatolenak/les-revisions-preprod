@@ -1,5 +1,7 @@
 // Stockage local des profils (localStorage) + migrations de schéma + export/import.
 // IMPORTANT : ne jamais changer la clé de stockage ni supprimer d'identifiants de questions.
+import { levelOf } from './levels.js';
+
 export const SCHEMA = 3;
 export const DB = { profiles: [], current: null };
 let KEY = 'quizHistoire6e';
@@ -29,7 +31,7 @@ export function init(storageKey) {
 }
 export const save = () => localStorage.setItem(KEY, JSON.stringify({ profiles: DB.profiles, current: DB.current }));
 export const me = () => DB.profiles.find(p => p.id === DB.current);
-export const level = (p, perLevel = 100) => Math.floor(p.points / perLevel) + 1;
+export const level = (p) => levelOf(p.points);
 export const getKey = () => KEY;
 
 export function today() {
