@@ -320,6 +320,7 @@ const actions = {
   topQuests: () => { audio.snd('click'); showStreak(); },
   avEdit: () => { NEWFLOW = false; openAvatar('profile'); },
   avPick: el => { avPick(el.dataset.arg); audio.snd('click'); },
+  badgeInfo: el => { const b = allBadges().find(x => x.id === el.dataset.arg); if (b) toast(b.name + ' — ' + b.desc); },
   pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goPath(); },
   showCourses: el => { audio.snd('click'); showCourses(el.dataset.arg); },
   openSection: el => { audio.snd('click'); showSection(el.dataset.arg); },
