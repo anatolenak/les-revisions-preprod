@@ -1,0 +1,960 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "move",
+      "icon": "🚌",
+      "name": "Se déplacer"
+    }
+  ],
+  "categories": [
+    {
+      "id": "transports",
+      "icon": "🚌",
+      "name": "Transports",
+      "ch": "move"
+    },
+    {
+      "id": "mouvement",
+      "icon": "🚶",
+      "name": "Aller et venir",
+      "ch": "move"
+    }
+  ],
+  "lessons": {
+    "transports": {
+      "title": "Transports",
+      "slides": [
+        {
+          "icon": "🚌",
+          "h": "Transports",
+          "p": [
+            "**ឡាន** · laan · voiture",
+            "**ម៉ូតូ** · moto · moto",
+            "**កង់** · kong · vélo",
+            "**ឡានក្រុង** · laan-krong · bus",
+            "**តាក់ស៊ី** · taksi · taxi",
+            "**ម៉ូតូកង់បី** · moto-kong-bei · tuk-tuk",
+            "**រថភ្លើង** · roth-phleung · train"
+          ]
+        },
+        {
+          "icon": "🚌",
+          "h": "Transports (suite)",
+          "p": [
+            "**យន្តហោះ** · yon-hoh · avion",
+            "**ទូក** · tuk · bateau",
+            "**កប៉ាល់** · kapal · navire"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំជិះម៉ូតូទៅសាលា។** · knhom chis moto tov saalaa · Je vais à l'école en moto."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ជិះ (monter, chevaucher) s'emploie pour tous les véhicules sur lesquels on monte : ជិះឡាន, ជិះម៉ូតូ, ជិះកង់. Pour le bus ou l'avion, on dit aussi ជិះ."
+          ]
+        }
+      ]
+    },
+    "mouvement": {
+      "title": "Aller et venir",
+      "slides": [
+        {
+          "icon": "🚶",
+          "h": "Aller et venir",
+          "p": [
+            "**ទៅ** · tov · aller",
+            "**មក** · mok · venir",
+            "**ចូល** · chol · entrer",
+            "**ចេញ** · chenh · sortir",
+            "**ឈប់** · chhop · s'arrêter",
+            "**ចាប់ផ្តើម** · chap-phdaoem · commencer",
+            "**ដើរ** · daer · marcher"
+          ]
+        },
+        {
+          "icon": "🚶",
+          "h": "Aller et venir (suite)",
+          "p": [
+            "**រត់** · roat · courir",
+            "**ត្រឡប់** · trolop · revenir",
+            "**រង់ចាំ** · rong-cham · attendre"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំទៅផ្សារ។** · knhom tov phsaa · Je vais au marché.",
+            "**សូមរង់ចាំបន្តិច។** · som rong-cham bontoch · Veuillez attendre un instant."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ទៅ (aller) et មក (venir) se placent juste après le sujet. Pour dire « aller à », on met directement le lieu : ទៅផ្សារ, ទៅសាលា, sans petit mot entre les deux."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment dit-on « moto » en khmer ?",
+      "c": [
+        "ម៉ូតូ",
+        "រថភ្លើង",
+        "ឡានក្រុង",
+        "ម៉ូតូកង់បី"
+      ],
+      "why": "« moto » se dit ម៉ូតូ (« moto »).",
+      "kh": true,
+      "id": "kh-transports-001",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bateau",
+        "taxi",
+        "moto",
+        "train"
+      ],
+      "why": "ទូក se lit « tuk » : bateau.",
+      "big": "ទូក",
+      "id": "kh-transports-002",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "voiture",
+        "bus",
+        "moto",
+        "train"
+      ],
+      "why": "ឡាន se lit « laan » : voiture.",
+      "big": "ឡាន",
+      "id": "kh-transports-003",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "navire",
+        "train",
+        "bateau",
+        "vélo"
+      ],
+      "why": "កប៉ាល់ se lit « kapal » : navire.",
+      "big": "កប៉ាល់",
+      "id": "kh-transports-004",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kapal",
+        "moto-kong-bei",
+        "laan",
+        "taksi"
+      ],
+      "why": "កប៉ាល់ se lit « kapal » : navire.",
+      "big": "កប៉ាល់",
+      "id": "kh-transports-005",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « vélo » en khmer ?",
+      "c": [
+        "កង់",
+        "ម៉ូតូ",
+        "យន្តហោះ",
+        "កប៉ាល់"
+      ],
+      "why": "« vélo » se dit កង់ (« kong »).",
+      "kh": true,
+      "id": "kh-transports-006",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "roth-phleung",
+        "laan",
+        "moto-kong-bei",
+        "kapal"
+      ],
+      "why": "រថភ្លើង se lit « roth-phleung » : train.",
+      "big": "រថភ្លើង",
+      "id": "kh-transports-007",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "taksi",
+        "laan-krong",
+        "yon-hoh",
+        "moto"
+      ],
+      "why": "តាក់ស៊ី se lit « taksi » : taxi.",
+      "big": "តាក់ស៊ី",
+      "id": "kh-transports-008",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "moto",
+        "tuk-tuk",
+        "navire",
+        "avion"
+      ],
+      "why": "ម៉ូតូ se lit « moto » : moto.",
+      "big": "ម៉ូតូ",
+      "id": "kh-transports-009",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "yon-hoh",
+        "roth-phleung",
+        "laan",
+        "kong"
+      ],
+      "why": "យន្តហោះ se lit « yon-hoh » : avion.",
+      "big": "យន្តហោះ",
+      "id": "kh-transports-010",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « voiture » en khmer ?",
+      "c": [
+        "ឡាន",
+        "រថភ្លើង",
+        "ម៉ូតូ",
+        "ឡានក្រុង"
+      ],
+      "why": "« voiture » se dit ឡាន (« laan »).",
+      "kh": true,
+      "id": "kh-transports-011",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bus",
+        "train",
+        "avion",
+        "navire"
+      ],
+      "why": "ឡានក្រុង se lit « laan-krong » : bus.",
+      "big": "ឡានក្រុង",
+      "id": "kh-transports-012",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tuk",
+        "laan-krong",
+        "roth-phleung",
+        "moto-kong-bei"
+      ],
+      "why": "ទូក se lit « tuk » : bateau.",
+      "big": "ទូក",
+      "id": "kh-transports-013",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "train",
+        "tuk-tuk",
+        "moto",
+        "navire"
+      ],
+      "why": "រថភ្លើង se lit « roth-phleung » : train.",
+      "big": "រថភ្លើង",
+      "id": "kh-transports-014",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "vélo",
+        "taxi",
+        "train",
+        "voiture"
+      ],
+      "why": "កង់ se lit « kong » : vélo.",
+      "big": "កង់",
+      "id": "kh-transports-015",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "avion",
+        "bus",
+        "voiture",
+        "train"
+      ],
+      "why": "យន្តហោះ se lit « yon-hoh » : avion.",
+      "big": "យន្តហោះ",
+      "id": "kh-transports-016",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "tuk-tuk",
+        "avion",
+        "voiture",
+        "bus"
+      ],
+      "why": "ម៉ូតូកង់បី se lit « moto-kong-bei » : tuk-tuk.",
+      "big": "ម៉ូតូកង់បី",
+      "id": "kh-transports-017",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kong",
+        "roth-phleung",
+        "tuk",
+        "kapal"
+      ],
+      "why": "កង់ se lit « kong » : vélo.",
+      "big": "កង់",
+      "id": "kh-transports-018",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "moto-kong-bei",
+        "kong",
+        "moto",
+        "laan"
+      ],
+      "why": "ម៉ូតូកង់បី se lit « moto-kong-bei » : tuk-tuk.",
+      "big": "ម៉ូតូកង់បី",
+      "id": "kh-transports-019",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « train » en khmer ?",
+      "c": [
+        "រថភ្លើង",
+        "ម៉ូតូកង់បី",
+        "ម៉ូតូ",
+        "ឡានក្រុង"
+      ],
+      "why": "« train » se dit រថភ្លើង (« roth-phleung »).",
+      "kh": true,
+      "id": "kh-transports-020",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "moto",
+        "kapal",
+        "taksi",
+        "yon-hoh"
+      ],
+      "why": "ម៉ូតូ se lit « moto » : moto.",
+      "big": "ម៉ូតូ",
+      "id": "kh-transports-021",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « tuk-tuk » en khmer ?",
+      "c": [
+        "ម៉ូតូកង់បី",
+        "រថភ្លើង",
+        "ម៉ូតូ",
+        "កប៉ាល់"
+      ],
+      "why": "« tuk-tuk » se dit ម៉ូតូកង់បី (« moto-kong-bei »).",
+      "kh": true,
+      "id": "kh-transports-022",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "taxi",
+        "bateau",
+        "train",
+        "voiture"
+      ],
+      "why": "តាក់ស៊ី se lit « taksi » : taxi.",
+      "big": "តាក់ស៊ី",
+      "id": "kh-transports-023",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bus » en khmer ?",
+      "c": [
+        "ឡានក្រុង",
+        "ឡាន",
+        "យន្តហោះ",
+        "តាក់ស៊ី"
+      ],
+      "why": "« bus » se dit ឡានក្រុង (« laan-krong »).",
+      "kh": true,
+      "id": "kh-transports-024",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « navire » en khmer ?",
+      "c": [
+        "កប៉ាល់",
+        "ឡាន",
+        "ឡានក្រុង",
+        "ម៉ូតូកង់បី"
+      ],
+      "why": "« navire » se dit កប៉ាល់ (« kapal »).",
+      "kh": true,
+      "id": "kh-transports-025",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "laan-krong",
+        "roth-phleung",
+        "laan",
+        "yon-hoh"
+      ],
+      "why": "ឡានក្រុង se lit « laan-krong » : bus.",
+      "big": "ឡានក្រុង",
+      "id": "kh-transports-026",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « taxi » en khmer ?",
+      "c": [
+        "តាក់ស៊ី",
+        "ឡានក្រុង",
+        "រថភ្លើង",
+        "កប៉ាល់"
+      ],
+      "why": "« taxi » se dit តាក់ស៊ី (« taksi »).",
+      "kh": true,
+      "id": "kh-transports-027",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « avion » en khmer ?",
+      "c": [
+        "យន្តហោះ",
+        "ឡាន",
+        "ម៉ូតូ",
+        "រថភ្លើង"
+      ],
+      "why": "« avion » se dit យន្តហោះ (« yon-hoh »).",
+      "kh": true,
+      "id": "kh-transports-028",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bateau » en khmer ?",
+      "c": [
+        "ទូក",
+        "រថភ្លើង",
+        "យន្តហោះ",
+        "កប៉ាល់"
+      ],
+      "why": "« bateau » se dit ទូក (« tuk »).",
+      "kh": true,
+      "id": "kh-transports-029",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "laan",
+        "laan-krong",
+        "roth-phleung",
+        "moto-kong-bei"
+      ],
+      "why": "ឡាន se lit « laan » : voiture.",
+      "big": "ឡាន",
+      "id": "kh-transports-030",
+      "cat": "transports"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tov",
+        "chenh",
+        "trolop",
+        "chhop"
+      ],
+      "why": "ទៅ se lit « tov » : aller.",
+      "big": "ទៅ",
+      "id": "kh-mouvement-001",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « aller » en khmer ?",
+      "c": [
+        "ទៅ",
+        "ឈប់",
+        "ដើរ",
+        "មក"
+      ],
+      "why": "« aller » se dit ទៅ (« tov »).",
+      "kh": true,
+      "id": "kh-mouvement-002",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "entrer",
+        "courir",
+        "venir",
+        "revenir"
+      ],
+      "why": "ចូល se lit « chol » : entrer.",
+      "big": "ចូល",
+      "id": "kh-mouvement-003",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "trolop",
+        "mok",
+        "tov",
+        "chhop"
+      ],
+      "why": "ត្រឡប់ se lit « trolop » : revenir.",
+      "big": "ត្រឡប់",
+      "id": "kh-mouvement-004",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "s'arrêter",
+        "entrer",
+        "marcher",
+        "sortir"
+      ],
+      "why": "ឈប់ se lit « chhop » : s'arrêter.",
+      "big": "ឈប់",
+      "id": "kh-mouvement-005",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « revenir » en khmer ?",
+      "c": [
+        "ត្រឡប់",
+        "ចូល",
+        "ចេញ",
+        "រង់ចាំ"
+      ],
+      "why": "« revenir » se dit ត្រឡប់ (« trolop »).",
+      "kh": true,
+      "id": "kh-mouvement-006",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "rong-cham",
+        "roat",
+        "chenh",
+        "tov"
+      ],
+      "why": "រង់ចាំ se lit « rong-cham » : attendre.",
+      "big": "រង់ចាំ",
+      "id": "kh-mouvement-007",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "attendre",
+        "marcher",
+        "venir",
+        "revenir"
+      ],
+      "why": "រង់ចាំ se lit « rong-cham » : attendre.",
+      "big": "រង់ចាំ",
+      "id": "kh-mouvement-008",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « commencer » en khmer ?",
+      "c": [
+        "ចាប់ផ្តើម",
+        "មក",
+        "ត្រឡប់",
+        "ដើរ"
+      ],
+      "why": "« commencer » se dit ចាប់ផ្តើម (« chap-phdaoem »).",
+      "kh": true,
+      "id": "kh-mouvement-009",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "daer",
+        "mok",
+        "rong-cham",
+        "trolop"
+      ],
+      "why": "ដើរ se lit « daer » : marcher.",
+      "big": "ដើរ",
+      "id": "kh-mouvement-010",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « s'arrêter » en khmer ?",
+      "c": [
+        "ឈប់",
+        "ទៅ",
+        "ត្រឡប់",
+        "រង់ចាំ"
+      ],
+      "why": "« s'arrêter » se dit ឈប់ (« chhop »).",
+      "kh": true,
+      "id": "kh-mouvement-011",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « marcher » en khmer ?",
+      "c": [
+        "ដើរ",
+        "ចាប់ផ្តើម",
+        "ត្រឡប់",
+        "ចូល"
+      ],
+      "why": "« marcher » se dit ដើរ (« daer »).",
+      "kh": true,
+      "id": "kh-mouvement-012",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « entrer » en khmer ?",
+      "c": [
+        "ចូល",
+        "ចេញ",
+        "ដើរ",
+        "ទៅ"
+      ],
+      "why": "« entrer » se dit ចូល (« chol »).",
+      "kh": true,
+      "id": "kh-mouvement-013",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "marcher",
+        "aller",
+        "entrer",
+        "revenir"
+      ],
+      "why": "ដើរ se lit « daer » : marcher.",
+      "big": "ដើរ",
+      "id": "kh-mouvement-014",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « courir » en khmer ?",
+      "c": [
+        "រត់",
+        "ដើរ",
+        "មក",
+        "ចូល"
+      ],
+      "why": "« courir » se dit រត់ (« roat »).",
+      "kh": true,
+      "id": "kh-mouvement-015",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "aller",
+        "attendre",
+        "entrer",
+        "revenir"
+      ],
+      "why": "ទៅ se lit « tov » : aller.",
+      "big": "ទៅ",
+      "id": "kh-mouvement-016",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "commencer",
+        "s'arrêter",
+        "attendre",
+        "entrer"
+      ],
+      "why": "ចាប់ផ្តើម se lit « chap-phdaoem » : commencer.",
+      "big": "ចាប់ផ្តើម",
+      "id": "kh-mouvement-017",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "venir",
+        "marcher",
+        "courir",
+        "commencer"
+      ],
+      "why": "មក se lit « mok » : venir.",
+      "big": "មក",
+      "id": "kh-mouvement-018",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « venir » en khmer ?",
+      "c": [
+        "មក",
+        "ចេញ",
+        "ឈប់",
+        "ចាប់ផ្តើម"
+      ],
+      "why": "« venir » se dit មក (« mok »).",
+      "kh": true,
+      "id": "kh-mouvement-019",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "revenir",
+        "courir",
+        "aller",
+        "s'arrêter"
+      ],
+      "why": "ត្រឡប់ se lit « trolop » : revenir.",
+      "big": "ត្រឡប់",
+      "id": "kh-mouvement-020",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "courir",
+        "aller",
+        "revenir",
+        "entrer"
+      ],
+      "why": "រត់ se lit « roat » : courir.",
+      "big": "រត់",
+      "id": "kh-mouvement-021",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "roat",
+        "trolop",
+        "rong-cham",
+        "tov"
+      ],
+      "why": "រត់ se lit « roat » : courir.",
+      "big": "រត់",
+      "id": "kh-mouvement-022",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhop",
+        "mok",
+        "daer",
+        "chap-phdaoem"
+      ],
+      "why": "ឈប់ se lit « chhop » : s'arrêter.",
+      "big": "ឈប់",
+      "id": "kh-mouvement-023",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "sortir",
+        "entrer",
+        "courir",
+        "s'arrêter"
+      ],
+      "why": "ចេញ se lit « chenh » : sortir.",
+      "big": "ចេញ",
+      "id": "kh-mouvement-024",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chap-phdaoem",
+        "tov",
+        "rong-cham",
+        "roat"
+      ],
+      "why": "ចាប់ផ្តើម se lit « chap-phdaoem » : commencer.",
+      "big": "ចាប់ផ្តើម",
+      "id": "kh-mouvement-025",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mok",
+        "chenh",
+        "tov",
+        "chap-phdaoem"
+      ],
+      "why": "មក se lit « mok » : venir.",
+      "big": "មក",
+      "id": "kh-mouvement-026",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « sortir » en khmer ?",
+      "c": [
+        "ចេញ",
+        "ត្រឡប់",
+        "មក",
+        "ចាប់ផ្តើម"
+      ],
+      "why": "« sortir » se dit ចេញ (« chenh »).",
+      "kh": true,
+      "id": "kh-mouvement-027",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chenh",
+        "chap-phdaoem",
+        "rong-cham",
+        "chol"
+      ],
+      "why": "ចេញ se lit « chenh » : sortir.",
+      "big": "ចេញ",
+      "id": "kh-mouvement-028",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chol",
+        "roat",
+        "chap-phdaoem",
+        "rong-cham"
+      ],
+      "why": "ចូល se lit « chol » : entrer.",
+      "big": "ចូល",
+      "id": "kh-mouvement-029",
+      "cat": "mouvement"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « attendre » en khmer ?",
+      "c": [
+        "រង់ចាំ",
+        "ចាប់ផ្តើម",
+        "មក",
+        "រត់"
+      ],
+      "why": "« attendre » se dit រង់ចាំ (« rong-cham »).",
+      "kh": true,
+      "id": "kh-mouvement-030",
+      "cat": "mouvement"
+    }
+  ]
+}

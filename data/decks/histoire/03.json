@@ -1,0 +1,264 @@
+[
+  {
+    "id": "q040",
+    "t": "t",
+    "cat": "egypte",
+    "q": "Comment appelle-t-on le roi de l’Égypte ancienne ?",
+    "a": [
+      "pharaon"
+    ],
+    "show": "pharaon",
+    "why": "Le pharaon détient tout le pouvoir et est un dieu vivant."
+  },
+  {
+    "id": "q041",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Quand l’Égypte a-t-elle été unifiée ?",
+    "c": [
+      "Vers 3100 av. J.-C.",
+      "Vers 2600 av. J.-C.",
+      "Vers 2100 av. J.-C.",
+      "Vers 1000 av. J.-C."
+    ],
+    "why": "L’Égypte est unifiée vers 3100 av. J.-C."
+  },
+  {
+    "id": "q042",
+    "t": "t",
+    "cat": "egypte",
+    "q": "Quel roi unifie l’Égypte vers 3100 av. J.-C. ?",
+    "a": [
+      "narmer"
+    ],
+    "show": "Narmer",
+    "why": "Narmer unifie l’Égypte."
+  },
+  {
+    "id": "q043",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Que détient le pharaon en Égypte ?",
+    "c": [
+      "Tout le pouvoir",
+      "Le pouvoir partagé avec un conseil",
+      "Aucun pouvoir",
+      "Le pouvoir religieux seulement"
+    ],
+    "why": "Le pharaon détient tout le pouvoir."
+  },
+  {
+    "id": "q044",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Comment les Égyptiens considèrent-ils le pharaon ?",
+    "c": [
+      "Comme un dieu vivant",
+      "Comme un simple chef de guerre",
+      "Comme un scribe",
+      "Comme un marchand"
+    ],
+    "why": "Le pharaon est considéré comme un dieu vivant."
+  },
+  {
+    "id": "q045",
+    "t": "t",
+    "cat": "egypte",
+    "q": "Comment appelle-t-on le tombeau gigantesque d’un pharaon ?",
+    "a": [
+      "pyramide"
+    ],
+    "show": "pyramide",
+    "why": "À sa mort, le pharaon est placé dans une pyramide."
+  },
+  {
+    "id": "q046",
+    "t": "t",
+    "cat": "egypte",
+    "q": "Quel dieu Soleil le pharaon doit-il rejoindre dans l’au-delà ?",
+    "a": [
+      "rê",
+      "râ",
+      "ra"
+    ],
+    "show": "Rê",
+    "why": "Le pharaon rejoint le dieu Soleil Rê."
+  },
+  {
+    "id": "q047",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Pourquoi le corps du pharaon est-il placé dans une pyramide ?",
+    "c": [
+      "Pour qu’il soit protégé et monte au ciel rejoindre Rê",
+      "Pour y stocker du blé",
+      "Pour y vivre",
+      "Pour y garder des armes"
+    ],
+    "why": "La pyramide protège le corps et aide le pharaon à rejoindre Rê."
+  },
+  {
+    "id": "q057",
+    "t": "t",
+    "cat": "egypte",
+    "q": "Comment s’appelle la coiffe royale du pharaon ?",
+    "a": [
+      "némès"
+    ],
+    "show": "némès",
+    "why": "Le némès est la coiffe royale."
+  },
+  {
+    "id": "q058",
+    "t": "m",
+    "cat": "egypte",
+    "q": "À quoi rattache la barbe postiche le pharaon ?",
+    "c": [
+      "Aux dieux",
+      "Aux marchands",
+      "Aux scribes",
+      "Aux ennemis"
+    ],
+    "why": "C’est la barbe postiche des dieux : elle fait du pharaon un « dieu vivant »."
+  },
+  {
+    "id": "q059",
+    "t": "t",
+    "cat": "egypte",
+    "q": "Comment s’appelle la croix de vie, symbole d’immortalité ?",
+    "a": [
+      "ankh",
+      "croix ankh",
+      "croix de vie"
+    ],
+    "show": "ankh",
+    "why": "L’ankh est la croix de vie, symbole d’immortalité."
+  },
+  {
+    "id": "q060",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Que symbolise le bâton de berger du pharaon ?",
+    "c": [
+      "Il guide les hommes",
+      "Il punit les hommes",
+      "Il protège des serpents",
+      "Il chasse les animaux"
+    ],
+    "why": "Le bâton de berger signifie que le pharaon guide les hommes."
+  },
+  {
+    "id": "q061",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Que symbolise le fléau du pharaon ?",
+    "c": [
+      "Il punit les hommes",
+      "Il guide les hommes",
+      "Il récolte le blé",
+      "Il écrit les lois"
+    ],
+    "why": "Le fléau signifie que le pharaon punit les hommes."
+  },
+  {
+    "id": "q062",
+    "t": "t",
+    "cat": "egypte",
+    "q": "Quelle couronne la sculpture de Montouhotep II porte-t-elle ? « Couronne rouge de… »",
+    "a": [
+      "basse-égypte",
+      "basse égypte"
+    ],
+    "show": "Basse-Égypte",
+    "why": "Sa tête est ceinte de la couronne rouge de Basse-Égypte."
+  },
+  {
+    "id": "q063",
+    "t": "m",
+    "cat": "egypte",
+    "q": "La fête de Sed célèbre…",
+    "c": [
+      "Le trentième anniversaire de règne du pharaon",
+      "La crue du Nil",
+      "La naissance du pharaon",
+      "Une victoire militaire"
+    ],
+    "why": "La fête de Sed est celle du trentième anniversaire de règne."
+  },
+  {
+    "id": "q115",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Que sont le vautour et le cobra (uraeus) sur les insignes du pharaon ?",
+    "c": [
+      "Des animaux protecteurs",
+      "Des animaux sacrifiés",
+      "Des armes",
+      "Des instruments de musique"
+    ],
+    "why": "Le vautour et le cobra protègent le pharaon."
+  },
+  {
+    "id": "q116",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Qu'est-ce que le pschent ?",
+    "c": [
+      "La double couronne de Haute et de Basse-Égypte",
+      "La coiffe royale rayée",
+      "La barbe postiche",
+      "Un bâton de berger"
+    ],
+    "why": "Le pschent réunit les couronnes de Haute et de Basse-Égypte."
+  },
+  {
+    "id": "q117",
+    "t": "m",
+    "cat": "egypte",
+    "q": "En quelle matière est la sculpture du pharaon Montouhotep II ?",
+    "c": [
+      "En grès peint",
+      "En or",
+      "En lapis-lazuli",
+      "En argile non cuite"
+    ],
+    "why": "La sculpture est en grès peint (138 cm)."
+  },
+  {
+    "id": "q118",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Où est conservée la sculpture de Montouhotep II ?",
+    "c": [
+      "Au musée égyptien du Caire",
+      "Au British Museum",
+      "Au musée du Louvre",
+      "Au musée d'Irak"
+    ],
+    "why": "Elle est au musée égyptien du Caire."
+  },
+  {
+    "id": "q119",
+    "t": "t",
+    "cat": "egypte",
+    "q": "Vers quelle date av. J.-C. date la sculpture de Montouhotep II ? (nombre seulement)",
+    "a": [
+      "2020"
+    ],
+    "show": "2020",
+    "why": "Elle date de vers 2020 av. J.-C."
+  },
+  {
+    "id": "q120",
+    "t": "m",
+    "cat": "egypte",
+    "q": "Quelle couronne porte Montouhotep II sur sa sculpture ?",
+    "c": [
+      "La couronne rouge de Basse-Égypte",
+      "La couronne blanche de Haute-Égypte",
+      "Le casque d'Ur",
+      "Le némès jaune"
+    ],
+    "why": "Il porte la couronne rouge de Basse-Égypte."
+  }
+]

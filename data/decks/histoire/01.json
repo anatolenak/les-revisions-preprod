@@ -1,0 +1,451 @@
+[
+  {
+    "id": "q001",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Quel fleuve borde la cité d’Ur ?",
+    "c": [
+      "L’Euphrate",
+      "Le Nil",
+      "La Seine",
+      "Le Rhône"
+    ],
+    "why": "Ur se trouve sur les bords de l’Euphrate."
+  },
+  {
+    "id": "q002",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Qui dirige la cité d’Ur ?",
+    "c": [
+      "Un roi",
+      "Un pharaon",
+      "Un consul",
+      "Un président"
+    ],
+    "why": "La cité d’Ur est dirigée par un roi."
+  },
+  {
+    "id": "q003",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Comment appelle-t-on un petit État indépendant organisé autour d’une cité, comme Ur ?",
+    "a": [
+      "cité-état",
+      "cité état",
+      "cités-états",
+      "cités états"
+    ],
+    "show": "cité-État",
+    "why": "Au IIIe millénaire, la Mésopotamie est divisée en nombreuses cités-États."
+  },
+  {
+    "id": "q004",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Quel est le nom du dieu principal de la cité d’Ur ?",
+    "a": [
+      "nanna"
+    ],
+    "show": "Nanna",
+    "why": "Le roi d’Ur fait une offrande au dieu Nanna."
+  },
+  {
+    "id": "q005",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "À quel dieu le roi d’Ur fait-il une offrande sur la stèle d’Ur-Nammu ?",
+    "c": [
+      "À Nanna",
+      "À Rê",
+      "À Horus",
+      "À Thot"
+    ],
+    "why": "Le roi fait une offrande d’eau au dieu Nanna, qui lui remet les insignes de la royauté."
+  },
+  {
+    "id": "q006",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Quels insignes de la royauté le dieu Nanna remet-il au roi ?",
+    "c": [
+      "Une corde et un bâton",
+      "Une couronne et une épée",
+      "Un fléau et un ankh",
+      "Un casque et un bouclier"
+    ],
+    "why": "Sur la stèle, Nanna remet au roi une corde et un bâton."
+  },
+  {
+    "id": "q007",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Comment s’appelle la tour à étages au sommet de laquelle on rend un culte au dieu principal d’une cité ?",
+    "a": [
+      "ziggurat",
+      "ziggourat"
+    ],
+    "show": "ziggurat",
+    "why": "La ziggurat est une tour à étages dédiée au dieu principal de la cité."
+  },
+  {
+    "id": "q008",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Comment appelle-t-on la croyance en plusieurs dieux ?",
+    "a": [
+      "polythéisme"
+    ],
+    "show": "polythéisme",
+    "why": "Les Mésopotamiens sont polythéistes, mais chaque cité a un dieu principal."
+  },
+  {
+    "id": "q009",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Que construit-on pour le dieu principal de chaque cité mésopotamienne ?",
+    "c": [
+      "Un temple et une ziggurat",
+      "Une pyramide",
+      "Un phare",
+      "Un théâtre"
+    ],
+    "why": "On construit un temple et une ziggurat pour le dieu principal de la cité."
+  },
+  {
+    "id": "q010",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Le roi mésopotamien est considéré comme…",
+    "c": [
+      "Le représentant sur Terre du dieu principal",
+      "Un dieu vivant",
+      "Un simple marchand",
+      "Un scribe"
+    ],
+    "why": "En Mésopotamie, le roi est le représentant du dieu ; en Égypte, le pharaon est un dieu vivant."
+  },
+  {
+    "id": "q011",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Quels sont les deux fleuves de la Mésopotamie ? Réponds avec « et ».",
+    "a": [
+      "tigre et euphrate",
+      "euphrate et tigre"
+    ],
+    "show": "Tigre et Euphrate",
+    "why": "La Mésopotamie est située entre le Tigre et l’Euphrate."
+  },
+  {
+    "id": "q012",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Comment s’appelle le fleuve de l’Égypte ?",
+    "a": [
+      "nil"
+    ],
+    "show": "Nil",
+    "why": "L’Égypte s’est développée le long du Nil."
+  },
+  {
+    "id": "q013",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Pourquoi les premiers États se sont-ils installés le long des grands fleuves ?",
+    "c": [
+      "Eau pour l’agriculture et voies de communication",
+      "Pour se protéger du soleil",
+      "Pour chasser les mammouths",
+      "Pour éviter les échanges"
+    ],
+    "why": "Les fleuves fournissent l’eau nécessaire à l’agriculture et servent de voies de communication."
+  },
+  {
+    "id": "q014",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Pourquoi le rempart circulaire de la cité de Mari était-il construit ?",
+    "c": [
+      "Pour protéger la ville des inondations",
+      "Pour décorer le palais",
+      "Pour arrêter les caravanes",
+      "Pour cacher les temples"
+    ],
+    "why": "Le rempart circulaire de Mari protège de l’inondation."
+  },
+  {
+    "id": "q015",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Dans quel matériau est la poignée du poignard retrouvé dans les tombes royales d’Ur ?",
+    "c": [
+      "Le lapis-lazuli",
+      "Le bois",
+      "Le bronze",
+      "L’argile"
+    ],
+    "why": "La poignée est en lapis-lazuli, la lame et le fourreau en or."
+  },
+  {
+    "id": "q016",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Comment s’appelle la pierre précieuse bleue utilisée à Ur ?",
+    "a": [
+      "lapis-lazuli",
+      "lapis lazuli"
+    ],
+    "show": "lapis-lazuli",
+    "why": "Le lapis-lazuli est une pierre bleue utilisée dans l’artisanat d’Ur."
+  },
+  {
+    "id": "q017",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Quel roi d’Ur, de 2094 à 2047 av. J.-C., a promulgué un recueil de lois ?",
+    "a": [
+      "shulgi"
+    ],
+    "show": "Shulgi",
+    "why": "Shulgi est roi d’Ur de 2094 à 2047 av. J.-C."
+  },
+  {
+    "id": "q018",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Que risque celui qui détient arbitrairement quelqu’un d’autre ?",
+    "c": [
+      "La détention et 15 sicles d’argent",
+      "La mort",
+      "Rien",
+      "Un simple avertissement"
+    ],
+    "why": "La détention arbitraire est punie de détention et de 15 sicles d’argent."
+  },
+  {
+    "id": "q019",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Un sicle d’argent représente environ…",
+    "c": [
+      "8 grammes",
+      "80 grammes",
+      "1 kilo",
+      "8 kilos"
+    ],
+    "why": "Un sicle d’argent : environ 8 grammes."
+  },
+  {
+    "id": "q020",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Quelle est la cité mésopotamienne qui a livré l’« Étendard » et les tombes royales ?",
+    "a": [
+      "ur"
+    ],
+    "show": "Ur",
+    "why": "L’Étendard a été découvert dans le cimetière royal d’Ur."
+  },
+  {
+    "id": "q021",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Quel roi d’Ur a fait ériger une stèle vers 2100 av. J.-C. ?",
+    "a": [
+      "ur-nammu",
+      "ur nammu"
+    ],
+    "show": "Ur-Nammu",
+    "why": "La stèle d’Ur-Nammu date de vers 2100 av. J.-C."
+  },
+  {
+    "id": "q022",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Quelle cité fait le roi qui porte un panier de briques pour un temple (plaque de Lagash) ?",
+    "c": [
+      "Lagash",
+      "Gizeh",
+      "Memphis",
+      "Thèbes"
+    ],
+    "why": "Le roi de Lagash porte un panier rempli de briques destinées à la construction d’un temple."
+  },
+  {
+    "id": "q023",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Que porte le roi de Lagash sur la plaque vers 2500 av. J.-C. ?",
+    "c": [
+      "Un panier de briques",
+      "Une sagaie",
+      "Un papyrus",
+      "Un harpon"
+    ],
+    "why": "Il porte un panier rempli de briques pour construire un temple."
+  },
+  {
+    "id": "q024",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Dans quel matériau est sculptée la statue du roi Gudea de Lagash ?",
+    "c": [
+      "Dans le diorite, une roche très dure",
+      "Dans le bois",
+      "Dans l’argile",
+      "Dans le papyrus"
+    ],
+    "why": "La statue de Gudea est en diorite, une roche magmatique très dure."
+  },
+  {
+    "id": "q025",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "À quel dieu de sa ville le roi Gudea adresse-t-il une prière sur son vêtement ?",
+    "a": [
+      "ningishzida"
+    ],
+    "show": "Ningishzida",
+    "why": "La prière est écrite en cunéiforme sur son vêtement, adressée à Ningishzida."
+  },
+  {
+    "id": "q026",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Selon le texte légendaire, que fait le dieu Enki pour la Mésopotamie ?",
+    "c": [
+      "Il rassemble les eaux et amène le Tigre et l’Euphrate",
+      "Il construit des pyramides",
+      "Il invente les hiéroglyphes",
+      "Il crée un seul dieu"
+    ],
+    "why": "Enki rassemble les eaux, amène le Tigre et l’Euphrate et fait creuser les canaux."
+  },
+  {
+    "id": "q027",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Quel dieu, dans la légende, a organisé les canaux d’irrigation et donné un roi aux hommes ?",
+    "a": [
+      "enki"
+    ],
+    "show": "Enki",
+    "why": "Enki installe les villes et donne un roi pour guide."
+  },
+  {
+    "id": "q028",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Dans la légende, qui sont les « têtes noires » ?",
+    "c": [
+      "Les habitants",
+      "Les dieux",
+      "Les rois",
+      "Les scribes"
+    ],
+    "why": "Les « têtes noires » désignent les habitants."
+  },
+  {
+    "id": "q029",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Pourquoi ce texte légendaire renforce-t-il la royauté ?",
+    "c": [
+      "Le roi est donné aux hommes par un dieu",
+      "Le roi est un simple citoyen",
+      "Le roi invente l’écriture",
+      "Le roi n’a aucun pouvoir"
+    ],
+    "why": "Le roi est présenté comme un guide choisi par le dieu Enki."
+  },
+  {
+    "id": "q102",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Quels éléments voit-on dans la restitution de la cité de Mari ?",
+    "c": [
+      "Un canal, un rempart circulaire et le palais du roi",
+      "Une pyramide et un sphinx",
+      "Une ziggurat et un phare",
+      "Un théâtre et un stade"
+    ],
+    "why": "On y voit un canal, un rempart circulaire et le palais du roi."
+  },
+  {
+    "id": "q103",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Qui habitait la résidence située près de la ziggurat d'Ur ?",
+    "c": [
+      "La grande prêtresse de Nanna",
+      "Le pharaon",
+      "Un marchand égyptien",
+      "Un scribe de Gizeh"
+    ],
+    "why": "Le plan d'Ur montre la résidence de la grande prêtresse de Nanna."
+  },
+  {
+    "id": "q104",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Quel bâtiment d'Ur conserve les richesses des rois ?",
+    "c": [
+      "Le trésor des rois",
+      "Le sphinx",
+      "Le mastaba",
+      "La pyramide"
+    ],
+    "why": "Le plan de la cité d'Ur indique un trésor des rois."
+  },
+  {
+    "id": "q105",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "En quel métal sont le casque royal et la coiffe retrouvés à Ur ?",
+    "c": [
+      "L'or",
+      "Le fer",
+      "Le bois",
+      "L'argile"
+    ],
+    "why": "Le casque royal et la coiffe sont en or."
+  },
+  {
+    "id": "q106",
+    "t": "t",
+    "cat": "mesopotamie",
+    "q": "Quelle est la longueur du poignard d'Ur en centimètres ? (nombre seulement)",
+    "a": [
+      "37"
+    ],
+    "show": "37",
+    "why": "Le poignard et son fourreau mesurent 37 cm."
+  },
+  {
+    "id": "q107",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "À quelle ville appartient la statue du roi Gudea ?",
+    "c": [
+      "Lagash",
+      "Ur",
+      "Mari",
+      "Memphis"
+    ],
+    "why": "Gudea est roi de Lagash."
+  },
+  {
+    "id": "q108",
+    "t": "m",
+    "cat": "mesopotamie",
+    "q": "Pourquoi la légende du dieu Enki renforce-t-elle la royauté ?",
+    "c": [
+      "Parce qu'Enki donne un roi aux hommes pour les guider",
+      "Parce qu'Enki supprime les rois",
+      "Parce qu'Enki est un roi",
+      "Parce qu'Enki invente l'écriture"
+    ],
+    "why": "Le roi est présenté comme un guide choisi par le dieu."
+  }
+]

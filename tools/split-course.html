@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Découpeur de cours par chapitres</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; }
+  h1 { font-size: 1.4rem; }
+  .card { background: #f6f6f6; border-radius: 10px; padding: 20px; margin: 16px 0; }
+  input[type=file] { margin: 10px 0; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  code { background: #eee; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  button { background: #2563eb; color: #fff; border: 0; padding: 10px 18px; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+  .muted { color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Découpeur de cours par chapitres</h1>
+<p>Glisse le fichier <code>course.json</code>. L'outil regroupe catégories, leçons et questions par chapitre (champ <code>ch</code>) et génère un ZIP avec <code>01.json</code>, <code>02.json</code>… Les chemins <code>data/khmer/</code> sont remplacés par <code>data/decks/khmer/</code>.</p>
+<div class="card">
+  <label>Dossier de sortie (ex. <code>data/decks/khmer</code>) :</label><br>
+  <input id="dir" placeholder="data/decks/khmer" style="padding:6px; width:220px">
+  <br><br>
+  <input type="file" id="file" accept=".json">
+  <div id="out"></div>
+</div>
+<script>
+function crc32(buf) {
+  let c, crc = 0xFFFFFFFF;
+  for (let i = 0; i < buf.length; i++) {
+    c = (crc ^ buf[i]) & 0xFF;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    crc = (crc >>> 8) ^ c;
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function concat(arrs) {
+  const total = arrs.reduce((s,a)=>s+a.length,0);
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const a of arrs) { out.set(a,o); o += a.length; }
+  return out;
+}
+function makeZip(files) {
+  const enc = new TextEncoder();
+  const chunks = [], central = [];
+  let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name);
+    const data = f.data;
+    const crc = crc32(data);
+    const local = new Uint8Array(30 + name.length);
+    const dv = new DataView(local.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, data.length, true);
+    dv.setUint32(22, data.length, true);
+    dv.setUint16(26, name.length, true);
+    local.set(name, 30);
+    chunks.push(local, data);
+    const ce = new Uint8Array(46 + name.length);
+    const cdv = new DataView(ce.buffer);
+    cdv.setUint32(0, 0x02014b50, true);
+    cdv.setUint16(4, 20, true);
+    cdv.setUint16(6, 20, true);
+    cdv.setUint32(16, crc, true);
+    cdv.setUint32(20, data.length, true);
+    cdv.setUint32(24, data.length, true);
+    cdv.setUint16(28, name.length, true);
+    cdv.setUint32(42, offset, true);
+    ce.set(name, 46);
+    central.push(ce);
+    offset += local.length + data.length;
+  }
+  const cb = concat(central);
+  const eocd = new Uint8Array(22);
+  const edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054b50, true);
+  edv.setUint16(8, files.length, true);
+  edv.setUint16(10, files.length, true);
+  edv.setUint32(12, cb.length, true);
+  edv.setUint32(16, offset, true);
+  return new Blob([...chunks, cb, eocd], {type:'application/zip'});
+}
+const input = document.getElementById('file');
+const out = document.getElementById('out');
+const dirInput = document.getElementById('dir');
+let data = null, order = [], byCh = new Map();
+input.addEventListener('change', async () => {
+  data = JSON.parse(await input.files[0].text());
+  const deck = JSON.parse(JSON.stringify(data.deck).replaceAll('data/khmer/', 'data/decks/khmer/'));
+  const { chapters, categories, lessons, questions } = data;
+  chapters.forEach(ch => byCh.set(ch.id, { ch, cats: [], lessons: {}, questions: [] }));
+  categories.forEach(cat => { const g = byCh.get(cat.ch); if (g) { g.cats.push(cat); const l = lessons[cat.id]; if (l) g.lessons[cat.id] = l; } });
+  questions.forEach(q => { const cat = categories.find(c => c.id === q.cat); const g = cat && byCh.get(cat.ch); if (g) g.questions.push(q); });
+  order = chapters.map(ch => ch.id);
+  render();
+});
+dirInput.addEventListener('input', render);
+function render() {
+  if (!order.length) { out.innerHTML = ''; return; }
+  const dir = dirInput.value.trim() || 'data/decks/khmer';
+  out.innerHTML = '<ul>' + order.map((id,i) => { const g = byCh.get(id); return `<li><code>${String(i+1).padStart(2,'0')}.json</code> — ${g.ch.name} (${g.cats.length} catégories, ${g.questions.length} questions)</li>`; }).join('') + '</ul>' +
+    `<p class="muted">À mettre dans <code>config.json</code> :</p><pre><code>"courseFiles": [\n${order.map((id,i)=>'  "' + dir + '/' + String(i+1).padStart(2,'0') + '.json"').join(',\n')}\n]</code></pre>` +
+    `<button id="go">Télécharger le ZIP (${order.length} fichiers)</button>`;
+  document.getElementById('go').onclick = () => {
+    const enc = new TextEncoder();
+    const files = order.map((id,i) => {
+      const g = byCh.get(id);
+      const obj = { deck: JSON.parse(JSON.stringify(data.deck).replaceAll('data/khmer/', 'data/decks/khmer/')), chapters: [g.ch], categories: g.cats, lessons: g.lessons, questions: g.questions };
+      return { name: String(i+1).padStart(2,'0') + '.json', data: enc.encode(JSON.stringify(obj, null, 2)) };
+    });
+    const blob = makeZip(files);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'khmer-chapitres.zip';
+    a.click();
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1003 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "work",
+      "icon": "💼",
+      "name": "Le travail"
+    }
+  ],
+  "categories": [
+    {
+      "id": "metiers",
+      "icon": "🧑‍🏫",
+      "name": "Les métiers",
+      "ch": "work"
+    },
+    {
+      "id": "bureau",
+      "icon": "💻",
+      "name": "Au bureau",
+      "ch": "work"
+    }
+  ],
+  "lessons": {
+    "metiers": {
+      "title": "Les métiers",
+      "slides": [
+        {
+          "icon": "🧑‍🏫",
+          "h": "Les métiers",
+          "p": [
+            "**ការងារ** · kaa-ngia · travail",
+            "**ធ្វើការ** · thveu-kaa · travailler",
+            "**គ្រូបង្រៀន** · kru-bangrien · enseignant(e)",
+            "**សិស្ស** · ses · élève",
+            "**កសិករ** · kasekor · agriculteur",
+            "**អ្នកលក់** · neak-look · vendeur",
+            "**អ្នកបើកបរ** · neak-baek-bor · chauffeur"
+          ]
+        },
+        {
+          "icon": "🧑‍🏫",
+          "h": "Les métiers (suite)",
+          "p": [
+            "**ចុងភៅ** · chong-phao · cuisinier",
+            "**ទាហាន** · teahean · soldat",
+            "**វិស្វករ** · visvakor · ingénieur",
+            "**មេធាវី** · methiavi · avocat"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ម្ដាយខ្ញុំជាគ្រូពេទ្យ។** · mdaay knhom chea kru-pet · Ma mère est médecin.",
+            "**ខ្ញុំធ្វើការនៅភោជនីយដ្ឋាន។** · knhom thveu-kaa nov phochaniy-than · Je travaille dans un restaurant."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "អ្នក (personne) + verbe = celui qui fait : អ្នកលក់ (celui qui vend = vendeur), អ្នកបើកបរ (celui qui conduit = chauffeur). C'est une façon simple de fabriquer des noms de métiers."
+          ]
+        }
+      ]
+    },
+    "bureau": {
+      "title": "Au bureau",
+      "slides": [
+        {
+          "icon": "💻",
+          "h": "Au bureau",
+          "p": [
+            "**ការិយាល័យ** · kariyalay · bureau",
+            "**ក្រុមហ៊ុន** · krom-hun · entreprise",
+            "**កុំព្យូទ័រ** · kompyutor · ordinateur",
+            "**អ៊ីមែល** · imel · courriel",
+            "**ឯកសារ** · aekakaa · document",
+            "**កិច្ចប្រជុំ** · kech-prachum · réunion",
+            "**ប្រាក់ខែ** · prak-khae · salaire"
+          ]
+        },
+        {
+          "icon": "💻",
+          "h": "Au bureau (suite)",
+          "p": [
+            "**ម្ចាស់** · mchas · patron, propriétaire",
+            "**សហការី** · sahakarei · collègue",
+            "**ពេលទំនេរ** · pel-tumne · temps libre"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**យើងមានកិច្ចប្រជុំនៅម៉ោងប្រាំបួន។** · yeung mean kech-prachum nov maong pram-buon · Nous avons une réunion à neuf heures."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Beaucoup de mots professionnels viennent du sanskrit ou du pâli, comme ការិយាល័យ et កិច្ចប្រជុំ, et d'autres sont empruntés à l'anglais ou au français, comme កុំព្យូទ័រ et អ៊ីមែល."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment dit-on « travailler » en khmer ?",
+      "c": [
+        "ធ្វើការ",
+        "កសិករ",
+        "អ្នកលក់",
+        "គ្រូបង្រៀន"
+      ],
+      "why": "« travailler » se dit ធ្វើការ (« thveu-kaa »).",
+      "kh": true,
+      "id": "kh-metiers-001",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "avocat",
+        "agriculteur",
+        "vendeur",
+        "soldat"
+      ],
+      "why": "មេធាវី se lit « methiavi » : avocat.",
+      "big": "មេធាវី",
+      "id": "kh-metiers-002",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « vendeur » en khmer ?",
+      "c": [
+        "អ្នកលក់",
+        "គ្រូបង្រៀន",
+        "វិស្វករ",
+        "ចុងភៅ"
+      ],
+      "why": "« vendeur » se dit អ្នកលក់ (« neak-look »).",
+      "kh": true,
+      "id": "kh-metiers-003",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « cuisinier » en khmer ?",
+      "c": [
+        "ចុងភៅ",
+        "វិស្វករ",
+        "សិស្ស",
+        "មេធាវី"
+      ],
+      "why": "« cuisinier » se dit ចុងភៅ (« chong-phao »).",
+      "kh": true,
+      "id": "kh-metiers-004",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "élève",
+        "travail",
+        "avocat",
+        "soldat"
+      ],
+      "why": "សិស្ស se lit « ses » : élève.",
+      "big": "សិស្ស",
+      "id": "kh-metiers-005",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ses",
+        "thveu-kaa",
+        "neak-look",
+        "visvakor"
+      ],
+      "why": "សិស្ស se lit « ses » : élève.",
+      "big": "សិស្ស",
+      "id": "kh-metiers-006",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "teahean",
+        "kasekor",
+        "kaa-ngia",
+        "chong-phao"
+      ],
+      "why": "ទាហាន se lit « teahean » : soldat.",
+      "big": "ទាហាន",
+      "id": "kh-metiers-007",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « travail » en khmer ?",
+      "c": [
+        "ការងារ",
+        "វិស្វករ",
+        "កសិករ",
+        "អ្នកបើកបរ"
+      ],
+      "why": "« travail » se dit ការងារ (« kaa-ngia »).",
+      "kh": true,
+      "id": "kh-metiers-008",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « agriculteur » en khmer ?",
+      "c": [
+        "កសិករ",
+        "វិស្វករ",
+        "ធ្វើការ",
+        "អ្នកបើកបរ"
+      ],
+      "why": "« agriculteur » se dit កសិករ (« kasekor »).",
+      "kh": true,
+      "id": "kh-metiers-009",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "neak-look",
+        "kru-bangrien",
+        "methiavi",
+        "chong-phao"
+      ],
+      "why": "អ្នកលក់ se lit « neak-look » : vendeur.",
+      "big": "អ្នកលក់",
+      "id": "kh-metiers-010",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kru-bangrien",
+        "chong-phao",
+        "kaa-ngia",
+        "kasekor"
+      ],
+      "why": "គ្រូបង្រៀន se lit « kru-bangrien » : enseignant(e).",
+      "big": "គ្រូបង្រៀន",
+      "id": "kh-metiers-011",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "enseignant(e)",
+        "élève",
+        "agriculteur",
+        "cuisinier"
+      ],
+      "why": "គ្រូបង្រៀន se lit « kru-bangrien » : enseignant(e).",
+      "big": "គ្រូបង្រៀន",
+      "id": "kh-metiers-012",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "methiavi",
+        "neak-baek-bor",
+        "chong-phao",
+        "teahean"
+      ],
+      "why": "មេធាវី se lit « methiavi » : avocat.",
+      "big": "មេធាវី",
+      "id": "kh-metiers-013",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "travail",
+        "travailler",
+        "cuisinier",
+        "ingénieur"
+      ],
+      "why": "ការងារ se lit « kaa-ngia » : travail.",
+      "big": "ការងារ",
+      "id": "kh-metiers-014",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kasekor",
+        "visvakor",
+        "neak-baek-bor",
+        "teahean"
+      ],
+      "why": "កសិករ se lit « kasekor » : agriculteur.",
+      "big": "កសិករ",
+      "id": "kh-metiers-015",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "soldat",
+        "chauffeur",
+        "travail",
+        "travailler"
+      ],
+      "why": "ទាហាន se lit « teahean » : soldat.",
+      "big": "ទាហាន",
+      "id": "kh-metiers-016",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ingénieur » en khmer ?",
+      "c": [
+        "វិស្វករ",
+        "ចុងភៅ",
+        "ទាហាន",
+        "អ្នកលក់"
+      ],
+      "why": "« ingénieur » se dit វិស្វករ (« visvakor »).",
+      "kh": true,
+      "id": "kh-metiers-017",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "travailler",
+        "chauffeur",
+        "élève",
+        "soldat"
+      ],
+      "why": "ធ្វើការ se lit « thveu-kaa » : travailler.",
+      "big": "ធ្វើការ",
+      "id": "kh-metiers-018",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "vendeur",
+        "travailler",
+        "enseignant(e)",
+        "soldat"
+      ],
+      "why": "អ្នកលក់ se lit « neak-look » : vendeur.",
+      "big": "អ្នកលក់",
+      "id": "kh-metiers-019",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chauffeur",
+        "travailler",
+        "soldat",
+        "cuisinier"
+      ],
+      "why": "អ្នកបើកបរ se lit « neak-baek-bor » : chauffeur.",
+      "big": "អ្នកបើកបរ",
+      "id": "kh-metiers-020",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "cuisinier",
+        "soldat",
+        "agriculteur",
+        "élève"
+      ],
+      "why": "ចុងភៅ se lit « chong-phao » : cuisinier.",
+      "big": "ចុងភៅ",
+      "id": "kh-metiers-021",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thveu-kaa",
+        "neak-baek-bor",
+        "neak-look",
+        "teahean"
+      ],
+      "why": "ធ្វើការ se lit « thveu-kaa » : travailler.",
+      "big": "ធ្វើការ",
+      "id": "kh-metiers-022",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "visvakor",
+        "thveu-kaa",
+        "neak-look",
+        "kaa-ngia"
+      ],
+      "why": "វិស្វករ se lit « visvakor » : ingénieur.",
+      "big": "វិស្វករ",
+      "id": "kh-metiers-023",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chauffeur » en khmer ?",
+      "c": [
+        "អ្នកបើកបរ",
+        "គ្រូបង្រៀន",
+        "អ្នកលក់",
+        "កសិករ"
+      ],
+      "why": "« chauffeur » se dit អ្នកបើកបរ (« neak-baek-bor »).",
+      "kh": true,
+      "id": "kh-metiers-024",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ingénieur",
+        "travail",
+        "agriculteur",
+        "cuisinier"
+      ],
+      "why": "វិស្វករ se lit « visvakor » : ingénieur.",
+      "big": "វិស្វករ",
+      "id": "kh-metiers-025",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chong-phao",
+        "kru-bangrien",
+        "ses",
+        "visvakor"
+      ],
+      "why": "ចុងភៅ se lit « chong-phao » : cuisinier.",
+      "big": "ចុងភៅ",
+      "id": "kh-metiers-026",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "agriculteur",
+        "élève",
+        "travailler",
+        "chauffeur"
+      ],
+      "why": "កសិករ se lit « kasekor » : agriculteur.",
+      "big": "កសិករ",
+      "id": "kh-metiers-027",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « avocat » en khmer ?",
+      "c": [
+        "មេធាវី",
+        "ការងារ",
+        "សិស្ស",
+        "ចុងភៅ"
+      ],
+      "why": "« avocat » se dit មេធាវី (« methiavi »).",
+      "kh": true,
+      "id": "kh-metiers-028",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « soldat » en khmer ?",
+      "c": [
+        "ទាហាន",
+        "ធ្វើការ",
+        "ការងារ",
+        "វិស្វករ"
+      ],
+      "why": "« soldat » se dit ទាហាន (« teahean »).",
+      "kh": true,
+      "id": "kh-metiers-029",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « enseignant(e) » en khmer ?",
+      "c": [
+        "គ្រូបង្រៀន",
+        "មេធាវី",
+        "ចុងភៅ",
+        "សិស្ស"
+      ],
+      "why": "« enseignant(e) » se dit គ្រូបង្រៀន (« kru-bangrien »).",
+      "kh": true,
+      "id": "kh-metiers-030",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « élève » en khmer ?",
+      "c": [
+        "សិស្ស",
+        "ធ្វើការ",
+        "អ្នកបើកបរ",
+        "កសិករ"
+      ],
+      "why": "« élève » se dit សិស្ស (« ses »).",
+      "kh": true,
+      "id": "kh-metiers-031",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaa-ngia",
+        "teahean",
+        "thveu-kaa",
+        "neak-baek-bor"
+      ],
+      "why": "ការងារ se lit « kaa-ngia » : travail.",
+      "big": "ការងារ",
+      "id": "kh-metiers-032",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "neak-baek-bor",
+        "visvakor",
+        "kaa-ngia",
+        "kasekor"
+      ],
+      "why": "អ្នកបើកបរ se lit « neak-baek-bor » : chauffeur.",
+      "big": "អ្នកបើកបរ",
+      "id": "kh-metiers-033",
+      "cat": "metiers"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "entreprise",
+        "ordinateur",
+        "salaire",
+        "temps libre"
+      ],
+      "why": "ក្រុមហ៊ុន se lit « krom-hun » : entreprise.",
+      "big": "ក្រុមហ៊ុន",
+      "id": "kh-bureau-001",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "aekakaa",
+        "imel",
+        "pel-tumne",
+        "kompyutor"
+      ],
+      "why": "ឯកសារ se lit « aekakaa » : document.",
+      "big": "ឯកសារ",
+      "id": "kh-bureau-002",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « temps libre » en khmer ?",
+      "c": [
+        "ពេលទំនេរ",
+        "ឯកសារ",
+        "កិច្ចប្រជុំ",
+        "ម្ចាស់"
+      ],
+      "why": "« temps libre » se dit ពេលទំនេរ (« pel-tumne »).",
+      "kh": true,
+      "id": "kh-bureau-003",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "temps libre",
+        "réunion",
+        "collègue",
+        "entreprise"
+      ],
+      "why": "ពេលទំនេរ se lit « pel-tumne » : temps libre.",
+      "big": "ពេលទំនេរ",
+      "id": "kh-bureau-004",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "salaire",
+        "patron, propriétaire",
+        "bureau",
+        "réunion"
+      ],
+      "why": "ប្រាក់ខែ se lit « prak-khae » : salaire.",
+      "big": "ប្រាក់ខែ",
+      "id": "kh-bureau-005",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mchas",
+        "krom-hun",
+        "pel-tumne",
+        "aekakaa"
+      ],
+      "why": "ម្ចាស់ se lit « mchas » : patron, propriétaire.",
+      "big": "ម្ចាស់",
+      "id": "kh-bureau-006",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ordinateur",
+        "bureau",
+        "patron, propriétaire",
+        "réunion"
+      ],
+      "why": "កុំព្យូទ័រ se lit « kompyutor » : ordinateur.",
+      "big": "កុំព្យូទ័រ",
+      "id": "kh-bureau-007",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kariyalay",
+        "sahakarei",
+        "krom-hun",
+        "kech-prachum"
+      ],
+      "why": "ការិយាល័យ se lit « kariyalay » : bureau.",
+      "big": "ការិយាល័យ",
+      "id": "kh-bureau-008",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "patron, propriétaire",
+        "salaire",
+        "bureau",
+        "réunion"
+      ],
+      "why": "ម្ចាស់ se lit « mchas » : patron, propriétaire.",
+      "big": "ម្ចាស់",
+      "id": "kh-bureau-009",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « salaire » en khmer ?",
+      "c": [
+        "ប្រាក់ខែ",
+        "ម្ចាស់",
+        "ឯកសារ",
+        "កិច្ចប្រជុំ"
+      ],
+      "why": "« salaire » se dit ប្រាក់ខែ (« prak-khae »).",
+      "kh": true,
+      "id": "kh-bureau-010",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "imel",
+        "sahakarei",
+        "aekakaa",
+        "pel-tumne"
+      ],
+      "why": "អ៊ីមែល se lit « imel » : courriel.",
+      "big": "អ៊ីមែល",
+      "id": "kh-bureau-011",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "document",
+        "collègue",
+        "patron, propriétaire",
+        "salaire"
+      ],
+      "why": "ឯកសារ se lit « aekakaa » : document.",
+      "big": "ឯកសារ",
+      "id": "kh-bureau-012",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "courriel",
+        "bureau",
+        "patron, propriétaire",
+        "ordinateur"
+      ],
+      "why": "អ៊ីមែល se lit « imel » : courriel.",
+      "big": "អ៊ីមែល",
+      "id": "kh-bureau-013",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "prak-khae",
+        "kariyalay",
+        "mchas",
+        "kompyutor"
+      ],
+      "why": "ប្រាក់ខែ se lit « prak-khae » : salaire.",
+      "big": "ប្រាក់ខែ",
+      "id": "kh-bureau-014",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « courriel » en khmer ?",
+      "c": [
+        "អ៊ីមែល",
+        "កិច្ចប្រជុំ",
+        "ប្រាក់ខែ",
+        "ការិយាល័យ"
+      ],
+      "why": "« courriel » se dit អ៊ីមែល (« imel »).",
+      "kh": true,
+      "id": "kh-bureau-015",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « patron, propriétaire » en khmer ?",
+      "c": [
+        "ម្ចាស់",
+        "កុំព្យូទ័រ",
+        "សហការី",
+        "ការិយាល័យ"
+      ],
+      "why": "« patron, propriétaire » se dit ម្ចាស់ (« mchas »).",
+      "kh": true,
+      "id": "kh-bureau-016",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ordinateur » en khmer ?",
+      "c": [
+        "កុំព្យូទ័រ",
+        "ម្ចាស់",
+        "ការិយាល័យ",
+        "កិច្ចប្រជុំ"
+      ],
+      "why": "« ordinateur » se dit កុំព្យូទ័រ (« kompyutor »).",
+      "kh": true,
+      "id": "kh-bureau-017",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « collègue » en khmer ?",
+      "c": [
+        "សហការី",
+        "កុំព្យូទ័រ",
+        "ប្រាក់ខែ",
+        "ពេលទំនេរ"
+      ],
+      "why": "« collègue » se dit សហការី (« sahakarei »).",
+      "kh": true,
+      "id": "kh-bureau-018",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « document » en khmer ?",
+      "c": [
+        "ឯកសារ",
+        "ម្ចាស់",
+        "ការិយាល័យ",
+        "ប្រាក់ខែ"
+      ],
+      "why": "« document » se dit ឯកសារ (« aekakaa »).",
+      "kh": true,
+      "id": "kh-bureau-019",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sahakarei",
+        "aekakaa",
+        "prak-khae",
+        "pel-tumne"
+      ],
+      "why": "សហការី se lit « sahakarei » : collègue.",
+      "big": "សហការី",
+      "id": "kh-bureau-020",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "krom-hun",
+        "aekakaa",
+        "pel-tumne",
+        "mchas"
+      ],
+      "why": "ក្រុមហ៊ុន se lit « krom-hun » : entreprise.",
+      "big": "ក្រុមហ៊ុន",
+      "id": "kh-bureau-021",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « entreprise » en khmer ?",
+      "c": [
+        "ក្រុមហ៊ុន",
+        "កិច្ចប្រជុំ",
+        "ពេលទំនេរ",
+        "សហការី"
+      ],
+      "why": "« entreprise » se dit ក្រុមហ៊ុន (« krom-hun »).",
+      "kh": true,
+      "id": "kh-bureau-022",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « réunion » en khmer ?",
+      "c": [
+        "កិច្ចប្រជុំ",
+        "កុំព្យូទ័រ",
+        "ប្រាក់ខែ",
+        "អ៊ីមែល"
+      ],
+      "why": "« réunion » se dit កិច្ចប្រជុំ (« kech-prachum »).",
+      "kh": true,
+      "id": "kh-bureau-023",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kompyutor",
+        "imel",
+        "krom-hun",
+        "aekakaa"
+      ],
+      "why": "កុំព្យូទ័រ se lit « kompyutor » : ordinateur.",
+      "big": "កុំព្យូទ័រ",
+      "id": "kh-bureau-024",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "pel-tumne",
+        "kompyutor",
+        "krom-hun",
+        "imel"
+      ],
+      "why": "ពេលទំនេរ se lit « pel-tumne » : temps libre.",
+      "big": "ពេលទំនេរ",
+      "id": "kh-bureau-025",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "réunion",
+        "temps libre",
+        "patron, propriétaire",
+        "salaire"
+      ],
+      "why": "កិច្ចប្រជុំ se lit « kech-prachum » : réunion.",
+      "big": "កិច្ចប្រជុំ",
+      "id": "kh-bureau-026",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bureau » en khmer ?",
+      "c": [
+        "ការិយាល័យ",
+        "កុំព្យូទ័រ",
+        "ប្រាក់ខែ",
+        "សហការី"
+      ],
+      "why": "« bureau » se dit ការិយាល័យ (« kariyalay »).",
+      "kh": true,
+      "id": "kh-bureau-027",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kech-prachum",
+        "imel",
+        "aekakaa",
+        "kompyutor"
+      ],
+      "why": "កិច្ចប្រជុំ se lit « kech-prachum » : réunion.",
+      "big": "កិច្ចប្រជុំ",
+      "id": "kh-bureau-028",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bureau",
+        "ordinateur",
+        "entreprise",
+        "document"
+      ],
+      "why": "ការិយាល័យ se lit « kariyalay » : bureau.",
+      "big": "ការិយាល័យ",
+      "id": "kh-bureau-029",
+      "cat": "bureau"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "collègue",
+        "ordinateur",
+        "réunion",
+        "patron, propriétaire"
+      ],
+      "why": "សហការី se lit « sahakarei » : collègue.",
+      "big": "សហការី",
+      "id": "kh-bureau-030",
+      "cat": "bureau"
+    }
+  ]
+}

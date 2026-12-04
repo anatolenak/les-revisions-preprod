@@ -1,0 +1,462 @@
+[
+  {
+    "id": "e082",
+    "t": "m",
+    "cat": "routine",
+    "q": "Comment dit-on « d'abord, en premier » ?",
+    "c": [
+      "First",
+      "Then",
+      "After",
+      "Finally"
+    ],
+    "why": "First = d'abord."
+  },
+  {
+    "id": "e083",
+    "t": "m",
+    "cat": "routine",
+    "q": "« Then » signifie…",
+    "c": [
+      "ensuite",
+      "d'abord",
+      "finalement",
+      "hier"
+    ],
+    "why": "Then = ensuite."
+  },
+  {
+    "id": "e084",
+    "t": "m",
+    "cat": "routine",
+    "q": "« After » signifie…",
+    "c": [
+      "après",
+      "avant",
+      "ensuite",
+      "enfin"
+    ],
+    "why": "After = après."
+  },
+  {
+    "id": "e085",
+    "t": "m",
+    "cat": "routine",
+    "q": "« Finally » signifie…",
+    "c": [
+      "enfin, pour finir",
+      "d'abord",
+      "ensuite",
+      "après"
+    ],
+    "why": "Finally = enfin."
+  },
+  {
+    "id": "e086",
+    "t": "m",
+    "cat": "routine",
+    "q": "Par quel mot commence la routine de Sam ?",
+    "c": [
+      "First",
+      "Finally",
+      "Then",
+      "After"
+    ],
+    "why": "First, she wakes up / gets up."
+  },
+  {
+    "id": "e087",
+    "t": "m",
+    "cat": "routine",
+    "q": "« get up » signifie…",
+    "c": [
+      "se lever",
+      "se coucher",
+      "s'habiller",
+      "se laver"
+    ],
+    "why": "Get up = se lever."
+  },
+  {
+    "id": "e088",
+    "t": "m",
+    "cat": "routine",
+    "q": "« take a shower » signifie…",
+    "c": [
+      "prendre une douche",
+      "prendre un bain",
+      "prendre le bus",
+      "prendre un livre"
+    ],
+    "why": "Take a shower."
+  },
+  {
+    "id": "e089",
+    "t": "m",
+    "cat": "routine",
+    "q": "« have breakfast » signifie…",
+    "c": [
+      "prendre le petit déjeuner",
+      "prendre le déjeuner",
+      "prendre le dîner",
+      "faire à manger"
+    ],
+    "why": "Have breakfast."
+  },
+  {
+    "id": "e090",
+    "t": "m",
+    "cat": "routine",
+    "q": "« brush her teeth » signifie…",
+    "c": [
+      "se brosser les dents",
+      "se laver les mains",
+      "se coiffer",
+      "se maquiller"
+    ],
+    "why": "Brush her teeth."
+  },
+  {
+    "id": "e091",
+    "t": "m",
+    "cat": "routine",
+    "q": "« get dressed » signifie…",
+    "c": [
+      "s'habiller",
+      "se lever",
+      "se déshabiller",
+      "se coucher"
+    ],
+    "why": "Get dressed."
+  },
+  {
+    "id": "e092",
+    "t": "m",
+    "cat": "routine",
+    "q": "« do her homework » signifie…",
+    "c": [
+      "faire ses devoirs",
+      "faire le ménage",
+      "faire du sport",
+      "faire les courses"
+    ],
+    "why": "Do her homework."
+  },
+  {
+    "id": "e093",
+    "t": "m",
+    "cat": "routine",
+    "q": "« go to bed » signifie…",
+    "c": [
+      "aller se coucher",
+      "aller au travail",
+      "aller à l'école",
+      "aller au lit de sa mère"
+    ],
+    "why": "Go to bed."
+  },
+  {
+    "id": "e094",
+    "t": "m",
+    "cat": "routine",
+    "q": "« get ready » signifie…",
+    "c": [
+      "se préparer",
+      "se lever",
+      "se promener",
+      "se reposer"
+    ],
+    "why": "Get ready."
+  },
+  {
+    "id": "e095",
+    "t": "m",
+    "cat": "routine",
+    "q": "« clean the house » signifie…",
+    "c": [
+      "nettoyer la maison",
+      "acheter une maison",
+      "quitter la maison",
+      "construire une maison"
+    ],
+    "why": "Clean the house."
+  },
+  {
+    "id": "e096",
+    "t": "m",
+    "cat": "routine",
+    "q": "« go shopping » signifie…",
+    "c": [
+      "faire les courses",
+      "aller à l'école",
+      "aller au travail",
+      "aller se coucher"
+    ],
+    "why": "Go shopping."
+  },
+  {
+    "id": "e097",
+    "t": "m",
+    "cat": "routine",
+    "q": "« go to work » signifie…",
+    "c": [
+      "aller travailler",
+      "aller à l'école",
+      "aller dormir",
+      "aller au cinéma"
+    ],
+    "why": "Go to work."
+  },
+  {
+    "id": "e098",
+    "t": "m",
+    "cat": "routine",
+    "q": "Complète : She ___ to school.",
+    "c": [
+      "goes",
+      "go",
+      "gos",
+      "going"
+    ],
+    "why": "Go → goes à la 3e personne."
+  },
+  {
+    "id": "e099",
+    "t": "m",
+    "cat": "routine",
+    "q": "Complète : She ___ breakfast.",
+    "c": [
+      "has",
+      "have",
+      "haves",
+      "having"
+    ],
+    "why": "Have → has."
+  },
+  {
+    "id": "e100",
+    "t": "m",
+    "cat": "routine",
+    "q": "Complète : She ___ her homework.",
+    "c": [
+      "does",
+      "do",
+      "dos",
+      "doing"
+    ],
+    "why": "Do → does."
+  },
+  {
+    "id": "e101",
+    "t": "m",
+    "cat": "routine",
+    "q": "Complète : She ___ take the bus.",
+    "c": [
+      "doesn't",
+      "don't",
+      "isn't",
+      "not"
+    ],
+    "why": "She doesn't take the bus."
+  },
+  {
+    "id": "e102",
+    "t": "m",
+    "cat": "routine",
+    "q": "Complète : They ___ watch T.V.",
+    "c": [
+      "don't",
+      "doesn't",
+      "isn't",
+      "not"
+    ],
+    "why": "They don't watch T.V."
+  },
+  {
+    "id": "e103",
+    "t": "m",
+    "cat": "routine",
+    "q": "À quelle heure la maman se lève-t-elle en semaine ?",
+    "c": [
+      "at 4:45",
+      "at 7:00",
+      "at 9:15",
+      "at 12:00"
+    ],
+    "why": "On weekdays, my mum gets up at 4:45."
+  },
+  {
+    "id": "e104",
+    "t": "m",
+    "cat": "routine",
+    "q": "Comment la maman va-t-elle au travail ?",
+    "c": [
+      "by car",
+      "by bus",
+      "on foot",
+      "by bike"
+    ],
+    "why": "She goes to work by car."
+  },
+  {
+    "id": "e105",
+    "t": "m",
+    "cat": "routine",
+    "q": "Que fait Sam après l'école ?",
+    "c": [
+      "She goes back home.",
+      "She goes to bed.",
+      "She has breakfast.",
+      "She takes a shower."
+    ],
+    "why": "Then she goes back home."
+  },
+  {
+    "id": "e106",
+    "t": "m",
+    "cat": "routine",
+    "q": "Que fait Sam en dernier ?",
+    "c": [
+      "She goes to bed.",
+      "She does her homework.",
+      "She has lunch.",
+      "She wakes up."
+    ],
+    "why": "Finally, she goes to bed."
+  },
+  {
+    "id": "e107",
+    "t": "m",
+    "cat": "routine",
+    "q": "Sam prend-elle le bus ?",
+    "c": [
+      "No, she doesn't.",
+      "Yes, she does.",
+      "Yes, she is.",
+      "No, she isn't."
+    ],
+    "why": "She doesn't take the bus."
+  },
+  {
+    "id": "e108",
+    "t": "m",
+    "cat": "routine",
+    "q": "Que mange Sam au petit déjeuner ?",
+    "c": [
+      "cereal, orange juice and toasts",
+      "fish and rice",
+      "pizza and soda",
+      "eggs and bacon"
+    ],
+    "why": "She has cereal, orange juice and toasts."
+  },
+  {
+    "id": "e109",
+    "t": "m",
+    "cat": "routine",
+    "q": "Que signifie « weekdays » ?",
+    "c": [
+      "les jours de semaine",
+      "le week-end",
+      "les vacances",
+      "les jours fériés"
+    ],
+    "why": "Weekdays = du lundi au vendredi."
+  },
+  {
+    "id": "e110",
+    "t": "m",
+    "cat": "routine",
+    "q": "Mets à la forme négative : « We have breakfast. »",
+    "c": [
+      "We don't have breakfast.",
+      "We doesn't have breakfast.",
+      "We not have breakfast.",
+      "We haven't breakfast."
+    ],
+    "why": "We don't have breakfast."
+  },
+  {
+    "id": "e111",
+    "t": "m",
+    "cat": "routine",
+    "q": "Mets à la forme interrogative : « We have breakfast. »",
+    "c": [
+      "Do we have breakfast?",
+      "Does we have breakfast?",
+      "We do have breakfast?",
+      "Have we breakfast?"
+    ],
+    "why": "Do we have breakfast?"
+  },
+  {
+    "id": "e112",
+    "t": "m",
+    "cat": "routine",
+    "q": "Mets à la forme interrogative : « She gets up at 7:00. »",
+    "c": [
+      "Does she get up at 7:00?",
+      "Do she get up at 7:00?",
+      "Does she gets up at 7:00?",
+      "She does get up at 7:00?"
+    ],
+    "why": "Does + verbe sans -s."
+  },
+  {
+    "id": "e113",
+    "t": "t",
+    "cat": "routine",
+    "q": "Complète : She ___ up at 7:00. (get)",
+    "a": [
+      "gets"
+    ],
+    "show": "gets",
+    "why": "She gets up."
+  },
+  {
+    "id": "e114",
+    "t": "t",
+    "cat": "routine",
+    "q": "Complète : My mum ___ to work by car. (go)",
+    "a": [
+      "goes"
+    ],
+    "show": "goes",
+    "why": "My mum = she → goes."
+  },
+  {
+    "id": "e115",
+    "t": "t",
+    "cat": "routine",
+    "q": "Complète : She ___ dinner with her family. (have)",
+    "a": [
+      "has"
+    ],
+    "show": "has",
+    "why": "She has dinner."
+  },
+  {
+    "id": "e116",
+    "t": "t",
+    "cat": "routine",
+    "q": "Complète : I ___ go to school. (négation)",
+    "a": [
+      "dont",
+      "don't",
+      "do not"
+    ],
+    "show": "don't",
+    "why": "I don't go to school."
+  },
+  {
+    "id": "e117",
+    "t": "t",
+    "cat": "routine",
+    "q": "Complète : ___ you go to school ? (Do / Does)",
+    "a": [
+      "do"
+    ],
+    "show": "Do",
+    "why": "Do you go to school ?"
+  }
+]

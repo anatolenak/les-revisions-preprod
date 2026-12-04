@@ -1,0 +1,361 @@
+[
+  {
+    "id": "e030",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "« I love animals » signifie…",
+    "c": [
+      "J'adore les animaux",
+      "Je déteste les animaux",
+      "Je n'aime pas les animaux",
+      "J'ai peur des animaux"
+    ],
+    "why": "Love = adorer."
+  },
+  {
+    "id": "e031",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "« She hates sports » signifie…",
+    "c": [
+      "Elle déteste le sport",
+      "Elle adore le sport",
+      "Elle apprécie le sport",
+      "Elle fait du sport"
+    ],
+    "why": "Hate = détester."
+  },
+  {
+    "id": "e032",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "« dislike » signifie…",
+    "c": [
+      "ne pas aimer",
+      "adorer",
+      "apprécier",
+      "aimer bien"
+    ],
+    "why": "Dislike = ne pas aimer (≈ don't like)."
+  },
+  {
+    "id": "e033",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "« enjoy » signifie…",
+    "c": [
+      "apprécier, prendre plaisir à",
+      "détester",
+      "ne pas aimer",
+      "oublier"
+    ],
+    "why": "Enjoy = apprécier."
+  },
+  {
+    "id": "e034",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Après like, love, enjoy, hate… le verbe se termine par…",
+    "c": [
+      "-ing",
+      "-ed",
+      "-s",
+      "rien du tout"
+    ],
+    "why": "I like reading. She enjoys playing football."
+  },
+  {
+    "id": "e035",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Quelle phrase est correcte ?",
+    "c": [
+      "She enjoys reading.",
+      "She enjoys read.",
+      "She enjoy reading.",
+      "She enjoys to reading."
+    ],
+    "why": "3e personne : enjoys + verbe en -ing."
+  },
+  {
+    "id": "e036",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Quelle phrase est correcte ?",
+    "c": [
+      "He likes playing football.",
+      "He like playing football.",
+      "He likes play football.",
+      "He likes plays football."
+    ],
+    "why": "He likes + verbe en -ing."
+  },
+  {
+    "id": "e037",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que signifie « horse riding » ?",
+    "c": [
+      "l'équitation",
+      "la natation",
+      "la peinture",
+      "la danse"
+    ],
+    "why": "Horse riding = faire du cheval, équitation."
+  },
+  {
+    "id": "e038",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que signifie « listening to music » ?",
+    "c": [
+      "écouter de la musique",
+      "chanter",
+      "jouer de la musique",
+      "danser"
+    ],
+    "why": "Listening to music."
+  },
+  {
+    "id": "e039",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que signifie « playing video games » ?",
+    "c": [
+      "jouer aux jeux vidéo",
+      "regarder la télé",
+      "lire des livres",
+      "faire du sport"
+    ],
+    "why": "Playing video games."
+  },
+  {
+    "id": "e040",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Quel mot veut dire à peu près la même chose que « riding a bike » ?",
+    "c": [
+      "cycling",
+      "running",
+      "dancing",
+      "singing"
+    ],
+    "why": "Riding a bike = cycling = faire du vélo."
+  },
+  {
+    "id": "e041",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que signifie « taking photos » ?",
+    "c": [
+      "prendre des photos",
+      "regarder des films",
+      "dessiner",
+      "voyager"
+    ],
+    "why": "Taking photos."
+  },
+  {
+    "id": "e042",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que signifie « watching series » ?",
+    "c": [
+      "regarder des séries",
+      "lire des séries",
+      "écouter des séries",
+      "jouer à des séries"
+    ],
+    "why": "Watching series."
+  },
+  {
+    "id": "e043",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que signifie « going to the cinema » ?",
+    "c": [
+      "aller au cinéma",
+      "aller à l'école",
+      "aller au parc",
+      "aller au restaurant"
+    ],
+    "why": "Going to the cinema."
+  },
+  {
+    "id": "e044",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que signifie « skateboarding » ?",
+    "c": [
+      "faire du skate",
+      "faire du ski",
+      "faire du surf",
+      "faire du vélo"
+    ],
+    "why": "Skateboarding = faire du skate."
+  },
+  {
+    "id": "e045",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que signifie « swimming » ?",
+    "c": [
+      "nager, la natation",
+      "courir",
+      "danser",
+      "chanter"
+    ],
+    "why": "Swimming = la natation."
+  },
+  {
+    "id": "e046",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Quelle activité Julie aime-t-elle ?",
+    "c": [
+      "horse riding",
+      "playing volleyball",
+      "swimming",
+      "sports"
+    ],
+    "why": "She likes horse riding."
+  },
+  {
+    "id": "e047",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Quelle activité Julie n'aime pas ?",
+    "c": [
+      "swimming",
+      "reading",
+      "horse riding",
+      "animals"
+    ],
+    "why": "She doesn't like swimming."
+  },
+  {
+    "id": "e048",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que pense Julie de la lecture ?",
+    "c": [
+      "She enjoys reading.",
+      "She hates reading.",
+      "She dislikes reading.",
+      "She doesn't like reading."
+    ],
+    "why": "Julie enjoys reading."
+  },
+  {
+    "id": "e049",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que pense Audrey de la lecture ?",
+    "c": [
+      "She hates reading.",
+      "She loves reading.",
+      "She enjoys reading.",
+      "She likes reading."
+    ],
+    "why": "Audrey hates reading."
+  },
+  {
+    "id": "e050",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Quelle activité Audrey aime-t-elle ?",
+    "c": [
+      "listening to music",
+      "reading",
+      "swimming",
+      "riding a bike"
+    ],
+    "why": "Audrey enjoys listening to music."
+  },
+  {
+    "id": "e051",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que pense Audrey de la natation ?",
+    "c": [
+      "She doesn't like swimming.",
+      "She loves swimming.",
+      "She enjoys swimming.",
+      "She likes swimming."
+    ],
+    "why": "She doesn't like swimming."
+  },
+  {
+    "id": "e052",
+    "t": "m",
+    "cat": "hobbies",
+    "q": "Que pense Audrey de faire du vélo ?",
+    "c": [
+      "She dislikes riding a bike.",
+      "She loves riding a bike.",
+      "She enjoys riding a bike.",
+      "She likes riding a bike."
+    ],
+    "why": "She dislikes riding a bike."
+  },
+  {
+    "id": "e053",
+    "t": "t",
+    "cat": "hobbies",
+    "q": "Complète : Julie ___ animals. (love)",
+    "a": [
+      "loves"
+    ],
+    "show": "loves",
+    "why": "3e personne du singulier : loves."
+  },
+  {
+    "id": "e054",
+    "t": "t",
+    "cat": "hobbies",
+    "q": "Complète : Audrey ___ playing video games. (enjoy)",
+    "a": [
+      "enjoys"
+    ],
+    "show": "enjoys",
+    "why": "3e personne du singulier : enjoys."
+  },
+  {
+    "id": "e055",
+    "t": "t",
+    "cat": "hobbies",
+    "q": "Complète : I like ___. (read)",
+    "a": [
+      "reading"
+    ],
+    "show": "reading",
+    "why": "Après like : verbe en -ing."
+  },
+  {
+    "id": "e056",
+    "t": "t",
+    "cat": "hobbies",
+    "q": "Réponds oui : Do you like dancing ?",
+    "a": [
+      "yes i do",
+      "yes, i do"
+    ],
+    "show": "Yes, I do.",
+    "why": "Réponse courte : Yes, I do."
+  },
+  {
+    "id": "e057",
+    "t": "t",
+    "cat": "hobbies",
+    "q": "Réponds non : Do you like reading ?",
+    "a": [
+      "no i dont",
+      "no, i don't",
+      "no i do not",
+      "no, i do not",
+      "no, i dont"
+    ],
+    "show": "No, I don't.",
+    "why": "Réponse courte : No, I don't."
+  }
+]

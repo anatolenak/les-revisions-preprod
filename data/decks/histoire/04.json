@@ -1,0 +1,193 @@
+[
+  {
+    "id": "q048",
+    "t": "t",
+    "cat": "gizeh",
+    "q": "Sur quel site égyptien ont été construites les grandes pyramides de Chéops et de Chéphren ?",
+    "a": [
+      "gizeh"
+    ],
+    "show": "Gizeh",
+    "why": "Les pharaons ont fait construire d’immenses pyramides à Gizeh."
+  },
+  {
+    "id": "q049",
+    "t": "t",
+    "cat": "gizeh",
+    "q": "Quel pharaon, successeur de Chéops, a régné vers 2550 av. J.-C. ?",
+    "a": [
+      "chéphren",
+      "khéphren",
+      "kâfré",
+      "khâfré"
+    ],
+    "show": "Chéphren",
+    "why": "Chéphren (Kâfré en égyptien) est le frère ou le fils de Chéops."
+  },
+  {
+    "id": "q050",
+    "t": "m",
+    "cat": "gizeh",
+    "q": "Que signifie le nom égyptien du pharaon Kâfré ?",
+    "c": [
+      "« Rê apparaît »",
+      "« Le grand roi »",
+      "« Fils du Nil »",
+      "« Maître du ciel »"
+    ],
+    "why": "Kâfré (Chéphren) signifie « Rê apparaît »."
+  },
+  {
+    "id": "q051",
+    "t": "m",
+    "cat": "gizeh",
+    "q": "Dans quel matériau est la statue de Chéphren (1,68 m) ?",
+    "c": [
+      "Le gneiss",
+      "Le bois",
+      "L’or",
+      "Le papyrus"
+    ],
+    "why": "La statue est en gneiss, retrouvée dans le temple bas de sa pyramide."
+  },
+  {
+    "id": "q052",
+    "t": "t",
+    "cat": "gizeh",
+    "q": "Quelle est la hauteur de la pyramide de Chéphren en mètres ? (nombre seulement)",
+    "a": [
+      "144",
+      "144 m",
+      "144 mètres",
+      "144m"
+    ],
+    "show": "144",
+    "why": "Elle mesure 144 mètres de haut."
+  },
+  {
+    "id": "q053",
+    "t": "m",
+    "cat": "gizeh",
+    "q": "Quel est le rôle du temple funéraire bas ?",
+    "c": [
+      "Préparer le corps du pharaon",
+      "Garder les armes",
+      "Loger les ouvriers",
+      "Vendre des offrandes"
+    ],
+    "why": "Le temple bas servait à préparer le corps."
+  },
+  {
+    "id": "q054",
+    "t": "t",
+    "cat": "gizeh",
+    "q": "Comment appelle-t-on les tombeaux des dignitaires autour des pyramides ?",
+    "a": [
+      "mastaba",
+      "mastabas"
+    ],
+    "show": "mastaba",
+    "why": "Les mastabas sont les tombeaux des dignitaires."
+  },
+  {
+    "id": "q055",
+    "t": "t",
+    "cat": "gizeh",
+    "q": "Comment s’appelle la statue de lion à tête d’homme du site de Gizeh ?",
+    "a": [
+      "sphinx"
+    ],
+    "show": "sphinx",
+    "why": "Le sphinx est une statue de lion à tête d’homme."
+  },
+  {
+    "id": "q056",
+    "t": "m",
+    "cat": "gizeh",
+    "q": "Quel dieu est représenté par le faucon sur la statue de Chéphren ?",
+    "c": [
+      "Horus",
+      "Nanna",
+      "Enki",
+      "Thot"
+    ],
+    "why": "Le faucon représente le dieu Horus."
+  },
+  {
+    "id": "q121",
+    "t": "m",
+    "cat": "gizeh",
+    "q": "Quelle est la largeur approximative de la base de la pyramide de Chéphren ?",
+    "c": [
+      "215 m",
+      "14 m",
+      "144 m",
+      "1 000 m"
+    ],
+    "why": "La pyramide mesure 144 m de haut et environ 215 m de large à la base."
+  },
+  {
+    "id": "q122",
+    "t": "m",
+    "cat": "gizeh",
+    "q": "Où repose le corps du pharaon dans la pyramide ?",
+    "c": [
+      "Dans la chambre funéraire, dans un sarcophage",
+      "Dans le temple haut",
+      "Dans le port",
+      "Dans un mastaba"
+    ],
+    "why": "La chambre funéraire contient le sarcophage."
+  },
+  {
+    "id": "q123",
+    "t": "m",
+    "cat": "gizeh",
+    "q": "À quoi sert le temple funéraire haut ?",
+    "c": [
+      "À recevoir les offrandes",
+      "À préparer le corps",
+      "À loger les ouvriers",
+      "À garder les bateaux"
+    ],
+    "why": "Le temple haut est pour les offrandes ; le temple bas pour préparer le corps."
+  },
+  {
+    "id": "q124",
+    "t": "m",
+    "cat": "gizeh",
+    "q": "Où a été retrouvée la statue de Chéphren ?",
+    "c": [
+      "Dans le temple bas de sa pyramide",
+      "Dans la ziggurat d'Ur",
+      "Dans le temple de Nanna",
+      "Sur l'île de Philae"
+    ],
+    "why": "Elle a été retrouvée dans le temple bas de la pyramide de Chéphren."
+  },
+  {
+    "id": "q125",
+    "t": "t",
+    "cat": "gizeh",
+    "q": "Quelle est la hauteur de la statue de Chéphren en mètres ? (nombre avec une virgule)",
+    "a": [
+      "1,68",
+      "1.68"
+    ],
+    "show": "1,68",
+    "why": "La statue mesure 1,68 m."
+  },
+  {
+    "id": "q126",
+    "t": "m",
+    "cat": "gizeh",
+    "q": "Qui est le successeur de Chéops ?",
+    "c": [
+      "Chéphren",
+      "Narmer",
+      "Gudea",
+      "Shulgi"
+    ],
+    "why": "Chéphren est le frère ou le fils de Chéops et son successeur."
+  }
+]

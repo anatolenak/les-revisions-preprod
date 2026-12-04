@@ -1,0 +1,1427 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "shop",
+      "icon": "🛒",
+      "name": "Au marché"
+    }
+  ],
+  "categories": [
+    {
+      "id": "marche",
+      "icon": "🛒",
+      "name": "Au marché",
+      "ch": "shop"
+    },
+    {
+      "id": "prix",
+      "icon": "💵",
+      "name": "Prix et grands nombres",
+      "ch": "shop"
+    },
+    {
+      "id": "vetements",
+      "icon": "👕",
+      "name": "Vêtements",
+      "ch": "shop"
+    }
+  ],
+  "lessons": {
+    "marche": {
+      "title": "Au marché",
+      "slides": [
+        {
+          "icon": "🛒",
+          "h": "Au marché",
+          "p": [
+            "**ផ្សារ** · phsaa · marché",
+            "**ហាង** · haang · magasin",
+            "**ទិញ** · tinh · acheter",
+            "**លក់** · look · vendre",
+            "**លុយ** · luy · argent",
+            "**រៀល** · riel · riel (monnaie)",
+            "**ដុល្លារ** · dollaa · dollar"
+          ]
+        },
+        {
+          "icon": "🛒",
+          "h": "Au marché (suite)",
+          "p": [
+            "**ថ្លៃ** · thlai · cher",
+            "**ថោក** · thaok · bon marché",
+            "**ប៉ុន្មាន** · ponman · combien"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**នេះថ្លៃប៉ុន្មាន?** · nih thlai ponman? · C'est combien ?",
+            "**ថ្លៃពេក! បញ្ចុះបានទេ?** · thlai pek! banchoh baan te? · Trop cher ! Vous pouvez baisser ?"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Au Cambodge, on paie en riels et en dollars. Au marché, on marchande : បញ្ចុះបានទេ ? (peut-on baisser ?) est une phrase très utile."
+          ]
+        }
+      ]
+    },
+    "prix": {
+      "title": "Prix et grands nombres",
+      "slides": [
+        {
+          "icon": "💵",
+          "h": "Prix et grands nombres",
+          "p": [
+            "**មួយរយ** · muoy-roy · cent",
+            "**មួយពាន់** · muoy-poan · mille",
+            "**ប្រាំពាន់** · pram-poan · cinq mille",
+            "**មួយម៉ឺន** · muoy-meun · dix mille",
+            "**មួយសែន** · muoy-saen · cent mille",
+            "**មួយលាន** · muoy-lean · un million",
+            "**ដប់ដុល្លារ** · dop-dollaa · dix dollars"
+          ]
+        },
+        {
+          "icon": "💵",
+          "h": "Prix et grands nombres (suite)",
+          "p": [
+            "**ពាក់កណ្តាល** · peak-kondal · moitié",
+            "**សរុប** · sorop · total",
+            "**អាច** · aach · pouvoir"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**សរុបប៉ុន្មាន?** · sorop ponman? · Ça fait combien en tout ?"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Les grands nombres se construisent avec : រយ (100), ពាន់ (1 000), ម៉ឺន (10 000), សែន (100 000), លាន (1 000 000). Exemple : ប្រាំពាន់រៀល = 5 000 riels."
+          ]
+        }
+      ]
+    },
+    "vetements": {
+      "title": "Vêtements",
+      "slides": [
+        {
+          "icon": "👕",
+          "h": "Vêtements",
+          "p": [
+            "**អាវ** · aov · chemise, haut",
+            "**ខោ** · khao · pantalon",
+            "**សំពត់** · sompot · jupe, sampot",
+            "**ស្បែកជើង** · sbaek-chung · chaussures",
+            "**មួក** · muk · chapeau, casquette",
+            "**កាបូប** · kabaob · sac",
+            "**វ៉ែនតា** · vaen-taa · lunettes"
+          ]
+        },
+        {
+          "icon": "👕",
+          "h": "Vêtements (suite)",
+          "p": [
+            "**ពាក់** · peak · porter (un vêtement)",
+            "**ទំហំ** · tumhom · taille",
+            "**ពណ៌** · por · couleur"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំចង់ទិញអាវមួយ។** · knhom chong tinh aov muoy · Je veux acheter une chemise."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Le សំពត់ (sampot) est le vêtement traditionnel, une pièce de tissu drapée autour de la taille. ពាក់ s'emploie pour presque tout ce qu'on porte (vêtements, chapeau, lunettes)."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "vendre",
+        "combien",
+        "acheter",
+        "bon marché"
+      ],
+      "why": "លក់ se lit « look » : vendre.",
+      "big": "លក់",
+      "id": "kh-marche-001",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « riel (monnaie) » en khmer ?",
+      "c": [
+        "រៀល",
+        "ដុល្លារ",
+        "ថ្លៃ",
+        "លក់"
+      ],
+      "why": "« riel (monnaie) » se dit រៀល (« riel »).",
+      "kh": true,
+      "id": "kh-marche-002",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "luy",
+        "thaok",
+        "haang",
+        "dollaa"
+      ],
+      "why": "លុយ se lit « luy » : argent.",
+      "big": "លុយ",
+      "id": "kh-marche-003",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "marché",
+        "bon marché",
+        "argent",
+        "dollar"
+      ],
+      "why": "ផ្សារ se lit « phsaa » : marché.",
+      "big": "ផ្សារ",
+      "id": "kh-marche-004",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "argent",
+        "marché",
+        "dollar",
+        "riel (monnaie)"
+      ],
+      "why": "លុយ se lit « luy » : argent.",
+      "big": "លុយ",
+      "id": "kh-marche-005",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tinh",
+        "haang",
+        "phsaa",
+        "riel"
+      ],
+      "why": "ទិញ se lit « tinh » : acheter.",
+      "big": "ទិញ",
+      "id": "kh-marche-006",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ponman",
+        "look",
+        "thlai",
+        "luy"
+      ],
+      "why": "ប៉ុន្មាន se lit « ponman » : combien.",
+      "big": "ប៉ុន្មាន",
+      "id": "kh-marche-007",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bon marché » en khmer ?",
+      "c": [
+        "ថោក",
+        "ថ្លៃ",
+        "រៀល",
+        "ហាង"
+      ],
+      "why": "« bon marché » se dit ថោក (« thaok »).",
+      "kh": true,
+      "id": "kh-marche-008",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "dollar",
+        "vendre",
+        "argent",
+        "cher"
+      ],
+      "why": "ដុល្លារ se lit « dollaa » : dollar.",
+      "big": "ដុល្លារ",
+      "id": "kh-marche-009",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « cher » en khmer ?",
+      "c": [
+        "ថ្លៃ",
+        "ហាង",
+        "រៀល",
+        "ដុល្លារ"
+      ],
+      "why": "« cher » se dit ថ្លៃ (« thlai »).",
+      "kh": true,
+      "id": "kh-marche-010",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "haang",
+        "phsaa",
+        "ponman",
+        "thlai"
+      ],
+      "why": "ហាង se lit « haang » : magasin.",
+      "big": "ហាង",
+      "id": "kh-marche-011",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "magasin",
+        "argent",
+        "bon marché",
+        "vendre"
+      ],
+      "why": "ហាង se lit « haang » : magasin.",
+      "big": "ហាង",
+      "id": "kh-marche-012",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "combien",
+        "argent",
+        "magasin",
+        "riel (monnaie)"
+      ],
+      "why": "ប៉ុន្មាន se lit « ponman » : combien.",
+      "big": "ប៉ុន្មាន",
+      "id": "kh-marche-013",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thlai",
+        "riel",
+        "luy",
+        "thaok"
+      ],
+      "why": "ថ្លៃ se lit « thlai » : cher.",
+      "big": "ថ្លៃ",
+      "id": "kh-marche-014",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « marché » en khmer ?",
+      "c": [
+        "ផ្សារ",
+        "លក់",
+        "ថោក",
+        "ហាង"
+      ],
+      "why": "« marché » se dit ផ្សារ (« phsaa »).",
+      "kh": true,
+      "id": "kh-marche-015",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « vendre » en khmer ?",
+      "c": [
+        "លក់",
+        "ទិញ",
+        "ប៉ុន្មាន",
+        "រៀល"
+      ],
+      "why": "« vendre » se dit លក់ (« look »).",
+      "kh": true,
+      "id": "kh-marche-016",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « magasin » en khmer ?",
+      "c": [
+        "ហាង",
+        "ទិញ",
+        "ថោក",
+        "រៀល"
+      ],
+      "why": "« magasin » se dit ហាង (« haang »).",
+      "kh": true,
+      "id": "kh-marche-017",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « combien » en khmer ?",
+      "c": [
+        "ប៉ុន្មាន",
+        "ហាង",
+        "ថ្លៃ",
+        "ផ្សារ"
+      ],
+      "why": "« combien » se dit ប៉ុន្មាន (« ponman »).",
+      "kh": true,
+      "id": "kh-marche-018",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « dollar » en khmer ?",
+      "c": [
+        "ដុល្លារ",
+        "លុយ",
+        "ហាង",
+        "លក់"
+      ],
+      "why": "« dollar » se dit ដុល្លារ (« dollaa »).",
+      "kh": true,
+      "id": "kh-marche-019",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "riel",
+        "look",
+        "tinh",
+        "luy"
+      ],
+      "why": "រៀល se lit « riel » : riel (monnaie).",
+      "big": "រៀល",
+      "id": "kh-marche-020",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « argent » en khmer ?",
+      "c": [
+        "លុយ",
+        "លក់",
+        "ដុល្លារ",
+        "ផ្សារ"
+      ],
+      "why": "« argent » se dit លុយ (« luy »).",
+      "kh": true,
+      "id": "kh-marche-021",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « acheter » en khmer ?",
+      "c": [
+        "ទិញ",
+        "ដុល្លារ",
+        "ផ្សារ",
+        "លុយ"
+      ],
+      "why": "« acheter » se dit ទិញ (« tinh »).",
+      "kh": true,
+      "id": "kh-marche-022",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "cher",
+        "bon marché",
+        "acheter",
+        "vendre"
+      ],
+      "why": "ថ្លៃ se lit « thlai » : cher.",
+      "big": "ថ្លៃ",
+      "id": "kh-marche-023",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "riel (monnaie)",
+        "cher",
+        "bon marché",
+        "argent"
+      ],
+      "why": "រៀល se lit « riel » : riel (monnaie).",
+      "big": "រៀល",
+      "id": "kh-marche-024",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "dollaa",
+        "look",
+        "luy",
+        "phsaa"
+      ],
+      "why": "ដុល្លារ se lit « dollaa » : dollar.",
+      "big": "ដុល្លារ",
+      "id": "kh-marche-025",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bon marché",
+        "magasin",
+        "cher",
+        "combien"
+      ],
+      "why": "ថោក se lit « thaok » : bon marché.",
+      "big": "ថោក",
+      "id": "kh-marche-026",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "look",
+        "thaok",
+        "phsaa",
+        "riel"
+      ],
+      "why": "លក់ se lit « look » : vendre.",
+      "big": "លក់",
+      "id": "kh-marche-027",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thaok",
+        "haang",
+        "thlai",
+        "ponman"
+      ],
+      "why": "ថោក se lit « thaok » : bon marché.",
+      "big": "ថោក",
+      "id": "kh-marche-028",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phsaa",
+        "tinh",
+        "thaok",
+        "dollaa"
+      ],
+      "why": "ផ្សារ se lit « phsaa » : marché.",
+      "big": "ផ្សារ",
+      "id": "kh-marche-029",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "acheter",
+        "argent",
+        "combien",
+        "marché"
+      ],
+      "why": "ទិញ se lit « tinh » : acheter.",
+      "big": "ទិញ",
+      "id": "kh-marche-030",
+      "cat": "marche"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "pram-poan",
+        "aach",
+        "dop-dollaa",
+        "peak-kondal"
+      ],
+      "why": "ប្រាំពាន់ se lit « pram-poan » : cinq mille.",
+      "big": "ប្រាំពាន់",
+      "id": "kh-prix-001",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pouvoir » en khmer ?",
+      "c": [
+        "អាច",
+        "មួយពាន់",
+        "ពាក់កណ្តាល",
+        "មួយលាន"
+      ],
+      "why": "« pouvoir » se dit អាច (« aach »).",
+      "kh": true,
+      "id": "kh-prix-002",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « cent mille » en khmer ?",
+      "c": [
+        "មួយសែន",
+        "មួយលាន",
+        "សរុប",
+        "អាច"
+      ],
+      "why": "« cent mille » se dit មួយសែន (« muoy-saen »).",
+      "kh": true,
+      "id": "kh-prix-003",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "dix mille",
+        "cent mille",
+        "cinq mille",
+        "mille"
+      ],
+      "why": "មួយម៉ឺន se lit « muoy-meun » : dix mille.",
+      "big": "មួយម៉ឺន",
+      "id": "kh-prix-004",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "cent",
+        "un million",
+        "cent mille",
+        "mille"
+      ],
+      "why": "មួយរយ se lit « muoy-roy » : cent.",
+      "big": "មួយរយ",
+      "id": "kh-prix-005",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « total » en khmer ?",
+      "c": [
+        "សរុប",
+        "មួយម៉ឺន",
+        "មួយសែន",
+        "ពាក់កណ្តាល"
+      ],
+      "why": "« total » se dit សរុប (« sorop »).",
+      "kh": true,
+      "id": "kh-prix-006",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "dix dollars",
+        "total",
+        "cinq mille",
+        "dix mille"
+      ],
+      "why": "ដប់ដុល្លារ se lit « dop-dollaa » : dix dollars.",
+      "big": "ដប់ដុល្លារ",
+      "id": "kh-prix-007",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sorop",
+        "pram-poan",
+        "dop-dollaa",
+        "muoy-poan"
+      ],
+      "why": "សរុប se lit « sorop » : total.",
+      "big": "សរុប",
+      "id": "kh-prix-008",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "muoy-poan",
+        "muoy-meun",
+        "peak-kondal",
+        "aach"
+      ],
+      "why": "មួយពាន់ se lit « muoy-poan » : mille.",
+      "big": "មួយពាន់",
+      "id": "kh-prix-009",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "muoy-meun",
+        "muoy-lean",
+        "muoy-roy",
+        "pram-poan"
+      ],
+      "why": "មួយម៉ឺន se lit « muoy-meun » : dix mille.",
+      "big": "មួយម៉ឺន",
+      "id": "kh-prix-010",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "muoy-roy",
+        "peak-kondal",
+        "muoy-saen",
+        "pram-poan"
+      ],
+      "why": "មួយរយ se lit « muoy-roy » : cent.",
+      "big": "មួយរយ",
+      "id": "kh-prix-011",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "dop-dollaa",
+        "muoy-poan",
+        "aach",
+        "sorop"
+      ],
+      "why": "ដប់ដុល្លារ se lit « dop-dollaa » : dix dollars.",
+      "big": "ដប់ដុល្លារ",
+      "id": "kh-prix-012",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « moitié » en khmer ?",
+      "c": [
+        "ពាក់កណ្តាល",
+        "មួយសែន",
+        "អាច",
+        "ប្រាំពាន់"
+      ],
+      "why": "« moitié » se dit ពាក់កណ្តាល (« peak-kondal »).",
+      "kh": true,
+      "id": "kh-prix-013",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « cent » en khmer ?",
+      "c": [
+        "មួយរយ",
+        "មួយសែន",
+        "ពាក់កណ្តាល",
+        "មួយពាន់"
+      ],
+      "why": "« cent » se dit មួយរយ (« muoy-roy »).",
+      "kh": true,
+      "id": "kh-prix-014",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "peak-kondal",
+        "sorop",
+        "dop-dollaa",
+        "aach"
+      ],
+      "why": "ពាក់កណ្តាល se lit « peak-kondal » : moitié.",
+      "big": "ពាក់កណ្តាល",
+      "id": "kh-prix-015",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "muoy-lean",
+        "muoy-meun",
+        "pram-poan",
+        "muoy-saen"
+      ],
+      "why": "មួយលាន se lit « muoy-lean » : un million.",
+      "big": "មួយលាន",
+      "id": "kh-prix-016",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « un million » en khmer ?",
+      "c": [
+        "មួយលាន",
+        "អាច",
+        "សរុប",
+        "មួយម៉ឺន"
+      ],
+      "why": "« un million » se dit មួយលាន (« muoy-lean »).",
+      "kh": true,
+      "id": "kh-prix-017",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mille",
+        "cent mille",
+        "cent",
+        "total"
+      ],
+      "why": "មួយពាន់ se lit « muoy-poan » : mille.",
+      "big": "មួយពាន់",
+      "id": "kh-prix-018",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "un million",
+        "cent mille",
+        "mille",
+        "cinq mille"
+      ],
+      "why": "មួយលាន se lit « muoy-lean » : un million.",
+      "big": "មួយលាន",
+      "id": "kh-prix-019",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "cinq mille",
+        "cent mille",
+        "cent",
+        "un million"
+      ],
+      "why": "ប្រាំពាន់ se lit « pram-poan » : cinq mille.",
+      "big": "ប្រាំពាន់",
+      "id": "kh-prix-020",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « dix dollars » en khmer ?",
+      "c": [
+        "ដប់ដុល្លារ",
+        "មួយលាន",
+        "ពាក់កណ្តាល",
+        "អាច"
+      ],
+      "why": "« dix dollars » se dit ដប់ដុល្លារ (« dop-dollaa »).",
+      "kh": true,
+      "id": "kh-prix-021",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "total",
+        "dix mille",
+        "cent mille",
+        "cinq mille"
+      ],
+      "why": "សរុប se lit « sorop » : total.",
+      "big": "សរុប",
+      "id": "kh-prix-022",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mille » en khmer ?",
+      "c": [
+        "មួយពាន់",
+        "ប្រាំពាន់",
+        "មួយម៉ឺន",
+        "មួយលាន"
+      ],
+      "why": "« mille » se dit មួយពាន់ (« muoy-poan »).",
+      "kh": true,
+      "id": "kh-prix-023",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "moitié",
+        "cent mille",
+        "dix dollars",
+        "cinq mille"
+      ],
+      "why": "ពាក់កណ្តាល se lit « peak-kondal » : moitié.",
+      "big": "ពាក់កណ្តាល",
+      "id": "kh-prix-024",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pouvoir",
+        "cent mille",
+        "cent",
+        "total"
+      ],
+      "why": "អាច se lit « aach » : pouvoir.",
+      "big": "អាច",
+      "id": "kh-prix-025",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "muoy-saen",
+        "muoy-lean",
+        "muoy-poan",
+        "peak-kondal"
+      ],
+      "why": "មួយសែន se lit « muoy-saen » : cent mille.",
+      "big": "មួយសែន",
+      "id": "kh-prix-026",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "aach",
+        "muoy-poan",
+        "muoy-saen",
+        "muoy-lean"
+      ],
+      "why": "អាច se lit « aach » : pouvoir.",
+      "big": "អាច",
+      "id": "kh-prix-027",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "cent mille",
+        "un million",
+        "dix dollars",
+        "pouvoir"
+      ],
+      "why": "មួយសែន se lit « muoy-saen » : cent mille.",
+      "big": "មួយសែន",
+      "id": "kh-prix-028",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « dix mille » en khmer ?",
+      "c": [
+        "មួយម៉ឺន",
+        "មួយរយ",
+        "ដប់ដុល្លារ",
+        "សរុប"
+      ],
+      "why": "« dix mille » se dit មួយម៉ឺន (« muoy-meun »).",
+      "kh": true,
+      "id": "kh-prix-029",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « cinq mille » en khmer ?",
+      "c": [
+        "ប្រាំពាន់",
+        "មួយសែន",
+        "សរុប",
+        "ដប់ដុល្លារ"
+      ],
+      "why": "« cinq mille » se dit ប្រាំពាន់ (« pram-poan »).",
+      "kh": true,
+      "id": "kh-prix-030",
+      "cat": "prix"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « sac » en khmer ?",
+      "c": [
+        "កាបូប",
+        "ពាក់",
+        "ពណ៌",
+        "ខោ"
+      ],
+      "why": "« sac » se dit កាបូប (« kabaob »).",
+      "kh": true,
+      "id": "kh-vetements-001",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "sac",
+        "couleur",
+        "chapeau, casquette",
+        "porter (un vêtement)"
+      ],
+      "why": "កាបូប se lit « kabaob » : sac.",
+      "big": "កាបូប",
+      "id": "kh-vetements-002",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tumhom",
+        "aov",
+        "por",
+        "peak"
+      ],
+      "why": "ទំហំ se lit « tumhom » : taille.",
+      "big": "ទំហំ",
+      "id": "kh-vetements-003",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chemise, haut » en khmer ?",
+      "c": [
+        "អាវ",
+        "មួក",
+        "កាបូប",
+        "ខោ"
+      ],
+      "why": "« chemise, haut » se dit អាវ (« aov »).",
+      "kh": true,
+      "id": "kh-vetements-004",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « taille » en khmer ?",
+      "c": [
+        "ទំហំ",
+        "មួក",
+        "កាបូប",
+        "ខោ"
+      ],
+      "why": "« taille » se dit ទំហំ (« tumhom »).",
+      "kh": true,
+      "id": "kh-vetements-005",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « jupe, sampot » en khmer ?",
+      "c": [
+        "សំពត់",
+        "មួក",
+        "អាវ",
+        "ទំហំ"
+      ],
+      "why": "« jupe, sampot » se dit សំពត់ (« sompot »).",
+      "kh": true,
+      "id": "kh-vetements-006",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pantalon",
+        "lunettes",
+        "taille",
+        "sac"
+      ],
+      "why": "ខោ se lit « khao » : pantalon.",
+      "big": "ខោ",
+      "id": "kh-vetements-007",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chemise, haut",
+        "sac",
+        "taille",
+        "chapeau, casquette"
+      ],
+      "why": "អាវ se lit « aov » : chemise, haut.",
+      "big": "អាវ",
+      "id": "kh-vetements-008",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « couleur » en khmer ?",
+      "c": [
+        "ពណ៌",
+        "ខោ",
+        "ស្បែកជើង",
+        "មួក"
+      ],
+      "why": "« couleur » se dit ពណ៌ (« por »).",
+      "kh": true,
+      "id": "kh-vetements-009",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kabaob",
+        "muk",
+        "sompot",
+        "tumhom"
+      ],
+      "why": "កាបូប se lit « kabaob » : sac.",
+      "big": "កាបូប",
+      "id": "kh-vetements-010",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "por",
+        "aov",
+        "sbaek-chung",
+        "peak"
+      ],
+      "why": "ពណ៌ se lit « por » : couleur.",
+      "big": "ពណ៌",
+      "id": "kh-vetements-011",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chapeau, casquette",
+        "taille",
+        "chemise, haut",
+        "pantalon"
+      ],
+      "why": "មួក se lit « muk » : chapeau, casquette.",
+      "big": "មួក",
+      "id": "kh-vetements-012",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « lunettes » en khmer ?",
+      "c": [
+        "វ៉ែនតា",
+        "ពណ៌",
+        "កាបូប",
+        "មួក"
+      ],
+      "why": "« lunettes » se dit វ៉ែនតា (« vaen-taa »).",
+      "kh": true,
+      "id": "kh-vetements-013",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "couleur",
+        "chapeau, casquette",
+        "chemise, haut",
+        "taille"
+      ],
+      "why": "ពណ៌ se lit « por » : couleur.",
+      "big": "ពណ៌",
+      "id": "kh-vetements-014",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chaussures » en khmer ?",
+      "c": [
+        "ស្បែកជើង",
+        "អាវ",
+        "កាបូប",
+        "ខោ"
+      ],
+      "why": "« chaussures » se dit ស្បែកជើង (« sbaek-chung »).",
+      "kh": true,
+      "id": "kh-vetements-015",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « porter (un vêtement) » en khmer ?",
+      "c": [
+        "ពាក់",
+        "កាបូប",
+        "ស្បែកជើង",
+        "ទំហំ"
+      ],
+      "why": "« porter (un vêtement) » se dit ពាក់ (« peak »).",
+      "kh": true,
+      "id": "kh-vetements-016",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sompot",
+        "khao",
+        "peak",
+        "aov"
+      ],
+      "why": "សំពត់ se lit « sompot » : jupe, sampot.",
+      "big": "សំពត់",
+      "id": "kh-vetements-017",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "muk",
+        "tumhom",
+        "aov",
+        "por"
+      ],
+      "why": "មួក se lit « muk » : chapeau, casquette.",
+      "big": "មួក",
+      "id": "kh-vetements-018",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "lunettes",
+        "chaussures",
+        "sac",
+        "chapeau, casquette"
+      ],
+      "why": "វ៉ែនតា se lit « vaen-taa » : lunettes.",
+      "big": "វ៉ែនតា",
+      "id": "kh-vetements-019",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chaussures",
+        "jupe, sampot",
+        "chapeau, casquette",
+        "sac"
+      ],
+      "why": "ស្បែកជើង se lit « sbaek-chung » : chaussures.",
+      "big": "ស្បែកជើង",
+      "id": "kh-vetements-020",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "peak",
+        "vaen-taa",
+        "khao",
+        "tumhom"
+      ],
+      "why": "ពាក់ se lit « peak » : porter (un vêtement).",
+      "big": "ពាក់",
+      "id": "kh-vetements-021",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chapeau, casquette » en khmer ?",
+      "c": [
+        "មួក",
+        "ទំហំ",
+        "វ៉ែនតា",
+        "ខោ"
+      ],
+      "why": "« chapeau, casquette » se dit មួក (« muk »).",
+      "kh": true,
+      "id": "kh-vetements-022",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pantalon » en khmer ?",
+      "c": [
+        "ខោ",
+        "មួក",
+        "ទំហំ",
+        "អាវ"
+      ],
+      "why": "« pantalon » se dit ខោ (« khao »).",
+      "kh": true,
+      "id": "kh-vetements-023",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "jupe, sampot",
+        "pantalon",
+        "lunettes",
+        "porter (un vêtement)"
+      ],
+      "why": "សំពត់ se lit « sompot » : jupe, sampot.",
+      "big": "សំពត់",
+      "id": "kh-vetements-024",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sbaek-chung",
+        "por",
+        "vaen-taa",
+        "khao"
+      ],
+      "why": "ស្បែកជើង se lit « sbaek-chung » : chaussures.",
+      "big": "ស្បែកជើង",
+      "id": "kh-vetements-025",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "aov",
+        "sompot",
+        "peak",
+        "tumhom"
+      ],
+      "why": "អាវ se lit « aov » : chemise, haut.",
+      "big": "អាវ",
+      "id": "kh-vetements-026",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "vaen-taa",
+        "tumhom",
+        "por",
+        "aov"
+      ],
+      "why": "វ៉ែនតា se lit « vaen-taa » : lunettes.",
+      "big": "វ៉ែនតា",
+      "id": "kh-vetements-027",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khao",
+        "kabaob",
+        "muk",
+        "vaen-taa"
+      ],
+      "why": "ខោ se lit « khao » : pantalon.",
+      "big": "ខោ",
+      "id": "kh-vetements-028",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "taille",
+        "sac",
+        "jupe, sampot",
+        "couleur"
+      ],
+      "why": "ទំហំ se lit « tumhom » : taille.",
+      "big": "ទំហំ",
+      "id": "kh-vetements-029",
+      "cat": "vetements"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "porter (un vêtement)",
+        "jupe, sampot",
+        "chapeau, casquette",
+        "pantalon"
+      ],
+      "why": "ពាក់ se lit « peak » : porter (un vêtement).",
+      "big": "ពាក់",
+      "id": "kh-vetements-030",
+      "cat": "vetements"
+    }
+  ]
+}
