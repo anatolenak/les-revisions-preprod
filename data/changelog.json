@@ -1,5 +1,12 @@
 [
  {
+  "version": "0.1.31",
+  "date": "4 décembre 2026",
+  "items": [
+   "Barre du haut plus légère : le bouton du cours affiche seulement le cercle de progression."
+  ]
+ },
+ {
   "version": "0.1.26",
   "date": "3 décembre 2026",
   "items": [
