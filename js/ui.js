@@ -245,64 +245,9 @@ function maybeRelease(force) {                       // fenêtre des nouveautés
   showRelease({ ...r, version: r.version || app.cfg.version }, () => { try { localStorage.setItem('anatole-release', r.version); } catch (e) { /* ignoré */ } });
 }
 
-/* ---------- avatar « professeur » : sans cadre, avec une bulle de BD ---------- */
-const AVATAR_DEFAULT = {
-  enabled: true, sheet: 'assets/prof-sheet.png', cols: 3, rows: 2, zoom: 1.08, height: 60, shiftY: 0,
-  states: { think: [0, 0], good: [1, 0], great: [2, 0], bad: [0, 1], sad: [1, 1], wow: [2, 1] }
-};
-const SAY = {
-  think: ['Hmm… réfléchis bien.', 'Voyons voir… 🤨', 'Je te regarde…', 'Attention au piège !'],
-  good: ['Bravo !', 'Bien joué !', 'Exact !', 'Parfait !'],
-  great: ['Fantastique !', 'Quelle série ! 🔥', 'Tu es en feu !'],
-  bad: ['Oups !', 'Pas tout à fait…', 'Aïe ! Lis la correction.'],
-  sad: ['Presque…', 'On y retourne !', 'Pas grave, on réessaie.'],
-  wow: ['Oh !', 'Incroyable !', 'Un nouveau badge !']
-};
-const BUBBLE = { think: 'think', great: 'shout', wow: 'shout' };   // bulle de pensée (nuage) · bulle qui crie · sinon bulle de parole
-let AV = { ok: false, refs: {}, last: {}, cfg: AVATAR_DEFAULT };
-function mkAvatarBox(id, parent, opt) {              // opt.before : élément devant lequel insérer
-  if (!parent) return;
-  opt = opt || {};
-  const box = document.createElement('div'); box.id = id; box.className = 'prof-box profframe hidden';
-  const img = document.createElement('div'); img.className = 'prof-img';
-  const msg = document.createElement('div'); msg.className = 'prof-msg bd say';
-  box.appendChild(img); box.appendChild(msg);
-  parent.insertBefore(box, opt.before || parent.firstChild);
-  AV.refs[id] = { box, img, msg };
-}
-function paintAvatar(id) {
-  const r = AV.refs[id], l = AV.last[id]; if (!r || !l || !AV.ok) return;
-  const a = AV.cfg, [c, row] = a.states[l.state] || a.states.think;
-  const cw = AV.nw / a.cols, ch = AV.nh / a.rows, H = a.height, sc = H * a.zoom / ch, W = Math.round(cw * H / ch);
-  r.box.classList.remove('hidden'); r.box.style.display = 'flex';   // affichage forcé : aucune autre règle de style ne peut le masquer
-  Object.assign(r.img.style, {
-    width: W + 'px', height: H + 'px', backgroundImage: 'url("' + a.sheet + '")',
-    backgroundSize: (AV.nw * sc) + 'px ' + (AV.nh * sc) + 'px',
-    backgroundPosition: (W / 2 - (c + .5) * cw * sc) + 'px ' + (H / 2 - (row + .5) * ch * sc + (a.shiftY || 0)) + 'px'
-  });
-  r.img.classList.remove('pop'); void r.img.offsetWidth; r.img.classList.add('pop');
-  r.msg.className = 'prof-msg bd ' + (BUBBLE[l.state] || 'say');
-  r.msg.textContent = l.msg || '';
-}
-function say(id, state, msg) {
-  const pool = SAY[state] || [];
-  AV.last[id] = { state, msg: msg != null ? msg : pool[Math.floor(Math.random() * pool.length)] };
-  paintAvatar(id);
-}
-function avatarInit() {
-  AV = { ok: false, refs: {}, last: {}, cfg: { ...AVATAR_DEFAULT, ...(app.cfg.avatar || {}) } };
-  AV.cfg.states = { ...AVATAR_DEFAULT.states, ...((app.cfg.avatar || {}).states || {}) };
-  mkAvatarBox('profQuiz', $('v-quiz'), { before: document.querySelector('#v-quiz .card') });   // au-dessus de la question
-  mkAvatarBox('profEnd', document.querySelector('#v-end .card'));
-  mkAvatarBox('profHome', document.querySelector('#v-path .profslot'));
-  mkAvatarBox('profLesson', document.querySelector('#v-lesson .card'));
-  if (AV.cfg.enabled === false || typeof Image === 'undefined') return;
-  const im = new Image();   // tant que l'image n'est pas chargée (ou absente), l'avatar reste caché
-  im.onload = () => { AV.nw = im.naturalWidth; AV.nh = im.naturalHeight; AV.ok = true; Object.keys(AV.refs).forEach(paintAvatar); fitNow(); };
-  im.onerror = () => { AV.ok = false; };
-  im.src = AV.cfg.sheet;
-}
-const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great' : 'good') : 'bad');
+/* ---------- professeur : géré par js/prof.js (professeur flottant) ---------- */
+const say = () => {};
+const reactAnswer = () => {};
 
 /* ---------- utilitaires d'écran ---------- */
 const TAB_VIEWS = ['v-path', 'v-train', 'v-quests', 'v-streak', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
@@ -1066,7 +1011,6 @@ export async function init() {
     '.fit3 .choice.x{display:none!important}.fit3 .card{padding-top:8px!important;padding-bottom:8px!important}.fit3 .prof-msg{display:none!important}.fit3 .trace canvas{max-width:140px!important}';
   (document.head || document.body).appendChild(st);
   applyTheme(isDark());
-  avatarInit();
   initSober();                                 // emojis restants en tons de gris (les drapeaux gardent leurs couleurs)
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
