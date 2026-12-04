@@ -14,9 +14,31 @@
   ]
  },
  "storageKey": "quizHistoire6e",
- "courseFiles": [
-  "data/khmer/course.json"
- ],
+"courseFiles": [
+  "data/decks/khmer/01.json",
+  "data/decks/khmer/02.json",
+  "data/decks/khmer/03.json",
+  "data/decks/khmer/04.json",
+  "data/decks/khmer/05.json",
+  "data/decks/khmer/06.json",
+  "data/decks/khmer/07.json",
+  "data/decks/khmer/08.json",
+  "data/decks/khmer/09.json",
+  "data/decks/khmer/10.json",
+  "data/decks/khmer/11.json",
+  "data/decks/khmer/12.json",
+  "data/decks/khmer/13.json",
+  "data/decks/khmer/14.json",
+  "data/decks/khmer/15.json",
+  "data/decks/khmer/16.json",
+  "data/decks/khmer/17.json",
+  "data/decks/khmer/18.json",
+  "data/decks/khmer/19.json",
+  "data/decks/khmer/20.json",
+  "data/decks/khmer/21.json",
+  "data/decks/khmer/22.json",
+  "data/decks/khmer/23.json"
+],
  "avatarBuilder": {
   "unlockAll": false
  },
