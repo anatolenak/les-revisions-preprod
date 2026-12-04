@@ -53,6 +53,10 @@ function render() {
   $('pnLvlNext').textContent = 'Niv. ' + (pr.level + 1);
   $('pnBarTxt').textContent = p.points + ' / ' + threshold(pr.level + 1) + ' XP';
   $('pnBar').style.width = pr.pct + '%';
+  const tl = $('tbLvl');
+  if (tl) { const cs = getComputedStyle(tl); ['fontFamily', 'fontSize', 'fontWeight', 'color', 'letterSpacing'].forEach(k => { $('pnLvlCur').style[k] = cs[k]; $('pnLvlNext').style[k] = cs[k]; }); }
+  const timg = $('tbAv') && $('tbAv').querySelector('img'), pimg = $('pnAv') && $('pnAv').querySelector('img');
+  if (timg && pimg) { const cs = getComputedStyle(timg); ['objectFit', 'objectPosition', 'transform'].forEach(k => { pimg.style[k] = cs[k]; }); }
   const cards = [
     card(L.clock, 'Temps de jeu total', s.playMs ? fmtDur(s.playMs) : '—', s.quizMs ? 'dont ' + fmtDur(s.quizMs) + ' en quiz' : 'chronométré dès maintenant'),
     card(L.bolt, 'Temps moyen de réponse', s.answers ? fmtSec(s.avgMs) : '—', s.answers ? s.answers + ' réponses mesurées' : 'à mesurer au prochain quiz'),
@@ -118,7 +122,7 @@ function flyOut() {
     if (!t.width || !t.height) return;
     const corner = kind !== 'av';
     const c = src.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-    c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:70;pointer-events:none;transition:none;transform-origin:' + (corner ? '0 0' : '50% 50%') + (kind === 'lv' ? ';display:flex;align-items:center;white-space:nowrap' : '');
+    c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:70;pointer-events:none;transition:none;transform-origin:' + (corner ? '0 0' : '50% 50%') + (kind === 'lv' ? ';display:flex;align-items:center;white-space:nowrap' : '') + (kind === 'av' ? ';border-radius:50%;overflow:hidden' : '');
     document.body.appendChild(c); clones.push(c);
     const tx = c.querySelector('.pn-bartxt');
     if (tx) { tx.style.transition = 'opacity .15s'; requestAnimationFrame(() => { tx.style.opacity = '0'; }); }
@@ -218,7 +222,7 @@ body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv,body.pn-out .tlvl{
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
 .pn-avwrap{position:relative;flex:none;width:104px;height:104px}
 .pn-av{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#e8f3f6;border:3px solid #1f7a8c;display:flex;align-items:center;justify-content:center;will-change:transform}
-.pn-av .avimg,.pn-av img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;object-position:50% 14%;margin:0!important}
+.pn-av .avimg,.pn-av img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;object-position:50% 50%;border-radius:50%;margin:0!important}
 .pn-av .avemoji{font-size:48px}
 .pn-edit{position:absolute;right:-4px;bottom:-4px;width:36px;height:36px;min-width:0;padding:0;border:3px solid #fff;border-radius:50%;background:#1f7a8c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(10,30,38,.3);animation:pnfade .25s .3s both}
 @keyframes pnfade{from{opacity:0}to{opacity:1}}
