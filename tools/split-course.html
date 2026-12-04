@@ -47,17 +47,20 @@ function render() {
   const dir = dirInput.value.trim() || 'data/decks/khmer';
   out.innerHTML = '<ul>' + order.map((id,i) => { const g = byCh.get(id); return `<li><code>${String(i+1).padStart(2,'0')}.json</code> — ${g.ch.name} (${g.cats.length} catégories, ${g.questions.length} questions)</li>`; }).join('') + '</ul>' +
     `<p class="muted">À mettre dans <code>config.json</code> :</p><pre><code>"courseFiles": [\n${order.map((id,i)=>'  "' + dir + '/' + String(i+1).padStart(2,'0') + '.json"').join(',\n')}\n]</code></pre>` +
-    `<button id="go">Télécharger les ${order.length} fichiers</button>`;
-  document.getElementById('go').onclick = () => {
-    order.forEach((id,i) => {
-      const g = byCh.get(id);
+    `<button id="go">Télécharger les ${order.length} fichiers</button><p class="muted">Si le navigateur demande l'autorisation pour plusieurs téléchargements, clique sur « Autoriser ».</p>`;
+  document.getElementById('go').onclick = async () => {
+    for (let i = 0; i < order.length; i++) {
+      const g = byCh.get(order[i]);
       const obj = { deck: JSON.parse(JSON.stringify(data.deck).replaceAll('data/khmer/', 'data/decks/khmer/')), chapters: [g.ch], categories: g.cats, lessons: g.lessons, questions: g.questions };
       const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = String(i+1).padStart(2,'0') + '.json';
+      document.body.appendChild(a);
       a.click();
-    });
+      a.remove();
+      await new Promise(r => setTimeout(r, 500));
+    }
   };
 }
 </script>
