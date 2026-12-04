@@ -128,7 +128,7 @@ function flyIn() {
 }
 
 // Effet inverse : en quittant le profil, des copies de l'avatar, de la barre et du niveau glissent ensemble jusqu'à leur place dans la barre du haut.
-// Le texte XP de la copie de la barre s'efface tout de suite ; les vrais éléments du haut apparaissent à l'arrivée.
+// Le niveau du retour est un clone du « Niv. » de la barre du haut : même police et même couleur pendant tout le mouvement.
 let last = null;
 function grab() {
   const a = $('pnAv'), b = pnBarTrack(), l = $('pnLvlCur');
@@ -139,7 +139,7 @@ function flyOut() {
   if (p) { const pr = progress(p.points); const lv = $('tbLvl'), bar = $('tbBar'); if (lv) lv.textContent = 'Niv. ' + pr.level; if (bar) bar.style.width = pr.pct + '%'; }
   if (!last) return;
   const from = last; last = null;
-  const jobs = [[$('tbAv'), $('pnAv'), from.av, 'av'], [topBarTrack(), pnBarTrack(), from.bar, 'bar'], [$('tbLvl'), $('pnLvlCur'), from.lv, 'lv']];
+  const jobs = [[$('tbAv'), $('pnAv'), from.av, 'av'], [topBarTrack(), pnBarTrack(), from.bar, 'bar'], [$('tbLvl'), $('tbLvl'), from.lv, 'lv']];
   const clones = [];
   jobs.forEach(([top, src, r, kind]) => {
     if (!top || !src || !r) return;
@@ -242,7 +242,7 @@ body.no-prof #tch{display:none!important}
 body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv,body.pn-out .tlvl{visibility:hidden}
 #v-profile>*:not(#pfNew){display:none!important}
 #tbBar{background:#58cc02}
-.tav{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;border:3px solid #1f7a8c;box-sizing:border-box}
+.tav{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;border:2px solid #1f7a8c;box-sizing:border-box}
 .pn{padding:4px 2px 12px}
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
 .pn-avwrap{position:relative;flex:none;width:104px;height:104px}
