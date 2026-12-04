@@ -1,5 +1,15 @@
 [
  {
+  "version": "0.1.36",
+  "date": "4 décembre 2026",
+  "items": [
+   "Profil : l'expérience s'affiche en une ligne légère (par exemple 1950 / 2460) avec la prochaine étape.",
+   "La barre de niveau et l'avatar glissent vers le profil, et reviennent à leur place en le quittant.",
+   "Le doublon « Points gagnés » est retiré des statistiques.",
+   "Plus d'effet d'étirement quand on défile au bout d'une page."
+  ]
+ },
+ {
   "version": "0.1.35",
   "date": "4 décembre 2026",
   "items": [
