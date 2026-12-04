@@ -38,7 +38,7 @@ function build() {
   const v = $('v-profile'); if (!v || $('pfNew')) return;
   const n = document.createElement('div'); n.id = 'pfNew'; n.className = 'pn';
   n.innerHTML = `<div class="pn-head"><div class="pn-avwrap"><div class="pn-av" id="pnAv"></div><button class="pn-edit" data-action="avEdit" aria-label="Changer de personnage">${L.pencil}</button></div>` +
-    `<div class="pn-id"><h1 id="pnName"></h1><div class="pn-lvlrow"><span class="pn-lv" id="pnLvlCur"></span><div class="pn-bar"><i id="pnBar"></i><span class="pn-bartxt" id="pnBarTxt"></span></div><span class="pn-lv" id="pnLvlNext"></span></div></div>` +
+    `<div class="pn-id"><h1 id="pnName"></h1><div class="pn-lvlrow"><span class="pn-lv tlvl" id="pnLvlCur"></span><div class="pn-bar"><i id="pnBar"></i><span class="pn-bartxt" id="pnBarTxt"></span></div><span class="pn-lv tlvl" id="pnLvlNext"></span></div></div>` +
     `<div class="pn-tools"><button class="pn-ib" data-pn="chat" aria-label="Discuter avec le professeur">${L.chat}</button><button class="pn-ib" data-pn="settings" aria-label="Paramètres">${L.gear}</button></div></div>` +
     `<h2 class="pn-h">Statistiques</h2><div class="pn-grid" id="pnGrid"></div><button class="pn-toggle" id="pnToggle" aria-expanded="false">Voir plus</button><p class="pn-note" id="pnNote"></p>`;
   v.insertBefore(n, v.firstChild);
@@ -47,16 +47,12 @@ const card = (icon, label, value, sub) => `<div class="pn-st"><span class="pn-si
 function render() {
   const p = me(); if (!p || !$('pfNew')) return;
   const pr = progress(p.points), s = summary(p);
-  const av = $('pfAv'); if (av) $('pnAv').innerHTML = av.innerHTML;
+  const av = $('tbAv'); if (av) $('pnAv').innerHTML = av.innerHTML;   // même image recadrée sur le visage que la barre du haut
   $('pnName').textContent = p.name || '';
   $('pnLvlCur').textContent = 'Niv. ' + pr.level;
   $('pnLvlNext').textContent = 'Niv. ' + (pr.level + 1);
   $('pnBarTxt').textContent = p.points + ' / ' + threshold(pr.level + 1) + ' XP';
   $('pnBar').style.width = pr.pct + '%';
-  const tl = $('tbLvl');
-  if (tl) { const cs = getComputedStyle(tl); ['fontFamily', 'fontSize', 'fontWeight', 'color', 'letterSpacing'].forEach(k => { $('pnLvlCur').style[k] = cs[k]; $('pnLvlNext').style[k] = cs[k]; }); }
-  const timg = $('tbAv') && $('tbAv').querySelector('img'), pimg = $('pnAv') && $('pnAv').querySelector('img');
-  if (timg && pimg) { const cs = getComputedStyle(timg); ['objectFit', 'objectPosition', 'transform'].forEach(k => { pimg.style[k] = cs[k]; }); }
   const cards = [
     card(L.clock, 'Temps de jeu total', s.playMs ? fmtDur(s.playMs) : '—', s.quizMs ? 'dont ' + fmtDur(s.quizMs) + ' en quiz' : 'chronométré dès maintenant'),
     card(L.bolt, 'Temps moyen de réponse', s.answers ? fmtSec(s.avgMs) : '—', s.answers ? s.answers + ' réponses mesurées' : 'à mesurer au prochain quiz'),
@@ -100,6 +96,7 @@ function flyIn() {
   last = null;
   fly($('tbAv'), $('pnAv'), false);
   fly(topBarTrack(), pnBarTrack(), true);
+  fly($('tbLvl'), $('pnLvlCur'), false);   // le niveau part aussi de la barre du haut : même police et même couleur pendant la transition
 }
 
 // Effet inverse : en quittant le profil, des copies de l'avatar, de la barre et du niveau glissent ensemble jusqu'à leur place dans la barre du haut.
@@ -222,14 +219,14 @@ body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv,body.pn-out .tlvl{
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
 .pn-avwrap{position:relative;flex:none;width:104px;height:104px}
 .pn-av{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#e8f3f6;border:3px solid #1f7a8c;display:flex;align-items:center;justify-content:center;will-change:transform}
-.pn-av .avimg,.pn-av img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;object-position:50% 50%;border-radius:50%;margin:0!important}
+.pn-av .avimg,.pn-av img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important}
 .pn-av .avemoji{font-size:48px}
 .pn-edit{position:absolute;right:-4px;bottom:-4px;width:36px;height:36px;min-width:0;padding:0;border:3px solid #fff;border-radius:50%;background:#1f7a8c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(10,30,38,.3);animation:pnfade .25s .3s both}
 @keyframes pnfade{from{opacity:0}to{opacity:1}}
 .pn-edit:active{transform:scale(.92)}
 .pn-id{flex:1;min-width:0}.pn-id h1{margin:0 0 6px;font-size:24px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
 .pn-lvlrow{display:flex;align-items:center;gap:8px;margin:0 0 8px}
-.pn-lv{flex:none;font-weight:800;font-size:13px;color:#1f7a8c;white-space:nowrap}
+.pn-lv{flex:none;white-space:nowrap}
 .pn-bar{position:relative;flex:1;height:16px;border-radius:8px;background:#e3edf0;overflow:hidden;will-change:transform}
 .pn-bar i{display:block;height:100%;border-radius:8px;background:#58cc02;transition:width .4s}
 .pn-bartxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none}
