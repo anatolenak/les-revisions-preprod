@@ -62,7 +62,7 @@ input.answer.wrong{border-color:var(--r);background:var(--ko-bg)}
 .why{font-weight:400;margin-top:6px;color:#444}
 .pts{float:right;color:#d9a300;font-weight:800}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:#eef6ff;color:#1670b8;margin-bottom:8px}
-.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .badge{border:2px solid var(--border);border-radius:var(--radius-s);padding:12px;text-align:center;opacity:.45;filter:grayscale(1)}
 .badge.on{opacity:1;filter:none;border-color:var(--y);background:var(--bonus-bg)}
 .badge .ic{font-size:34px}.badge small{display:block;color:var(--muted);font-size:12px}
