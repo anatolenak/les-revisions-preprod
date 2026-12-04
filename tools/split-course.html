@@ -18,10 +18,10 @@
 </head>
 <body>
 <h1>Découpeur de cours par chapitres</h1>
-<p>Glisse le fichier <code>course.json</code>. L'outil regroupe catégories, leçons et questions par chapitre (champ <code>ch</code>) et génère <code>01.json</code>, <code>02.json</code>…</p>
+<p>Glisse le fichier <code>course.json</code>. L'outil regroupe catégories, leçons et questions par chapitre (champ <code>ch</code>) et génère <code>01.json</code>, <code>02.json</code>… Les chemins <code>data/khmer/</code> sont remplacés par <code>data/decks/khmer/</code>.</p>
 <div class="card">
-  <label>Dossier de sortie (ex. <code>data/khmer</code>) :</label><br>
-  <input id="dir" placeholder="data/khmer" style="padding:6px; width:200px">
+  <label>Dossier de sortie (ex. <code>data/decks/khmer</code>) :</label><br>
+  <input id="dir" placeholder="data/decks/khmer" style="padding:6px; width:220px">
   <br><br>
   <input type="file" id="file" accept=".json">
   <div id="out"></div>
@@ -33,7 +33,8 @@ const dirInput = document.getElementById('dir');
 let data = null, order = [], byCh = new Map();
 input.addEventListener('change', async () => {
   data = JSON.parse(await input.files[0].text());
-  const { deck, chapters, categories, lessons, questions } = data;
+  const deck = JSON.parse(JSON.stringify(data.deck).replaceAll('data/khmer/', 'data/decks/khmer/'));
+  const { chapters, categories, lessons, questions } = data;
   chapters.forEach(ch => byCh.set(ch.id, { ch, cats: [], lessons: {}, questions: [] }));
   categories.forEach(cat => { const g = byCh.get(cat.ch); if (g) { g.cats.push(cat); const l = lessons[cat.id]; if (l) g.lessons[cat.id] = l; } });
   questions.forEach(q => { const cat = categories.find(c => c.id === q.cat); const g = cat && byCh.get(cat.ch); if (g) g.questions.push(q); });
@@ -43,14 +44,14 @@ input.addEventListener('change', async () => {
 dirInput.addEventListener('input', render);
 function render() {
   if (!order.length) { out.innerHTML = ''; return; }
-  const dir = dirInput.value.trim() || 'data/khmer';
+  const dir = dirInput.value.trim() || 'data/decks/khmer';
   out.innerHTML = '<ul>' + order.map((id,i) => { const g = byCh.get(id); return `<li><code>${String(i+1).padStart(2,'0')}.json</code> — ${g.ch.name} (${g.cats.length} catégories, ${g.questions.length} questions)</li>`; }).join('') + '</ul>' +
     `<p class="muted">À mettre dans <code>config.json</code> :</p><pre><code>"courseFiles": [\n${order.map((id,i)=>'  "' + dir + '/' + String(i+1).padStart(2,'0') + '.json"').join(',\n')}\n]</code></pre>` +
     `<button id="go">Télécharger les ${order.length} fichiers</button>`;
   document.getElementById('go').onclick = () => {
     order.forEach((id,i) => {
       const g = byCh.get(id);
-      const obj = { deck: data.deck, chapters: [g.ch], categories: g.cats, lessons: g.lessons, questions: g.questions };
+      const obj = { deck: JSON.parse(JSON.stringify(data.deck).replaceAll('data/khmer/', 'data/decks/khmer/')), chapters: [g.ch], categories: g.cats, lessons: g.lessons, questions: g.questions };
       const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
