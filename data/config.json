@@ -1,14 +1,14 @@
 {
- "version": "0.1.38",
+ "version": "0.1.39",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.38",
+  "version": "0.1.39",
   "date": "5 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "La page des badges retrouve l'affichage de la version de production : grille sur deux colonnes, badges centrés et non obtenus grisés.",
-   "Les styles des badges ne sont plus modifiés par les composants partagés ; les quêtes, objectifs et récompenses conservent leur apparence de la préprod."
+   "Badges : les descriptions réapparaissent et les badges ne sont plus cliquables, comme dans la version de production.",
+   "La page des badges conserve la grille et les badges non obtenus grisés."
   ]
  },
  "storageKey": "quizHistoire6e",

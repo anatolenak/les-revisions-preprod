@@ -1,5 +1,13 @@
 [
  {
+  "version": "0.1.39",
+  "date": "5 décembre 2026",
+  "items": [
+   "Badges : les descriptions réapparaissent et les badges ne sont plus cliquables, comme dans la version de production.",
+   "La page des badges conserve la grille et les badges non obtenus grisés."
+  ]
+ },
+ {
   "version": "0.1.38",
   "date": "5 décembre 2026",
   "items": [

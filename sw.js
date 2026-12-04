@@ -1,7 +1,7 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
 // Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
 // hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
-const VERSION = '0.1.38';
+const VERSION = '0.1.39';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
@@ -17,7 +17,7 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(CORE);
-    try { // cours en un fichier, questions, tableaux, leçons : déduits de config.json, rien à maintenir ici
+    try {
       const cfg = await (await fetch('data/config.json', { cache: 'no-cache' })).json();
       const list = [];
       for (const f of (cfg.courseFiles || [])) {
@@ -32,12 +32,12 @@ self.addEventListener('install', e => {
       });
       await c.addAll(list);
     } catch (_) {}
-    try {   // personnages : liste + planches (facultatif : une planche absente est simplement ignorée)
+    try {
       await c.add('data/avatars.json');
       const av = await (await fetch('data/avatars.json', { cache: 'no-cache' })).json();
       for (const s of av.sheets) { try { await c.add(s.file); } catch (_) {} }
     } catch (_) {}
-    try { await c.add('assets/prof-sheet.png'); } catch (_) {}   // planche de l'avatar « professeur » : facultative
+    try { await c.add('assets/prof-sheet.png'); } catch (_) {}
     self.skipWaiting();
   })());
 });
