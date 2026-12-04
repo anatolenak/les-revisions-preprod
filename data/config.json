@@ -1,15 +1,13 @@
 {
- "version": "0.1.26",
+ "version": "0.1.34",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.26",
-  "date": "3 décembre 2026",
+  "version": "0.1.34",
+  "date": "4 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "L'icône des paramètres est maintenant une vraie roue dentée.",
-   "Nouveau bonus de connexion par jour : ouvre l'application et récupère tes points (jusqu'à 50 points au 7e jour).",
-   "Les boutons du quiz et des leçons restent toujours à la même place, même si le texte est long."
+   "Bouton « Reprendre » sur l'accueil : il ouvre directement la prochaine étape."
   ]
  },
  "storageKey": "quizHistoire6e",

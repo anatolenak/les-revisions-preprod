@@ -1,5 +1,34 @@
 [
  {
+  "version": "0.1.34",
+  "date": "4 décembre 2026",
+  "items": [
+   "Bouton « Reprendre » sur l'accueil : il ouvre directement la prochaine étape.",
+   "Textes plus courts dans la fenêtre de bienvenue."
+  ]
+ },
+ {
+  "version": "0.1.33",
+  "date": "4 décembre 2026",
+  "items": [
+   "Petite célébration quand tu passes un niveau."
+  ]
+ },
+ {
+  "version": "0.1.32",
+  "date": "4 décembre 2026",
+  "items": [
+   "Message encourageant quand tu reviens après une pause."
+  ]
+ },
+ {
+  "version": "0.1.31",
+  "date": "4 décembre 2026",
+  "items": [
+   "Barre du haut plus légère : le bouton du cours affiche seulement le cercle de progression."
+  ]
+ },
+ {
   "version": "0.1.26",
   "date": "3 décembre 2026",
   "items": [
