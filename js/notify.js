@@ -6,7 +6,7 @@ let box = null, queue = [], shown = 0, hook = null;
 export const onNotify = fn => { hook = fn; };
 const ensure = () => box || (box = Object.assign(document.createElement('div'), { id: 'ntf' }), document.body.appendChild(box), box);
 export function notify(o) { if (hook) { try { hook(o); } catch (e) { /* le journal ne doit jamais bloquer une notification */ } } queue.push(o); pump(); }          // o : { kind, icon, title, text, ms }
-function pump() { ensure(); while (shown < 3 && queue.length) display(queue.shift()); }
+function pump() { ensure(); while (shown < 2 && queue.length) display(queue.shift()); }
 function display(o) {
   shown++;
   const el = document.createElement('div'); el.className = 'ntfc ' + (o.kind || 'info'); el.setAttribute('role', 'status');
@@ -28,24 +28,5 @@ export function showRelease(r, onClose) {
   document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('in'));
 }
 const css = document.createElement('style');
-css.textContent = `
-#ntf{position:fixed;left:0;right:0;top:calc(8px + env(safe-area-inset-top));z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-.ntfc{pointer-events:auto;width:calc(100% - 24px);max-width:420px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:22px;background:#fff;color:#1b2b31;box-shadow:0 10px 28px rgba(10,30,38,.22);border:1px solid #e5edf0;transform:translateY(-130%);opacity:0;transition:transform .26s ease,opacity .26s ease}
-.ntfc.in{transform:none;opacity:1}
-.ntfi{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(31,122,140,.12);color:#1f7a8c}
-.ntfc.avatar .ntfi{background:rgba(111,91,214,.14);color:#6f5bd6}.ntfc.quest .ntfi{background:rgba(88,204,2,.16);color:#3f9b00}
-.ntfc.reward .ntfi{background:rgba(255,150,0,.16);color:#e08300}.ntfc.badge .ntfi{background:rgba(214,91,140,.14);color:#c4437a}
-.ntft{display:flex;flex-direction:column;gap:2px;min-width:0}.ntft b{font-size:15px}.ntft small{font-size:13px;color:#5b7a83;line-height:1.25}
-.relo{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(10,30,38,.5);opacity:0;transition:opacity .22s}
-.relo.in{opacity:1}
-.rel{width:100%;max-width:360px;box-sizing:border-box;padding:26px 22px 20px;border-radius:32px;background:#fff;color:#1b2b31;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:scale(.92);transition:transform .22s}
-.relo.in .rel{transform:none}
-.reli{width:60px;height:60px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(31,122,140,.13);color:#1f7a8c}
-.relv{display:inline-block;padding:4px 14px;border-radius:14px;background:#1f7a8c;color:#fff;font:800 14px/1.4 system-ui,sans-serif;letter-spacing:.04em}
-.rel h2{margin:10px 0 2px;font-size:22px}.reld{margin:0 0 12px;font-size:13px;color:#7a8e96}
-.rel ul{list-style:none;margin:10px 0 16px;padding:0;text-align:left;display:flex;flex-direction:column;gap:9px}
-.rel li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.3}.rel li .ico{color:#58a700;margin-top:2px}
-.relb{width:100%;padding:13px;border:0;border-radius:18px;background:#1f7a8c;color:#fff;font:800 16px system-ui,sans-serif;cursor:pointer}.relb:active{transform:scale(.98)}
-html.dark .ntfc,html.dark .rel{background:#10222a;color:#e8f1f4;border-color:#1d3a45}html.dark .ntft small,html.dark .reld{color:#9fb8c0}
-`;
+css.textContent = `\n#ntf{position:fixed;left:0;right:0;top:calc(8px + env(safe-area-inset-top));z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}\n.ntfc{pointer-events:auto;width:calc(100% - 24px);max-width:420px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:22px;background:#fff;color:#1b2b31;box-shadow:0 10px 28px rgba(10,30,38,.22);border:1px solid #e5edf0;transform:translateY(-130%);opacity:0;transition:transform .26s ease,opacity .26s ease}\n.ntfc.in{transform:none;opacity:1}\n.ntfi{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(31,122,140,.12);color:#1f7a8c}\n.ntfc.avatar .ntfi{background:rgba(111,91,214,.14);color:#6f5bd6}.ntfc.quest .ntfi{background:rgba(88,204,2,.16);color:#3f9b00}\n.ntfc.reward .ntfi{background:rgba(255,150,0,.16);color:#e08300}.ntfc.badge .ntfi{background:rgba(214,91,140,.14);color:#c4437a}\n.ntft{display:flex;flex-direction:column;gap:2px;min-width:0}.ntft b{font-size:15px}.ntft small{font-size:13px;color:#5b7a83;line-height:1.25}\n.relo{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(10,30,38,.5);opacity:0;transition:opacity .22s}\n.relo.in{opacity:1}\n.rel{width:100%;max-width:360px;box-sizing:border-box;padding:26px 22px 20px;border-radius:32px;background:#fff;color:#1b2b31;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);transform:scale(.92);transition:transform .22s}\n.relo.in .rel{transform:none}\n.reli{width:60px;height:60px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(31,122,140,.13);color:#1f7a8c}\n.relv{display:inline-block;padding:4px 14px;border-radius:14px;background:#1f7a8c;color:#fff;font:800 14px/1.4 system-ui,sans-serif;letter-spacing:.04em}\n.rel h2{margin:10px 0 2px;font-size:22px}.reld{margin:0 0 12px;font-size:13px;color:#7a8e96}\n.rel ul{list-style:none;margin:10px 0 16px;padding:0;text-align:left;display:flex;flex-direction:column;gap:9px}\n.rel li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.3}.rel li .ico{color:#58a700;margin-top:2px}\n.relb{width:100%;padding:13px;border:0;border-radius:18px;background:#1f7a8c;color:#fff;font:800 16px system-ui,sans-serif;cursor:pointer}.relb:active{transform:scale(.98)}\nhtml.dark .ntfc,html.dark .rel{background:#10222a;color:#e8f1f4;border-color:#1d3a45}html.dark .ntft small,html.dark .reld{color:#9fb8c0}\n`;
 document.head.appendChild(css);
