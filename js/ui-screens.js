@@ -359,7 +359,9 @@ export function showBadges() {
   const p = me(), list = allBadges();
   p.bdgSeen = p.badges.length; save();
   $('bSub').textContent = p.badges.length + ' / ' + list.length + ' débloqués';
-  $('bList').innerHTML = list.map(b => `<div class="badge${p.badges.includes(b.id) ? ' on' : ''}"><div class="ic">${b.icon}</div><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('');
+  $('bList').innerHTML = list.map(b =>
+    `<button class="badge${p.badges.includes(b.id) ? ' on' : ''}" data-action="badgeInfo" data-arg="${esc(b.id)}">` +
+    `<div class="ic">${b.icon}</div><b>${esc(b.name)}</b></button>`).join('');
   show('v-badges');
 }
 export function showProfile() {
