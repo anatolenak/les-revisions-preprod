@@ -1,4 +1,4 @@
-// UX des menus : récompenses, s'entraîner (Entraînements), quêtes, badges + chapitres dépliables + bannière du parcours fixe.
+// UX des menus : récompenses, entraînements, quêtes, badges + chapitres dépliables + bannière du parcours fixe.
 const CSS = `
 /* bannière du parcours : fixée sous la barre du haut, ne bouge plus légèrement au défilement */
 #v-path .banner{position:sticky;top:var(--tb,56px);z-index:5;margin:0 0 10px}
@@ -17,8 +17,9 @@ const CSS = `
 .mn-mix{display:flex;gap:8px;flex:1}
 .mn-mixbtn{flex:1;height:52px;min-width:0;border:0;border-radius:16px;background:rgba(31,122,140,.1);color:#1f7a8c;font-size:18px;font-weight:800;cursor:pointer;box-shadow:none}
 .mn-mixbtn:active{background:rgba(31,122,140,.18)}
-/* Chapitres : encadré + accordéon (une section par chapitre, leçons avant les quiz) */
-.mn-chbox h2{margin:0 0 10px}
+/* on masque les anciens boutons remplacés par la nouvelle rangée (mais on les garde dans le DOM comme source de données) */
+.mn-hide{display:none!important}
+/* Chapitres : accordéon (leçons avant les quiz) */
 .mn-ch-item{background:#f3f8fa;border:1px solid #e2edf0;border-radius:16px;margin:0 0 10px;overflow:hidden}
 .mn-ch-head{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:0;background:none;color:#1f7a8c;font-weight:800;cursor:pointer;box-shadow:none;text-align:left}
 .mn-ch-head .kh{font-size:18px}
@@ -35,23 +36,33 @@ html.dark .mn-ch-head{color:#8fd3e3}
 html.dark .mn-mixbtn{background:rgba(143,211,227,.08);color:#8fd3e3}
 `;
 function inject(){ const s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s); }
-/* Entraînements : bouton alphabet (ក) + mélanges de 10, 20 et 50 questions. */
+
+/* masque les anciens boutons (mélanges + tableau) remplacés par la nouvelle rangée */
+function hideOld(){
+  const card=document.querySelector('#v-train .card'); if(!card) return;
+  const h=card.querySelector('h2.mt'); if(h&&h.textContent.includes('Tout mélanger')) h.classList.add('mn-hide');
+  const s=document.getElementById('trSessions'); if(s) s.classList.add('mn-hide');
+  const t=card.querySelector('#trDash [data-action=showTable]'); if(t) t.classList.add('mn-hide');
+}
+
+/* Entraînements : bouton alphabet (ក) + mélanges de 10, 20 et 50 questions, liés au cours courant */
 function buildTrainActions(){
   const card=document.querySelector('#v-train .card'); if(!card||card.querySelector('.mn-actions')) return;
   const title=card.querySelector('h1'); if(!title) return;
   const row=document.createElement('div');row.className='mn-actions';
   const ab=document.createElement('button');ab.className='mn-ab';ab.textContent='ក';ab.dataset.action='showTable';ab.setAttribute('aria-label','Tableau de l’alphabet');
-  ab.addEventListener('click',()=>{const t=document.querySelector('#trDash [data-action=showTable]');if(t)ab.dataset.arg=t.dataset.arg||'';});
+  ab.addEventListener('click',()=>{const t=card.querySelector('#trDash [data-action=showTable]');if(t)ab.dataset.arg=t.dataset.arg||'';});
   const mix=document.createElement('div');mix.className='mn-mix';
   [10,20,50].forEach(n=>{
     const b=document.createElement('button');b.className='mn-mixbtn';b.textContent=n;b.dataset.action='startQuiz';b.setAttribute('aria-label','Quiz mélangé de '+n+' questions');
-    b.addEventListener('click',()=>{const s=document.querySelector('#trSessions [data-deck]');if(s)b.dataset.deck=s.dataset.deck;});
+    b.addEventListener('click',()=>{const s=card.querySelector('#trSessions [data-deck]');if(s)b.dataset.deck=s.dataset.deck;});
     mix.appendChild(b);
   });
   row.append(ab,mix);
   const holder=title.closest('.row'); if(holder) holder.after(row); else title.after(row);
 }
-/* Chapitres : chaque h2.chhead devient un accordéon ; les leçons et quiz de la catégorie restent dans l'ordre (leçons d'abord). */
+
+/* Chapitres : accordéon robuste (délégation + reconstruction à chaque rendu), leçons avant les quiz */
 function chapters(){
   const box=document.getElementById('trCats'); if(!box) return;
   if(box.querySelector('.mn-ch')) return;
@@ -64,19 +75,34 @@ function chapters(){
     if(n.nodeType===1&&n.tagName==='H2'&&n.classList.contains('chhead')){
       item=document.createElement('div');item.className='mn-ch-item';
       n.classList.add('mn-ch-head');
-      n.addEventListener('click',()=>item.classList.toggle('open'));
       body=document.createElement('div');body.className='mn-ch-body';
       item.append(n,body);wrap.appendChild(item);
     } else if(item){ body.appendChild(n); } else { wrap.appendChild(n); }
   });
-  box.appendChild(wrap);
+  box.innerHTML='';box.appendChild(wrap);
+  // délégation : un seul écouteur, robuste même si le contenu est re-rendu
+  wrap.addEventListener('click',e=>{
+    const h=e.target.closest('.mn-ch-head'); if(!h) return;
+    h.parentElement.classList.toggle('open');
+  });
   const first=wrap.querySelector('.mn-ch-item'); if(first) first.classList.add('open');
 }
+
+function refresh(){
+  hideOld();
+  buildTrainActions();
+  chapters();
+}
+
 function init(){
   inject();
   const box=document.getElementById('trCats');
-  if(box) new MutationObserver(()=>{ if(!box.querySelector('.mn-ch')) chapters(); }).observe(box,{childList:true});
-  document.addEventListener('click',e=>{ if(e.target.closest('#v-train')) setTimeout(()=>{buildTrainActions();chapters();},60); },true);
-  setTimeout(()=>{buildTrainActions();chapters();},300);
+  if(box) new MutationObserver(()=>refresh()).observe(box,{childList:true});
+  const dash=document.getElementById('trDash');
+  if(dash) new MutationObserver(()=>refresh()).observe(dash,{childList:true});
+  const sess=document.getElementById('trSessions');
+  if(sess) new MutationObserver(()=>refresh()).observe(sess,{childList:true});
+  document.addEventListener('click',e=>{ if(e.target.closest('#v-train')) setTimeout(refresh,60); },true);
+  setTimeout(refresh,300);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
