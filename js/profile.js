@@ -4,7 +4,7 @@
 // Paramètres : son · professeur · mode nuit · changer de profil · exporter / importer · journal des mises à jour (data/changelog.json) · zone sensible.
 import { app } from './config.js';
 import { me } from './store.js';
-import { levelOf, progress } from './levels.js';
+import { levelOf, progress, threshold } from './levels.js';
 import { isOn } from './audio.js';
 import { EXTRA } from './extra-badges.js';
 import { ic } from './icons.js';
@@ -49,7 +49,7 @@ function render() {
   const pr = progress(p.points), s = summary(p);
   const av = $('pfAv'); if (av) $('pnAv').innerHTML = av.innerHTML;
   $('pnName').textContent = p.name || '';
-  $('pnLvl').textContent = 'Niveau ' + pr.level + ' · ' + p.points + ' points · encore ' + pr.need + ' pour le niveau ' + (pr.level + 1);
+  $('pnLvl').textContent = p.points + ' / ' + threshold(pr.level + 1) + ' XP · prochaine étape : niveau ' + (pr.level + 1);
   $('pnBar').style.width = pr.pct + '%';
   const cards = [
     card(L.clock, 'Temps de jeu total', s.playMs ? fmtDur(s.playMs) : '—', s.quizMs ? 'dont ' + fmtDur(s.quizMs) + ' en quiz' : 'chronométré dès maintenant'),
@@ -57,7 +57,6 @@ function render() {
     card(ic('book', 20), 'Quiz joués', String(s.sessions), s.avgQuizMs ? 'environ ' + fmtDur(s.avgQuizMs) + ' par quiz' : ''),
     card(ic('check', 20), 'Bonnes réponses', String(s.correct), s.totalQ ? s.rate + ' % de réussite' : ''),
     card(ic('flame', 20), 'Série en cours', s.streak + (s.streak > 1 ? ' jours' : ' jour'), 'record : ' + s.bestStreak),
-    card(ic('star', 20), 'Points gagnés', String(p.points), 'solde : ' + (p.points - (p.spent || 0))),
     card(L.bolt, 'Réponse la plus rapide', s.fastest ? fmtSec(s.fastest) : '—', ''),
     card(ic('trophy', 20), 'Quiz sans faute', String(s.perfect), ''),
     card(ic('target', 20), 'Meilleur combo', String(s.bestCombo), ''),
@@ -76,16 +75,55 @@ function render() {
   $('pnNote').textContent = s.answers < 5 ? 'Le temps de jeu et le temps de réponse sont mesurés depuis la version 0.1.25 : ils se rempliront au fil de tes quiz.' : '';
 }
 
-// Effet d'agrandissement : le grand avatar du profil part de la place (et de la taille) de l'avatar de la barre du haut puis glisse jusqu'à sa place.
-function flyIn() {
-  const from = $('tbAv'), to = $('pnAv'); if (!from || !to) return;
+// Effet d'agrandissement : l'élément du profil part de la place (et de la taille) de son équivalent dans la barre du haut puis glisse jusqu'à sa place.
+function fly(from, to, corner) {
+  if (!from || !to) return;
   const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
-  if (!a.width || !b.width) return;
-  const dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2), s = a.width / b.width;
-  to.style.transition = 'none'; to.style.transformOrigin = '50% 50%'; to.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  if (!a.width || !b.width || !a.height || !b.height) return;
+  const sx = a.width / b.width, sy = a.height / b.height;
+  const dx = corner ? a.left - b.left : (a.left + a.width / 2) - (b.left + b.width / 2);
+  const dy = corner ? a.top - b.top : (a.top + a.height / 2) - (b.top + b.height / 2);
+  to.style.transition = 'none'; to.style.transformOrigin = corner ? '0 0' : '50% 50%'; to.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
   to.getBoundingClientRect();
   to.style.transition = 'transform .38s cubic-bezier(.2,.8,.2,1)'; to.style.transform = '';
   setTimeout(() => { to.style.transition = ''; to.style.transformOrigin = ''; }, 460);
+}
+const topBarTrack = () => { const t = $('tbBar'); return t && t.parentElement; };
+const pnBarTrack = () => { const b = $('pnBar'); return b && b.parentElement; };
+function flyIn() {
+  last = null;
+  fly($('tbAv'), $('pnAv'), false);
+  fly(topBarTrack(), pnBarTrack(), true);
+}
+
+// Effet inverse : en quittant le profil, une copie de l'avatar et de la barre glisse jusqu'à leur place dans la barre du haut.
+let last = null;
+function grab() {
+  const a = $('pnAv'), b = pnBarTrack();
+  if (a && b && a.offsetWidth) last = { av: a.getBoundingClientRect(), bar: b.getBoundingClientRect() };
+}
+function flyOut() {
+  if (!last) return;
+  const from = last; last = null;
+  const jobs = [[$('tbAv'), $('pnAv'), from.av, false], [topBarTrack(), pnBarTrack(), from.bar, true]];
+  const clones = [];
+  jobs.forEach(([top, src, r, corner]) => {
+    if (!top || !src) return;
+    const t = top.getBoundingClientRect();
+    if (!t.width || !t.height) return;
+    const c = src.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+    c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:70;pointer-events:none;transition:none;transform-origin:' + (corner ? '0 0' : '50% 50%');
+    document.body.appendChild(c); clones.push(c);
+    const sx = t.width / r.width, sy = t.height / r.height;
+    const dx = corner ? t.left - r.left : (t.left + t.width / 2) - (r.left + r.width / 2);
+    const dy = corner ? t.top - r.top : (t.top + t.height / 2) - (r.top + r.height / 2);
+    c.getBoundingClientRect();
+    c.style.transition = 'transform .38s cubic-bezier(.4,0,.2,1)';
+    c.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+  });
+  if (!clones.length) return;
+  document.body.classList.add('pn-out');
+  setTimeout(() => { clones.forEach(c => c.remove()); document.body.classList.remove('pn-out'); }, 420);
 }
 
 /* ---------- paramètres (petite fenêtre) ---------- */
@@ -146,11 +184,13 @@ export function initProfile() {
   let wasShown = false;
   if (v) new MutationObserver(() => {
     const vis = !v.classList.contains('hidden');
-    document.body.classList.toggle('on-profile', vis);   // l'avatar de la barre du haut est masqué pendant que le profil est ouvert
+    document.body.classList.toggle('on-profile', vis);   // l'avatar et la barre de niveau de la barre du haut sont masqués pendant que le profil est ouvert
     if (vis) render();
     if (vis && !wasShown) flyIn();
+    if (!vis && wasShown) flyOut();
     wasShown = vis;
   }).observe(v, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', grab, true);   // mémorise la place de l'avatar et de la barre juste avant de quitter le profil
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-pn]'); if (!b || !b.closest('#pfNew')) return;
     if (b.dataset.pn === 'settings') openSettings(); else if (b.dataset.pn === 'chat') openChat();
@@ -159,8 +199,10 @@ export function initProfile() {
 }
 
 const CSS = `
+html,body{overscroll-behavior:none}
+.pn-rows,.pn-log,.pn-win,.cm{overscroll-behavior:none}
 body.no-prof #tch{display:none!important}
-body.on-profile #tbAv{visibility:hidden}
+body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv,body.pn-out .tlvl{visibility:hidden}
 #v-profile>*:not(#pfNew){display:none!important}
 .pn{padding:4px 2px 12px}
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
@@ -172,7 +214,7 @@ body.on-profile #tbAv{visibility:hidden}
 @keyframes pnfade{from{opacity:0}to{opacity:1}}
 .pn-edit:active{transform:scale(.92)}
 .pn-id{flex:1;min-width:0}.pn-id h1{margin:0 0 2px;font-size:24px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}.pn-id p{margin:0 0 8px;color:#5b7a83;font-weight:700;font-size:14px}
-.pn-bar{height:10px;border-radius:5px;background:#e3edf0;overflow:hidden}.pn-bar i{display:block;height:100%;border-radius:5px;background:#58cc02;transition:width .4s}
+.pn-bar{height:10px;border-radius:5px;background:#e3edf0;overflow:hidden;will-change:transform}.pn-bar i{display:block;height:100%;border-radius:5px;background:#58cc02;transition:width .4s}
 .pn-tools{position:absolute;top:-2px;right:0;display:flex;gap:8px}
 .pn-ib{width:42px;height:42px;min-width:0;padding:0;border:0;border-radius:50%;background:rgba(31,122,140,.1);color:#1f7a8c;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none}
 .pn-ib:active{transform:scale(.93)}

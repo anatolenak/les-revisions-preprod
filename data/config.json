@@ -1,15 +1,16 @@
 {
- "version": "0.1.35",
+ "version": "0.1.36",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.35",
+  "version": "0.1.36",
   "date": "4 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Profil : l'avatar du haut s'agrandit jusqu'à sa place dans le menu profil.",
-   "Barre de niveau réparée : elle ne devient plus une boule blanche.",
-   "Bouton « Reprendre » centré en bas de l'écran."
+   "Profil : l'expérience s'affiche en une ligne légère (par exemple 1950 / 2460) avec la prochaine étape.",
+   "La barre de niveau et l'avatar glissent vers le profil, et reviennent à leur place en le quittant.",
+   "Le doublon « Points gagnés » est retiré des statistiques.",
+   "Plus d'effet d'étirement quand on défile au bout d'une page."
   ]
  },
  "storageKey": "quizHistoire6e",
