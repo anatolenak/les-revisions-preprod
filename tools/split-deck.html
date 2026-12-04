@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Découpeur de cours par chapitres</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; }
+  h1 { font-size: 1.4rem; }
+  .card { background: #f6f6f6; border-radius: 10px; padding: 20px; margin: 16px 0; }
+  input[type=file] { margin: 10px 0; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  code { background: #eee; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+  button { background: #2563eb; color: #fff; border: 0; padding: 10px 18px; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+  .muted { color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Découpeur de cours par chapitres</h1>
+<p>Glisse le(s) fichier(s) JSON d'un cours (ex. <code>hist.json</code>, <code>hist-2.json</code>). L'outil les regroupe par chapitre (champ <code>cat</code>) et génère <code>01.json</code>, <code>02.json</code>…</p>
+<div class="card">
+  <label>Dossier dans data/decks/ (ex. <code>histoire</code>) :</label><br>
+  <input id="dir" placeholder="histoire" style="padding:6px; width:200px">
+  <br><br>
+  <input type="file" id="files" multiple accept=".json">
+  <div id="out"></div>
+</div>
+<script>
+const input = document.getElementById('files');
+const out = document.getElementById('out');
+const dirInput = document.getElementById('dir');
+let all = [], order = [], map = new Map();
+input.addEventListener('change', async () => {
+  all = []; order = []; map = new Map();
+  for (const f of input.files) {
+    const qs = JSON.parse(await f.text());
+    all.push(...qs);
+  }
+  all.forEach(q => { if (!map.has(q.cat)) { map.set(q.cat, []); order.push(q.cat); } map.get(q.cat).push(q); });
+  render();
+});
+dirInput.addEventListener('input', render);
+function render() {
+  if (!order.length) { out.innerHTML = ''; return; }
+  const dir = dirInput.value.trim() ? dirInput.value.trim() + '/' : '';
+  out.innerHTML = '<ul>' + order.map((c,i) => `<li><code>${String(i+1).padStart(2,'0')}.json</code> — ${c} (${map.get(c).length} questions)</li>`).join('') + '</ul>' +
+    `<p class="muted">À mettre dans <code>config.json</code> :</p><pre><code>"files": [\n${order.map((c,i)=>'  "' + dir + String(i+1).padStart(2,'0') + '.json"').join(',\n')}\n]</code></pre>` +
+    `<button id="go">Télécharger les ${order.length} fichiers</button>`;
+  document.getElementById('go').onclick = () => {
+    order.forEach((c,i) => {
+      const blob = new Blob([JSON.stringify(map.get(c), null, 2)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = String(i+1).padStart(2,'0') + '.json';
+      a.click();
+    });
+  };
+}
+</script>
+</body>
+</html>
