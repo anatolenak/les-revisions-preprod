@@ -18,7 +18,7 @@
 </head>
 <body>
 <h1>Découpeur de cours par chapitres</h1>
-<p>Glisse le fichier <code>course.json</code>. L'outil regroupe catégories, leçons et questions par chapitre (champ <code>ch</code>) et génère <code>01.json</code>, <code>02.json</code>… Les chemins <code>data/khmer/</code> sont remplacés par <code>data/decks/khmer/</code>.</p>
+<p>Glisse le fichier <code>course.json</code>. L'outil regroupe catégories, leçons et questions par chapitre (champ <code>ch</code>) et génère un ZIP avec <code>01.json</code>, <code>02.json</code>… Les chemins <code>data/khmer/</code> sont remplacés par <code>data/decks/khmer/</code>.</p>
 <div class="card">
   <label>Dossier de sortie (ex. <code>data/decks/khmer</code>) :</label><br>
   <input id="dir" placeholder="data/decks/khmer" style="padding:6px; width:220px">
@@ -27,6 +27,64 @@
   <div id="out"></div>
 </div>
 <script>
+function crc32(buf) {
+  let c, crc = 0xFFFFFFFF;
+  for (let i = 0; i < buf.length; i++) {
+    c = (crc ^ buf[i]) & 0xFF;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    crc = (crc >>> 8) ^ c;
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function concat(arrs) {
+  const total = arrs.reduce((s,a)=>s+a.length,0);
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const a of arrs) { out.set(a,o); o += a.length; }
+  return out;
+}
+function makeZip(files) {
+  const enc = new TextEncoder();
+  const chunks = [], central = [];
+  let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name);
+    const data = f.data;
+    const crc = crc32(data);
+    const local = new Uint8Array(30 + name.length);
+    const dv = new DataView(local.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, data.length, true);
+    dv.setUint32(22, data.length, true);
+    dv.setUint16(26, name.length, true);
+    local.set(name, 30);
+    chunks.push(local, data);
+    const ce = new Uint8Array(46 + name.length);
+    const cdv = new DataView(ce.buffer);
+    cdv.setUint32(0, 0x02014b50, true);
+    cdv.setUint16(4, 20, true);
+    cdv.setUint16(6, 20, true);
+    cdv.setUint32(16, crc, true);
+    cdv.setUint32(20, data.length, true);
+    cdv.setUint32(24, data.length, true);
+    cdv.setUint16(28, name.length, true);
+    cdv.setUint32(42, offset, true);
+    ce.set(name, 46);
+    central.push(ce);
+    offset += local.length + data.length;
+  }
+  const cb = concat(central);
+  const eocd = new Uint8Array(22);
+  const edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054b50, true);
+  edv.setUint16(8, files.length, true);
+  edv.setUint16(10, files.length, true);
+  edv.setUint32(12, cb.length, true);
+  edv.setUint32(16, offset, true);
+  return new Blob([...chunks, cb, eocd], {type:'application/zip'});
+}
 const input = document.getElementById('file');
 const out = document.getElementById('out');
 const dirInput = document.getElementById('dir');
@@ -47,20 +105,19 @@ function render() {
   const dir = dirInput.value.trim() || 'data/decks/khmer';
   out.innerHTML = '<ul>' + order.map((id,i) => { const g = byCh.get(id); return `<li><code>${String(i+1).padStart(2,'0')}.json</code> — ${g.ch.name} (${g.cats.length} catégories, ${g.questions.length} questions)</li>`; }).join('') + '</ul>' +
     `<p class="muted">À mettre dans <code>config.json</code> :</p><pre><code>"courseFiles": [\n${order.map((id,i)=>'  "' + dir + '/' + String(i+1).padStart(2,'0') + '.json"').join(',\n')}\n]</code></pre>` +
-    `<button id="go">Télécharger les ${order.length} fichiers</button><p class="muted">Si le navigateur demande l'autorisation pour plusieurs téléchargements, clique sur « Autoriser ».</p>`;
-  document.getElementById('go').onclick = async () => {
-    for (let i = 0; i < order.length; i++) {
-      const g = byCh.get(order[i]);
+    `<button id="go">Télécharger le ZIP (${order.length} fichiers)</button>`;
+  document.getElementById('go').onclick = () => {
+    const enc = new TextEncoder();
+    const files = order.map((id,i) => {
+      const g = byCh.get(id);
       const obj = { deck: JSON.parse(JSON.stringify(data.deck).replaceAll('data/khmer/', 'data/decks/khmer/')), chapters: [g.ch], categories: g.cats, lessons: g.lessons, questions: g.questions };
-      const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = String(i+1).padStart(2,'0') + '.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      await new Promise(r => setTimeout(r, 500));
-    }
+      return { name: String(i+1).padStart(2,'0') + '.json', data: enc.encode(JSON.stringify(obj, null, 2)) };
+    });
+    const blob = makeZip(files);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'khmer-chapitres.zip';
+    a.click();
   };
 }
 </script>
