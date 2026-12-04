@@ -1,0 +1,130 @@
+[
+  {
+    "id": "q098",
+    "t": "t",
+    "cat": "vocab",
+    "q": "Comment appelle-t-on le bâtiment construit pour un dieu ?",
+    "a": [
+      "temple"
+    ],
+    "show": "temple",
+    "why": "Un temple est un bâtiment construit pour un dieu."
+  },
+  {
+    "id": "q099",
+    "t": "m",
+    "cat": "vocab",
+    "q": "Que veut dire « scribe » (du latin scribere) ?",
+    "c": [
+      "Celui qui a pour métier d’écrire",
+      "Celui qui construit",
+      "Celui qui dirige",
+      "Celui qui chasse"
+    ],
+    "why": "Scribe vient du latin scribere, « écrire »."
+  },
+  {
+    "id": "q100",
+    "t": "m",
+    "cat": "vocab",
+    "q": "Vers quelle date les pyramides de Gizeh sont-elles construites ?",
+    "c": [
+      "Vers 2600 av. J.-C.",
+      "Vers 3300 av. J.-C.",
+      "Vers 2100 av. J.-C.",
+      "Vers 1500 av. J.-C."
+    ],
+    "why": "Le manuel place les pyramides de Gizeh vers 2600 av. J.-C."
+  },
+  {
+    "id": "q101",
+    "t": "m",
+    "cat": "vocab",
+    "q": "Qu’est-ce qui distingue le roi mésopotamien du pharaon ?",
+    "c": [
+      "Le roi est le représentant du dieu, le pharaon est un dieu vivant",
+      "Aucune différence",
+      "Le roi est un scribe",
+      "Le pharaon est un marchand"
+    ],
+    "why": "Le roi représente le dieu sur Terre ; le pharaon est un dieu vivant."
+  },
+  {
+    "id": "q135",
+    "t": "m",
+    "cat": "vocab",
+    "q": "Quel pays est divisé en plusieurs cités-États ?",
+    "c": [
+      "La Mésopotamie",
+      "L'Égypte",
+      "Les deux",
+      "Aucun des deux"
+    ],
+    "why": "Au IIIe millénaire, la Mésopotamie est divisée en cités-États ; l'Égypte est un seul royaume."
+  },
+  {
+    "id": "q136",
+    "t": "m",
+    "cat": "vocab",
+    "q": "Quel pays est un seul royaume dirigé par un pharaon ?",
+    "c": [
+      "L'Égypte",
+      "La Mésopotamie",
+      "Ur",
+      "Lagash"
+    ],
+    "why": "L'Égypte est unifiée vers 3100 av. J.-C."
+  },
+  {
+    "id": "q137",
+    "t": "m",
+    "cat": "vocab",
+    "q": "Quelle écriture est utilisée en Mésopotamie ?",
+    "c": [
+      "Le cunéiforme",
+      "Les hiéroglyphes",
+      "Le hiératique",
+      "L'alphabet latin"
+    ],
+    "why": "Les Mésopotamiens écrivent en cunéiforme sur l'argile."
+  },
+  {
+    "id": "q138",
+    "t": "m",
+    "cat": "vocab",
+    "q": "Quelle ville se trouve en Égypte ?",
+    "c": [
+      "Memphis",
+      "Ur",
+      "Mari",
+      "Lagash"
+    ],
+    "why": "Memphis est la capitale de l'Égypte ; Ur, Mari et Lagash sont en Mésopotamie."
+  },
+  {
+    "id": "q139",
+    "t": "m",
+    "cat": "vocab",
+    "q": "Quelle ville se trouve en Mésopotamie ?",
+    "c": [
+      "Ur",
+      "Memphis",
+      "Gizeh",
+      "Thèbes"
+    ],
+    "why": "Ur est sur l'Euphrate, en Mésopotamie."
+  },
+  {
+    "id": "q140",
+    "t": "m",
+    "cat": "vocab",
+    "q": "Où se trouve la Haute-Égypte ?",
+    "c": [
+      "Au sud de l'Égypte",
+      "Au nord de l'Égypte",
+      "En Mésopotamie",
+      "Sur l'île de Philae"
+    ],
+    "why": "La Haute-Égypte est au sud ; la Basse-Égypte au nord, vers la Méditerranée."
+  }
+]
