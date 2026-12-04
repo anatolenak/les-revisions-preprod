@@ -13,6 +13,8 @@
 <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
 <style>
 /* mode nuit : un voile blanc en mode « différence » inverse toute la page, puis les couleurs sont ré-tournées ; les images sont ré-inversées pour garder leurs vraies couleurs */
 html.dark::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483646;pointer-events:none;background:#fff;mix-blend-mode:difference}
@@ -40,7 +42,7 @@ html.dark img,html.dark video,html.dark canvas,html.dark .prof-img,html.dark .av
   <div class="card"><div class="row between"><h1>Qui joue ?</h1><button class="snd" data-action="toggleSound">🔊</button></div>
   <p class="sub"><span id="nbq"></span> questions disponibles</p><div id="plist"></div>
   <button class="p full" data-action="showNew">➕ Nouveau profil</button></div>
-  <div class="card"><h2>💾 Sauvegarde des profils</h2><p class="sub">Exporte tes profils dans un fichier pour ne rien perdre (ou les copie sur un autre appareil).</p>
+  <div class="card"><h2>💾 Sauvegarde des profils</h2><p class="sub">Exporte tes profils dans un fichier pour ne rien perdre (ou les copier sur un autre appareil).</p>
     <button class="p full" data-action="exportFile">⬇️ Exporter en fichier</button>
     <button class="s full" data-action="exportCopy">📋 Copier le code de sauvegarde</button>
     <button class="s full" data-action="pickFile">⬆️ Importer un fichier</button>
@@ -92,13 +94,13 @@ html.dark img,html.dark video,html.dark canvas,html.dark .prof-img,html.dark .av
   <div id="coList"></div></div>
 </div>
 
-<!-- ONGLET ENTRAÎNEMENTS -->
+<!-- ONGLET S'ENTRAÎNER -->
 <div id="v-train" class="hidden">
-  <div class="card"><div class="row between"><h1>🎯 Entraînements</h1><button class="s" data-action="showCourses" data-arg="train" id="trCourse"></button></div>
+  <div class="card"><div class="row between"><h1>🎯 S'entraîner</h1><button class="s" data-action="showCourses" data-arg="train" id="trCourse"></button></div>
   <div class="prog"><div id="trBar"></div></div><small class="sub" id="trProg"></small>
   <div id="trDash"></div>
   <h2 class="mt">🎲 Tout mélanger</h2><div id="trSessions"></div></div>
-  <div class="card"><h2>📂 Chapitres</h2><div id="trCats"></div></div>
+  <div class="card"><h2>📂 Par catégorie</h2><div id="trCats"></div></div>
 </div>
 
 <!-- SÉRIE, CALENDRIER ET QUÊTES (ouvert avec la flamme 🔥 de la barre du haut) -->
@@ -176,7 +178,7 @@ html.dark img,html.dark video,html.dark canvas,html.dark .prof-img,html.dark .av
 <!-- BARRE D'ONGLETS -->
 <nav class="tabbar hidden" id="tabbar"><div class="in">
   <button class="tab" data-action="goTab" data-arg="v-path"><span class="ti">🗺️</span>Parcours</button>
-  <button class="tab" data-action="goTab" data-arg="v-train"><span class="ti">🎯</span>Entraînements</button>
+  <button class="tab" data-action="goTab" data-arg="v-train"><span class="ti">🎯</span>S'entraîner</button>
   <button class="tab" data-action="goTab" data-arg="v-badges"><span class="ti">🏅</span>Badges</button>
   <button class="tab" data-action="goTab" data-arg="v-rewards"><span class="ti">🎁</span>Cadeaux</button>
 </div></nav>
@@ -190,5 +192,4 @@ if (location.protocol === 'file:') {
 try { if (localStorage.getItem('anatole-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}   // mode nuit appliqué dès le départ (pas de flash blanc)
 </script>
 <script type="module" src="js/main.js"></script>
-<script type="module" src="js/menus.js"></script>
 </body></html>

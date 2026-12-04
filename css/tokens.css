@@ -1,0 +1,27 @@
+/* ===== Design tokens (source unique des couleurs/espacements/arrondis) ===== */
+:root{
+  --brand:#1f7a8c;
+  --brand-dark:#16606f;
+  --brand-soft:rgba(31,122,140,.08);
+  --brand-soft-2:rgba(31,122,140,.14);
+  --green:#58cc02;
+  --danger:#d33f3f;
+  --bg:#ffffff;
+  --bg-soft:#f3f8fa;
+  --line:#e2edf0;
+  --text:#1b2b31;
+  --muted:#6b8790;
+  --radius:16px;
+  --radius-lg:20px;
+  --shadow:0 2px 8px rgba(10,30,38,.06);
+  --tb:56px;
+}
+html.dark{
+  --bg:#10222a;
+  --bg-soft:#10222a;
+  --line:#1d3a45;
+  --text:#e8f1f4;
+  --muted:#9fb8c0;
+  --brand-soft:rgba(143,211,227,.08);
+  --brand-soft-2:rgba(143,211,227,.16);
+}
