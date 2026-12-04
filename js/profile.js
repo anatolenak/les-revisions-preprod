@@ -38,7 +38,7 @@ function build() {
   const v = $('v-profile'); if (!v || $('pfNew')) return;
   const n = document.createElement('div'); n.id = 'pfNew'; n.className = 'pn';
   n.innerHTML = `<div class="pn-head"><div class="pn-avwrap"><div class="pn-av" id="pnAv"></div><button class="pn-edit" data-action="avEdit" aria-label="Changer de personnage">${L.pencil}</button></div>` +
-    `<div class="pn-id"><h1 id="pnName"></h1><p id="pnLvl"></p><div class="pn-bar"><i id="pnBar"></i></div></div>` +
+    `<div class="pn-id"><h1 id="pnName"></h1><div class="pn-lvlrow"><span class="pn-lv" id="pnLvlCur"></span><div class="pn-bar"><i id="pnBar"></i><span class="pn-bartxt" id="pnBarTxt"></span></div><span class="pn-lv" id="pnLvlNext"></span></div></div>` +
     `<div class="pn-tools"><button class="pn-ib" data-pn="chat" aria-label="Discuter avec le professeur">${L.chat}</button><button class="pn-ib" data-pn="settings" aria-label="Paramètres">${L.gear}</button></div></div>` +
     `<h2 class="pn-h">Statistiques</h2><div class="pn-grid" id="pnGrid"></div><button class="pn-toggle" id="pnToggle" aria-expanded="false">Voir plus</button><p class="pn-note" id="pnNote"></p>`;
   v.insertBefore(n, v.firstChild);
@@ -49,7 +49,9 @@ function render() {
   const pr = progress(p.points), s = summary(p);
   const av = $('pfAv'); if (av) $('pnAv').innerHTML = av.innerHTML;
   $('pnName').textContent = p.name || '';
-  $('pnLvl').textContent = p.points + ' / ' + threshold(pr.level + 1) + ' XP · prochaine étape : niveau ' + (pr.level + 1);
+  $('pnLvlCur').textContent = 'Niv. ' + pr.level;
+  $('pnLvlNext').textContent = 'Niv. ' + (pr.level + 1);
+  $('pnBarTxt').textContent = p.points + ' / ' + threshold(pr.level + 1) + ' CP';
   $('pnBar').style.width = pr.pct + '%';
   const cards = [
     card(L.clock, 'Temps de jeu total', s.playMs ? fmtDur(s.playMs) : '—', s.quizMs ? 'dont ' + fmtDur(s.quizMs) + ' en quiz' : 'chronométré dès maintenant'),
@@ -97,12 +99,15 @@ function flyIn() {
 }
 
 // Effet inverse : en quittant le profil, une copie de l'avatar et de la barre glisse jusqu'à leur place dans la barre du haut.
+// Le niveau et la barre du haut réapparaissent tout de suite (seul l'avatar reste masqué pendant l'animation), pour un retour naturel.
 let last = null;
 function grab() {
   const a = $('pnAv'), b = pnBarTrack();
   if (a && b && a.offsetWidth) last = { av: a.getBoundingClientRect(), bar: b.getBoundingClientRect() };
 }
 function flyOut() {
+  const p = me();
+  if (p) { const pr = progress(p.points); const lv = $('tbLvl'), bar = $('tbBar'); if (lv) lv.textContent = 'Niv. ' + pr.level; if (bar) bar.style.width = pr.pct + '%'; }
   if (!last) return;
   const from = last; last = null;
   const jobs = [[$('tbAv'), $('pnAv'), from.av, false], [topBarTrack(), pnBarTrack(), from.bar, true]];
@@ -202,8 +207,11 @@ const CSS = `
 html,body{overscroll-behavior:none}
 .pn-rows,.pn-log,.pn-win,.cm{overscroll-behavior:none}
 body.no-prof #tch{display:none!important}
-body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv,body.pn-out .tlvl{visibility:hidden}
+body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv{visibility:hidden}
+body.pn-out .tlvl{visibility:visible}
 #v-profile>*:not(#pfNew){display:none!important}
+#tbBar{background:#58cc02}
+.tav{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;border:3px solid #1f7a8c;box-sizing:border-box}
 .pn{padding:4px 2px 12px}
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
 .pn-avwrap{position:relative;flex:none;width:104px;height:104px}
@@ -213,8 +221,12 @@ body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv,body.pn-out .tlvl{
 .pn-edit{position:absolute;right:-4px;bottom:-4px;width:36px;height:36px;min-width:0;padding:0;border:3px solid #fff;border-radius:50%;background:#1f7a8c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(10,30,38,.3);animation:pnfade .25s .3s both}
 @keyframes pnfade{from{opacity:0}to{opacity:1}}
 .pn-edit:active{transform:scale(.92)}
-.pn-id{flex:1;min-width:0}.pn-id h1{margin:0 0 2px;font-size:24px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}.pn-id p{margin:0 0 8px;color:#5b7a83;font-weight:700;font-size:14px}
-.pn-bar{height:10px;border-radius:5px;background:#e3edf0;overflow:hidden;will-change:transform}.pn-bar i{display:block;height:100%;border-radius:5px;background:#58cc02;transition:width .4s}
+.pn-id{flex:1;min-width:0}.pn-id h1{margin:0 0 6px;font-size:24px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+.pn-lvlrow{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.pn-lv{flex:none;font-weight:800;font-size:13px;color:#1f7a8c;white-space:nowrap}
+.pn-bar{position:relative;flex:1;height:16px;border-radius:8px;background:#e3edf0;overflow:hidden;will-change:transform}
+.pn-bar i{display:block;height:100%;border-radius:8px;background:#58cc02;transition:width .4s}
+.pn-bartxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none}
 .pn-tools{position:absolute;top:-2px;right:0;display:flex;gap:8px}
 .pn-ib{width:42px;height:42px;min-width:0;padding:0;border:0;border-radius:50%;background:rgba(31,122,140,.1);color:#1f7a8c;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none}
 .pn-ib:active{transform:scale(.93)}
