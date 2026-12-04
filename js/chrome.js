@@ -22,9 +22,8 @@ const TABS = [
   { arg: 'v-quests', label: 'Quêtes', icon: 'quests', dot: 'dotQ' },
   { arg: 'v-badges', label: 'Badges', icon: 'badges', dot: 'dotB' }
 ];
-const RING = 2 * Math.PI * 15;                                       // circonférence du cercle de progression (rayon 15)
+const RING = 2 * Math.PI * 15;
 
-/* ---------- progression d'un cours : quiz validés / quiz du parcours ---------- */
 let CNT = { n: -1, map: {} };
 function quizCounts() {
   if (CNT.n === app.questions.length) return CNT.map;
@@ -48,7 +47,6 @@ const fire = (action, arg) => {
   document.body.appendChild(b); b.click(); b.remove();
 };
 
-/* ---------- construction ---------- */
 export function initChrome() {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const bar = $('tabbar');
@@ -56,7 +54,7 @@ export function initChrome() {
     bar.innerHTML = '<div class="nbin">' + TABS.map(t =>
       `<button class="nb${t.feed ? ' feed' : ''}" data-action="${t.feed ? 'openFeed' : 'goTab'}" data-arg="${t.arg}" aria-label="${t.label}" title="${t.label}">${ic(t.icon, 26)}${t.dot ? `<span class="adot hidden" id="${t.dot}"></span>` : ''}</button>`).join('') + '</div>';
   }
-  initInbox(markTab);                                                 // crée l'écran du fil d'actualité et branche le journal
+  initInbox(markTab);
   const top = $('topbar');
   const swap = (sel, html, cls, attrs) => {
     const old = top && top.querySelector(sel); if (!old) return;
@@ -69,7 +67,7 @@ export function initChrome() {
   const old = top && top.querySelector('[data-action=topCourses]');
   const btn = document.createElement('button');
   btn.id = 'tbCourse'; btn.className = 'cbtn'; btn.setAttribute('data-action', 'toggleCourseMenu'); btn.setAttribute('aria-label', 'Choisir un cours');
-  btn.innerHTML = `<span class="ring"><svg viewBox="0 0 36 36" width="40" height="40" aria-hidden="true"><circle class="rb" cx="18" cy="18" r="15" fill="none" stroke-width="3"/><circle class="rf" id="tbRing" cx="18" cy="18" r="15" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="${RING}" stroke-dashoffset="${RING}" transform="rotate(-90 18 18)"/></svg><span class="rico" id="tbCourseIco"></span></span><b id="tbCoursePct">0%</b>`;
+  btn.innerHTML = `<span class="ring"><svg viewBox="0 0 36 36" width="40" height="40" aria-hidden="true"><circle class="rb" cx="18" cy="18" r="15" fill="none" stroke-width="3"/><circle class="rf" id="tbRing" cx="18" cy="18" r="15" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="${RING}" stroke-dashoffset="${RING}" transform="rotate(-90 18 18)"/></svg><span class="rico" id="tbCourseIco"></span></span>`;
   if (old) old.replaceWith(btn); else if (top) { prof ? prof.after(btn) : top.prepend(btn); }
   const ov = document.createElement('div'); ov.id = 'cmOverlay'; ov.className = 'cmo hidden'; document.body.appendChild(ov);
   const menu = document.createElement('div'); menu.id = 'courseMenu'; menu.className = 'cm hidden'; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
@@ -80,24 +78,22 @@ export function initChrome() {
     const r = e.target.closest('[data-course]'); if (r && menu.contains(r)) pick(r.dataset.course);
   });
   window.addEventListener('resize', () => { if (menuOpen()) placeMenu(); });
-  initProf();                                                         // professeur flottant (tous les écrans)
-  initProfile();                                                      // écran du profil : statistiques, paramètres, discussion
-  initLayout();                                                       // boutons d'action toujours au même endroit
-  initDaily();                                                        // bonus de connexion par jour
+  initProf();
+  initProfile();
+  initLayout();
+  initDaily();
 }
 
-/* ---------- mise à jour (appelée à chaque affichage d'un écran à onglets) ---------- */
 export function updChrome(a) {
   const p = me(); if (!p) return;
   a = a || {};
   const d = curDeck(p), pct = courseProgress(p, d.id);
   const ico = $('tbCourseIco'); if (ico) ico.textContent = d.icon;
   const ring = $('tbRing'); if (ring) ring.setAttribute('stroke-dashoffset', String(RING * (1 - pct / 100)));
-  const lab = $('tbCoursePct'); if (lab) lab.textContent = pct + '%';
-  syncInbox(p);                                                              // journal : quiz terminés depuis la dernière fois
+  syncInbox(p);
   const dot = (id, on) => { const e = $(id); if (e) e.classList.toggle('hidden', !on); };
   dot('dotQ', a.quests); dot('dotB', a.badges); dot('dotG', a.rewards); dot('dotF', a.flame); dot('dotA', a.avatar); dot('dotN', hasUnread(p));
-  const av = $('tbAv'); if (av) av.classList.toggle('wig', !!a.avatar);       // l'avatar gigote : un nouveau personnage est disponible
+  const av = $('tbAv'); if (av) av.classList.toggle('wig', !!a.avatar);
 }
 export function markTab(id) {
   document.querySelectorAll('.nb').forEach(b => b.classList.toggle('on', b.dataset.arg === id));
@@ -105,7 +101,6 @@ export function markTab(id) {
   closeMenu();
 }
 
-/* ---------- menu de choix du cours (descend sous la barre du haut) ---------- */
 const menuOpen = () => !$('courseMenu').classList.contains('hidden');
 function placeMenu() { const top = $('topbar'); $('courseMenu').style.top = (top ? top.getBoundingClientRect().bottom : 56) + 'px'; }
 function renderMenu() {
@@ -124,7 +119,6 @@ function pick(id) {
   p.course = id; save(); closeMenu(); fire('goTab', onTrain ? 'v-train' : 'v-path');
 }
 
-/* ---------- styles ---------- */
 const CSS = `
 #tabbar:not(.hidden){display:block!important}
 #tabbar{position:fixed!important;left:0;right:0;bottom:0;z-index:50;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
@@ -144,8 +138,8 @@ body.with-tabs{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important
 .tbi.flame{color:#f08a00;background:rgba(255,150,0,.13)}.tbi.flame.on{background:rgba(255,150,0,.24)}
 #tbAv.wig{display:inline-block;transform-origin:50% 85%;animation:avwig 2.6s ease-in-out infinite}
 @keyframes avwig{0%,55%,100%{transform:rotate(0)}6%{transform:rotate(-16deg)}14%{transform:rotate(14deg)}22%{transform:rotate(-11deg)}30%{transform:rotate(9deg)}38%{transform:rotate(-5deg)}46%{transform:rotate(3deg)}}
-.cbtn{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0 9px 0 3px;border:0;border-radius:22px;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.cbtn b{font:800 13px/1 system-ui,sans-serif;color:#1f7a8c}.cbtn.open{background:rgba(31,122,140,.12)}
+.cbtn{flex:none;display:flex;align-items:center;gap:5px;height:44px;padding:0;border:0;border-radius:22px;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cbtn.open{background:rgba(31,122,140,.12)}
 .cbtn .ring{position:relative;width:40px;height:40px;display:block}.cbtn .ring svg{position:absolute;inset:0}
 .cbtn .rb{stroke:#e1eaee}.cbtn .rf{stroke:#58cc02;transition:stroke-dashoffset .5s}
 .cbtn .rico{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
@@ -159,7 +153,6 @@ body.with-tabs{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important
 .cmt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cmt b{font-size:16px}.cmt small{font-size:12px;color:#7a8e96;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmbar{display:block;height:6px;border-radius:3px;background:#e8eff2;overflow:hidden}.cmbar i{display:block;height:100%;border-radius:3px;background:#58cc02}
 .cmp{flex:none;font:800 13px/1 system-ui,sans-serif;color:#5b7a83}
-/* icônes du parcours : gravées dans le rond (effet incrusté) */
 .node{display:flex!important;align-items:center;justify-content:center}
 .node svg{width:30px;height:30px;display:block;stroke-width:2.5;color:rgba(0,0,0,.36);filter:drop-shadow(0 1.6px 0 rgba(255,255,255,.55)) drop-shadow(0 -1px 0 rgba(0,0,0,.2))}
 .node.lock svg{color:rgba(0,0,0,.3)}
@@ -167,7 +160,7 @@ html.dark #tabbar .nbin{background:#10222a;border-top-color:#1d3a45;box-shadow:0
 html.dark .nb{color:#7d97a0}html.dark .nb.on{background:rgba(111,200,220,.16);color:#8fd3e3}
 html.dark .adot{border-color:#10222a}
 html.dark .tbi{color:#8fd3e3;background:rgba(111,200,220,.12)}html.dark .tbi.flame{color:#ffb454;background:rgba(255,150,0,.16)}
-html.dark .cbtn b{color:#8fd3e3}html.dark .cbtn .rb{stroke:#27424d}html.dark .cbtn.open{background:rgba(111,200,220,.14)}
+html.dark .cbtn .rb{stroke:#27424d}html.dark .cbtn.open{background:rgba(111,200,220,.14)}
 html.dark .cm{background:#10222a}html.dark .cmi{background:#1a323c}html.dark .cmbar{background:#1d3a45}html.dark .cmp{color:#9fb8c0}
 html.dark .cmrow.sel{border-color:#8fd3e3;background:rgba(111,200,220,.10)}
 html.dark .node svg{color:rgba(255,255,255,.5);filter:drop-shadow(0 1.6px 0 rgba(0,0,0,.45)) drop-shadow(0 -1px 0 rgba(255,255,255,.12))}
