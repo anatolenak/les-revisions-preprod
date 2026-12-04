@@ -130,7 +130,6 @@
   "anglais/04.json",
   "anglais/05.json"
 ],
-   "lessons": "anglais.json",
    "decor": "anglais",
    "typedHint": "Écris ta réponse (en anglais si on te le demande)",
    "categories": [
