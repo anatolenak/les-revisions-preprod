@@ -45,8 +45,10 @@ function watch() {
 }
 function welcome(p, s) {
   const ov = $('dailyOv');
+  const back = p.lastDaily && dayDiff(p.lastDaily, s.day) > 1;   // l'enfant revient après une pause : message bienveillant
+  const sub = back ? 'Content de te revoir ! On reprend doucement.' : 'Ton bonus de connexion du jour t\'attend.';
   const cells = LADDER.map((v, i) => `<div class="dcell${i + 1 === s.n ? ' cur' : ''}${i + 1 < s.n ? ' got' : ''}"><span>J${i + 1}</span><b>+${v}</b></div>`).join('');
-  ov.innerHTML = `<div class="dcard" role="dialog" aria-modal="true"><div class="dico">${ic('gift', 30)}</div><h2>Bonjour${p.name ? ' ' + esc(p.name) : ''} !</h2><p class="dsub">Ton bonus de connexion du jour t'attend.</p>` +
+  ov.innerHTML = `<div class="dcard" role="dialog" aria-modal="true"><div class="dico">${ic('gift', 30)}</div><h2>Bonjour${p.name ? ' ' + esc(p.name) : ''} !</h2><p class="dsub">${sub}</p>` +
     `<div class="drow">${cells}</div><p class="dnote">Connexion ${s.n} / 7 · demain : +${s.next} points</p>` +
     `<button class="dgo" data-daily="claim">Récupérer +${s.pts} points</button><button class="dlater" data-daily="close">Plus tard</button></div>`;
   ov.classList.add('open');
