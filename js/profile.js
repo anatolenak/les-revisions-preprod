@@ -51,7 +51,7 @@ function render() {
   $('pnName').textContent = p.name || '';
   $('pnLvlCur').textContent = 'Niv. ' + pr.level;
   $('pnLvlNext').textContent = 'Niv. ' + (pr.level + 1);
-  $('pnBarTxt').textContent = p.points + ' / ' + threshold(pr.level + 1) + ' CP';
+  $('pnBarTxt').textContent = p.points + ' / ' + threshold(pr.level + 1) + ' XP';
   $('pnBar').style.width = pr.pct + '%';
   const cards = [
     card(L.clock, 'Temps de jeu total', s.playMs ? fmtDur(s.playMs) : '—', s.quizMs ? 'dont ' + fmtDur(s.quizMs) + ' en quiz' : 'chronométré dès maintenant'),
@@ -99,7 +99,7 @@ function flyIn() {
 }
 
 // Effet inverse : en quittant le profil, une copie de l'avatar et de la barre glisse jusqu'à leur place dans la barre du haut.
-// Le niveau et la barre du haut réapparaissent tout de suite (seul l'avatar reste masqué pendant l'animation), pour un retour naturel.
+// Le niveau et la barre du haut réapparaissent en fondu pendant que l'avatar revient ; la barre se remplit de 0 à sa valeur.
 let last = null;
 function grab() {
   const a = $('pnAv'), b = pnBarTrack();
@@ -107,7 +107,8 @@ function grab() {
 }
 function flyOut() {
   const p = me();
-  if (p) { const pr = progress(p.points); const lv = $('tbLvl'), bar = $('tbBar'); if (lv) lv.textContent = 'Niv. ' + pr.level; if (bar) bar.style.width = pr.pct + '%'; }
+  let pct = 0;
+  if (p) { const pr = progress(p.points); pct = pr.pct; const lv = $('tbLvl'), bar = $('tbBar'); if (lv) lv.textContent = 'Niv. ' + pr.level; if (bar) bar.style.width = '0%'; }
   if (!last) return;
   const from = last; last = null;
   const jobs = [[$('tbAv'), $('pnAv'), from.av, false], [topBarTrack(), pnBarTrack(), from.bar, true]];
@@ -128,6 +129,7 @@ function flyOut() {
   });
   if (!clones.length) return;
   document.body.classList.add('pn-out');
+  requestAnimationFrame(() => { const bar = $('tbBar'); if (bar) bar.style.width = pct + '%'; });
   setTimeout(() => { clones.forEach(c => c.remove()); document.body.classList.remove('pn-out'); }, 420);
 }
 
@@ -208,9 +210,10 @@ html,body{overscroll-behavior:none}
 .pn-rows,.pn-log,.pn-win,.cm{overscroll-behavior:none}
 body.no-prof #tch{display:none!important}
 body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv{visibility:hidden}
-body.pn-out .tlvl{visibility:visible}
+body.pn-out .tlvl{visibility:visible;animation:tlvlin .38s ease-out both}
+@keyframes tlvlin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 #v-profile>*:not(#pfNew){display:none!important}
-#tbBar{background:#58cc02}
+#tbBar{background:#58cc02;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .tav{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;border:3px solid #1f7a8c;box-sizing:border-box}
 .pn{padding:4px 2px 12px}
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
