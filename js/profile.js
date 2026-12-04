@@ -54,6 +54,11 @@ function copyLvlStyle() {
     if (b) b.style[k] = cs[k];
   });
 }
+// applique exactement les styles calculés du « Niv. » de la barre du haut à un clone (pour que la transition garde la même police et la même couleur)
+function copyLvlToClone(c, src) {
+  const cs = getComputedStyle(src);
+  ['fontFamily', 'fontSize', 'fontWeight', 'color', 'letterSpacing', 'lineHeight', 'textTransform'].forEach(k => { c.style[k] = cs[k]; });
+}
 function render() {
   const p = me(); if (!p || !$('pfNew')) return;
   const pr = progress(p.points), s = summary(p);
@@ -110,6 +115,7 @@ function flyLvl(from, to) {
   if (!a.width || !b.width || !a.height || !b.height) return;
   const c = from.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
   c.style.cssText = 'position:fixed;left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px;margin:0;z-index:70;pointer-events:none;transition:none;transform-origin:50% 50%;display:flex;align-items:center;white-space:nowrap';
+  copyLvlToClone(c, from);
   document.body.appendChild(c);
   to.style.visibility = 'hidden';
   const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
@@ -148,6 +154,7 @@ function flyOut() {
     const corner = kind !== 'av';
     const c = src.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
     c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:70;pointer-events:none;transition:none;transform-origin:' + (corner ? '0 0' : '50% 50%') + (kind === 'lv' ? ';display:flex;align-items:center;white-space:nowrap' : '') + (kind === 'av' ? ';border-radius:50%;overflow:hidden' : '');
+    if (kind === 'lv') copyLvlToClone(c, src);
     document.body.appendChild(c); clones.push(c);
     const tx = c.querySelector('.pn-bartxt');
     if (tx) { tx.style.transition = 'opacity .15s'; requestAnimationFrame(() => { tx.style.opacity = '0'; }); }
