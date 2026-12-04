@@ -1,5 +1,13 @@
 [
  {
+  "version": "0.1.38",
+  "date": "5 décembre 2026",
+  "items": [
+   "La page des badges retrouve l'affichage de la version de production : grille sur deux colonnes, badges centrés et non obtenus grisés.",
+   "Les styles des badges ne sont plus modifiés par les composants partagés ; les quêtes, objectifs et récompenses conservent leur apparence de la préprod."
+  ]
+ },
+ {
   "version": "0.1.37",
   "date": "4 décembre 2026",
   "items": [

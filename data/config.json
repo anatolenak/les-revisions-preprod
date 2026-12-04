@@ -1,20 +1,18 @@
 {
- "version": "0.1.37",
+ "version": "0.1.38",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.37",
-  "date": "4 décembre 2026",
+  "version": "0.1.38",
+  "date": "5 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Le niveau 12 coûte maintenant 500 XP, comme les suivants.",
-   "Profil : l'XP s'affiche dans la barre de niveau, avec le niveau actuel à gauche et le suivant à droite.",
-   "La barre du haut devient verte, et en quittant le profil l'avatar, la barre et le niveau glissent ensemble à leur place.",
-   "Correction d'un blocage de l'application à partir de 2000 XP."
+   "La page des badges retrouve l'affichage de la version de production : grille sur deux colonnes, badges centrés et non obtenus grisés.",
+   "Les styles des badges ne sont plus modifiés par les composants partagés ; les quêtes, objectifs et récompenses conservent leur apparence de la préprod."
   ]
  },
  "storageKey": "quizHistoire6e",
-"courseFiles": [
+ "courseFiles": [
   "data/decks/khmer/01.json",
   "data/decks/khmer/02.json",
   "data/decks/khmer/03.json",
@@ -38,7 +36,7 @@
   "data/decks/khmer/21.json",
   "data/decks/khmer/22.json",
   "data/decks/khmer/23.json"
-],
+ ],
  "avatarBuilder": {
   "unlockAll": false
  },
@@ -51,12 +49,30 @@
   "height": 60,
   "shiftY": 0,
   "states": {
-   "think": [0, 0],
-   "good": [1, 0],
-   "great": [2, 0],
-   "bad": [0, 1],
-   "sad": [1, 1],
-   "wow": [2, 1]
+   "think": [
+    0,
+    0
+   ],
+   "good": [
+    1,
+    0
+   ],
+   "great": [
+    2,
+    0
+   ],
+   "bad": [
+    0,
+    1
+   ],
+   "sad": [
+    1,
+    1
+   ],
+   "wow": [
+    2,
+    1
+   ]
   }
  },
  "professor": {
@@ -84,29 +100,107 @@
   "pointsPerLevel": 100
  },
  "sessions": [
-  {"n": 10, "label": "Quiz de 10 questions", "primary": true},
-  {"n": 20, "label": "Quiz de 20 questions"},
-  {"n": 50, "label": "Marathon (50 questions)", "marathon": true}
+  {
+   "n": 10,
+   "label": "Quiz de 10 questions",
+   "primary": true
+  },
+  {
+   "n": 20,
+   "label": "Quiz de 20 questions"
+  },
+  {
+   "n": 50,
+   "label": "Marathon (50 questions)",
+   "marathon": true
+  }
  ],
  "categorySize": 10,
- "avatars": ["🦊", "🐯", "🦁", "🐼", "🐸", "🦉", "🐲", "🦄", "🚀", "⚽", "🎮", "🏺"],
+ "avatars": [
+  "🦊",
+  "🐯",
+  "🦁",
+  "🐼",
+  "🐸",
+  "🦉",
+  "🐲",
+  "🦄",
+  "🚀",
+  "⚽",
+  "🎮",
+  "🏺"
+ ],
  "defaultRewards": [
-  {"name": "15 min de jeu en plus", "cost": 100},
-  {"name": "Choisir le dessert", "cost": 150},
-  {"name": "Sortie de ton choix", "cost": 500}
+  {
+   "name": "15 min de jeu en plus",
+   "cost": 100
+  },
+  {
+   "name": "Choisir le dessert",
+   "cost": 150
+  },
+  {
+   "name": "Sortie de ton choix",
+   "cost": 500
+  }
  ],
  "sections": [
-  {"id": "s6e", "icon": "🎒", "name": "6e", "sub": "Histoire et anglais", "levels": ["6e"]},
-  {"id": "scm1", "icon": "✏️", "name": "CM1", "sub": "Mathématiques", "levels": ["cm1"]},
-  {"id": "stous", "icon": "🌏", "name": "Pour tous", "sub": "Langue khmer, à tout âge", "levels": ["tous"]}
+  {
+   "id": "s6e",
+   "icon": "🎒",
+   "name": "6e",
+   "sub": "Histoire et anglais",
+   "levels": [
+    "6e"
+   ]
+  },
+  {
+   "id": "scm1",
+   "icon": "✏️",
+   "name": "CM1",
+   "sub": "Mathématiques",
+   "levels": [
+    "cm1"
+   ]
+  },
+  {
+   "id": "stous",
+   "icon": "🌏",
+   "name": "Pour tous",
+   "sub": "Langue khmer, à tout âge",
+   "levels": [
+    "tous"
+   ]
+  }
  ],
  "levels": [
-  {"id": "6e", "icon": "🎒", "name": "6e", "sub": "Histoire et anglais"},
-  {"id": "cm1", "icon": "✏️", "name": "CM1", "sub": "Mathématiques"},
-  {"id": "tous", "icon": "🌏", "name": "Pour tous", "sub": "Langue khmer"}
+  {
+   "id": "6e",
+   "icon": "🎒",
+   "name": "6e",
+   "sub": "Histoire et anglais"
+  },
+  {
+   "id": "cm1",
+   "icon": "✏️",
+   "name": "CM1",
+   "sub": "Mathématiques"
+  },
+  {
+   "id": "tous",
+   "icon": "🌏",
+   "name": "Pour tous",
+   "sub": "Langue khmer"
+  }
  ],
  "subjects": [
-  {"id": "hist", "level": "6e", "icon": "📜", "name": "Histoire", "desc": "Choisis un thème du programme"}
+  {
+   "id": "hist",
+   "level": "6e",
+   "icon": "📜",
+   "name": "Histoire",
+   "desc": "Choisis un thème du programme"
+  }
  ],
  "decks": [
   {
@@ -118,24 +212,52 @@
    "theme": "Premiers États, premières écritures",
    "desc": "Ur, l'Égypte, les pyramides, les premières écritures et la chronologie",
    "files": [
-  "histoire/01.json",
-  "histoire/02.json",
-  "histoire/03.json",
-  "histoire/04.json",
-  "histoire/05.json",
-  "histoire/06.json",
-  "histoire/07.json"
-],
+    "histoire/01.json",
+    "histoire/02.json",
+    "histoire/03.json",
+    "histoire/04.json",
+    "histoire/05.json",
+    "histoire/06.json",
+    "histoire/07.json"
+   ],
    "decor": "egypte",
    "typedHint": "Écris ta réponse, avec les accents",
    "categories": [
-    {"id": "mesopotamie", "icon": "🏛️", "name": "Ur et la Mésopotamie"},
-    {"id": "etendard", "icon": "🎺", "name": "L'Étendard d'Ur"},
-    {"id": "egypte", "icon": "👑", "name": "L'Égypte et le pharaon"},
-    {"id": "gizeh", "icon": "🔺", "name": "Gizeh et les pyramides"},
-    {"id": "ecritures", "icon": "✍️", "name": "Les premières écritures"},
-    {"id": "vocab", "icon": "📘", "name": "Vocabulaire et repères"},
-    {"id": "chrono", "icon": "⏳", "name": "Chronologie"}
+    {
+     "id": "mesopotamie",
+     "icon": "🏛️",
+     "name": "Ur et la Mésopotamie"
+    },
+    {
+     "id": "etendard",
+     "icon": "🎺",
+     "name": "L'Étendard d'Ur"
+    },
+    {
+     "id": "egypte",
+     "icon": "👑",
+     "name": "L'Égypte et le pharaon"
+    },
+    {
+     "id": "gizeh",
+     "icon": "🔺",
+     "name": "Gizeh et les pyramides"
+    },
+    {
+     "id": "ecritures",
+     "icon": "✍️",
+     "name": "Les premières écritures"
+    },
+    {
+     "id": "vocab",
+     "icon": "📘",
+     "name": "Vocabulaire et repères"
+    },
+    {
+     "id": "chrono",
+     "icon": "⏳",
+     "name": "Chronologie"
+    }
    ]
   },
   {
@@ -145,20 +267,40 @@
    "name": "Anglais",
    "desc": "La chambre, les loisirs, le présent simple, les routines, Thanksgiving",
    "files": [
-  "anglais/01.json",
-  "anglais/02.json",
-  "anglais/03.json",
-  "anglais/04.json",
-  "anglais/05.json"
-],
+    "anglais/01.json",
+    "anglais/02.json",
+    "anglais/03.json",
+    "anglais/04.json",
+    "anglais/05.json"
+   ],
    "decor": "anglais",
    "typedHint": "Écris ta réponse (en anglais si on te le demande)",
    "categories": [
-    {"id": "bedroom", "icon": "🛏️", "name": "La chambre de Julie"},
-    {"id": "hobbies", "icon": "🎨", "name": "Les loisirs"},
-    {"id": "present", "icon": "⏱️", "name": "Le présent simple"},
-    {"id": "routine", "icon": "🌅", "name": "Les routines"},
-    {"id": "thanksgiving", "icon": "🦃", "name": "Thanksgiving"}
+    {
+     "id": "bedroom",
+     "icon": "🛏️",
+     "name": "La chambre de Julie"
+    },
+    {
+     "id": "hobbies",
+     "icon": "🎨",
+     "name": "Les loisirs"
+    },
+    {
+     "id": "present",
+     "icon": "⏱️",
+     "name": "Le présent simple"
+    },
+    {
+     "id": "routine",
+     "icon": "🌅",
+     "name": "Les routines"
+    },
+    {
+     "id": "thanksgiving",
+     "icon": "🦃",
+     "name": "Thanksgiving"
+    }
    ]
   },
   {
@@ -167,17 +309,53 @@
    "icon": "➗",
    "name": "Mathématiques",
    "desc": "Nombres, calcul, fractions, décimaux, grandeurs, géométrie",
-   "files": ["maths/01.json", "maths/02.json", "maths/03.json", "maths/04.json", "maths/05.json", "maths/06.json", "maths/07.json"],
+   "files": [
+    "maths/01.json",
+    "maths/02.json",
+    "maths/03.json",
+    "maths/04.json",
+    "maths/05.json",
+    "maths/06.json",
+    "maths/07.json"
+   ],
    "decor": "maths",
    "typedHint": "Écris ta réponse",
    "categories": [
-    {"id": "numeration", "icon": "🔢", "name": "Nombres et numération"},
-    {"id": "calcul", "icon": "➕", "name": "Calcul"},
-    {"id": "fractions", "icon": "🍕", "name": "Fractions"},
-    {"id": "decimaux", "icon": "🔟", "name": "Nombres décimaux"},
-    {"id": "grandeurs", "icon": "📏", "name": "Grandeurs et mesures"},
-    {"id": "geometrie", "icon": "📐", "name": "Géométrie"},
-    {"id": "problemes", "icon": "🧩", "name": "Problèmes"}
+    {
+     "id": "numeration",
+     "icon": "🔢",
+     "name": "Nombres et numération"
+    },
+    {
+     "id": "calcul",
+     "icon": "➕",
+     "name": "Calcul"
+    },
+    {
+     "id": "fractions",
+     "icon": "🍕",
+     "name": "Fractions"
+    },
+    {
+     "id": "decimaux",
+     "icon": "🔟",
+     "name": "Nombres décimaux"
+    },
+    {
+     "id": "grandeurs",
+     "icon": "📏",
+     "name": "Grandeurs et mesures"
+    },
+    {
+     "id": "geometrie",
+     "icon": "📐",
+     "name": "Géométrie"
+    },
+    {
+     "id": "problemes",
+     "icon": "🧩",
+     "name": "Problèmes"
+    }
    ]
   }
  ],

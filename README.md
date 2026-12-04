@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.26**
+**Version actuelle : v0.1.38**
 
 ## Contenu
 
@@ -143,81 +143,43 @@ Règles à respecter :
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues. Le détail de chaque version est aussi consultable dans l'application (Profil, Paramètres, Journal des mises à jour).
 
+### v0.1.38 · 5 décembre 2026
+- **Badges** : la page des badges retrouve l'affichage de la version de production (grille sur deux colonnes, badges centrés, non obtenus grisés).
+- Les styles des badges ne sont plus modifiés par les composants partagés ; les quêtes, objectifs et récompenses conservent leur apparence de la préprod.
+- Fichier modifié : `css/components.css`.
+
+### v0.1.37 · 4 décembre 2026
+- Le niveau 12 coûte maintenant 500 XP, comme les suivants.
+- Profil : l'XP s'affiche dans la barre de niveau, avec le niveau actuel à gauche et le suivant à droite.
+- La barre du haut devient verte, et en quittant le profil l'avatar, la barre et le niveau glissent ensemble à leur place.
+- Correction d'un blocage de l'application à partir de 2000 XP.
+
+### v0.1.36 · 4 décembre 2026
+- Profil : l'expérience s'affiche en une ligne légère (par exemple 1950 / 2460) avec la prochaine étape.
+- La barre de niveau et l'avatar glissent vers le profil, et reviennent à leur place en le quittant.
+- Le doublon « Points gagnés » est retiré des statistiques.
+- Plus d'effet d'étirement quand on défile au bout d'une page.
+
+### v0.1.35 · 4 décembre 2026
+- Profil : l'avatar du haut s'agrandit jusqu'à sa place dans le menu profil.
+- Barre de niveau réparée : elle ne devient plus une boule blanche.
+- Bouton « Reprendre » centré en bas de l'écran.
+
+### v0.1.34 · 4 décembre 2026
+- Bouton « Reprendre » sur l'accueil : il ouvre directement la prochaine étape.
+- Textes plus courts dans la fenêtre de bienvenue.
+
+### v0.1.33 · 4 décembre 2026
+- Petite célébration quand tu passes un niveau.
+
+### v0.1.32 · 4 décembre 2026
+- Message encourageant quand tu reviens après une pause.
+
+### v0.1.31 · 4 décembre 2026
+- Barre du haut plus légère : le bouton du cours affiche seulement le cercle de progression.
+
 ### v0.1.26 · 3 décembre 2026
 - **Icône des paramètres** : une vraie roue dentée remplace le tracé qui ressemblait à un soleil.
 - **Bonus de connexion** : une fois par jour, une fenêtre propose de récupérer des points (10 le premier jour, jusqu'à 50 le septième, puis le cycle recommence ; on repart de 1 si on saute un jour).
 - **Boutons toujours au même endroit** : barre d'actions fixe en bas de l'écran pour le quiz, les leçons et l'écran de fin ; réponses calées en bas de la carte ; place de la correction réservée.
 - Nouveaux fichiers : `js/daily.js`, `js/layout.js`. Fichiers modifiés : `js/chrome.js`, `js/profile.js`, `data/config.json` (bloc `layout`), `data/changelog.json`, `sw.js`, `README.md`.
-
-### v0.1.25 · 3 décembre 2026
-- Profil refait : bouton crayon sur l'avatar, statistiques détaillées (temps de jeu, temps moyen de réponse…), fenêtre Paramètres, discussion avec le professeur. Nouveaux fichiers `js/profile.js`, `js/stats.js`, `js/chat.js`, `data/changelog.json`.
-
-### v0.1.24 · 3 décembre 2026
-- Correction du professeur (conflit de styles avec le reste de l'application) : il est dans une bulle ronde et son commentaire apparaît dans une bulle de BD. Toutes ses classes CSS commencent par `tch`.
-
-### v0.1.23 · 3 décembre 2026
-- Retour du professeur flottant sur tous les écrans. Nouveau fichier `js/prof.js`.
-
-### v0.1.22 · 3 décembre 2026
-- Fil d'actualité au milieu de la barre du bas. Nouveau fichier `js/feed.js` (remplace `js/inbox.js`).
-
-### v0.1.21 · 3 décembre 2026
-- Centre de notifications en panneau latéral. Remplacé par le fil d'actualité en v0.1.22.
-
-### v0.1.20 · 3 décembre 2026
-- Notifications en bandeau, fenêtre des nouveautés, points d'alerte, avatar qui gigote, trois personnages à mériter, icônes sobres partout. Nouveaux fichiers `js/icons.js` et `js/notify.js`.
-
-### v0.1.19 · 3 décembre 2026
-- Titres des unités khmères harmonisés, icônes du haut harmonisées, quêtes de la semaine et du mois, flamme = série et calendrier. Nouveau fichier `js/monthly.js`.
-
-### v0.1.18 · 3 décembre 2026
-- Barre du bas en icônes sobres, bouton du cours avec anneau de progression et menu qui descend. Nouveau fichier `js/chrome.js`.
-
-### v0.1.17 · 3 décembre 2026
-- Un seul parcours khmer en 23 chapitres, progression verrouillée, zoom désactivé, rangement du khmer dans `data/khmer/`.
-
-### v0.1.16 · 3 décembre 2026
-- Nouveau parcours khmer en 23 chapitres et 57 unités, séries A / O, transcription repensée, leçons réécrites, thèmes de la vie quotidienne jusqu'au business.
-
-### v0.1.15 · 3 décembre 2026
-- Premier parcours khmer en 8 thèmes, 32 unités, 1 002 questions, construit d'après le manuel fourni.
-
-### v0.1.14 · 2 décembre 2026
-- Barre du haut cliquable (cours, solde, série), quatrième planche de personnages à mériter, professeur en bulle de BD.
-
-### v0.1.13 · 2 décembre 2026
-- Onglet Quêtes, mode nuit, 21 badges, personnages plus difficiles à débloquer, décors par cours, case vide dans le tableau des consonnes.
-
-### v0.1.12 · 2 décembre 2026
-- Quiz sur une page sans réduire les textes, professeur plus petit et identique partout, tableau des consonnes en un seul bloc, drapeau du Cambodge, 13 décors khmers.
-
-### v0.1.11 · 2 décembre 2026
-- Monuments ondulés, professeur de nouveau visible, tableau des voyelles A / O, choix du cours en arborescence, galerie de personnages avec « image manquante ».
-
-### v0.1.10 · 2 décembre 2026
-- Tableau des lettres (khmer), nouveau bouton retour, cadre du professeur, monuments dans le parcours khmer.
-
-### v0.1.9 · 2 décembre 2026
-- Nouveau cours de khmer repris de zéro (16 unités, 439 questions).
-
-### v0.1.8 · 2 décembre 2026
-- Les cours sont rangés par public : « 6e » (Histoire et Anglais), « CM1 » (Mathématiques) et « Pour tous » (Khmer).
-
-### v0.1.7 (ex 1.7.0) · 2 décembre 2026
-- Écran de démarrage, troisième planche de personnages (18 au total), cours d'Anglais (5 unités, 134 questions), nouvelle numérotation v0.x.
-
-### v0.1.6 (ex 1.6.0)
-- Galerie de personnages pré-dessinés, à la place des avatars dessinés par code.
-
-### v0.1.5 (ex 1.5.0) · non installée
-- Thèmes d'Histoire et avatars dessinés par code. Rendu des avatars refusé.
-
-### v0.1.4 (ex 1.4.0) · 2 décembre 2026
-- Premier éditeur d'avatars dessinés par code (rendu jugé insatisfaisant).
-
-### v0.1.3 (ex 1.3.1)
-- Cours d'Histoire enrichi, unité **Chronologie** (22 questions).
-
-### v0.1.2 et antérieures (ex 1.1.x à 1.3.0)
-- Mise en place de l'application : profils, quiz, badges, récompenses, parcours par unités, cours d'Histoire, de mathématiques et de khmer.
-- Le détail de ces versions n'est pas retrouvé : à compléter si besoin.
