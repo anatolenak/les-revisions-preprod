@@ -1,13 +1,13 @@
 {
- "version": "0.1.31",
+ "version": "0.1.32",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.31",
+  "version": "0.1.32",
   "date": "4 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Barre du haut plus légère : le bouton du cours affiche seulement le cercle de progression."
+   "Message encourageant quand tu reviens après une pause."
   ]
  },
  "storageKey": "quizHistoire6e",
