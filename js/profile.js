@@ -163,6 +163,7 @@ body.no-prof #tch{display:none!important}
 .pn-st div{min-width:0}.pn-st small{display:block;font-size:11.5px;font-weight:700;color:#6b8790;line-height:1.2}.pn-st b{display:block;font-size:19px;line-height:1.25;margin-top:1px}.pn-st em{display:block;font-style:normal;font-size:11.5px;color:#7a8e96;margin-top:1px;line-height:1.2}
 .pn-toggle{display:block;width:100%;margin:10px 0 0;padding:10px;border:0;border-radius:14px;background:rgba(31,122,140,.08);color:#1f7a8c;font:800 14px system-ui,sans-serif;cursor:pointer}
 .pn-toggle:active{background:rgba(31,122,140,.14)}
+.pn-more{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pn-more.hidden{display:none}
 .pn-note{margin:12px 6px 0;font-size:12px;color:#7a8e96;line-height:1.35;text-align:center}
 .pn-ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,30,38,.45);opacity:0;transition:opacity .2s}
