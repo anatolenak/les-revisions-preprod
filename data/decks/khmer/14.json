@@ -1,0 +1,2241 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "time",
+      "icon": "🗓️",
+      "name": "Le temps"
+    }
+  ],
+  "categories": [
+    {
+      "id": "jours",
+      "icon": "🗓️",
+      "name": "Les jours",
+      "ch": "time"
+    },
+    {
+      "id": "mois",
+      "icon": "📅",
+      "name": "Les mois",
+      "ch": "time"
+    },
+    {
+      "id": "heures",
+      "icon": "🕒",
+      "name": "L'heure",
+      "ch": "time"
+    },
+    {
+      "id": "annees",
+      "icon": "🐀",
+      "name": "Les 12 années",
+      "ch": "time"
+    }
+  ],
+  "lessons": {
+    "jours": {
+      "title": "Les jours",
+      "slides": [
+        {
+          "icon": "🗓️",
+          "h": "Les jours",
+          "p": [
+            "**ថ្ងៃអាទិត្យ** · thngai-atit · dimanche",
+            "**ថ្ងៃច័ន្ទ** · thngai-chan · lundi",
+            "**ថ្ងៃអង្គារ** · thngai-angkea · mardi",
+            "**ថ្ងៃពុធ** · thngai-put · mercredi",
+            "**ថ្ងៃព្រហស្បតិ៍** · thngai-prohoat · jeudi",
+            "**ថ្ងៃសុក្រ** · thngai-sok · vendredi",
+            "**ថ្ងៃសៅរ៍** · thngai-sao · samedi"
+          ]
+        },
+        {
+          "icon": "🗓️",
+          "h": "Les jours (suite)",
+          "p": [
+            "**ថ្ងៃនេះ** · thngai-nih · aujourd'hui",
+            "**ថ្ងៃស្អែក** · thngai-saek · demain",
+            "**ម្សិលមិញ** · msel-minh · hier"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ថ្ងៃនេះជាថ្ងៃអ្វី?** · thngai-nih chea thngai avei? · Quel jour sommes-nous ?"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ថ្ងៃ veut dire « jour » et « soleil » : tous les jours de la semaine commencent par ce mot. Les noms des jours viennent du sanskrit (le soleil, la lune, Mars…)."
+          ]
+        }
+      ]
+    },
+    "mois": {
+      "title": "Les mois",
+      "slides": [
+        {
+          "icon": "📅",
+          "h": "Les mois",
+          "p": [
+            "**មករា** · makara · janvier",
+            "**កុម្ភៈ** · kompheak · février",
+            "**មីនា** · mina · mars",
+            "**មេសា** · mesa · avril",
+            "**ឧសភា** · usaphea · mai",
+            "**មិថុនា** · mithona · juin",
+            "**កក្កដា** · kakada · juillet"
+          ]
+        },
+        {
+          "icon": "📅",
+          "h": "Les mois (suite)",
+          "p": [
+            "**សីហា** · seiha · août",
+            "**កញ្ញា** · kanhaa · septembre",
+            "**តុលា** · tola · octobre",
+            "**វិច្ឆិកា** · vichhika · novembre",
+            "**ធ្នូ** · thnou · décembre"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខែនេះជាខែអ្វី?** · khae-nih chea khae avei? · Quel mois sommes-nous ?"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ខែ signifie « mois » et « lune ». Les noms de mois sont d'origine sanskrite et ne sont pas liés au calendrier lunaire traditionnel khmer."
+          ]
+        }
+      ]
+    },
+    "heures": {
+      "title": "L'heure",
+      "slides": [
+        {
+          "icon": "🕒",
+          "h": "L'heure",
+          "p": [
+            "**ម៉ោង** · maong · heure",
+            "**នាទី** · neati · minute",
+            "**ព្រឹក** · prik · matin",
+            "**រសៀល** · roseal · après-midi",
+            "**ល្ងាច** · lngeach · soir",
+            "**យប់** · yub · nuit",
+            "**កន្លះ** · konlah · demi"
+          ]
+        },
+        {
+          "icon": "🕒",
+          "h": "L'heure (suite)",
+          "p": [
+            "**ឥឡូវនេះ** · eylov-nih · maintenant",
+            "**ពេលណា** · pel-na · quand",
+            "**ម៉ោងប៉ុន្មាន** · maong-ponman · quelle heure"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ឥឡូវនេះម៉ោងប៉ុន្មាន?** · eylov-nih maong ponman? · Quelle heure est-il ?",
+            "**ម៉ោងប្រាំពីរព្រឹក។** · maong pram-pii prik · Il est sept heures du matin."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "On dit ម៉ោង + nombre + moment de la journée : ម៉ោងប្រាំពីរព្រឹក = 7 h du matin ; ម៉ោងប្រាំល្ងាច = 17 h. Le khmer ne compte pas de 13 à 23 : on repart à 1 avec « de l'après-midi, du soir, de la nuit »."
+          ]
+        }
+      ]
+    },
+    "annees": {
+      "title": "Les 12 années",
+      "slides": [
+        {
+          "icon": "🐀",
+          "h": "Les 12 années",
+          "p": [
+            "**ឆ្នាំជូត** · chhnam-chuot · année du rat",
+            "**ឆ្នាំឆ្លូវ** · chhnam-chhlov · année du bœuf",
+            "**ឆ្នាំខាល** · chhnam-khal · année du tigre",
+            "**ឆ្នាំថោះ** · chhnam-thoh · année du lapin",
+            "**ឆ្នាំរោង** · chhnam-rong · année du dragon",
+            "**ឆ្នាំម្សាញ់** · chhnam-msanh · année du serpent",
+            "**ឆ្នាំមមី** · chhnam-momi · année du cheval"
+          ]
+        },
+        {
+          "icon": "🐀",
+          "h": "Les 12 années (suite)",
+          "p": [
+            "**ឆ្នាំមមែ** · chhnam-momae · année de la chèvre",
+            "**ឆ្នាំវក** · chhnam-vok · année du singe",
+            "**ឆ្នាំរកា** · chhnam-roka · année du coq",
+            "**ឆ្នាំច** · chhnam-cho · année du chien",
+            "**ឆ្នាំកុរ** · chhnam-kor · année du cochon"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Comme dans le zodiaque chinois, le calendrier khmer suit un cycle de 12 années d'animaux. Chaque nom est un mot ancien, souvent différent du mot courant de l'animal."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "samedi",
+        "mercredi",
+        "jeudi",
+        "mardi"
+      ],
+      "why": "ថ្ងៃសៅរ៍ se lit « thngai-sao » : samedi.",
+      "big": "ថ្ងៃសៅរ៍",
+      "id": "kh-jours-001",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mardi",
+        "lundi",
+        "mercredi",
+        "jeudi"
+      ],
+      "why": "ថ្ងៃអង្គារ se lit « thngai-angkea » : mardi.",
+      "big": "ថ្ងៃអង្គារ",
+      "id": "kh-jours-002",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thngai-sao",
+        "thngai-atit",
+        "thngai-angkea",
+        "thngai-chan"
+      ],
+      "why": "ថ្ងៃសៅរ៍ se lit « thngai-sao » : samedi.",
+      "big": "ថ្ងៃសៅរ៍",
+      "id": "kh-jours-003",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Quel jour vient après jeudi (ថ្ងៃព្រហស្បតិ៍) ?",
+      "c": [
+        "ថ្ងៃសុក្រ",
+        "ថ្ងៃព្រហស្បតិ៍",
+        "ថ្ងៃច័ន្ទ",
+        "ថ្ងៃពុធ"
+      ],
+      "why": "Après jeudi (ថ្ងៃព្រហស្បតិ៍) vient vendredi : ថ្ងៃសុក្រ (« thngai-sok »).",
+      "kh": true,
+      "id": "kh-jours-004",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Quel jour vient après mercredi (ថ្ងៃពុធ) ?",
+      "c": [
+        "ថ្ងៃព្រហស្បតិ៍",
+        "ថ្ងៃអង្គារ",
+        "ថ្ងៃសៅរ៍",
+        "ថ្ងៃសុក្រ"
+      ],
+      "why": "Après mercredi (ថ្ងៃពុធ) vient jeudi : ថ្ងៃព្រហស្បតិ៍ (« thngai-prohoat »).",
+      "kh": true,
+      "id": "kh-jours-005",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "vendredi",
+        "mercredi",
+        "hier",
+        "jeudi"
+      ],
+      "why": "ថ្ងៃសុក្រ se lit « thngai-sok » : vendredi.",
+      "big": "ថ្ងៃសុក្រ",
+      "id": "kh-jours-006",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thngai-nih",
+        "thngai-chan",
+        "thngai-angkea",
+        "thngai-prohoat"
+      ],
+      "why": "ថ្ងៃនេះ se lit « thngai-nih » : aujourd'hui.",
+      "big": "ថ្ងៃនេះ",
+      "id": "kh-jours-007",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thngai-sok",
+        "thngai-angkea",
+        "msel-minh",
+        "thngai-sao"
+      ],
+      "why": "ថ្ងៃសុក្រ se lit « thngai-sok » : vendredi.",
+      "big": "ថ្ងៃសុក្រ",
+      "id": "kh-jours-008",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "hier",
+        "demain",
+        "samedi",
+        "mardi"
+      ],
+      "why": "ម្សិលមិញ se lit « msel-minh » : hier.",
+      "big": "ម្សិលមិញ",
+      "id": "kh-jours-009",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « dimanche » en khmer ?",
+      "c": [
+        "ថ្ងៃអាទិត្យ",
+        "ថ្ងៃច័ន្ទ",
+        "ថ្ងៃនេះ",
+        "ថ្ងៃព្រហស្បតិ៍"
+      ],
+      "why": "« dimanche » se dit ថ្ងៃអាទិត្យ (« thngai-atit »).",
+      "kh": true,
+      "id": "kh-jours-010",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Quel jour vient après mardi (ថ្ងៃអង្គារ) ?",
+      "c": [
+        "ថ្ងៃពុធ",
+        "ថ្ងៃច័ន្ទ",
+        "ថ្ងៃសុក្រ",
+        "ថ្ងៃអាទិត្យ"
+      ],
+      "why": "Après mardi (ថ្ងៃអង្គារ) vient mercredi : ថ្ងៃពុធ (« thngai-put »).",
+      "kh": true,
+      "id": "kh-jours-011",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thngai-chan",
+        "thngai-sok",
+        "thngai-saek",
+        "thngai-angkea"
+      ],
+      "why": "ថ្ងៃច័ន្ទ se lit « thngai-chan » : lundi.",
+      "big": "ថ្ងៃច័ន្ទ",
+      "id": "kh-jours-012",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "lundi",
+        "vendredi",
+        "mardi",
+        "mercredi"
+      ],
+      "why": "ថ្ងៃច័ន្ទ se lit « thngai-chan » : lundi.",
+      "big": "ថ្ងៃច័ន្ទ",
+      "id": "kh-jours-013",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Quel jour vient après samedi (ថ្ងៃសៅរ៍) ?",
+      "c": [
+        "ថ្ងៃអាទិត្យ",
+        "ថ្ងៃអង្គារ",
+        "ថ្ងៃព្រហស្បតិ៍",
+        "ថ្ងៃពុធ"
+      ],
+      "why": "Après samedi (ថ្ងៃសៅរ៍) vient dimanche : ថ្ងៃអាទិត្យ (« thngai-atit »).",
+      "kh": true,
+      "id": "kh-jours-014",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « samedi » en khmer ?",
+      "c": [
+        "ថ្ងៃសៅរ៍",
+        "ថ្ងៃនេះ",
+        "ថ្ងៃសុក្រ",
+        "ថ្ងៃអង្គារ"
+      ],
+      "why": "« samedi » se dit ថ្ងៃសៅរ៍ (« thngai-sao »).",
+      "kh": true,
+      "id": "kh-jours-015",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "msel-minh",
+        "thngai-saek",
+        "thngai-nih",
+        "thngai-put"
+      ],
+      "why": "ម្សិលមិញ se lit « msel-minh » : hier.",
+      "big": "ម្សិលមិញ",
+      "id": "kh-jours-016",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "demain",
+        "dimanche",
+        "mardi",
+        "samedi"
+      ],
+      "why": "ថ្ងៃស្អែក se lit « thngai-saek » : demain.",
+      "big": "ថ្ងៃស្អែក",
+      "id": "kh-jours-017",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « hier » en khmer ?",
+      "c": [
+        "ម្សិលមិញ",
+        "ថ្ងៃពុធ",
+        "ថ្ងៃស្អែក",
+        "ថ្ងៃសុក្រ"
+      ],
+      "why": "« hier » se dit ម្សិលមិញ (« msel-minh »).",
+      "kh": true,
+      "id": "kh-jours-018",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « lundi » en khmer ?",
+      "c": [
+        "ថ្ងៃច័ន្ទ",
+        "ថ្ងៃសុក្រ",
+        "ថ្ងៃអាទិត្យ",
+        "ថ្ងៃស្អែក"
+      ],
+      "why": "« lundi » se dit ថ្ងៃច័ន្ទ (« thngai-chan »).",
+      "kh": true,
+      "id": "kh-jours-019",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « aujourd'hui » en khmer ?",
+      "c": [
+        "ថ្ងៃនេះ",
+        "ថ្ងៃច័ន្ទ",
+        "ម្សិលមិញ",
+        "ថ្ងៃសៅរ៍"
+      ],
+      "why": "« aujourd'hui » se dit ថ្ងៃនេះ (« thngai-nih »).",
+      "kh": true,
+      "id": "kh-jours-020",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thngai-prohoat",
+        "thngai-put",
+        "thngai-sao",
+        "thngai-angkea"
+      ],
+      "why": "ថ្ងៃព្រហស្បតិ៍ se lit « thngai-prohoat » : jeudi.",
+      "big": "ថ្ងៃព្រហស្បតិ៍",
+      "id": "kh-jours-021",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « demain » en khmer ?",
+      "c": [
+        "ថ្ងៃស្អែក",
+        "ថ្ងៃអង្គារ",
+        "ថ្ងៃពុធ",
+        "ម្សិលមិញ"
+      ],
+      "why": "« demain » se dit ថ្ងៃស្អែក (« thngai-saek »).",
+      "kh": true,
+      "id": "kh-jours-022",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thngai-saek",
+        "thngai-nih",
+        "thngai-angkea",
+        "thngai-atit"
+      ],
+      "why": "ថ្ងៃស្អែក se lit « thngai-saek » : demain.",
+      "big": "ថ្ងៃស្អែក",
+      "id": "kh-jours-023",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thngai-angkea",
+        "thngai-nih",
+        "thngai-sao",
+        "thngai-saek"
+      ],
+      "why": "ថ្ងៃអង្គារ se lit « thngai-angkea » : mardi.",
+      "big": "ថ្ងៃអង្គារ",
+      "id": "kh-jours-024",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Quel jour vient après dimanche (ថ្ងៃអាទិត្យ) ?",
+      "c": [
+        "ថ្ងៃច័ន្ទ",
+        "ថ្ងៃពុធ",
+        "ថ្ងៃព្រហស្បតិ៍",
+        "ថ្ងៃសៅរ៍"
+      ],
+      "why": "Après dimanche (ថ្ងៃអាទិត្យ) vient lundi : ថ្ងៃច័ន្ទ (« thngai-chan »).",
+      "kh": true,
+      "id": "kh-jours-025",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mercredi",
+        "mardi",
+        "aujourd'hui",
+        "vendredi"
+      ],
+      "why": "ថ្ងៃពុធ se lit « thngai-put » : mercredi.",
+      "big": "ថ្ងៃពុធ",
+      "id": "kh-jours-026",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Quel jour vient après lundi (ថ្ងៃច័ន្ទ) ?",
+      "c": [
+        "ថ្ងៃអង្គារ",
+        "ថ្ងៃពុធ",
+        "ថ្ងៃសុក្រ",
+        "ថ្ងៃព្រហស្បតិ៍"
+      ],
+      "why": "Après lundi (ថ្ងៃច័ន្ទ) vient mardi : ថ្ងៃអង្គារ (« thngai-angkea »).",
+      "kh": true,
+      "id": "kh-jours-027",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Quel jour vient après vendredi (ថ្ងៃសុក្រ) ?",
+      "c": [
+        "ថ្ងៃសៅរ៍",
+        "ថ្ងៃពុធ",
+        "ថ្ងៃច័ន្ទ",
+        "ថ្ងៃអង្គារ"
+      ],
+      "why": "Après vendredi (ថ្ងៃសុក្រ) vient samedi : ថ្ងៃសៅរ៍ (« thngai-sao »).",
+      "kh": true,
+      "id": "kh-jours-028",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mardi » en khmer ?",
+      "c": [
+        "ថ្ងៃអង្គារ",
+        "ថ្ងៃសៅរ៍",
+        "ថ្ងៃស្អែក",
+        "ម្សិលមិញ"
+      ],
+      "why": "« mardi » se dit ថ្ងៃអង្គារ (« thngai-angkea »).",
+      "kh": true,
+      "id": "kh-jours-029",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "dimanche",
+        "samedi",
+        "hier",
+        "mercredi"
+      ],
+      "why": "ថ្ងៃអាទិត្យ se lit « thngai-atit » : dimanche.",
+      "big": "ថ្ងៃអាទិត្យ",
+      "id": "kh-jours-030",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « jeudi » en khmer ?",
+      "c": [
+        "ថ្ងៃព្រហស្បតិ៍",
+        "ថ្ងៃពុធ",
+        "ថ្ងៃនេះ",
+        "ម្សិលមិញ"
+      ],
+      "why": "« jeudi » se dit ថ្ងៃព្រហស្បតិ៍ (« thngai-prohoat »).",
+      "kh": true,
+      "id": "kh-jours-031",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « vendredi » en khmer ?",
+      "c": [
+        "ថ្ងៃសុក្រ",
+        "ម្សិលមិញ",
+        "ថ្ងៃនេះ",
+        "ថ្ងៃអាទិត្យ"
+      ],
+      "why": "« vendredi » se dit ថ្ងៃសុក្រ (« thngai-sok »).",
+      "kh": true,
+      "id": "kh-jours-032",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "aujourd'hui",
+        "mercredi",
+        "samedi",
+        "dimanche"
+      ],
+      "why": "ថ្ងៃនេះ se lit « thngai-nih » : aujourd'hui.",
+      "big": "ថ្ងៃនេះ",
+      "id": "kh-jours-033",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "jeudi",
+        "mardi",
+        "lundi",
+        "dimanche"
+      ],
+      "why": "ថ្ងៃព្រហស្បតិ៍ se lit « thngai-prohoat » : jeudi.",
+      "big": "ថ្ងៃព្រហស្បតិ៍",
+      "id": "kh-jours-034",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thngai-atit",
+        "thngai-put",
+        "msel-minh",
+        "thngai-angkea"
+      ],
+      "why": "ថ្ងៃអាទិត្យ se lit « thngai-atit » : dimanche.",
+      "big": "ថ្ងៃអាទិត្យ",
+      "id": "kh-jours-035",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thngai-put",
+        "thngai-atit",
+        "thngai-sok",
+        "thngai-chan"
+      ],
+      "why": "ថ្ងៃពុធ se lit « thngai-put » : mercredi.",
+      "big": "ថ្ងៃពុធ",
+      "id": "kh-jours-036",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mercredi » en khmer ?",
+      "c": [
+        "ថ្ងៃពុធ",
+        "ថ្ងៃនេះ",
+        "ថ្ងៃសៅរ៍",
+        "ថ្ងៃអង្គារ"
+      ],
+      "why": "« mercredi » se dit ថ្ងៃពុធ (« thngai-put »).",
+      "kh": true,
+      "id": "kh-jours-037",
+      "cat": "jours"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « septembre » en khmer ?",
+      "c": [
+        "កញ្ញា",
+        "វិច្ឆិកា",
+        "មេសា",
+        "មិថុនា"
+      ],
+      "why": "« septembre » se dit កញ្ញា (« kanhaa »).",
+      "kh": true,
+      "id": "kh-mois-001",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mai » en khmer ?",
+      "c": [
+        "ឧសភា",
+        "កុម្ភៈ",
+        "មេសា",
+        "ធ្នូ"
+      ],
+      "why": "« mai » se dit ឧសភា (« usaphea »).",
+      "kh": true,
+      "id": "kh-mois-002",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « novembre » en khmer ?",
+      "c": [
+        "វិច្ឆិកា",
+        "ឧសភា",
+        "ធ្នូ",
+        "មេសា"
+      ],
+      "why": "« novembre » se dit វិច្ឆិកា (« vichhika »).",
+      "kh": true,
+      "id": "kh-mois-003",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "décembre",
+        "janvier",
+        "octobre",
+        "novembre"
+      ],
+      "why": "ធ្នូ se lit « thnou » : décembre.",
+      "big": "ធ្នូ",
+      "id": "kh-mois-004",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mithona",
+        "kakada",
+        "kompheak",
+        "makara"
+      ],
+      "why": "មិថុនា se lit « mithona » : juin.",
+      "big": "មិថុនា",
+      "id": "kh-mois-005",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « juin » en khmer ?",
+      "c": [
+        "មិថុនា",
+        "កុម្ភៈ",
+        "កក្កដា",
+        "មីនា"
+      ],
+      "why": "« juin » se dit មិថុនា (« mithona »).",
+      "kh": true,
+      "id": "kh-mois-006",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « décembre » en khmer ?",
+      "c": [
+        "ធ្នូ",
+        "ឧសភា",
+        "មីនា",
+        "សីហា"
+      ],
+      "why": "« décembre » se dit ធ្នូ (« thnou »).",
+      "kh": true,
+      "id": "kh-mois-007",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "novembre",
+        "août",
+        "octobre",
+        "janvier"
+      ],
+      "why": "វិច្ឆិកា se lit « vichhika » : novembre.",
+      "big": "វិច្ឆិកា",
+      "id": "kh-mois-008",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Quel mois vient après mai (ឧសភា) ?",
+      "c": [
+        "មិថុនា",
+        "ធ្នូ",
+        "កុម្ភៈ",
+        "មករា"
+      ],
+      "why": "Après mai (ឧសភា) vient juin : មិថុនា (« mithona »).",
+      "kh": true,
+      "id": "kh-mois-009",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tola",
+        "vichhika",
+        "kompheak",
+        "thnou"
+      ],
+      "why": "តុលា se lit « tola » : octobre.",
+      "big": "តុលា",
+      "id": "kh-mois-010",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mars » en khmer ?",
+      "c": [
+        "មីនា",
+        "វិច្ឆិកា",
+        "តុលា",
+        "ឧសភា"
+      ],
+      "why": "« mars » se dit មីនា (« mina »).",
+      "kh": true,
+      "id": "kh-mois-011",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kanhaa",
+        "thnou",
+        "vichhika",
+        "mesa"
+      ],
+      "why": "កញ្ញា se lit « kanhaa » : septembre.",
+      "big": "កញ្ញា",
+      "id": "kh-mois-012",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "août",
+        "juin",
+        "février",
+        "mai"
+      ],
+      "why": "សីហា se lit « seiha » : août.",
+      "big": "សីហា",
+      "id": "kh-mois-013",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « août » en khmer ?",
+      "c": [
+        "សីហា",
+        "កក្កដា",
+        "កញ្ញា",
+        "កុម្ភៈ"
+      ],
+      "why": "« août » se dit សីហា (« seiha »).",
+      "kh": true,
+      "id": "kh-mois-014",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mesa",
+        "makara",
+        "vichhika",
+        "kompheak"
+      ],
+      "why": "មេសា se lit « mesa » : avril.",
+      "big": "មេសា",
+      "id": "kh-mois-015",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Quel mois vient après janvier (មករា) ?",
+      "c": [
+        "កុម្ភៈ",
+        "សីហា",
+        "វិច្ឆិកា",
+        "កញ្ញា"
+      ],
+      "why": "Après janvier (មករា) vient février : កុម្ភៈ (« kompheak »).",
+      "kh": true,
+      "id": "kh-mois-016",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kakada",
+        "seiha",
+        "mina",
+        "kanhaa"
+      ],
+      "why": "កក្កដា se lit « kakada » : juillet.",
+      "big": "កក្កដា",
+      "id": "kh-mois-017",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mars",
+        "octobre",
+        "juillet",
+        "avril"
+      ],
+      "why": "មីនា se lit « mina » : mars.",
+      "big": "មីនា",
+      "id": "kh-mois-018",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "juillet",
+        "octobre",
+        "août",
+        "septembre"
+      ],
+      "why": "កក្កដា se lit « kakada » : juillet.",
+      "big": "កក្កដា",
+      "id": "kh-mois-019",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "janvier",
+        "août",
+        "décembre",
+        "juillet"
+      ],
+      "why": "មករា se lit « makara » : janvier.",
+      "big": "មករា",
+      "id": "kh-mois-020",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "octobre",
+        "novembre",
+        "février",
+        "avril"
+      ],
+      "why": "តុលា se lit « tola » : octobre.",
+      "big": "តុលា",
+      "id": "kh-mois-021",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "février",
+        "juin",
+        "octobre",
+        "juillet"
+      ],
+      "why": "កុម្ភៈ se lit « kompheak » : février.",
+      "big": "កុម្ភៈ",
+      "id": "kh-mois-022",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Quel mois vient après décembre (ធ្នូ) ?",
+      "c": [
+        "មករា",
+        "សីហា",
+        "មេសា",
+        "តុលា"
+      ],
+      "why": "Après décembre (ធ្នូ) vient janvier : មករា (« makara »).",
+      "kh": true,
+      "id": "kh-mois-023",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thnou",
+        "mithona",
+        "tola",
+        "kanhaa"
+      ],
+      "why": "ធ្នូ se lit « thnou » : décembre.",
+      "big": "ធ្នូ",
+      "id": "kh-mois-024",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kompheak",
+        "kanhaa",
+        "thnou",
+        "tola"
+      ],
+      "why": "កុម្ភៈ se lit « kompheak » : février.",
+      "big": "កុម្ភៈ",
+      "id": "kh-mois-025",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mina",
+        "vichhika",
+        "seiha",
+        "kakada"
+      ],
+      "why": "មីនា se lit « mina » : mars.",
+      "big": "មីនា",
+      "id": "kh-mois-026",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « juillet » en khmer ?",
+      "c": [
+        "កក្កដា",
+        "វិច្ឆិកា",
+        "កុម្ភៈ",
+        "មិថុនា"
+      ],
+      "why": "« juillet » se dit កក្កដា (« kakada »).",
+      "kh": true,
+      "id": "kh-mois-027",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "septembre",
+        "juillet",
+        "octobre",
+        "février"
+      ],
+      "why": "កញ្ញា se lit « kanhaa » : septembre.",
+      "big": "កញ្ញា",
+      "id": "kh-mois-028",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Quel mois vient après avril (មេសា) ?",
+      "c": [
+        "ឧសភា",
+        "មិថុនា",
+        "មីនា",
+        "សីហា"
+      ],
+      "why": "Après avril (មេសា) vient mai : ឧសភា (« usaphea »).",
+      "kh": true,
+      "id": "kh-mois-029",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mai",
+        "septembre",
+        "janvier",
+        "juin"
+      ],
+      "why": "ឧសភា se lit « usaphea » : mai.",
+      "big": "ឧសភា",
+      "id": "kh-mois-030",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « octobre » en khmer ?",
+      "c": [
+        "តុលា",
+        "សីហា",
+        "ធ្នូ",
+        "កញ្ញា"
+      ],
+      "why": "« octobre » se dit តុលា (« tola »).",
+      "kh": true,
+      "id": "kh-mois-031",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "avril",
+        "juillet",
+        "février",
+        "décembre"
+      ],
+      "why": "មេសា se lit « mesa » : avril.",
+      "big": "មេសា",
+      "id": "kh-mois-032",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « janvier » en khmer ?",
+      "c": [
+        "មករា",
+        "ធ្នូ",
+        "មីនា",
+        "មេសា"
+      ],
+      "why": "« janvier » se dit មករា (« makara »).",
+      "kh": true,
+      "id": "kh-mois-033",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "seiha",
+        "makara",
+        "kakada",
+        "thnou"
+      ],
+      "why": "សីហា se lit « seiha » : août.",
+      "big": "សីហា",
+      "id": "kh-mois-034",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « février » en khmer ?",
+      "c": [
+        "កុម្ភៈ",
+        "សីហា",
+        "ឧសភា",
+        "មេសា"
+      ],
+      "why": "« février » se dit កុម្ភៈ (« kompheak »).",
+      "kh": true,
+      "id": "kh-mois-035",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "juin",
+        "janvier",
+        "décembre",
+        "octobre"
+      ],
+      "why": "មិថុនា se lit « mithona » : juin.",
+      "big": "មិថុនា",
+      "id": "kh-mois-036",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Quel mois vient après octobre (តុលា) ?",
+      "c": [
+        "វិច្ឆិកា",
+        "សីហា",
+        "ធ្នូ",
+        "មីនា"
+      ],
+      "why": "Après octobre (តុលា) vient novembre : វិច្ឆិកា (« vichhika »).",
+      "kh": true,
+      "id": "kh-mois-037",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "makara",
+        "thnou",
+        "vichhika",
+        "usaphea"
+      ],
+      "why": "មករា se lit « makara » : janvier.",
+      "big": "មករា",
+      "id": "kh-mois-038",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "vichhika",
+        "mesa",
+        "mithona",
+        "seiha"
+      ],
+      "why": "វិច្ឆិកា se lit « vichhika » : novembre.",
+      "big": "វិច្ឆិកា",
+      "id": "kh-mois-039",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Quel mois vient après mars (មីនា) ?",
+      "c": [
+        "មេសា",
+        "មីនា",
+        "កញ្ញា",
+        "ធ្នូ"
+      ],
+      "why": "Après mars (មីនា) vient avril : មេសា (« mesa »).",
+      "kh": true,
+      "id": "kh-mois-040",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « avril » en khmer ?",
+      "c": [
+        "មេសា",
+        "តុលា",
+        "មិថុនា",
+        "មករា"
+      ],
+      "why": "« avril » se dit មេសា (« mesa »).",
+      "kh": true,
+      "id": "kh-mois-041",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "usaphea",
+        "kakada",
+        "vichhika",
+        "kanhaa"
+      ],
+      "why": "ឧសភា se lit « usaphea » : mai.",
+      "big": "ឧសភា",
+      "id": "kh-mois-042",
+      "cat": "mois"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "quelle heure",
+        "quand",
+        "après-midi",
+        "matin"
+      ],
+      "why": "ម៉ោងប៉ុន្មាន se lit « maong-ponman » : quelle heure.",
+      "big": "ម៉ោងប៉ុន្មាន",
+      "id": "kh-heures-001",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "lngeach",
+        "pel-na",
+        "roseal",
+        "maong-ponman"
+      ],
+      "why": "ល្ងាច se lit « lngeach » : soir.",
+      "big": "ល្ងាច",
+      "id": "kh-heures-002",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "nuit",
+        "minute",
+        "quelle heure",
+        "quand"
+      ],
+      "why": "យប់ se lit « yub » : nuit.",
+      "big": "យប់",
+      "id": "kh-heures-003",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « nuit » en khmer ?",
+      "c": [
+        "យប់",
+        "រសៀល",
+        "ល្ងាច",
+        "ពេលណា"
+      ],
+      "why": "« nuit » se dit យប់ (« yub »).",
+      "kh": true,
+      "id": "kh-heures-004",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "après-midi",
+        "matin",
+        "quelle heure",
+        "demi"
+      ],
+      "why": "រសៀល se lit « roseal » : après-midi.",
+      "big": "រសៀល",
+      "id": "kh-heures-005",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "pel-na",
+        "roseal",
+        "prik",
+        "konlah"
+      ],
+      "why": "ពេលណា se lit « pel-na » : quand.",
+      "big": "ពេលណា",
+      "id": "kh-heures-006",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "demi",
+        "quelle heure",
+        "après-midi",
+        "heure"
+      ],
+      "why": "កន្លះ se lit « konlah » : demi.",
+      "big": "កន្លះ",
+      "id": "kh-heures-007",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "prik",
+        "yub",
+        "neati",
+        "lngeach"
+      ],
+      "why": "ព្រឹក se lit « prik » : matin.",
+      "big": "ព្រឹក",
+      "id": "kh-heures-008",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "quand",
+        "matin",
+        "nuit",
+        "demi"
+      ],
+      "why": "ពេលណា se lit « pel-na » : quand.",
+      "big": "ពេលណា",
+      "id": "kh-heures-009",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "heure",
+        "quand",
+        "après-midi",
+        "quelle heure"
+      ],
+      "why": "ម៉ោង se lit « maong » : heure.",
+      "big": "ម៉ោង",
+      "id": "kh-heures-010",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "matin",
+        "soir",
+        "demi",
+        "maintenant"
+      ],
+      "why": "ព្រឹក se lit « prik » : matin.",
+      "big": "ព្រឹក",
+      "id": "kh-heures-011",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « quelle heure » en khmer ?",
+      "c": [
+        "ម៉ោងប៉ុន្មាន",
+        "យប់",
+        "ម៉ោង",
+        "ពេលណា"
+      ],
+      "why": "« quelle heure » se dit ម៉ោងប៉ុន្មាន (« maong-ponman »).",
+      "kh": true,
+      "id": "kh-heures-012",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "yub",
+        "maong",
+        "pel-na",
+        "eylov-nih"
+      ],
+      "why": "យប់ se lit « yub » : nuit.",
+      "big": "យប់",
+      "id": "kh-heures-013",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « après-midi » en khmer ?",
+      "c": [
+        "រសៀល",
+        "យប់",
+        "ព្រឹក",
+        "ពេលណា"
+      ],
+      "why": "« après-midi » se dit រសៀល (« roseal »).",
+      "kh": true,
+      "id": "kh-heures-014",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « demi » en khmer ?",
+      "c": [
+        "កន្លះ",
+        "ពេលណា",
+        "ព្រឹក",
+        "យប់"
+      ],
+      "why": "« demi » se dit កន្លះ (« konlah »).",
+      "kh": true,
+      "id": "kh-heures-015",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « soir » en khmer ?",
+      "c": [
+        "ល្ងាច",
+        "រសៀល",
+        "យប់",
+        "កន្លះ"
+      ],
+      "why": "« soir » se dit ល្ងាច (« lngeach »).",
+      "kh": true,
+      "id": "kh-heures-016",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "neati",
+        "maong",
+        "yub",
+        "konlah"
+      ],
+      "why": "នាទី se lit « neati » : minute.",
+      "big": "នាទី",
+      "id": "kh-heures-017",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "maong-ponman",
+        "prik",
+        "yub",
+        "konlah"
+      ],
+      "why": "ម៉ោងប៉ុន្មាន se lit « maong-ponman » : quelle heure.",
+      "big": "ម៉ោងប៉ុន្មាន",
+      "id": "kh-heures-018",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "minute",
+        "quand",
+        "nuit",
+        "heure"
+      ],
+      "why": "នាទី se lit « neati » : minute.",
+      "big": "នាទី",
+      "id": "kh-heures-019",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "konlah",
+        "roseal",
+        "eylov-nih",
+        "neati"
+      ],
+      "why": "កន្លះ se lit « konlah » : demi.",
+      "big": "កន្លះ",
+      "id": "kh-heures-020",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « matin » en khmer ?",
+      "c": [
+        "ព្រឹក",
+        "យប់",
+        "កន្លះ",
+        "រសៀល"
+      ],
+      "why": "« matin » se dit ព្រឹក (« prik »).",
+      "kh": true,
+      "id": "kh-heures-021",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "maintenant",
+        "quand",
+        "matin",
+        "quelle heure"
+      ],
+      "why": "ឥឡូវនេះ se lit « eylov-nih » : maintenant.",
+      "big": "ឥឡូវនេះ",
+      "id": "kh-heures-022",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « maintenant » en khmer ?",
+      "c": [
+        "ឥឡូវនេះ",
+        "ព្រឹក",
+        "ល្ងាច",
+        "យប់"
+      ],
+      "why": "« maintenant » se dit ឥឡូវនេះ (« eylov-nih »).",
+      "kh": true,
+      "id": "kh-heures-023",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « heure » en khmer ?",
+      "c": [
+        "ម៉ោង",
+        "នាទី",
+        "ឥឡូវនេះ",
+        "កន្លះ"
+      ],
+      "why": "« heure » se dit ម៉ោង (« maong »).",
+      "kh": true,
+      "id": "kh-heures-024",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "maong",
+        "roseal",
+        "yub",
+        "konlah"
+      ],
+      "why": "ម៉ោង se lit « maong » : heure.",
+      "big": "ម៉ោង",
+      "id": "kh-heures-025",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "soir",
+        "après-midi",
+        "nuit",
+        "demi"
+      ],
+      "why": "ល្ងាច se lit « lngeach » : soir.",
+      "big": "ល្ងាច",
+      "id": "kh-heures-026",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "eylov-nih",
+        "konlah",
+        "maong",
+        "yub"
+      ],
+      "why": "ឥឡូវនេះ se lit « eylov-nih » : maintenant.",
+      "big": "ឥឡូវនេះ",
+      "id": "kh-heures-027",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « minute » en khmer ?",
+      "c": [
+        "នាទី",
+        "ឥឡូវនេះ",
+        "កន្លះ",
+        "រសៀល"
+      ],
+      "why": "« minute » se dit នាទី (« neati »).",
+      "kh": true,
+      "id": "kh-heures-028",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « quand » en khmer ?",
+      "c": [
+        "ពេលណា",
+        "ម៉ោងប៉ុន្មាន",
+        "កន្លះ",
+        "ល្ងាច"
+      ],
+      "why": "« quand » se dit ពេលណា (« pel-na »).",
+      "kh": true,
+      "id": "kh-heures-029",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "roseal",
+        "konlah",
+        "eylov-nih",
+        "pel-na"
+      ],
+      "why": "រសៀល se lit « roseal » : après-midi.",
+      "big": "រសៀល",
+      "id": "kh-heures-030",
+      "cat": "heures"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du lapin",
+        "année du coq",
+        "année du rat",
+        "année du bœuf"
+      ],
+      "why": "ឆ្នាំថោះ se lit « chhnam-thoh » : année du lapin.",
+      "big": "ឆ្នាំថោះ",
+      "id": "kh-annees-001",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-cho",
+        "chhnam-momi",
+        "chhnam-kor",
+        "chhnam-chhlov"
+      ],
+      "why": "ឆ្នាំច se lit « chhnam-cho » : année du chien.",
+      "big": "ឆ្នាំច",
+      "id": "kh-annees-002",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du tigre » en khmer ?",
+      "c": [
+        "ឆ្នាំខាល",
+        "ឆ្នាំម្សាញ់",
+        "ឆ្នាំជូត",
+        "ឆ្នាំវក"
+      ],
+      "why": "« année du tigre » se dit ឆ្នាំខាល (« chhnam-khal »).",
+      "kh": true,
+      "id": "kh-annees-003",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-chhlov",
+        "chhnam-msanh",
+        "chhnam-kor",
+        "chhnam-roka"
+      ],
+      "why": "ឆ្នាំឆ្លូវ se lit « chhnam-chhlov » : année du bœuf.",
+      "big": "ឆ្នាំឆ្លូវ",
+      "id": "kh-annees-004",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-thoh",
+        "chhnam-khal",
+        "chhnam-chhlov",
+        "chhnam-cho"
+      ],
+      "why": "ឆ្នាំថោះ se lit « chhnam-thoh » : année du lapin.",
+      "big": "ឆ្នាំថោះ",
+      "id": "kh-annees-005",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-khal",
+        "chhnam-thoh",
+        "chhnam-msanh",
+        "chhnam-roka"
+      ],
+      "why": "ឆ្នាំខាល se lit « chhnam-khal » : année du tigre.",
+      "big": "ឆ្នាំខាល",
+      "id": "kh-annees-006",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du cheval » en khmer ?",
+      "c": [
+        "ឆ្នាំមមី",
+        "ឆ្នាំវក",
+        "ឆ្នាំខាល",
+        "ឆ្នាំថោះ"
+      ],
+      "why": "« année du cheval » se dit ឆ្នាំមមី (« chhnam-momi »).",
+      "kh": true,
+      "id": "kh-annees-007",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du lapin » en khmer ?",
+      "c": [
+        "ឆ្នាំថោះ",
+        "ឆ្នាំឆ្លូវ",
+        "ឆ្នាំច",
+        "ឆ្នាំមមី"
+      ],
+      "why": "« année du lapin » se dit ឆ្នាំថោះ (« chhnam-thoh »).",
+      "kh": true,
+      "id": "kh-annees-008",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du coq",
+        "année du rat",
+        "année du tigre",
+        "année du cheval"
+      ],
+      "why": "ឆ្នាំរកា se lit « chhnam-roka » : année du coq.",
+      "big": "ឆ្នាំរកា",
+      "id": "kh-annees-009",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année de la chèvre » en khmer ?",
+      "c": [
+        "ឆ្នាំមមែ",
+        "ឆ្នាំខាល",
+        "ឆ្នាំរោង",
+        "ឆ្នាំថោះ"
+      ],
+      "why": "« année de la chèvre » se dit ឆ្នាំមមែ (« chhnam-momae »).",
+      "kh": true,
+      "id": "kh-annees-010",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-rong",
+        "chhnam-vok",
+        "chhnam-momi",
+        "chhnam-roka"
+      ],
+      "why": "ឆ្នាំរោង se lit « chhnam-rong » : année du dragon.",
+      "big": "ឆ្នាំរោង",
+      "id": "kh-annees-011",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du coq » en khmer ?",
+      "c": [
+        "ឆ្នាំរកា",
+        "ឆ្នាំវក",
+        "ឆ្នាំច",
+        "ឆ្នាំថោះ"
+      ],
+      "why": "« année du coq » se dit ឆ្នាំរកា (« chhnam-roka »).",
+      "kh": true,
+      "id": "kh-annees-012",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du dragon » en khmer ?",
+      "c": [
+        "ឆ្នាំរោង",
+        "ឆ្នាំថោះ",
+        "ឆ្នាំវក",
+        "ឆ្នាំមមែ"
+      ],
+      "why": "« année du dragon » se dit ឆ្នាំរោង (« chhnam-rong »).",
+      "kh": true,
+      "id": "kh-annees-013",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du serpent » en khmer ?",
+      "c": [
+        "ឆ្នាំម្សាញ់",
+        "ឆ្នាំជូត",
+        "ឆ្នាំវក",
+        "ឆ្នាំច"
+      ],
+      "why": "« année du serpent » se dit ឆ្នាំម្សាញ់ (« chhnam-msanh »).",
+      "kh": true,
+      "id": "kh-annees-014",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-chuot",
+        "chhnam-chhlov",
+        "chhnam-msanh",
+        "chhnam-roka"
+      ],
+      "why": "ឆ្នាំជូត se lit « chhnam-chuot » : année du rat.",
+      "big": "ឆ្នាំជូត",
+      "id": "kh-annees-015",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-momi",
+        "chhnam-chhlov",
+        "chhnam-vok",
+        "chhnam-momae"
+      ],
+      "why": "ឆ្នាំមមី se lit « chhnam-momi » : année du cheval.",
+      "big": "ឆ្នាំមមី",
+      "id": "kh-annees-016",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du bœuf",
+        "année du dragon",
+        "année du cochon",
+        "année du coq"
+      ],
+      "why": "ឆ្នាំឆ្លូវ se lit « chhnam-chhlov » : année du bœuf.",
+      "big": "ឆ្នាំឆ្លូវ",
+      "id": "kh-annees-017",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du cochon",
+        "année de la chèvre",
+        "année du rat",
+        "année du serpent"
+      ],
+      "why": "ឆ្នាំកុរ se lit « chhnam-kor » : année du cochon.",
+      "big": "ឆ្នាំកុរ",
+      "id": "kh-annees-018",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-momae",
+        "chhnam-chuot",
+        "chhnam-thoh",
+        "chhnam-vok"
+      ],
+      "why": "ឆ្នាំមមែ se lit « chhnam-momae » : année de la chèvre.",
+      "big": "ឆ្នាំមមែ",
+      "id": "kh-annees-019",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du rat",
+        "année du tigre",
+        "année du serpent",
+        "année du lapin"
+      ],
+      "why": "ឆ្នាំជូត se lit « chhnam-chuot » : année du rat.",
+      "big": "ឆ្នាំជូត",
+      "id": "kh-annees-020",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du singe",
+        "année du cochon",
+        "année du dragon",
+        "année du lapin"
+      ],
+      "why": "ឆ្នាំវក se lit « chhnam-vok » : année du singe.",
+      "big": "ឆ្នាំវក",
+      "id": "kh-annees-021",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-msanh",
+        "chhnam-thoh",
+        "chhnam-cho",
+        "chhnam-rong"
+      ],
+      "why": "ឆ្នាំម្សាញ់ se lit « chhnam-msanh » : année du serpent.",
+      "big": "ឆ្នាំម្សាញ់",
+      "id": "kh-annees-022",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du serpent",
+        "année du lapin",
+        "année du cheval",
+        "année du rat"
+      ],
+      "why": "ឆ្នាំម្សាញ់ se lit « chhnam-msanh » : année du serpent.",
+      "big": "ឆ្នាំម្សាញ់",
+      "id": "kh-annees-023",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du rat » en khmer ?",
+      "c": [
+        "ឆ្នាំជូត",
+        "ឆ្នាំខាល",
+        "ឆ្នាំម្សាញ់",
+        "ឆ្នាំឆ្លូវ"
+      ],
+      "why": "« année du rat » se dit ឆ្នាំជូត (« chhnam-chuot »).",
+      "kh": true,
+      "id": "kh-annees-024",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-roka",
+        "chhnam-vok",
+        "chhnam-rong",
+        "chhnam-thoh"
+      ],
+      "why": "ឆ្នាំរកា se lit « chhnam-roka » : année du coq.",
+      "big": "ឆ្នាំរកា",
+      "id": "kh-annees-025",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du dragon",
+        "année de la chèvre",
+        "année du serpent",
+        "année du chien"
+      ],
+      "why": "ឆ្នាំរោង se lit « chhnam-rong » : année du dragon.",
+      "big": "ឆ្នាំរោង",
+      "id": "kh-annees-026",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année de la chèvre",
+        "année du rat",
+        "année du chien",
+        "année du cochon"
+      ],
+      "why": "ឆ្នាំមមែ se lit « chhnam-momae » : année de la chèvre.",
+      "big": "ឆ្នាំមមែ",
+      "id": "kh-annees-027",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du singe » en khmer ?",
+      "c": [
+        "ឆ្នាំវក",
+        "ឆ្នាំជូត",
+        "ឆ្នាំខាល",
+        "ឆ្នាំច"
+      ],
+      "why": "« année du singe » se dit ឆ្នាំវក (« chhnam-vok »).",
+      "kh": true,
+      "id": "kh-annees-028",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du chien",
+        "année du coq",
+        "année du rat",
+        "année du cochon"
+      ],
+      "why": "ឆ្នាំច se lit « chhnam-cho » : année du chien.",
+      "big": "ឆ្នាំច",
+      "id": "kh-annees-029",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-vok",
+        "chhnam-msanh",
+        "chhnam-roka",
+        "chhnam-chuot"
+      ],
+      "why": "ឆ្នាំវក se lit « chhnam-vok » : année du singe.",
+      "big": "ឆ្នាំវក",
+      "id": "kh-annees-030",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du cochon » en khmer ?",
+      "c": [
+        "ឆ្នាំកុរ",
+        "ឆ្នាំខាល",
+        "ឆ្នាំថោះ",
+        "ឆ្នាំម្សាញ់"
+      ],
+      "why": "« année du cochon » se dit ឆ្នាំកុរ (« chhnam-kor »).",
+      "kh": true,
+      "id": "kh-annees-031",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du chien » en khmer ?",
+      "c": [
+        "ឆ្នាំច",
+        "ឆ្នាំជូត",
+        "ឆ្នាំមមែ",
+        "ឆ្នាំមមី"
+      ],
+      "why": "« année du chien » se dit ឆ្នាំច (« chhnam-cho »).",
+      "kh": true,
+      "id": "kh-annees-032",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du tigre",
+        "année du cheval",
+        "année du bœuf",
+        "année de la chèvre"
+      ],
+      "why": "ឆ្នាំខាល se lit « chhnam-khal » : année du tigre.",
+      "big": "ឆ្នាំខាល",
+      "id": "kh-annees-033",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam-kor",
+        "chhnam-cho",
+        "chhnam-chhlov",
+        "chhnam-khal"
+      ],
+      "why": "ឆ្នាំកុរ se lit « chhnam-kor » : année du cochon.",
+      "big": "ឆ្នាំកុរ",
+      "id": "kh-annees-034",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "année du cheval",
+        "année du rat",
+        "année du singe",
+        "année du chien"
+      ],
+      "why": "ឆ្នាំមមី se lit « chhnam-momi » : année du cheval.",
+      "big": "ឆ្នាំមមី",
+      "id": "kh-annees-035",
+      "cat": "annees"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « année du bœuf » en khmer ?",
+      "c": [
+        "ឆ្នាំឆ្លូវ",
+        "ឆ្នាំថោះ",
+        "ឆ្នាំរកា",
+        "ឆ្នាំមមី"
+      ],
+      "why": "« année du bœuf » se dit ឆ្នាំឆ្លូវ (« chhnam-chhlov »).",
+      "kh": true,
+      "id": "kh-annees-036",
+      "cat": "annees"
+    }
+  ]
+}

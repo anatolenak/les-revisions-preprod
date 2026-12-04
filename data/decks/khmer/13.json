@@ -1,0 +1,1003 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "health",
+      "icon": "🩺",
+      "name": "Le corps et la santé"
+    }
+  ],
+  "categories": [
+    {
+      "id": "corps",
+      "icon": "🧍",
+      "name": "Le corps",
+      "ch": "health"
+    },
+    {
+      "id": "sante",
+      "icon": "🩺",
+      "name": "Santé",
+      "ch": "health"
+    }
+  ],
+  "lessons": {
+    "corps": {
+      "title": "Le corps",
+      "slides": [
+        {
+          "icon": "🧍",
+          "h": "Le corps",
+          "p": [
+            "**ក្បាល** · kbal · tête",
+            "**មុខ** · mukh · visage",
+            "**ភ្នែក** · phnek · œil",
+            "**ត្រចៀក** · trachiek · oreille",
+            "**ច្រមុះ** · chromoh · nez",
+            "**មាត់** · moat · bouche",
+            "**ធ្មេញ** · thmenh · dent"
+          ]
+        },
+        {
+          "icon": "🧍",
+          "h": "Le corps (suite)",
+          "p": [
+            "**សក់** · sak · cheveux",
+            "**ដៃ** · day · main, bras",
+            "**ជើង** · chung · pied, jambe",
+            "**ពោះ** · poh · ventre"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំឈឺក្បាល។** · knhom chheu kbal · J'ai mal à la tête."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ដៃ désigne la main et le bras, ជើង le pied et la jambe. Pour dire « avoir mal à… », on dit ឈឺ + la partie du corps : ឈឺពោះ = avoir mal au ventre."
+          ]
+        }
+      ]
+    },
+    "sante": {
+      "title": "Santé",
+      "slides": [
+        {
+          "icon": "🩺",
+          "h": "Santé",
+          "p": [
+            "**ឈឺ** · chheu · avoir mal, malade",
+            "**ឈឺក្បាល** · chheu-kbal · mal de tête",
+            "**គ្រុន** · kron · fièvre",
+            "**ក្អក** · kaok · tousser, toux",
+            "**ថ្នាំ** · thnam · médicament",
+            "**គ្រូពេទ្យ** · kru-pet · médecin",
+            "**មន្ទីរពេទ្យ** · montipet · hôpital"
+          ]
+        },
+        {
+          "icon": "🩺",
+          "h": "Santé (suite)",
+          "p": [
+            "**សុខភាព** · sokh-phiep · santé",
+            "**ជួយ** · chuoy · aider",
+            "**ពេទ្យ** · pet · médecin ; soin"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំមានគ្រុន។** · knhom mean kron · J'ai de la fièvre.",
+            "**សូមជួយខ្ញុំផង!** · som chuoy knhom phong! · Aidez-moi, s'il vous plaît !"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "មាន signifie « avoir » : ខ្ញុំមានគ្រុន = « j'ai de la fièvre ». Pour appeler à l'aide, សូមជួយ est la forme polie."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "tête",
+        "œil",
+        "oreille",
+        "nez"
+      ],
+      "why": "ក្បាល se lit « kbal » : tête.",
+      "big": "ក្បាល",
+      "id": "kh-corps-001",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ventre",
+        "visage",
+        "tête",
+        "main, bras"
+      ],
+      "why": "ពោះ se lit « poh » : ventre.",
+      "big": "ពោះ",
+      "id": "kh-corps-002",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ventre » en khmer ?",
+      "c": [
+        "ពោះ",
+        "ច្រមុះ",
+        "ក្បាល",
+        "សក់"
+      ],
+      "why": "« ventre » se dit ពោះ (« poh »).",
+      "kh": true,
+      "id": "kh-corps-003",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pied, jambe » en khmer ?",
+      "c": [
+        "ជើង",
+        "មាត់",
+        "មុខ",
+        "ដៃ"
+      ],
+      "why": "« pied, jambe » se dit ជើង (« chung »).",
+      "kh": true,
+      "id": "kh-corps-004",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "trachiek",
+        "day",
+        "thmenh",
+        "moat"
+      ],
+      "why": "ត្រចៀក se lit « trachiek » : oreille.",
+      "big": "ត្រចៀក",
+      "id": "kh-corps-005",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pied, jambe",
+        "dent",
+        "oreille",
+        "visage"
+      ],
+      "why": "ជើង se lit « chung » : pied, jambe.",
+      "big": "ជើង",
+      "id": "kh-corps-006",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phnek",
+        "chromoh",
+        "day",
+        "sak"
+      ],
+      "why": "ភ្នែក se lit « phnek » : œil.",
+      "big": "ភ្នែក",
+      "id": "kh-corps-007",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "day",
+        "poh",
+        "trachiek",
+        "chung"
+      ],
+      "why": "ដៃ se lit « day » : main, bras.",
+      "big": "ដៃ",
+      "id": "kh-corps-008",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « cheveux » en khmer ?",
+      "c": [
+        "សក់",
+        "មាត់",
+        "ជើង",
+        "ធ្មេញ"
+      ],
+      "why": "« cheveux » se dit សក់ (« sak »).",
+      "kh": true,
+      "id": "kh-corps-009",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "main, bras",
+        "œil",
+        "cheveux",
+        "pied, jambe"
+      ],
+      "why": "ដៃ se lit « day » : main, bras.",
+      "big": "ដៃ",
+      "id": "kh-corps-010",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « œil » en khmer ?",
+      "c": [
+        "ភ្នែក",
+        "មាត់",
+        "សក់",
+        "ក្បាល"
+      ],
+      "why": "« œil » se dit ភ្នែក (« phnek »).",
+      "kh": true,
+      "id": "kh-corps-011",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "poh",
+        "day",
+        "thmenh",
+        "mukh"
+      ],
+      "why": "ពោះ se lit « poh » : ventre.",
+      "big": "ពោះ",
+      "id": "kh-corps-012",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chung",
+        "moat",
+        "poh",
+        "chromoh"
+      ],
+      "why": "ជើង se lit « chung » : pied, jambe.",
+      "big": "ជើង",
+      "id": "kh-corps-013",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « visage » en khmer ?",
+      "c": [
+        "មុខ",
+        "ជើង",
+        "ដៃ",
+        "ច្រមុះ"
+      ],
+      "why": "« visage » se dit មុខ (« mukh »).",
+      "kh": true,
+      "id": "kh-corps-014",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "moat",
+        "poh",
+        "sak",
+        "chung"
+      ],
+      "why": "មាត់ se lit « moat » : bouche.",
+      "big": "មាត់",
+      "id": "kh-corps-015",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « oreille » en khmer ?",
+      "c": [
+        "ត្រចៀក",
+        "មុខ",
+        "ច្រមុះ",
+        "ដៃ"
+      ],
+      "why": "« oreille » se dit ត្រចៀក (« trachiek »).",
+      "kh": true,
+      "id": "kh-corps-016",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "œil",
+        "ventre",
+        "visage",
+        "cheveux"
+      ],
+      "why": "ភ្នែក se lit « phnek » : œil.",
+      "big": "ភ្នែក",
+      "id": "kh-corps-017",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "visage",
+        "nez",
+        "bouche",
+        "tête"
+      ],
+      "why": "មុខ se lit « mukh » : visage.",
+      "big": "មុខ",
+      "id": "kh-corps-018",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kbal",
+        "moat",
+        "poh",
+        "sak"
+      ],
+      "why": "ក្បាល se lit « kbal » : tête.",
+      "big": "ក្បាល",
+      "id": "kh-corps-019",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "nez",
+        "dent",
+        "tête",
+        "bouche"
+      ],
+      "why": "ច្រមុះ se lit « chromoh » : nez.",
+      "big": "ច្រមុះ",
+      "id": "kh-corps-020",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thmenh",
+        "sak",
+        "trachiek",
+        "chung"
+      ],
+      "why": "ធ្មេញ se lit « thmenh » : dent.",
+      "big": "ធ្មេញ",
+      "id": "kh-corps-021",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "cheveux",
+        "ventre",
+        "bouche",
+        "oreille"
+      ],
+      "why": "សក់ se lit « sak » : cheveux.",
+      "big": "សក់",
+      "id": "kh-corps-022",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sak",
+        "moat",
+        "poh",
+        "thmenh"
+      ],
+      "why": "សក់ se lit « sak » : cheveux.",
+      "big": "សក់",
+      "id": "kh-corps-023",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "oreille",
+        "cheveux",
+        "visage",
+        "dent"
+      ],
+      "why": "ត្រចៀក se lit « trachiek » : oreille.",
+      "big": "ត្រចៀក",
+      "id": "kh-corps-024",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bouche",
+        "œil",
+        "oreille",
+        "cheveux"
+      ],
+      "why": "មាត់ se lit « moat » : bouche.",
+      "big": "មាត់",
+      "id": "kh-corps-025",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bouche » en khmer ?",
+      "c": [
+        "មាត់",
+        "ជើង",
+        "មុខ",
+        "ពោះ"
+      ],
+      "why": "« bouche » se dit មាត់ (« moat »).",
+      "kh": true,
+      "id": "kh-corps-026",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "dent",
+        "cheveux",
+        "nez",
+        "main, bras"
+      ],
+      "why": "ធ្មេញ se lit « thmenh » : dent.",
+      "big": "ធ្មេញ",
+      "id": "kh-corps-027",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « nez » en khmer ?",
+      "c": [
+        "ច្រមុះ",
+        "ដៃ",
+        "ត្រចៀក",
+        "សក់"
+      ],
+      "why": "« nez » se dit ច្រមុះ (« chromoh »).",
+      "kh": true,
+      "id": "kh-corps-028",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chromoh",
+        "kbal",
+        "phnek",
+        "moat"
+      ],
+      "why": "ច្រមុះ se lit « chromoh » : nez.",
+      "big": "ច្រមុះ",
+      "id": "kh-corps-029",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « dent » en khmer ?",
+      "c": [
+        "ធ្មេញ",
+        "ក្បាល",
+        "មាត់",
+        "ភ្នែក"
+      ],
+      "why": "« dent » se dit ធ្មេញ (« thmenh »).",
+      "kh": true,
+      "id": "kh-corps-030",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « tête » en khmer ?",
+      "c": [
+        "ក្បាល",
+        "មុខ",
+        "ភ្នែក",
+        "ជើង"
+      ],
+      "why": "« tête » se dit ក្បាល (« kbal »).",
+      "kh": true,
+      "id": "kh-corps-031",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « main, bras » en khmer ?",
+      "c": [
+        "ដៃ",
+        "ត្រចៀក",
+        "ភ្នែក",
+        "ច្រមុះ"
+      ],
+      "why": "« main, bras » se dit ដៃ (« day »).",
+      "kh": true,
+      "id": "kh-corps-032",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mukh",
+        "moat",
+        "thmenh",
+        "poh"
+      ],
+      "why": "មុខ se lit « mukh » : visage.",
+      "big": "មុខ",
+      "id": "kh-corps-033",
+      "cat": "corps"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « avoir mal, malade » en khmer ?",
+      "c": [
+        "ឈឺ",
+        "គ្រុន",
+        "ឈឺក្បាល",
+        "ជួយ"
+      ],
+      "why": "« avoir mal, malade » se dit ឈឺ (« chheu »).",
+      "kh": true,
+      "id": "kh-sante-001",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "aider",
+        "hôpital",
+        "médecin",
+        "médecin ; soin"
+      ],
+      "why": "ជួយ se lit « chuoy » : aider.",
+      "big": "ជួយ",
+      "id": "kh-sante-002",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « tousser, toux » en khmer ?",
+      "c": [
+        "ក្អក",
+        "ឈឺ",
+        "ពេទ្យ",
+        "គ្រូពេទ្យ"
+      ],
+      "why": "« tousser, toux » se dit ក្អក (« kaok »).",
+      "kh": true,
+      "id": "kh-sante-003",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "santé",
+        "tousser, toux",
+        "médicament",
+        "fièvre"
+      ],
+      "why": "សុខភាព se lit « sokh-phiep » : santé.",
+      "big": "សុខភាព",
+      "id": "kh-sante-004",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thnam",
+        "sokh-phiep",
+        "chheu-kbal",
+        "montipet"
+      ],
+      "why": "ថ្នាំ se lit « thnam » : médicament.",
+      "big": "ថ្នាំ",
+      "id": "kh-sante-005",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "médicament",
+        "fièvre",
+        "mal de tête",
+        "tousser, toux"
+      ],
+      "why": "ថ្នាំ se lit « thnam » : médicament.",
+      "big": "ថ្នាំ",
+      "id": "kh-sante-006",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « médecin ; soin » en khmer ?",
+      "c": [
+        "ពេទ្យ",
+        "ឈឺក្បាល",
+        "សុខភាព",
+        "ក្អក"
+      ],
+      "why": "« médecin ; soin » se dit ពេទ្យ (« pet »).",
+      "kh": true,
+      "id": "kh-sante-007",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « fièvre » en khmer ?",
+      "c": [
+        "គ្រុន",
+        "ពេទ្យ",
+        "មន្ទីរពេទ្យ",
+        "ថ្នាំ"
+      ],
+      "why": "« fièvre » se dit គ្រុន (« kron »).",
+      "kh": true,
+      "id": "kh-sante-008",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sokh-phiep",
+        "kron",
+        "chuoy",
+        "kru-pet"
+      ],
+      "why": "សុខភាព se lit « sokh-phiep » : santé.",
+      "big": "សុខភាព",
+      "id": "kh-sante-009",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "fièvre",
+        "aider",
+        "médecin",
+        "mal de tête"
+      ],
+      "why": "គ្រុន se lit « kron » : fièvre.",
+      "big": "គ្រុន",
+      "id": "kh-sante-010",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « santé » en khmer ?",
+      "c": [
+        "សុខភាព",
+        "ថ្នាំ",
+        "មន្ទីរពេទ្យ",
+        "ក្អក"
+      ],
+      "why": "« santé » se dit សុខភាព (« sokh-phiep »).",
+      "kh": true,
+      "id": "kh-sante-011",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "pet",
+        "kron",
+        "montipet",
+        "chuoy"
+      ],
+      "why": "ពេទ្យ se lit « pet » : médecin ; soin.",
+      "big": "ពេទ្យ",
+      "id": "kh-sante-012",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mal de tête",
+        "médecin ; soin",
+        "tousser, toux",
+        "médicament"
+      ],
+      "why": "ឈឺក្បាល se lit « chheu-kbal » : mal de tête.",
+      "big": "ឈឺក្បាល",
+      "id": "kh-sante-013",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « médicament » en khmer ?",
+      "c": [
+        "ថ្នាំ",
+        "គ្រូពេទ្យ",
+        "ក្អក",
+        "មន្ទីរពេទ្យ"
+      ],
+      "why": "« médicament » se dit ថ្នាំ (« thnam »).",
+      "kh": true,
+      "id": "kh-sante-014",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kron",
+        "thnam",
+        "sokh-phiep",
+        "chuoy"
+      ],
+      "why": "គ្រុន se lit « kron » : fièvre.",
+      "big": "គ្រុន",
+      "id": "kh-sante-015",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chheu",
+        "thnam",
+        "kaok",
+        "sokh-phiep"
+      ],
+      "why": "ឈឺ se lit « chheu » : avoir mal, malade.",
+      "big": "ឈឺ",
+      "id": "kh-sante-016",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "tousser, toux",
+        "avoir mal, malade",
+        "hôpital",
+        "santé"
+      ],
+      "why": "ក្អក se lit « kaok » : tousser, toux.",
+      "big": "ក្អក",
+      "id": "kh-sante-017",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaok",
+        "thnam",
+        "kru-pet",
+        "chheu"
+      ],
+      "why": "ក្អក se lit « kaok » : tousser, toux.",
+      "big": "ក្អក",
+      "id": "kh-sante-018",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "avoir mal, malade",
+        "médecin",
+        "médicament",
+        "médecin ; soin"
+      ],
+      "why": "ឈឺ se lit « chheu » : avoir mal, malade.",
+      "big": "ឈឺ",
+      "id": "kh-sante-019",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chheu-kbal",
+        "sokh-phiep",
+        "montipet",
+        "kron"
+      ],
+      "why": "ឈឺក្បាល se lit « chheu-kbal » : mal de tête.",
+      "big": "ឈឺក្បាល",
+      "id": "kh-sante-020",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "hôpital",
+        "santé",
+        "médicament",
+        "tousser, toux"
+      ],
+      "why": "មន្ទីរពេទ្យ se lit « montipet » : hôpital.",
+      "big": "មន្ទីរពេទ្យ",
+      "id": "kh-sante-021",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kru-pet",
+        "pet",
+        "thnam",
+        "chheu-kbal"
+      ],
+      "why": "គ្រូពេទ្យ se lit « kru-pet » : médecin.",
+      "big": "គ្រូពេទ្យ",
+      "id": "kh-sante-022",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "montipet",
+        "thnam",
+        "sokh-phiep",
+        "chheu-kbal"
+      ],
+      "why": "មន្ទីរពេទ្យ se lit « montipet » : hôpital.",
+      "big": "មន្ទីរពេទ្យ",
+      "id": "kh-sante-023",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « hôpital » en khmer ?",
+      "c": [
+        "មន្ទីរពេទ្យ",
+        "ថ្នាំ",
+        "គ្រូពេទ្យ",
+        "ជួយ"
+      ],
+      "why": "« hôpital » se dit មន្ទីរពេទ្យ (« montipet »).",
+      "kh": true,
+      "id": "kh-sante-024",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mal de tête » en khmer ?",
+      "c": [
+        "ឈឺក្បាល",
+        "គ្រូពេទ្យ",
+        "ឈឺ",
+        "គ្រុន"
+      ],
+      "why": "« mal de tête » se dit ឈឺក្បាល (« chheu-kbal »).",
+      "kh": true,
+      "id": "kh-sante-025",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « aider » en khmer ?",
+      "c": [
+        "ជួយ",
+        "ក្អក",
+        "គ្រូពេទ្យ",
+        "ថ្នាំ"
+      ],
+      "why": "« aider » se dit ជួយ (« chuoy »).",
+      "kh": true,
+      "id": "kh-sante-026",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "médecin ; soin",
+        "hôpital",
+        "santé",
+        "médicament"
+      ],
+      "why": "ពេទ្យ se lit « pet » : médecin ; soin.",
+      "big": "ពេទ្យ",
+      "id": "kh-sante-027",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « médecin » en khmer ?",
+      "c": [
+        "គ្រូពេទ្យ",
+        "ថ្នាំ",
+        "ជួយ",
+        "គ្រុន"
+      ],
+      "why": "« médecin » se dit គ្រូពេទ្យ (« kru-pet »).",
+      "kh": true,
+      "id": "kh-sante-028",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "médecin",
+        "hôpital",
+        "médicament",
+        "mal de tête"
+      ],
+      "why": "គ្រូពេទ្យ se lit « kru-pet » : médecin.",
+      "big": "គ្រូពេទ្យ",
+      "id": "kh-sante-029",
+      "cat": "sante"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chuoy",
+        "thnam",
+        "sokh-phiep",
+        "montipet"
+      ],
+      "why": "ជួយ se lit « chuoy » : aider.",
+      "big": "ជួយ",
+      "id": "kh-sante-030",
+      "cat": "sante"
+    }
+  ]
+}

@@ -1,0 +1,1540 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "nums",
+      "icon": "🔢",
+      "name": "Les nombres"
+    }
+  ],
+  "categories": [
+    {
+      "id": "chiffres",
+      "icon": "🔢",
+      "name": "Les chiffres 0 à 9",
+      "ch": "nums"
+    },
+    {
+      "id": "dizaines1",
+      "icon": "🔟",
+      "name": "De 10 à 20",
+      "ch": "nums"
+    },
+    {
+      "id": "dizaines2",
+      "icon": "💯",
+      "name": "Les dizaines",
+      "ch": "nums"
+    }
+  ],
+  "lessons": {
+    "chiffres": {
+      "title": "Les chiffres",
+      "slides": [
+        {
+          "icon": "🔢",
+          "h": "Les dix chiffres",
+          "p": [
+            "**០** = 0 · សូន្យ · soun",
+            "**១** = 1 · មួយ · muoy",
+            "**២** = 2 · ពីរ · pii",
+            "**៣** = 3 · បី · bei",
+            "**៤** = 4 · បួន · buon",
+            "**៥** = 5 · ប្រាំ · pram",
+            "**៦** = 6 · ប្រាំមួយ · pram-muoy",
+            "**៧** = 7 · ប្រាំពីរ · pram-pii",
+            "**៨** = 8 · ប្រាំបី · pram-bei",
+            "**៩** = 9 · ប្រាំបួន · pram-buon"
+          ],
+          "key": "6 à 9 : « cinq » + 1, 2, 3, 4"
+        }
+      ]
+    },
+    "dizaines1": {
+      "title": "De 10 à 20",
+      "slides": [
+        {
+          "icon": "🔢",
+          "h": "Dix, onze, douze…",
+          "p": [
+            "**១០** = 10 · ដប់ · dop",
+            "**១១** = 11 · ដប់មួយ · dop-muoy",
+            "**១២** = 12 · ដប់ពីរ · dop-pii",
+            "**១៣** = 13 · ដប់បី · dop-bei",
+            "**១៤** = 14 · ដប់បួន · dop-buon",
+            "**១៥** = 15 · ដប់ប្រាំ · dop-pram",
+            "**១៦** = 16 · ដប់ប្រាំមួយ · dop-pram-muoy",
+            "**១៧** = 17 · ដប់ប្រាំពីរ · dop-pram-pii",
+            "**១៨** = 18 · ដប់ប្រាំបី · dop-pram-bei",
+            "**១៩** = 19 · ដប់ប្រាំបួន · dop-pram-buon",
+            "**២០** = 20 · ម្ភៃ · mphi"
+          ],
+          "key": "11 à 19 : ដប់ (dix) + le chiffre"
+        }
+      ]
+    },
+    "dizaines2": {
+      "title": "Les dizaines",
+      "slides": [
+        {
+          "icon": "🔢",
+          "h": "De 20 à 100",
+          "p": [
+            "**២០** = 20 · ម្ភៃ · mphi",
+            "**៣០** = 30 · សាមសិប · saam-sip",
+            "**៤០** = 40 · សែសិប · sae-sip",
+            "**៥០** = 50 · ហាសិប · haa-sip",
+            "**៦០** = 60 · ហុកសិប · hok-sip",
+            "**៧០** = 70 · ចិតសិប · chet-sip",
+            "**៨០** = 80 · ប៉ែតសិប · pae-sip",
+            "**៩០** = 90 · កៅសិប · kao-sip",
+            "**១០០** = 100 · មួយរយ · muoy-roy"
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "5",
+        "1",
+        "8",
+        "4"
+      ],
+      "why": "៥ = 5 (ប្រាំ, « pram »).",
+      "big": "៥",
+      "id": "kh-chiffres-001",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "6",
+        "7",
+        "3",
+        "5"
+      ],
+      "why": "ប្រាំមួយ (« pram-muoy ») = 6.",
+      "big": "ប្រាំមួយ",
+      "id": "kh-chiffres-002",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 9 ?",
+      "c": [
+        "ប្រាំបួន",
+        "ពីរ",
+        "មួយ",
+        "បី"
+      ],
+      "why": "9 se dit ប្រាំបួន (« pram-buon »).",
+      "kh": true,
+      "id": "kh-chiffres-003",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 0 ?",
+      "c": [
+        "សូន្យ",
+        "ប្រាំ",
+        "ប្រាំពីរ",
+        "ប្រាំបួន"
+      ],
+      "why": "0 se dit សូន្យ (« soun »).",
+      "kh": true,
+      "id": "kh-chiffres-004",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "2",
+        "9",
+        "6",
+        "8"
+      ],
+      "why": "២ = 2 (ពីរ, « pii »).",
+      "big": "២",
+      "id": "kh-chiffres-005",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "6",
+        "5",
+        "2",
+        "1"
+      ],
+      "why": "៦ = 6 (ប្រាំមួយ, « pram-muoy »).",
+      "big": "៦",
+      "id": "kh-chiffres-006",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "2",
+        "4",
+        "5",
+        "7"
+      ],
+      "why": "ពីរ (« pii ») = 2.",
+      "big": "ពីរ",
+      "id": "kh-chiffres-007",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "3",
+        "0",
+        "8",
+        "4"
+      ],
+      "why": "៣ = 3 (បី, « bei »).",
+      "big": "៣",
+      "id": "kh-chiffres-008",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 7 en chiffres khmers ?",
+      "c": [
+        "៧",
+        "៩",
+        "១",
+        "៥"
+      ],
+      "why": "7 s'écrit ៧.",
+      "kh": true,
+      "id": "kh-chiffres-009",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 4 ?",
+      "c": [
+        "បួន",
+        "មួយ",
+        "ប្រាំបួន",
+        "ប្រាំបី"
+      ],
+      "why": "4 se dit បួន (« buon »).",
+      "kh": true,
+      "id": "kh-chiffres-010",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "4",
+        "2",
+        "8",
+        "3"
+      ],
+      "why": "៤ = 4 (បួន, « buon »).",
+      "big": "៤",
+      "id": "kh-chiffres-011",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 2 ?",
+      "c": [
+        "ពីរ",
+        "បួន",
+        "បី",
+        "ប្រាំពីរ"
+      ],
+      "why": "2 se dit ពីរ (« pii »).",
+      "kh": true,
+      "id": "kh-chiffres-012",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "1",
+        "8",
+        "4",
+        "5"
+      ],
+      "why": "មួយ (« muoy ») = 1.",
+      "big": "មួយ",
+      "id": "kh-chiffres-013",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 2 en chiffres khmers ?",
+      "c": [
+        "២",
+        "៣",
+        "៥",
+        "០"
+      ],
+      "why": "2 s'écrit ២.",
+      "kh": true,
+      "id": "kh-chiffres-014",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 6 ?",
+      "c": [
+        "ប្រាំមួយ",
+        "បួន",
+        "ពីរ",
+        "មួយ"
+      ],
+      "why": "6 se dit ប្រាំមួយ (« pram-muoy »).",
+      "kh": true,
+      "id": "kh-chiffres-015",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 3 en chiffres khmers ?",
+      "c": [
+        "៣",
+        "៦",
+        "៤",
+        "៩"
+      ],
+      "why": "3 s'écrit ៣.",
+      "kh": true,
+      "id": "kh-chiffres-016",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 3 ?",
+      "c": [
+        "បី",
+        "ប្រាំពីរ",
+        "ពីរ",
+        "សូន្យ"
+      ],
+      "why": "3 se dit បី (« bei »).",
+      "kh": true,
+      "id": "kh-chiffres-017",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "4",
+        "1",
+        "8",
+        "0"
+      ],
+      "why": "បួន (« buon ») = 4.",
+      "big": "បួន",
+      "id": "kh-chiffres-018",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 6 en chiffres khmers ?",
+      "c": [
+        "៦",
+        "២",
+        "៥",
+        "៤"
+      ],
+      "why": "6 s'écrit ៦.",
+      "kh": true,
+      "id": "kh-chiffres-019",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 1 ?",
+      "c": [
+        "មួយ",
+        "ប្រាំ",
+        "ប្រាំបួន",
+        "ប្រាំបី"
+      ],
+      "why": "1 se dit មួយ (« muoy »).",
+      "kh": true,
+      "id": "kh-chiffres-020",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 9 en chiffres khmers ?",
+      "c": [
+        "៩",
+        "៥",
+        "០",
+        "៤"
+      ],
+      "why": "9 s'écrit ៩.",
+      "kh": true,
+      "id": "kh-chiffres-021",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "9",
+        "4",
+        "3",
+        "6"
+      ],
+      "why": "៩ = 9 (ប្រាំបួន, « pram-buon »).",
+      "big": "៩",
+      "id": "kh-chiffres-022",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 5 ?",
+      "c": [
+        "ប្រាំ",
+        "ពីរ",
+        "ប្រាំពីរ",
+        "ប្រាំបួន"
+      ],
+      "why": "5 se dit ប្រាំ (« pram »).",
+      "kh": true,
+      "id": "kh-chiffres-023",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "0",
+        "3",
+        "7",
+        "2"
+      ],
+      "why": "០ = 0 (សូន្យ, « soun »).",
+      "big": "០",
+      "id": "kh-chiffres-024",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "3",
+        "5",
+        "8",
+        "1"
+      ],
+      "why": "បី (« bei ») = 3.",
+      "big": "បី",
+      "id": "kh-chiffres-025",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "7",
+        "4",
+        "6",
+        "9"
+      ],
+      "why": "ប្រាំពីរ (« pram-pii ») = 7.",
+      "big": "ប្រាំពីរ",
+      "id": "kh-chiffres-026",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 8 ?",
+      "c": [
+        "ប្រាំបី",
+        "បី",
+        "ប្រាំ",
+        "ប្រាំបួន"
+      ],
+      "why": "8 se dit ប្រាំបី (« pram-bei »).",
+      "kh": true,
+      "id": "kh-chiffres-027",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 0 en chiffres khmers ?",
+      "c": [
+        "០",
+        "៦",
+        "៤",
+        "៥"
+      ],
+      "why": "0 s'écrit ០.",
+      "kh": true,
+      "id": "kh-chiffres-028",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "0",
+        "6",
+        "2",
+        "4"
+      ],
+      "why": "សូន្យ (« soun ») = 0.",
+      "big": "សូន្យ",
+      "id": "kh-chiffres-029",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 8 en chiffres khmers ?",
+      "c": [
+        "៨",
+        "៩",
+        "២",
+        "៥"
+      ],
+      "why": "8 s'écrit ៨.",
+      "kh": true,
+      "id": "kh-chiffres-030",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "9",
+        "3",
+        "2",
+        "1"
+      ],
+      "why": "ប្រាំបួន (« pram-buon ») = 9.",
+      "big": "ប្រាំបួន",
+      "id": "kh-chiffres-031",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "1",
+        "9",
+        "2",
+        "5"
+      ],
+      "why": "១ = 1 (មួយ, « muoy »).",
+      "big": "១",
+      "id": "kh-chiffres-032",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "5",
+        "8",
+        "1",
+        "2"
+      ],
+      "why": "ប្រាំ (« pram ») = 5.",
+      "big": "ប្រាំ",
+      "id": "kh-chiffres-033",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "7",
+        "1",
+        "8",
+        "4"
+      ],
+      "why": "៧ = 7 (ប្រាំពីរ, « pram-pii »).",
+      "big": "៧",
+      "id": "kh-chiffres-034",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 1 en chiffres khmers ?",
+      "c": [
+        "១",
+        "៧",
+        "៥",
+        "២"
+      ],
+      "why": "1 s'écrit ១.",
+      "kh": true,
+      "id": "kh-chiffres-035",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel est ce chiffre khmer ?",
+      "c": [
+        "8",
+        "4",
+        "1",
+        "9"
+      ],
+      "why": "៨ = 8 (ប្រាំបី, « pram-bei »).",
+      "big": "៨",
+      "id": "kh-chiffres-036",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel mot khmer désigne le nombre 7 ?",
+      "c": [
+        "ប្រាំពីរ",
+        "បី",
+        "សូន្យ",
+        "ពីរ"
+      ],
+      "why": "7 se dit ប្រាំពីរ (« pram-pii »).",
+      "kh": true,
+      "id": "kh-chiffres-037",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 4 en chiffres khmers ?",
+      "c": [
+        "៤",
+        "០",
+        "១",
+        "៧"
+      ],
+      "why": "4 s'écrit ៤.",
+      "kh": true,
+      "id": "kh-chiffres-038",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en toutes lettres ?",
+      "c": [
+        "8",
+        "9",
+        "5",
+        "4"
+      ],
+      "why": "ប្រាំបី (« pram-bei ») = 8.",
+      "big": "ប្រាំបី",
+      "id": "kh-chiffres-039",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 5 en chiffres khmers ?",
+      "c": [
+        "៥",
+        "១",
+        "៤",
+        "០"
+      ],
+      "why": "5 s'écrit ៥.",
+      "kh": true,
+      "id": "kh-chiffres-040",
+      "cat": "chiffres"
+    },
+    {
+      "t": "w",
+      "q": "Trace le chiffre 7",
+      "big": "៧",
+      "why": "៧ = 7.",
+      "id": "kh-chiffres-041",
+      "cat": "chiffres"
+    },
+    {
+      "t": "w",
+      "q": "Trace le chiffre 4",
+      "big": "៤",
+      "why": "៤ = 4.",
+      "id": "kh-chiffres-042",
+      "cat": "chiffres"
+    },
+    {
+      "t": "w",
+      "q": "Trace le chiffre 1",
+      "big": "១",
+      "why": "១ = 1.",
+      "id": "kh-chiffres-043",
+      "cat": "chiffres"
+    },
+    {
+      "t": "w",
+      "q": "Trace le chiffre 0",
+      "big": "០",
+      "why": "០ = 0.",
+      "id": "kh-chiffres-044",
+      "cat": "chiffres"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "14",
+        "17",
+        "11",
+        "10"
+      ],
+      "why": "១៤ = 14 (ដប់បួន, « dop-buon »).",
+      "big": "១៤",
+      "id": "kh-dizaines1-001",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 20 en chiffres khmers ?",
+      "c": [
+        "២០",
+        "១៧",
+        "១៣",
+        "១៥"
+      ],
+      "why": "20 s'écrit ២០.",
+      "kh": true,
+      "id": "kh-dizaines1-002",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 13 en chiffres khmers ?",
+      "c": [
+        "១៣",
+        "១២",
+        "១០",
+        "១១"
+      ],
+      "why": "13 s'écrit ១៣.",
+      "kh": true,
+      "id": "kh-dizaines1-003",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "15",
+        "14",
+        "20",
+        "12"
+      ],
+      "why": "១៥ = 15 (ដប់ប្រាំ, « dop-pram »).",
+      "big": "១៥",
+      "id": "kh-dizaines1-004",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "20",
+        "11",
+        "17",
+        "18"
+      ],
+      "why": "២០ = 20 (ម្ភៃ, « mphi »).",
+      "big": "២០",
+      "id": "kh-dizaines1-005",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 18 en khmer ?",
+      "c": [
+        "ដប់ប្រាំបី",
+        "ម្ភៃ",
+        "ដប់ពីរ",
+        "ដប់ប្រាំបួន"
+      ],
+      "why": "18 se dit ដប់ប្រាំបី (« dop-pram-bei »).",
+      "kh": true,
+      "id": "kh-dizaines1-006",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "17",
+        "10",
+        "20",
+        "12"
+      ],
+      "why": "១៧ = 17 (ដប់ប្រាំពីរ, « dop-pram-pii »).",
+      "big": "១៧",
+      "id": "kh-dizaines1-007",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 11 en khmer ?",
+      "c": [
+        "ដប់មួយ",
+        "ដប់ប្រាំ",
+        "ដប់បី",
+        "ដប់ប្រាំបួន"
+      ],
+      "why": "11 se dit ដប់មួយ (« dop-muoy »).",
+      "kh": true,
+      "id": "kh-dizaines1-008",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 19 en khmer ?",
+      "c": [
+        "ដប់ប្រាំបួន",
+        "ដប់ប្រាំពីរ",
+        "ដប់ប្រាំបី",
+        "ដប់"
+      ],
+      "why": "19 se dit ដប់ប្រាំបួន (« dop-pram-buon »).",
+      "kh": true,
+      "id": "kh-dizaines1-009",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 20 en khmer ?",
+      "c": [
+        "ម្ភៃ",
+        "ដប់មួយ",
+        "ដប់ប្រាំបី",
+        "ដប់ប្រាំមួយ"
+      ],
+      "why": "20 se dit ម្ភៃ (« mphi »).",
+      "kh": true,
+      "id": "kh-dizaines1-010",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "13",
+        "20",
+        "18",
+        "16"
+      ],
+      "why": "១៣ = 13 (ដប់បី, « dop-bei »).",
+      "big": "១៣",
+      "id": "kh-dizaines1-011",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 14 en chiffres khmers ?",
+      "c": [
+        "១៤",
+        "១១",
+        "១៩",
+        "១៥"
+      ],
+      "why": "14 s'écrit ១៤.",
+      "kh": true,
+      "id": "kh-dizaines1-012",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 13 en khmer ?",
+      "c": [
+        "ដប់បី",
+        "ដប់ប្រាំ",
+        "ដប់",
+        "ដប់បួន"
+      ],
+      "why": "13 se dit ដប់បី (« dop-bei »).",
+      "kh": true,
+      "id": "kh-dizaines1-013",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 17 en chiffres khmers ?",
+      "c": [
+        "១៧",
+        "១៤",
+        "១៥",
+        "១៩"
+      ],
+      "why": "17 s'écrit ១៧.",
+      "kh": true,
+      "id": "kh-dizaines1-014",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 12 en chiffres khmers ?",
+      "c": [
+        "១២",
+        "១០",
+        "១៩",
+        "១៨"
+      ],
+      "why": "12 s'écrit ១២.",
+      "kh": true,
+      "id": "kh-dizaines1-015",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 18 en chiffres khmers ?",
+      "c": [
+        "១៨",
+        "១០",
+        "១៤",
+        "១៦"
+      ],
+      "why": "18 s'écrit ១៨.",
+      "kh": true,
+      "id": "kh-dizaines1-016",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 16 en chiffres khmers ?",
+      "c": [
+        "១៦",
+        "១៨",
+        "១៥",
+        "១៩"
+      ],
+      "why": "16 s'écrit ១៦.",
+      "kh": true,
+      "id": "kh-dizaines1-017",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 15 en khmer ?",
+      "c": [
+        "ដប់ប្រាំ",
+        "ដប់ប្រាំបួន",
+        "ដប់ប្រាំពីរ",
+        "ដប់មួយ"
+      ],
+      "why": "15 se dit ដប់ប្រាំ (« dop-pram »).",
+      "kh": true,
+      "id": "kh-dizaines1-018",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 14 en khmer ?",
+      "c": [
+        "ដប់បួន",
+        "ដប់ប្រាំ",
+        "ម្ភៃ",
+        "ដប់បី"
+      ],
+      "why": "14 se dit ដប់បួន (« dop-buon »).",
+      "kh": true,
+      "id": "kh-dizaines1-019",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "10",
+        "13",
+        "11",
+        "16"
+      ],
+      "why": "១០ = 10 (ដប់, « dop »).",
+      "big": "១០",
+      "id": "kh-dizaines1-020",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "19",
+        "11",
+        "10",
+        "20"
+      ],
+      "why": "១៩ = 19 (ដប់ប្រាំបួន, « dop-pram-buon »).",
+      "big": "១៩",
+      "id": "kh-dizaines1-021",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "12",
+        "20",
+        "19",
+        "18"
+      ],
+      "why": "១២ = 12 (ដប់ពីរ, « dop-pii »).",
+      "big": "១២",
+      "id": "kh-dizaines1-022",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "18",
+        "11",
+        "10",
+        "17"
+      ],
+      "why": "១៨ = 18 (ដប់ប្រាំបី, « dop-pram-bei »).",
+      "big": "១៨",
+      "id": "kh-dizaines1-023",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 11 en chiffres khmers ?",
+      "c": [
+        "១១",
+        "១២",
+        "១៨",
+        "១៧"
+      ],
+      "why": "11 s'écrit ១១.",
+      "kh": true,
+      "id": "kh-dizaines1-024",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 10 en khmer ?",
+      "c": [
+        "ដប់",
+        "ដប់ប្រាំបី",
+        "ដប់ប្រាំ",
+        "ដប់បួន"
+      ],
+      "why": "10 se dit ដប់ (« dop »).",
+      "kh": true,
+      "id": "kh-dizaines1-025",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "16",
+        "10",
+        "19",
+        "11"
+      ],
+      "why": "១៦ = 16 (ដប់ប្រាំមួយ, « dop-pram-muoy »).",
+      "big": "១៦",
+      "id": "kh-dizaines1-026",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 10 en chiffres khmers ?",
+      "c": [
+        "១០",
+        "១៥",
+        "១៩",
+        "១៧"
+      ],
+      "why": "10 s'écrit ១០.",
+      "kh": true,
+      "id": "kh-dizaines1-027",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 16 en khmer ?",
+      "c": [
+        "ដប់ប្រាំមួយ",
+        "ដប់ប្រាំបួន",
+        "ដប់បួន",
+        "ដប់បី"
+      ],
+      "why": "16 se dit ដប់ប្រាំមួយ (« dop-pram-muoy »).",
+      "kh": true,
+      "id": "kh-dizaines1-028",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 19 en chiffres khmers ?",
+      "c": [
+        "១៩",
+        "១០",
+        "១៥",
+        "១៦"
+      ],
+      "why": "19 s'écrit ១៩.",
+      "kh": true,
+      "id": "kh-dizaines1-029",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 15 en chiffres khmers ?",
+      "c": [
+        "១៥",
+        "១២",
+        "១៦",
+        "១៧"
+      ],
+      "why": "15 s'écrit ១៥.",
+      "kh": true,
+      "id": "kh-dizaines1-030",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 12 en khmer ?",
+      "c": [
+        "ដប់ពីរ",
+        "ដប់ប្រាំពីរ",
+        "ដប់មួយ",
+        "ដប់"
+      ],
+      "why": "12 se dit ដប់ពីរ (« dop-pii »).",
+      "kh": true,
+      "id": "kh-dizaines1-031",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "11",
+        "15",
+        "19",
+        "13"
+      ],
+      "why": "១១ = 11 (ដប់មួយ, « dop-muoy »).",
+      "big": "១១",
+      "id": "kh-dizaines1-032",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 17 en khmer ?",
+      "c": [
+        "ដប់ប្រាំពីរ",
+        "ដប់ពីរ",
+        "ដប់ប្រាំបី",
+        "ដប់ប្រាំមួយ"
+      ],
+      "why": "17 se dit ដប់ប្រាំពីរ (« dop-pram-pii »).",
+      "kh": true,
+      "id": "kh-dizaines1-033",
+      "cat": "dizaines1"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "30",
+        "20",
+        "40",
+        "70"
+      ],
+      "why": "៣០ = 30 (សាមសិប, « saam-sip »).",
+      "big": "៣០",
+      "id": "kh-dizaines2-001",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 90 en chiffres khmers ?",
+      "c": [
+        "៩០",
+        "៦០",
+        "៨០",
+        "៤០"
+      ],
+      "why": "90 s'écrit ៩០.",
+      "kh": true,
+      "id": "kh-dizaines2-002",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "90",
+        "70",
+        "40",
+        "80"
+      ],
+      "why": "៩០ = 90 (កៅសិប, « kao-sip »).",
+      "big": "៩០",
+      "id": "kh-dizaines2-003",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 40 en khmer ?",
+      "c": [
+        "សែសិប",
+        "កៅសិប",
+        "ហុកសិប",
+        "សាមសិប"
+      ],
+      "why": "40 se dit សែសិប (« sae-sip »).",
+      "kh": true,
+      "id": "kh-dizaines2-004",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 50 en chiffres khmers ?",
+      "c": [
+        "៥០",
+        "៤០",
+        "៣០",
+        "៦០"
+      ],
+      "why": "50 s'écrit ៥០.",
+      "kh": true,
+      "id": "kh-dizaines2-005",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 50 en khmer ?",
+      "c": [
+        "ហាសិប",
+        "ម្ភៃ",
+        "ប៉ែតសិប",
+        "ចិតសិប"
+      ],
+      "why": "50 se dit ហាសិប (« haa-sip »).",
+      "kh": true,
+      "id": "kh-dizaines2-006",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 100 en khmer ?",
+      "c": [
+        "មួយរយ",
+        "ហាសិប",
+        "ហុកសិប",
+        "សាមសិប"
+      ],
+      "why": "100 se dit មួយរយ (« muoy-roy »).",
+      "kh": true,
+      "id": "kh-dizaines2-007",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 30 en khmer ?",
+      "c": [
+        "សាមសិប",
+        "ម្ភៃ",
+        "មួយរយ",
+        "ហុកសិប"
+      ],
+      "why": "30 se dit សាមសិប (« saam-sip »).",
+      "kh": true,
+      "id": "kh-dizaines2-008",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 80 en khmer ?",
+      "c": [
+        "ប៉ែតសិប",
+        "មួយរយ",
+        "ម្ភៃ",
+        "សែសិប"
+      ],
+      "why": "80 se dit ប៉ែតសិប (« pae-sip »).",
+      "kh": true,
+      "id": "kh-dizaines2-009",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 30 en chiffres khmers ?",
+      "c": [
+        "៣០",
+        "៤០",
+        "៦០",
+        "១០០"
+      ],
+      "why": "30 s'écrit ៣០.",
+      "kh": true,
+      "id": "kh-dizaines2-010",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 100 en chiffres khmers ?",
+      "c": [
+        "១០០",
+        "៨០",
+        "៤០",
+        "៦០"
+      ],
+      "why": "100 s'écrit ១០០.",
+      "kh": true,
+      "id": "kh-dizaines2-011",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 70 en chiffres khmers ?",
+      "c": [
+        "៧០",
+        "៤០",
+        "៥០",
+        "១០០"
+      ],
+      "why": "70 s'écrit ៧០.",
+      "kh": true,
+      "id": "kh-dizaines2-012",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "60",
+        "90",
+        "100",
+        "50"
+      ],
+      "why": "៦០ = 60 (ហុកសិប, « hok-sip »).",
+      "big": "៦០",
+      "id": "kh-dizaines2-013",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "40",
+        "20",
+        "60",
+        "100"
+      ],
+      "why": "៤០ = 40 (សែសិប, « sae-sip »).",
+      "big": "៤០",
+      "id": "kh-dizaines2-014",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 80 en chiffres khmers ?",
+      "c": [
+        "៨០",
+        "២០",
+        "៤០",
+        "៦០"
+      ],
+      "why": "80 s'écrit ៨០.",
+      "kh": true,
+      "id": "kh-dizaines2-015",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "80",
+        "40",
+        "30",
+        "20"
+      ],
+      "why": "៨០ = 80 (ប៉ែតសិប, « pae-sip »).",
+      "big": "៨០",
+      "id": "kh-dizaines2-016",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 60 en chiffres khmers ?",
+      "c": [
+        "៦០",
+        "៣០",
+        "៧០",
+        "៨០"
+      ],
+      "why": "60 s'écrit ៦០.",
+      "kh": true,
+      "id": "kh-dizaines2-017",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 90 en khmer ?",
+      "c": [
+        "កៅសិប",
+        "ចិតសិប",
+        "ប៉ែតសិប",
+        "ហាសិប"
+      ],
+      "why": "90 se dit កៅសិប (« kao-sip »).",
+      "kh": true,
+      "id": "kh-dizaines2-018",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "100",
+        "60",
+        "20",
+        "70"
+      ],
+      "why": "១០០ = 100 (មួយរយ, « muoy-roy »).",
+      "big": "១០០",
+      "id": "kh-dizaines2-019",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 60 en khmer ?",
+      "c": [
+        "ហុកសិប",
+        "ប៉ែតសិប",
+        "ចិតសិប",
+        "ម្ភៃ"
+      ],
+      "why": "60 se dit ហុកសិប (« hok-sip »).",
+      "kh": true,
+      "id": "kh-dizaines2-020",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "20",
+        "40",
+        "100",
+        "80"
+      ],
+      "why": "២០ = 20 (ម្ភៃ, « mphi »).",
+      "big": "២០",
+      "id": "kh-dizaines2-021",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "50",
+        "30",
+        "40",
+        "70"
+      ],
+      "why": "៥០ = 50 (ហាសិប, « haa-sip »).",
+      "big": "៥០",
+      "id": "kh-dizaines2-022",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 70 en khmer ?",
+      "c": [
+        "ចិតសិប",
+        "ហុកសិប",
+        "សែសិប",
+        "ប៉ែតសិប"
+      ],
+      "why": "70 se dit ចិតសិប (« chet-sip »).",
+      "kh": true,
+      "id": "kh-dizaines2-023",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 40 en chiffres khmers ?",
+      "c": [
+        "៤០",
+        "៨០",
+        "៧០",
+        "៩០"
+      ],
+      "why": "40 s'écrit ៤០.",
+      "kh": true,
+      "id": "kh-dizaines2-024",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on 20 en khmer ?",
+      "c": [
+        "ម្ភៃ",
+        "មួយរយ",
+        "សាមសិប",
+        "ហាសិប"
+      ],
+      "why": "20 se dit ម្ភៃ (« mphi »).",
+      "kh": true,
+      "id": "kh-dizaines2-025",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on 20 en chiffres khmers ?",
+      "c": [
+        "២០",
+        "១០០",
+        "៦០",
+        "៧០"
+      ],
+      "why": "20 s'écrit ២០.",
+      "kh": true,
+      "id": "kh-dizaines2-026",
+      "cat": "dizaines2"
+    },
+    {
+      "t": "m",
+      "q": "Quel nombre est écrit en chiffres khmers ?",
+      "c": [
+        "70",
+        "60",
+        "30",
+        "90"
+      ],
+      "why": "៧០ = 70 (ចិតសិប, « chet-sip »).",
+      "big": "៧០",
+      "id": "kh-dizaines2-027",
+      "cat": "dizaines2"
+    }
+  ]
+}

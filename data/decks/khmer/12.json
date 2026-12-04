@@ -1,0 +1,959 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "home",
+      "icon": "🏠",
+      "name": "La maison"
+    }
+  ],
+  "categories": [
+    {
+      "id": "maison",
+      "icon": "🏠",
+      "name": "La maison",
+      "ch": "home"
+    },
+    {
+      "id": "meubles",
+      "icon": "🛋️",
+      "name": "Dans la pièce",
+      "ch": "home"
+    }
+  ],
+  "lessons": {
+    "maison": {
+      "title": "La maison",
+      "slides": [
+        {
+          "icon": "🏠",
+          "h": "La maison",
+          "p": [
+            "**ផ្ទះ** · phteah · maison",
+            "**បន្ទប់** · bontoub · pièce, chambre",
+            "**បន្ទប់គេង** · bontoub-keng · chambre à coucher",
+            "**បន្ទប់ទឹក** · bontoub-tuk · salle de bains",
+            "**ផ្ទះបាយ** · phteah-baay · cuisine",
+            "**ទ្វារ** · tvear · porte",
+            "**បង្អួច** · bangovch · fenêtre"
+          ]
+        },
+        {
+          "icon": "🏠",
+          "h": "La maison (suite)",
+          "p": [
+            "**សួន** · suon · jardin",
+            "**ជណ្តើរ** · chondaer · escalier",
+            "**ដំបូល** · dombol · toit"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ផ្ទះខ្ញុំនៅភ្នំពេញ។** · phteah knhom nov phnom-penh · Ma maison est à Phnom Penh."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Les maisons traditionnelles khmères sont souvent sur pilotis : on vit à l'étage, et on se repose sous la maison. នៅ (« être à ») sert à situer quelque chose."
+          ]
+        }
+      ]
+    },
+    "meubles": {
+      "title": "Dans la pièce",
+      "slides": [
+        {
+          "icon": "🛋️",
+          "h": "Dans la pièce",
+          "p": [
+            "**តុ** · tok · table, bureau",
+            "**កៅអី** · kao-ei · chaise",
+            "**គ្រែ** · kre · lit",
+            "**ទូ** · tuu · armoire, placard",
+            "**ភ្លើង** · phleung · lumière, feu",
+            "**ទូរទស្សន៍** · tuu-rotus · télévision",
+            "**ទូទឹកកក** · tuu-tuk-kok · réfrigérateur"
+          ]
+        },
+        {
+          "icon": "🛋️",
+          "h": "Dans la pièce (suite)",
+          "p": [
+            "**កន្ទេល** · kontel · natte",
+            "**សៀវភៅ** · siev-phov · livre, cahier",
+            "**ទូរស័ព្ទ** · tuu-rosap · téléphone"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**សៀវភៅនៅលើតុ។** · siev-phov nov leu tok · Le livre est sur la table."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "លើ (sur, au-dessus) et ក្រោម (sous) se placent après នៅ : នៅលើតុ = sur la table, នៅក្រោមគ្រែ = sous le lit."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bontoub",
+        "bontoub-tuk",
+        "tvear",
+        "suon"
+      ],
+      "why": "បន្ទប់ se lit « bontoub » : pièce, chambre.",
+      "big": "បន្ទប់",
+      "id": "kh-maison-001",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « salle de bains » en khmer ?",
+      "c": [
+        "បន្ទប់ទឹក",
+        "បង្អួច",
+        "សួន",
+        "ផ្ទះ"
+      ],
+      "why": "« salle de bains » se dit បន្ទប់ទឹក (« bontoub-tuk »).",
+      "kh": true,
+      "id": "kh-maison-002",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bontoub-tuk",
+        "bontoub",
+        "suon",
+        "tvear"
+      ],
+      "why": "បន្ទប់ទឹក se lit « bontoub-tuk » : salle de bains.",
+      "big": "បន្ទប់ទឹក",
+      "id": "kh-maison-003",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « fenêtre » en khmer ?",
+      "c": [
+        "បង្អួច",
+        "ដំបូល",
+        "ជណ្តើរ",
+        "ផ្ទះបាយ"
+      ],
+      "why": "« fenêtre » se dit បង្អួច (« bangovch »).",
+      "kh": true,
+      "id": "kh-maison-004",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "suon",
+        "chondaer",
+        "bangovch",
+        "bontoub-keng"
+      ],
+      "why": "សួន se lit « suon » : jardin.",
+      "big": "សួន",
+      "id": "kh-maison-005",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « maison » en khmer ?",
+      "c": [
+        "ផ្ទះ",
+        "ទ្វារ",
+        "បន្ទប់ទឹក",
+        "បន្ទប់"
+      ],
+      "why": "« maison » se dit ផ្ទះ (« phteah »).",
+      "kh": true,
+      "id": "kh-maison-006",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « toit » en khmer ?",
+      "c": [
+        "ដំបូល",
+        "សួន",
+        "ទ្វារ",
+        "ផ្ទះបាយ"
+      ],
+      "why": "« toit » se dit ដំបូល (« dombol »).",
+      "kh": true,
+      "id": "kh-maison-007",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chambre à coucher » en khmer ?",
+      "c": [
+        "បន្ទប់គេង",
+        "បន្ទប់ទឹក",
+        "ទ្វារ",
+        "ជណ្តើរ"
+      ],
+      "why": "« chambre à coucher » se dit បន្ទប់គេង (« bontoub-keng »).",
+      "kh": true,
+      "id": "kh-maison-008",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "maison",
+        "salle de bains",
+        "pièce, chambre",
+        "jardin"
+      ],
+      "why": "ផ្ទះ se lit « phteah » : maison.",
+      "big": "ផ្ទះ",
+      "id": "kh-maison-009",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « porte » en khmer ?",
+      "c": [
+        "ទ្វារ",
+        "បន្ទប់",
+        "បន្ទប់ទឹក",
+        "បន្ទប់គេង"
+      ],
+      "why": "« porte » se dit ទ្វារ (« tvear »).",
+      "kh": true,
+      "id": "kh-maison-010",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "salle de bains",
+        "escalier",
+        "cuisine",
+        "maison"
+      ],
+      "why": "បន្ទប់ទឹក se lit « bontoub-tuk » : salle de bains.",
+      "big": "បន្ទប់ទឹក",
+      "id": "kh-maison-011",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "fenêtre",
+        "escalier",
+        "chambre à coucher",
+        "pièce, chambre"
+      ],
+      "why": "បង្អួច se lit « bangovch » : fenêtre.",
+      "big": "បង្អួច",
+      "id": "kh-maison-012",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "porte",
+        "toit",
+        "jardin",
+        "cuisine"
+      ],
+      "why": "ទ្វារ se lit « tvear » : porte.",
+      "big": "ទ្វារ",
+      "id": "kh-maison-013",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "dombol",
+        "bangovch",
+        "bontoub",
+        "bontoub-tuk"
+      ],
+      "why": "ដំបូល se lit « dombol » : toit.",
+      "big": "ដំបូល",
+      "id": "kh-maison-014",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "jardin",
+        "fenêtre",
+        "maison",
+        "porte"
+      ],
+      "why": "សួន se lit « suon » : jardin.",
+      "big": "សួន",
+      "id": "kh-maison-015",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pièce, chambre",
+        "escalier",
+        "cuisine",
+        "fenêtre"
+      ],
+      "why": "បន្ទប់ se lit « bontoub » : pièce, chambre.",
+      "big": "បន្ទប់",
+      "id": "kh-maison-016",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phteah-baay",
+        "bontoub-tuk",
+        "tvear",
+        "suon"
+      ],
+      "why": "ផ្ទះបាយ se lit « phteah-baay » : cuisine.",
+      "big": "ផ្ទះបាយ",
+      "id": "kh-maison-017",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chondaer",
+        "dombol",
+        "bontoub",
+        "phteah"
+      ],
+      "why": "ជណ្តើរ se lit « chondaer » : escalier.",
+      "big": "ជណ្តើរ",
+      "id": "kh-maison-018",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "cuisine",
+        "salle de bains",
+        "fenêtre",
+        "escalier"
+      ],
+      "why": "ផ្ទះបាយ se lit « phteah-baay » : cuisine.",
+      "big": "ផ្ទះបាយ",
+      "id": "kh-maison-019",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « cuisine » en khmer ?",
+      "c": [
+        "ផ្ទះបាយ",
+        "ផ្ទះ",
+        "សួន",
+        "បន្ទប់ទឹក"
+      ],
+      "why": "« cuisine » se dit ផ្ទះបាយ (« phteah-baay »).",
+      "kh": true,
+      "id": "kh-maison-020",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pièce, chambre » en khmer ?",
+      "c": [
+        "បន្ទប់",
+        "បង្អួច",
+        "ផ្ទះបាយ",
+        "ទ្វារ"
+      ],
+      "why": "« pièce, chambre » se dit បន្ទប់ (« bontoub »).",
+      "kh": true,
+      "id": "kh-maison-021",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "escalier",
+        "jardin",
+        "salle de bains",
+        "chambre à coucher"
+      ],
+      "why": "ជណ្តើរ se lit « chondaer » : escalier.",
+      "big": "ជណ្តើរ",
+      "id": "kh-maison-022",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chambre à coucher",
+        "toit",
+        "maison",
+        "pièce, chambre"
+      ],
+      "why": "បន្ទប់គេង se lit « bontoub-keng » : chambre à coucher.",
+      "big": "បន្ទប់គេង",
+      "id": "kh-maison-023",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "toit",
+        "pièce, chambre",
+        "porte",
+        "maison"
+      ],
+      "why": "ដំបូល se lit « dombol » : toit.",
+      "big": "ដំបូល",
+      "id": "kh-maison-024",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « escalier » en khmer ?",
+      "c": [
+        "ជណ្តើរ",
+        "ផ្ទះ",
+        "បន្ទប់ទឹក",
+        "ទ្វារ"
+      ],
+      "why": "« escalier » se dit ជណ្តើរ (« chondaer »).",
+      "kh": true,
+      "id": "kh-maison-025",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « jardin » en khmer ?",
+      "c": [
+        "សួន",
+        "ជណ្តើរ",
+        "ទ្វារ",
+        "ផ្ទះ"
+      ],
+      "why": "« jardin » se dit សួន (« suon »).",
+      "kh": true,
+      "id": "kh-maison-026",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bangovch",
+        "phteah",
+        "suon",
+        "phteah-baay"
+      ],
+      "why": "បង្អួច se lit « bangovch » : fenêtre.",
+      "big": "បង្អួច",
+      "id": "kh-maison-027",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phteah",
+        "tvear",
+        "bontoub",
+        "dombol"
+      ],
+      "why": "ផ្ទះ se lit « phteah » : maison.",
+      "big": "ផ្ទះ",
+      "id": "kh-maison-028",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bontoub-keng",
+        "bangovch",
+        "bontoub-tuk",
+        "dombol"
+      ],
+      "why": "បន្ទប់គេង se lit « bontoub-keng » : chambre à coucher.",
+      "big": "បន្ទប់គេង",
+      "id": "kh-maison-029",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tvear",
+        "bangovch",
+        "dombol",
+        "bontoub-tuk"
+      ],
+      "why": "ទ្វារ se lit « tvear » : porte.",
+      "big": "ទ្វារ",
+      "id": "kh-maison-030",
+      "cat": "maison"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « réfrigérateur » en khmer ?",
+      "c": [
+        "ទូទឹកកក",
+        "ទូរទស្សន៍",
+        "ភ្លើង",
+        "ទូ"
+      ],
+      "why": "« réfrigérateur » se dit ទូទឹកកក (« tuu-tuk-kok »).",
+      "kh": true,
+      "id": "kh-meubles-001",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tok",
+        "tuu-rosap",
+        "tuu-rotus",
+        "phleung"
+      ],
+      "why": "តុ se lit « tok » : table, bureau.",
+      "big": "តុ",
+      "id": "kh-meubles-002",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "télévision",
+        "lit",
+        "chaise",
+        "livre, cahier"
+      ],
+      "why": "ទូរទស្សន៍ se lit « tuu-rotus » : télévision.",
+      "big": "ទូរទស្សន៍",
+      "id": "kh-meubles-003",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tuu-rotus",
+        "tuu",
+        "tok",
+        "kao-ei"
+      ],
+      "why": "ទូរទស្សន៍ se lit « tuu-rotus » : télévision.",
+      "big": "ទូរទស្សន៍",
+      "id": "kh-meubles-004",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « lit » en khmer ?",
+      "c": [
+        "គ្រែ",
+        "ទូរស័ព្ទ",
+        "កន្ទេល",
+        "កៅអី"
+      ],
+      "why": "« lit » se dit គ្រែ (« kre »).",
+      "kh": true,
+      "id": "kh-meubles-005",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "table, bureau",
+        "lit",
+        "télévision",
+        "lumière, feu"
+      ],
+      "why": "តុ se lit « tok » : table, bureau.",
+      "big": "តុ",
+      "id": "kh-meubles-006",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « natte » en khmer ?",
+      "c": [
+        "កន្ទេល",
+        "ទូ",
+        "តុ",
+        "ភ្លើង"
+      ],
+      "why": "« natte » se dit កន្ទេល (« kontel »).",
+      "kh": true,
+      "id": "kh-meubles-007",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "lit",
+        "table, bureau",
+        "chaise",
+        "téléphone"
+      ],
+      "why": "គ្រែ se lit « kre » : lit.",
+      "big": "គ្រែ",
+      "id": "kh-meubles-008",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kao-ei",
+        "phleung",
+        "tuu-tuk-kok",
+        "tok"
+      ],
+      "why": "កៅអី se lit « kao-ei » : chaise.",
+      "big": "កៅអី",
+      "id": "kh-meubles-009",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tuu-tuk-kok",
+        "phleung",
+        "kao-ei",
+        "tok"
+      ],
+      "why": "ទូទឹកកក se lit « tuu-tuk-kok » : réfrigérateur.",
+      "big": "ទូទឹកកក",
+      "id": "kh-meubles-010",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kre",
+        "phleung",
+        "tuu-tuk-kok",
+        "kao-ei"
+      ],
+      "why": "គ្រែ se lit « kre » : lit.",
+      "big": "គ្រែ",
+      "id": "kh-meubles-011",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « téléphone » en khmer ?",
+      "c": [
+        "ទូរស័ព្ទ",
+        "ទូរទស្សន៍",
+        "កន្ទេល",
+        "កៅអី"
+      ],
+      "why": "« téléphone » se dit ទូរស័ព្ទ (« tuu-rosap »).",
+      "kh": true,
+      "id": "kh-meubles-012",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "réfrigérateur",
+        "natte",
+        "télévision",
+        "lumière, feu"
+      ],
+      "why": "ទូទឹកកក se lit « tuu-tuk-kok » : réfrigérateur.",
+      "big": "ទូទឹកកក",
+      "id": "kh-meubles-013",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "natte",
+        "armoire, placard",
+        "table, bureau",
+        "réfrigérateur"
+      ],
+      "why": "កន្ទេល se lit « kontel » : natte.",
+      "big": "កន្ទេល",
+      "id": "kh-meubles-014",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tuu",
+        "tuu-rosap",
+        "tuu-tuk-kok",
+        "kontel"
+      ],
+      "why": "ទូ se lit « tuu » : armoire, placard.",
+      "big": "ទូ",
+      "id": "kh-meubles-015",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « livre, cahier » en khmer ?",
+      "c": [
+        "សៀវភៅ",
+        "ទូរស័ព្ទ",
+        "ទូទឹកកក",
+        "គ្រែ"
+      ],
+      "why": "« livre, cahier » se dit សៀវភៅ (« siev-phov »).",
+      "kh": true,
+      "id": "kh-meubles-016",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "lumière, feu",
+        "télévision",
+        "lit",
+        "table, bureau"
+      ],
+      "why": "ភ្លើង se lit « phleung » : lumière, feu.",
+      "big": "ភ្លើង",
+      "id": "kh-meubles-017",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « table, bureau » en khmer ?",
+      "c": [
+        "តុ",
+        "គ្រែ",
+        "ទូ",
+        "ទូទឹកកក"
+      ],
+      "why": "« table, bureau » se dit តុ (« tok »).",
+      "kh": true,
+      "id": "kh-meubles-018",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « télévision » en khmer ?",
+      "c": [
+        "ទូរទស្សន៍",
+        "កៅអី",
+        "គ្រែ",
+        "កន្ទេល"
+      ],
+      "why": "« télévision » se dit ទូរទស្សន៍ (« tuu-rotus »).",
+      "kh": true,
+      "id": "kh-meubles-019",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "siev-phov",
+        "tuu",
+        "kre",
+        "tuu-rosap"
+      ],
+      "why": "សៀវភៅ se lit « siev-phov » : livre, cahier.",
+      "big": "សៀវភៅ",
+      "id": "kh-meubles-020",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chaise",
+        "téléphone",
+        "télévision",
+        "livre, cahier"
+      ],
+      "why": "កៅអី se lit « kao-ei » : chaise.",
+      "big": "កៅអី",
+      "id": "kh-meubles-021",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kontel",
+        "tuu-rosap",
+        "tuu-tuk-kok",
+        "kao-ei"
+      ],
+      "why": "កន្ទេល se lit « kontel » : natte.",
+      "big": "កន្ទេល",
+      "id": "kh-meubles-022",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chaise » en khmer ?",
+      "c": [
+        "កៅអី",
+        "គ្រែ",
+        "តុ",
+        "ទូរទស្សន៍"
+      ],
+      "why": "« chaise » se dit កៅអី (« kao-ei »).",
+      "kh": true,
+      "id": "kh-meubles-023",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tuu-rosap",
+        "tuu-tuk-kok",
+        "kao-ei",
+        "tok"
+      ],
+      "why": "ទូរស័ព្ទ se lit « tuu-rosap » : téléphone.",
+      "big": "ទូរស័ព្ទ",
+      "id": "kh-meubles-024",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phleung",
+        "tuu-rosap",
+        "tuu-rotus",
+        "tok"
+      ],
+      "why": "ភ្លើង se lit « phleung » : lumière, feu.",
+      "big": "ភ្លើង",
+      "id": "kh-meubles-025",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "armoire, placard",
+        "lit",
+        "téléphone",
+        "livre, cahier"
+      ],
+      "why": "ទូ se lit « tuu » : armoire, placard.",
+      "big": "ទូ",
+      "id": "kh-meubles-026",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « lumière, feu » en khmer ?",
+      "c": [
+        "ភ្លើង",
+        "ទូទឹកកក",
+        "កន្ទេល",
+        "ទូរស័ព្ទ"
+      ],
+      "why": "« lumière, feu » se dit ភ្លើង (« phleung »).",
+      "kh": true,
+      "id": "kh-meubles-027",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "livre, cahier",
+        "table, bureau",
+        "lumière, feu",
+        "télévision"
+      ],
+      "why": "សៀវភៅ se lit « siev-phov » : livre, cahier.",
+      "big": "សៀវភៅ",
+      "id": "kh-meubles-028",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « armoire, placard » en khmer ?",
+      "c": [
+        "ទូ",
+        "កន្ទេល",
+        "សៀវភៅ",
+        "កៅអី"
+      ],
+      "why": "« armoire, placard » se dit ទូ (« tuu »).",
+      "kh": true,
+      "id": "kh-meubles-029",
+      "cat": "meubles"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "téléphone",
+        "armoire, placard",
+        "lumière, feu",
+        "livre, cahier"
+      ],
+      "why": "ទូរស័ព្ទ se lit « tuu-rosap » : téléphone.",
+      "big": "ទូរស័ព្ទ",
+      "id": "kh-meubles-030",
+      "cat": "meubles"
+    }
+  ]
+}

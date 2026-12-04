@@ -1,0 +1,2364 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "alpha2",
+      "icon": "🅰️",
+      "name": "L'alphabet : les voyelles"
+    }
+  ],
+  "categories": [
+    {
+      "id": "voy1",
+      "icon": "🅰️",
+      "name": "Voyelles : ◌ា à ◌ឿ",
+      "ch": "alpha2"
+    },
+    {
+      "id": "voy2",
+      "icon": "↔️",
+      "name": "Voyelles : ◌ៀ à ◌ៅ",
+      "ch": "alpha2"
+    },
+    {
+      "id": "voy3",
+      "icon": "➕",
+      "name": "Voyelles : ◌ុំ à ◌ឹះ",
+      "ch": "alpha2"
+    },
+    {
+      "id": "syllabes",
+      "icon": "📖",
+      "name": "Lire des syllabes",
+      "ch": "alpha2"
+    },
+    {
+      "id": "indep",
+      "icon": "🔣",
+      "name": "Voyelles indépendantes",
+      "ch": "alpha2"
+    }
+  ],
+  "lessons": {
+    "voy1": {
+      "title": "Voyelles : ◌ា à ◌ឿ",
+      "slides": [
+        {
+          "icon": "🅰️",
+          "h": "Les voyelles qui accompagnent la consonne",
+          "p": [
+            "Une voyelle dépendante n'existe jamais seule : elle s'écrit **avec une consonne**, autour d'elle.",
+            "Sa lecture dépend de la **série** de la consonne : le même signe se lit de deux façons, une avec une consonne de série A, l'autre avec une consonne de série O.",
+            "Le cercle pointillé ◌ montre où se place la consonne."
+          ],
+          "key": "même signe, deux lectures : A ou O"
+        },
+        {
+          "icon": "🔤",
+          "h": "Signes 1 à 10",
+          "p": [
+            "**◌ា** · série A → « aa » · série O → « ea »",
+            "**◌ិ** · série A → « e » · série O → « i »",
+            "**◌ី** · série A → « ei » · série O → « ii »",
+            "**◌ឹ** · série A → « oe » · série O → « eu »",
+            "**◌ឺ** · série A → « oeu » · série O → « euu »",
+            "**◌ុ** · série A → « o » · série O → « u »",
+            "**◌ូ** · série A → « ou » · série O → « uu »",
+            "**◌ួ** · série A → « uo » · série O → « uo »",
+            "**◌ើ** · série A → « aeu » · série O → « eu »",
+            "**◌ឿ** · série A → « oea » · série O → « oea »"
+          ],
+          "key": "ex. ក + ា = kaa, mais គ + ា = kea"
+        }
+      ]
+    },
+    "voy2": {
+      "title": "Voyelles : ◌ៀ à ◌ៅ",
+      "slides": [
+        {
+          "icon": "🔤",
+          "h": "Signes 11 à 16",
+          "p": [
+            "**◌ៀ** · série A → « ie » · série O → « ie »",
+            "**◌េ** · série A → « ee » · série O → « ee »",
+            "**◌ែ** · série A → « ae » · série O → « ae »",
+            "**◌ៃ** · série A → « ai » · série O → « ey »",
+            "**◌ោ** · série A → « ao » · série O → « ou »",
+            "**◌ៅ** · série A → « au » · série O → « eu »"
+          ]
+        },
+        {
+          "icon": "↔️",
+          "h": "Où se place le signe ?",
+          "p": [
+            "**េ ែ ៃ** s'écrivent **avant** la consonne, mais se lisent **après** elle : កេ se lit « kee ».",
+            "**ោ** entoure la consonne : une partie avant, une partie après.",
+            "**ៀ** se lit de la même façon avec les deux séries."
+          ]
+        }
+      ]
+    },
+    "voy3": {
+      "title": "Voyelles : ◌ុំ à ◌ឹះ",
+      "slides": [
+        {
+          "icon": "🔤",
+          "h": "Signes avec une consonne finale",
+          "p": [
+            "**◌ុំ** · série A → « om » · série O → « um »",
+            "**◌ំ** · série A → « am » · série O → « um »",
+            "**◌ាំ** · série A → « am » · série O → « oam »",
+            "**◌ះ** · série A → « ah » · série O → « eah »",
+            "**◌ិះ** · série A → « eh » · série O → « ih »",
+            "**◌ុះ** · série A → « oh » · série O → « uh »",
+            "**◌េះ** · série A → « eh » · série O → « eh »",
+            "**◌ោះ** · série A → « ah » · série O → « uah »",
+            "**◌ឹះ** · série A → « oeh » · série O → « uh »"
+          ],
+          "key": "◌ំ ajoute un son « m » · ◌ះ ajoute un souffle « h »"
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "◌ំ (nikahit) ajoute un « m » nasal à la fin de la syllabe : កំ = « kam ».",
+            "◌ះ (reahmuk) ajoute un petit souffle « h » : កះ = « kah ».",
+            "Ces signes peuvent se combiner avec d'autres voyelles."
+          ]
+        }
+      ]
+    },
+    "syllabes": {
+      "title": "Lire des syllabes",
+      "slides": [
+        {
+          "icon": "📖",
+          "h": "Ma méthode de lecture",
+          "p": [
+            "1. Regarde la **consonne** : série A ou série O ?",
+            "2. Regarde le **signe de voyelle**.",
+            "3. Lis la **consonne + la voyelle** qui correspond à la série.",
+            "Exemple : **កា** = kaa (série A) mais **គា** = kea (série O). Si tu hésites, pense à ក = ka, គ = ko."
+          ],
+          "key": "consonne → série → voyelle"
+        }
+      ]
+    },
+    "indep": {
+      "title": "Voyelles indépendantes",
+      "slides": [
+        {
+          "icon": "🔣",
+          "h": "Des voyelles qui s'écrivent seules",
+          "p": [
+            "Ces voyelles sont de vraies **lettres à part entière** : elles ne se mettent pas sur une consonne et ne changent pas avec les séries.",
+            "On les trouve surtout dans des mots d'origine sanskrite ou pâlie, ou au début de certains mots.",
+            "Lectures : ឥ = e / i, ឦ = ei / ii, ឧ = o / u, ឪ = ov / au, ឫ = rœ, ឬ = rœu, ឭ = lœ, ឮ = lœu, ឯ = ae, ឰ = ai, ឱ = ao, ឳ = au."
+          ],
+          "key": "à reconnaître plus qu'à utiliser"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "mu",
+        "muh",
+        "mi",
+        "meah"
+      ],
+      "why": "មុ : ម (« mo », série O) + ◌ុ → « mu ».",
+      "big": "មុ",
+      "id": "kh-voy1-001",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "kei",
+        "keh",
+        "kuo",
+        "kie"
+      ],
+      "why": "កី : ក (« ka », série A) + ◌ី → « kei ».",
+      "big": "កី",
+      "id": "kh-voy1-002",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ើ ?",
+      "c": [
+        "aeu",
+        "ae",
+        "oe",
+        "au"
+      ],
+      "why": "Après une consonne de série A, ◌ើ se lit « aeu » : កើ = « kaeu ».",
+      "id": "kh-voy1-003",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "peu",
+        "puo",
+        "pii",
+        "pum"
+      ],
+      "why": "ពើ : ព (« po », série O) + ◌ើ → « peu ».",
+      "big": "ពើ",
+      "id": "kh-voy1-004",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ី ?",
+      "c": [
+        "ei",
+        "e",
+        "uo",
+        "am"
+      ],
+      "why": "Après une consonne de série A, ◌ី se lit « ei » : កី = « kei ».",
+      "id": "kh-voy1-005",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ូ ?",
+      "c": [
+        "ou",
+        "i",
+        "aa",
+        "au"
+      ],
+      "why": "Après une consonne de série A, ◌ូ se lit « ou » : កូ = « kou ».",
+      "id": "kh-voy1-006",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "mea",
+        "mum",
+        "moea",
+        "muh"
+      ],
+      "why": "មា : ម (« mo », série O) + ◌ា → « mea ».",
+      "big": "មា",
+      "id": "kh-voy1-007",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "ruo",
+        "ruah",
+        "rey",
+        "rii"
+      ],
+      "why": "រួ : រ (« ro », série O) + ◌ួ → « ruo ».",
+      "big": "រួ",
+      "id": "kh-voy1-008",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "haa",
+        "hoeh",
+        "ho",
+        "hie"
+      ],
+      "why": "ហា : ហ (« ha », série A) + ◌ា → « haa ».",
+      "big": "ហា",
+      "id": "kh-voy1-009",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ឺ ?",
+      "c": [
+        "oeu",
+        "ao",
+        "oeh",
+        "ah"
+      ],
+      "why": "Après une consonne de série A, ◌ឺ se lit « oeu » : កឺ = « koeu ».",
+      "id": "kh-voy1-010",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "suo",
+        "soeh",
+        "sei",
+        "sie"
+      ],
+      "why": "សួ : ស (« sa », série A) + ◌ួ → « suo ».",
+      "big": "សួ",
+      "id": "kh-voy1-011",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "boeu",
+        "bao",
+        "bah",
+        "bou"
+      ],
+      "why": "បឺ : ប (« ba », série A) + ◌ឺ → « boeu ».",
+      "big": "បឺ",
+      "id": "kh-voy1-012",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ើ ?",
+      "c": [
+        "eu",
+        "euu",
+        "ea",
+        "uh"
+      ],
+      "why": "Après une consonne de série O, ◌ើ se lit « eu » : គើ = « keu ».",
+      "id": "kh-voy1-013",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "koe",
+        "kau",
+        "kae",
+        "keh"
+      ],
+      "why": "កឹ : ក (« ka », série A) + ◌ឹ → « koe ».",
+      "big": "កឹ",
+      "id": "kh-voy1-014",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ា ?",
+      "c": [
+        "aa",
+        "ou",
+        "e",
+        "i"
+      ],
+      "why": "Après une consonne de série A, ◌ា se lit « aa » : កា = « kaa ».",
+      "id": "kh-voy1-015",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ួ ?",
+      "c": [
+        "uo",
+        "ee",
+        "ou",
+        "oam"
+      ],
+      "why": "Après une consonne de série O, ◌ួ se lit « uo » : គួ = « kuo ».",
+      "id": "kh-voy1-016",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ឹ ?",
+      "c": [
+        "oe",
+        "ah",
+        "am",
+        "i"
+      ],
+      "why": "Après une consonne de série A, ◌ឹ se lit « oe » : កឹ = « koe ».",
+      "id": "kh-voy1-017",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "ho",
+        "he",
+        "haa",
+        "hei"
+      ],
+      "why": "ហុ : ហ (« ha », série A) + ◌ុ → « ho ».",
+      "big": "ហុ",
+      "id": "kh-voy1-018",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "khaeu",
+        "kheh",
+        "khuo",
+        "khoh"
+      ],
+      "why": "ខើ : ខ (« kha », série A) + ◌ើ → « khaeu ».",
+      "big": "ខើ",
+      "id": "kh-voy1-019",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ឿ ?",
+      "c": [
+        "oea",
+        "ai",
+        "oe",
+        "ou"
+      ],
+      "why": "Après une consonne de série A, ◌ឿ se lit « oea » : កឿ = « koea ».",
+      "id": "kh-voy1-020",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "leuu",
+        "lea",
+        "loam",
+        "lu"
+      ],
+      "why": "លឺ : ល (« lo », série O) + ◌ឺ → « leuu ».",
+      "big": "លឺ",
+      "id": "kh-voy1-021",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ុ ?",
+      "c": [
+        "o",
+        "i",
+        "e",
+        "uo"
+      ],
+      "why": "Après une consonne de série A, ◌ុ se lit « o » : កុ = « ko ».",
+      "id": "kh-voy1-022",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ុ ?",
+      "c": [
+        "u",
+        "uo",
+        "eah",
+        "o"
+      ],
+      "why": "Après une consonne de série O, ◌ុ se lit « u » : គុ = « ku ».",
+      "id": "kh-voy1-023",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ិ ?",
+      "c": [
+        "i",
+        "ey",
+        "um",
+        "u"
+      ],
+      "why": "Après une consonne de série O, ◌ិ se lit « i » : គិ = « ki ».",
+      "id": "kh-voy1-024",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "tou",
+        "tie",
+        "tao",
+        "to"
+      ],
+      "why": "តូ : ត (« ta », série A) + ◌ូ → « tou ».",
+      "big": "តូ",
+      "id": "kh-voy1-025",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "hoea",
+        "hau",
+        "hom",
+        "haa"
+      ],
+      "why": "ហឿ : ហ (« ha », série A) + ◌ឿ → « hoea ».",
+      "big": "ហឿ",
+      "id": "kh-voy1-026",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "ti",
+        "toea",
+        "tou",
+        "tee"
+      ],
+      "why": "ទិ : ទ (« to », série O) + ◌ិ → « ti ».",
+      "big": "ទិ",
+      "id": "kh-voy1-027",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ួ ?",
+      "c": [
+        "uo",
+        "eh",
+        "ah",
+        "o"
+      ],
+      "why": "Après une consonne de série A, ◌ួ se lit « uo » : កួ = « kuo ».",
+      "id": "kh-voy1-028",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "loea",
+        "luo",
+        "lum",
+        "lie"
+      ],
+      "why": "លឿ : ល (« lo », série O) + ◌ឿ → « loea ».",
+      "big": "លឿ",
+      "id": "kh-voy1-029",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "luu",
+        "leu",
+        "leah",
+        "lou"
+      ],
+      "why": "លូ : ល (« lo », série O) + ◌ូ → « luu ».",
+      "big": "លូ",
+      "id": "kh-voy1-030",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ឹ ?",
+      "c": [
+        "eu",
+        "ie",
+        "ou",
+        "ae"
+      ],
+      "why": "Après une consonne de série O, ◌ឹ se lit « eu » : គឹ = « keu ».",
+      "id": "kh-voy1-031",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ឺ ?",
+      "c": [
+        "euu",
+        "ih",
+        "ey",
+        "eh"
+      ],
+      "why": "Après une consonne de série O, ◌ឺ se lit « euu » : គឺ = « keuu ».",
+      "id": "kh-voy1-032",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "se",
+        "seh",
+        "suo",
+        "soea"
+      ],
+      "why": "សិ : ស (« sa », série A) + ◌ិ → « se ».",
+      "big": "សិ",
+      "id": "kh-voy1-033",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ឿ ?",
+      "c": [
+        "oea",
+        "euu",
+        "uh",
+        "ea"
+      ],
+      "why": "Après une consonne de série O, ◌ឿ se lit « oea » : គឿ = « koea ».",
+      "id": "kh-voy1-034",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ី ?",
+      "c": [
+        "ii",
+        "a",
+        "ea",
+        "ey"
+      ],
+      "why": "Après une consonne de série O, ◌ី se lit « ii » : គី = « kii ».",
+      "id": "kh-voy1-035",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "leu",
+        "lie",
+        "lih",
+        "lii"
+      ],
+      "why": "លឹ : ល (« lo », série O) + ◌ឹ → « leu ».",
+      "big": "លឹ",
+      "id": "kh-voy1-036",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ា ?",
+      "c": [
+        "ea",
+        "u",
+        "eah",
+        "ih"
+      ],
+      "why": "Après une consonne de série O, ◌ា se lit « ea » : គា = « kea ».",
+      "id": "kh-voy1-037",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ូ ?",
+      "c": [
+        "uu",
+        "uh",
+        "ii",
+        "um"
+      ],
+      "why": "Après une consonne de série O, ◌ូ se lit « uu » : គូ = « kuu ».",
+      "id": "kh-voy1-038",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ិ ?",
+      "c": [
+        "e",
+        "a",
+        "uo",
+        "ou"
+      ],
+      "why": "Après une consonne de série A, ◌ិ se lit « e » : កិ = « ke ».",
+      "id": "kh-voy1-039",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "lii",
+        "luu",
+        "luo",
+        "luah"
+      ],
+      "why": "លី : ល (« lo », série O) + ◌ី → « lii ».",
+      "big": "លី",
+      "id": "kh-voy1-040",
+      "cat": "voy1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "khao",
+        "khoeh",
+        "khoeu",
+        "khuo"
+      ],
+      "why": "ខោ : ខ (« kha », série A) + ◌ោ → « khao ».",
+      "big": "ខោ",
+      "id": "kh-voy2-001",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "khau",
+        "khae",
+        "khah",
+        "khou"
+      ],
+      "why": "ខៅ : ខ (« kha », série A) + ◌ៅ → « khau ».",
+      "big": "ខៅ",
+      "id": "kh-voy2-002",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "rie",
+        "rih",
+        "rey",
+        "reu"
+      ],
+      "why": "រៀ : រ (« ro », série O) + ◌ៀ → « rie ».",
+      "big": "រៀ",
+      "id": "kh-voy2-003",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌េ ?",
+      "c": [
+        "ee",
+        "eh",
+        "i",
+        "ii"
+      ],
+      "why": "Après une consonne de série O, ◌េ se lit « ee » : គេ = « kee ».",
+      "id": "kh-voy2-004",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ៀ ?",
+      "c": [
+        "ie",
+        "i",
+        "o",
+        "oam"
+      ],
+      "why": "Après une consonne de série O, ◌ៀ se lit « ie » : គៀ = « kie ».",
+      "id": "kh-voy2-005",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ោ ?",
+      "c": [
+        "ou",
+        "uu",
+        "uo",
+        "uh"
+      ],
+      "why": "Après une consonne de série O, ◌ោ se lit « ou » : គោ = « kou ».",
+      "id": "kh-voy2-006",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "khee",
+        "khei",
+        "kham",
+        "khoeu"
+      ],
+      "why": "ខេ : ខ (« kha », série A) + ◌េ → « khee ».",
+      "big": "ខេ",
+      "id": "kh-voy2-007",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌េ ?",
+      "c": [
+        "ee",
+        "uo",
+        "oe",
+        "oh"
+      ],
+      "why": "Après une consonne de série A, ◌េ se lit « ee » : កេ = « kee ».",
+      "id": "kh-voy2-008",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "hae",
+        "hei",
+        "hoea",
+        "hee"
+      ],
+      "why": "ហែ : ហ (« ha », série A) + ◌ែ → « hae ».",
+      "big": "ហែ",
+      "id": "kh-voy2-009",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "mou",
+        "muu",
+        "mee",
+        "mae"
+      ],
+      "why": "មោ : ម (« mo », série O) + ◌ោ → « mou ».",
+      "big": "មោ",
+      "id": "kh-voy2-010",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ែ ?",
+      "c": [
+        "ae",
+        "i",
+        "ai",
+        "ie"
+      ],
+      "why": "Après une consonne de série A, ◌ែ se lit « ae » : កែ = « kae ».",
+      "id": "kh-voy2-011",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ែ ?",
+      "c": [
+        "ae",
+        "eu",
+        "uah",
+        "eah"
+      ],
+      "why": "Après une consonne de série O, ◌ែ se lit « ae » : គែ = « kae ».",
+      "id": "kh-voy2-012",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ៃ ?",
+      "c": [
+        "ai",
+        "a",
+        "om",
+        "au"
+      ],
+      "why": "Après une consonne de série A, ◌ៃ se lit « ai » : កៃ = « kai ».",
+      "id": "kh-voy2-013",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ៀ ?",
+      "c": [
+        "ie",
+        "om",
+        "ae",
+        "ei"
+      ],
+      "why": "Après une consonne de série A, ◌ៀ se lit « ie » : កៀ = « kie ».",
+      "id": "kh-voy2-014",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ៅ ?",
+      "c": [
+        "au",
+        "a",
+        "om",
+        "am"
+      ],
+      "why": "Après une consonne de série A, ◌ៅ se lit « au » : កៅ = « kau ».",
+      "id": "kh-voy2-015",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ោ ?",
+      "c": [
+        "ao",
+        "ei",
+        "i",
+        "o"
+      ],
+      "why": "Après une consonne de série A, ◌ោ se lit « ao » : កោ = « kao ».",
+      "id": "kh-voy2-016",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "tai",
+        "te",
+        "tom",
+        "tuo"
+      ],
+      "why": "តៃ : ត (« ta », série A) + ◌ៃ → « tai ».",
+      "big": "តៃ",
+      "id": "kh-voy2-017",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ៅ ?",
+      "c": [
+        "eu",
+        "ih",
+        "euu",
+        "ee"
+      ],
+      "why": "Après une consonne de série O, ◌ៅ se lit « eu » : គៅ = « keu ».",
+      "id": "kh-voy2-018",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "tee",
+        "tou",
+        "tu",
+        "teah"
+      ],
+      "why": "ទេ : ទ (« to », série O) + ◌េ → « tee ».",
+      "big": "ទេ",
+      "id": "kh-voy2-019",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "hie",
+        "haeu",
+        "ham",
+        "hau"
+      ],
+      "why": "ហៀ : ហ (« ha », série A) + ◌ៀ → « hie ».",
+      "big": "ហៀ",
+      "id": "kh-voy2-020",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "pey",
+        "poea",
+        "pi",
+        "peuu"
+      ],
+      "why": "ពៃ : ព (« po », série O) + ◌ៃ → « pey ».",
+      "big": "ពៃ",
+      "id": "kh-voy2-021",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "kheu",
+        "khu",
+        "kheah",
+        "khoea"
+      ],
+      "why": "ឃៅ : ឃ (« kho », série O) + ◌ៅ → « kheu ».",
+      "big": "ឃៅ",
+      "id": "kh-voy2-022",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ៃ ?",
+      "c": [
+        "ey",
+        "ii",
+        "ih",
+        "ee"
+      ],
+      "why": "Après une consonne de série O, ◌ៃ se lit « ey » : គៃ = « key ».",
+      "id": "kh-voy2-023",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "khae",
+        "khee",
+        "khoam",
+        "khuo"
+      ],
+      "why": "ឃែ : ឃ (« kho », série O) + ◌ែ → « khae ».",
+      "big": "ឃែ",
+      "id": "kh-voy2-024",
+      "cat": "voy2"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ុំ ?",
+      "c": [
+        "om",
+        "e",
+        "aeu",
+        "oea"
+      ],
+      "why": "Après une consonne de série A, ◌ុំ se lit « om » : កុំ = « kom ».",
+      "id": "kh-voy3-001",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌េះ ?",
+      "c": [
+        "eh",
+        "oea",
+        "oh",
+        "oe"
+      ],
+      "why": "Après une consonne de série A, ◌េះ se lit « eh » : កេះ = « keh ».",
+      "id": "kh-voy3-002",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ិះ ?",
+      "c": [
+        "ih",
+        "ey",
+        "eu",
+        "euu"
+      ],
+      "why": "Après une consonne de série O, ◌ិះ se lit « ih » : គិះ = « kih ».",
+      "id": "kh-voy3-003",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ាំ ?",
+      "c": [
+        "oam",
+        "euu",
+        "ea",
+        "i"
+      ],
+      "why": "Après une consonne de série O, ◌ាំ se lit « oam » : គាំ = « koam ».",
+      "id": "kh-voy3-004",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ោះ ?",
+      "c": [
+        "uah",
+        "eh",
+        "i",
+        "uo"
+      ],
+      "why": "Après une consonne de série O, ◌ោះ se lit « uah » : គោះ = « kuah ».",
+      "id": "kh-voy3-005",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ាំ ?",
+      "c": [
+        "am",
+        "i",
+        "oeu",
+        "e"
+      ],
+      "why": "Après une consonne de série A, ◌ាំ se lit « am » : កាំ = « kam ».",
+      "id": "kh-voy3-006",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ំ ?",
+      "c": [
+        "am",
+        "aeu",
+        "oea",
+        "ao"
+      ],
+      "why": "Après une consonne de série A, ◌ំ se lit « am » : កំ = « kam ».",
+      "id": "kh-voy3-007",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "teah",
+        "tum",
+        "tou",
+        "tuu"
+      ],
+      "why": "ទះ : ទ (« to », série O) + ◌ះ → « teah ».",
+      "big": "ទះ",
+      "id": "kh-voy3-008",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "ham",
+        "he",
+        "hai",
+        "huo"
+      ],
+      "why": "ហាំ : ហ (« ha », série A) + ◌ាំ → « ham ».",
+      "big": "ហាំ",
+      "id": "kh-voy3-009",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "hoh",
+        "hau",
+        "hai",
+        "hou"
+      ],
+      "why": "ហុះ : ហ (« ha », série A) + ◌ុះ → « hoh ».",
+      "big": "ហុះ",
+      "id": "kh-voy3-010",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ឹះ ?",
+      "c": [
+        "oeh",
+        "ie",
+        "om",
+        "e"
+      ],
+      "why": "Après une consonne de série A, ◌ឹះ se lit « oeh » : កឹះ = « koeh ».",
+      "id": "kh-voy3-011",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "koeh",
+        "kei",
+        "kam",
+        "koh"
+      ],
+      "why": "កឹះ : ក (« ka », série A) + ◌ឹះ → « koeh ».",
+      "big": "កឹះ",
+      "id": "kh-voy3-012",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "sah",
+        "soeh",
+        "sam",
+        "som"
+      ],
+      "why": "សះ : ស (« sa », série A) + ◌ះ → « sah ».",
+      "big": "សះ",
+      "id": "kh-voy3-013",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "tih",
+        "tee",
+        "teh",
+        "tuh"
+      ],
+      "why": "ទិះ : ទ (« to », série O) + ◌ិះ → « tih ».",
+      "big": "ទិះ",
+      "id": "kh-voy3-014",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "kuah",
+        "kum",
+        "koam",
+        "kee"
+      ],
+      "why": "គោះ : គ (« ko », série O) + ◌ោះ → « kuah ».",
+      "big": "គោះ",
+      "id": "kh-voy3-015",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "koam",
+        "kuu",
+        "keah",
+        "kum"
+      ],
+      "why": "គាំ : គ (« ko », série O) + ◌ាំ → « koam ».",
+      "big": "គាំ",
+      "id": "kh-voy3-016",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "beh",
+        "bao",
+        "boe",
+        "bie"
+      ],
+      "why": "បិះ : ប (« ba », série A) + ◌ិះ → « beh ».",
+      "big": "បិះ",
+      "id": "kh-voy3-017",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ុំ ?",
+      "c": [
+        "um",
+        "eu",
+        "uo",
+        "euu"
+      ],
+      "why": "Après une consonne de série O, ◌ុំ se lit « um » : គុំ = « kum ».",
+      "id": "kh-voy3-018",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "hah",
+        "haeu",
+        "hom",
+        "hoeh"
+      ],
+      "why": "ហោះ : ហ (« ha », série A) + ◌ោះ → « hah ».",
+      "big": "ហោះ",
+      "id": "kh-voy3-019",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌េះ ?",
+      "c": [
+        "eh",
+        "i",
+        "ih",
+        "uo"
+      ],
+      "why": "Après une consonne de série O, ◌េះ se lit « eh » : គេះ = « keh ».",
+      "id": "kh-voy3-020",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ុះ ?",
+      "c": [
+        "oh",
+        "e",
+        "i",
+        "ee"
+      ],
+      "why": "Après une consonne de série A, ◌ុះ se lit « oh » : កុះ = « koh ».",
+      "id": "kh-voy3-021",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ះ ?",
+      "c": [
+        "ah",
+        "ie",
+        "eh",
+        "oea"
+      ],
+      "why": "Après une consonne de série A, ◌ះ se lit « ah » : កះ = « kah ».",
+      "id": "kh-voy3-022",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ិះ ?",
+      "c": [
+        "eh",
+        "oe",
+        "au",
+        "am"
+      ],
+      "why": "Après une consonne de série A, ◌ិះ se lit « eh » : កិះ = « keh ».",
+      "id": "kh-voy3-023",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "kum",
+        "koea",
+        "keu",
+        "keah"
+      ],
+      "why": "គុំ : គ (« ko », série O) + ◌ុំ → « kum ».",
+      "big": "គុំ",
+      "id": "kh-voy3-024",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "hom",
+        "hah",
+        "haeu",
+        "hei"
+      ],
+      "why": "ហុំ : ហ (« ha », série A) + ◌ុំ → « hom ».",
+      "big": "ហុំ",
+      "id": "kh-voy3-025",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "muh",
+        "mey",
+        "moam",
+        "mi"
+      ],
+      "why": "មុះ : ម (« mo », série O) + ◌ុះ → « muh ».",
+      "big": "មុះ",
+      "id": "kh-voy3-026",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ំ ?",
+      "c": [
+        "um",
+        "ea",
+        "eah",
+        "ii"
+      ],
+      "why": "Après une consonne de série O, ◌ំ se lit « um » : គំ = « kum ».",
+      "id": "kh-voy3-027",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ុះ ?",
+      "c": [
+        "uh",
+        "a",
+        "u",
+        "ey"
+      ],
+      "why": "Après une consonne de série O, ◌ុះ se lit « uh » : គុះ = « kuh ».",
+      "id": "kh-voy3-028",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série A (comme ក « ka »), comment se lit le signe ◌ោះ ?",
+      "c": [
+        "ah",
+        "au",
+        "ai",
+        "i"
+      ],
+      "why": "Après une consonne de série A, ◌ោះ se lit « ah » : កោះ = « kah ».",
+      "id": "kh-voy3-029",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ឹះ ?",
+      "c": [
+        "uh",
+        "um",
+        "ii",
+        "eu"
+      ],
+      "why": "Après une consonne de série O, ◌ឹះ se lit « uh » : គឹះ = « kuh ».",
+      "id": "kh-voy3-030",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "rum",
+        "rie",
+        "rii",
+        "ruo"
+      ],
+      "why": "រំ : រ (« ro », série O) + ◌ំ → « rum ».",
+      "big": "រំ",
+      "id": "kh-voy3-031",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "khuh",
+        "khie",
+        "kheah",
+        "kheuu"
+      ],
+      "why": "ឃឹះ : ឃ (« kho », série O) + ◌ឹះ → « khuh ».",
+      "big": "ឃឹះ",
+      "id": "kh-voy3-032",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "kheh",
+        "khao",
+        "khe",
+        "khoh"
+      ],
+      "why": "ខេះ : ខ (« kha », série A) + ◌េះ → « kheh ».",
+      "big": "ខេះ",
+      "id": "kh-voy3-033",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Avec une consonne de série O (comme គ « ko »), comment se lit le signe ◌ះ ?",
+      "c": [
+        "eah",
+        "u",
+        "i",
+        "ea"
+      ],
+      "why": "Après une consonne de série O, ◌ះ se lit « eah » : គះ = « keah ».",
+      "id": "kh-voy3-034",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "keh",
+        "kae",
+        "kuh",
+        "kih"
+      ],
+      "why": "គេះ : គ (« ko », série O) + ◌េះ → « keh ».",
+      "big": "គេះ",
+      "id": "kh-voy3-035",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "kham",
+        "khoeu",
+        "khou",
+        "khie"
+      ],
+      "why": "ខំ : ខ (« kha », série A) + ◌ំ → « kham ».",
+      "big": "ខំ",
+      "id": "kh-voy3-036",
+      "cat": "voy3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "thaa",
+        "thoe",
+        "thae",
+        "thee"
+      ],
+      "why": "ឋា : ឋ (série A) + ◌ា → « thaa ».",
+      "big": "ឋា",
+      "id": "kh-syllabes-001",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "chhoea",
+        "chhai",
+        "chhoeu",
+        "chhaeu"
+      ],
+      "why": "ឆឿ : ឆ (série A) + ◌ឿ → « chhoea ».",
+      "big": "ឆឿ",
+      "id": "kh-syllabes-002",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "yii",
+        "yu",
+        "yee",
+        "yeu"
+      ],
+      "why": "យី : យ (série O) + ◌ី → « yii ».",
+      "big": "យី",
+      "id": "kh-syllabes-003",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "thai",
+        "the",
+        "thoe",
+        "thee"
+      ],
+      "why": "ថៃ : ថ (série A) + ◌ៃ → « thai ».",
+      "big": "ថៃ",
+      "id": "kh-syllabes-004",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "toea",
+        "tee",
+        "te",
+        "taa"
+      ],
+      "why": "តឿ : ត (série A) + ◌ឿ → « toea ».",
+      "big": "តឿ",
+      "id": "kh-syllabes-005",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "theu",
+        "thoea",
+        "thou",
+        "theuu"
+      ],
+      "why": "ធៅ : ធ (série O) + ◌ៅ → « theu ».",
+      "big": "ធៅ",
+      "id": "kh-syllabes-006",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "te",
+        "toea",
+        "toeu",
+        "toe"
+      ],
+      "why": "តិ : ត (série A) + ◌ិ → « te ».",
+      "big": "តិ",
+      "id": "kh-syllabes-007",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "theu",
+        "thee",
+        "thi",
+        "thu"
+      ],
+      "why": "ធឹ : ធ (série O) + ◌ឹ → « theu ».",
+      "big": "ធឹ",
+      "id": "kh-syllabes-008",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "chhuo",
+        "chhee",
+        "chhe",
+        "chhae"
+      ],
+      "why": "ឆួ : ឆ (série A) + ◌ួ → « chhuo ».",
+      "big": "ឆួ",
+      "id": "kh-syllabes-009",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "bou",
+        "baa",
+        "be",
+        "bo"
+      ],
+      "why": "បូ : ប (série A) + ◌ូ → « bou ».",
+      "big": "បូ",
+      "id": "kh-syllabes-010",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "chae",
+        "chau",
+        "chei",
+        "chaeu"
+      ],
+      "why": "ចែ : ច (série A) + ◌ែ → « chae ».",
+      "big": "ចែ",
+      "id": "kh-syllabes-011",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "phau",
+        "phai",
+        "phao",
+        "phoe"
+      ],
+      "why": "ផៅ : ផ (série A) + ◌ៅ → « phau ».",
+      "big": "ផៅ",
+      "id": "kh-syllabes-012",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "peu",
+        "pae",
+        "poea",
+        "pee"
+      ],
+      "why": "ពើ : ព (série O) + ◌ើ → « peu ».",
+      "big": "ពើ",
+      "id": "kh-syllabes-013",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "theu",
+        "thii",
+        "thae",
+        "thuo"
+      ],
+      "why": "ធើ : ធ (série O) + ◌ើ → « theu ».",
+      "big": "ធើ",
+      "id": "kh-syllabes-014",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "phu",
+        "pheu",
+        "phie",
+        "phea"
+      ],
+      "why": "ភុ : ភ (série O) + ◌ុ → « phu ».",
+      "big": "ភុ",
+      "id": "kh-syllabes-015",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "dao",
+        "dai",
+        "doeu",
+        "dau"
+      ],
+      "why": "ដោ : ដ (série A) + ◌ោ → « dao ».",
+      "big": "ដោ",
+      "id": "kh-syllabes-016",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "lou",
+        "lie",
+        "leu",
+        "lea"
+      ],
+      "why": "លោ : ល (série O) + ◌ោ → « lou ».",
+      "big": "លោ",
+      "id": "kh-syllabes-017",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "ree",
+        "reu",
+        "rii",
+        "rae"
+      ],
+      "why": "រេ : រ (série O) + ◌េ → « ree ».",
+      "big": "រេ",
+      "id": "kh-syllabes-018",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "you",
+        "yea",
+        "yi",
+        "yii"
+      ],
+      "why": "យោ : យ (série O) + ◌ោ → « you ».",
+      "big": "យោ",
+      "id": "kh-syllabes-019",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "lae",
+        "loea",
+        "lea",
+        "lee"
+      ],
+      "why": "លែ : ល (série O) + ◌ែ → « lae ».",
+      "big": "លែ",
+      "id": "kh-syllabes-020",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "li",
+        "lae",
+        "leu",
+        "lea"
+      ],
+      "why": "លិ : ល (série O) + ◌ិ → « li ».",
+      "big": "លិ",
+      "id": "kh-syllabes-021",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "nuu",
+        "nu",
+        "ni",
+        "neu"
+      ],
+      "why": "នូ : ន (série O) + ◌ូ → « nuu ».",
+      "big": "នូ",
+      "id": "kh-syllabes-022",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "boeu",
+        "baa",
+        "bo",
+        "bie"
+      ],
+      "why": "បឺ : ប (série A) + ◌ឺ → « boeu ».",
+      "big": "បឺ",
+      "id": "kh-syllabes-023",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "chhuu",
+        "chhu",
+        "chhey",
+        "chhou"
+      ],
+      "why": "ឈូ : ឈ (série O) + ◌ូ → « chhuu ».",
+      "big": "ឈូ",
+      "id": "kh-syllabes-024",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "neu",
+        "ni",
+        "nou",
+        "noea"
+      ],
+      "why": "នៅ : ន (série O) + ◌ៅ → « neu ».",
+      "big": "នៅ",
+      "id": "kh-syllabes-025",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "dai",
+        "doe",
+        "dae",
+        "daa"
+      ],
+      "why": "ដៃ : ដ (série A) + ◌ៃ → « dai ».",
+      "big": "ដៃ",
+      "id": "kh-syllabes-026",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "meuu",
+        "muu",
+        "mie",
+        "mae"
+      ],
+      "why": "មឺ : ម (série O) + ◌ឺ → « meuu ».",
+      "big": "មឺ",
+      "id": "kh-syllabes-027",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "naeu",
+        "nie",
+        "naa",
+        "nei"
+      ],
+      "why": "ណើ : ណ (série A) + ◌ើ → « naeu ».",
+      "big": "ណើ",
+      "id": "kh-syllabes-028",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "se",
+        "soe",
+        "sao",
+        "sou"
+      ],
+      "why": "សិ : ស (série A) + ◌ិ → « se ».",
+      "big": "សិ",
+      "id": "kh-syllabes-029",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "cheu",
+        "chi",
+        "chuo",
+        "chu"
+      ],
+      "why": "ជើ : ជ (série O) + ◌ើ → « cheu ».",
+      "big": "ជើ",
+      "id": "kh-syllabes-030",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "nheu",
+        "nhey",
+        "nhou",
+        "nheuu"
+      ],
+      "why": "ញៅ : ញ (série O) + ◌ៅ → « nheu ».",
+      "big": "ញៅ",
+      "id": "kh-syllabes-031",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "kae",
+        "ke",
+        "kai",
+        "koe"
+      ],
+      "why": "កែ : ក (série A) + ◌ែ → « kae ».",
+      "big": "កែ",
+      "id": "kh-syllabes-032",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "taa",
+        "tuo",
+        "toe",
+        "tie"
+      ],
+      "why": "តា : ត (série A) + ◌ា → « taa ».",
+      "big": "តា",
+      "id": "kh-syllabes-033",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "keuu",
+        "kii",
+        "ki",
+        "kee"
+      ],
+      "why": "គឺ : គ (série O) + ◌ឺ → « keuu ».",
+      "big": "គឺ",
+      "id": "kh-syllabes-034",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "phoea",
+        "phaeu",
+        "phau",
+        "phei"
+      ],
+      "why": "ផឿ : ផ (série A) + ◌ឿ → « phoea ».",
+      "big": "ផឿ",
+      "id": "kh-syllabes-035",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette syllabe ?",
+      "c": [
+        "phei",
+        "phie",
+        "phou",
+        "phao"
+      ],
+      "why": "ផី : ផ (série A) + ◌ី → « phei ».",
+      "big": "ផី",
+      "id": "kh-syllabes-036",
+      "cat": "syllabes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « o / u » ?",
+      "c": [
+        "ឧ",
+        "ឳ",
+        "ឬ",
+        "ឭ"
+      ],
+      "why": "« o / u » s'écrit ឧ.",
+      "kh": true,
+      "id": "kh-indep-001",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « rœu » ?",
+      "c": [
+        "ឬ",
+        "ឭ",
+        "ឥ",
+        "ឧ"
+      ],
+      "why": "« rœu » s'écrit ឬ.",
+      "kh": true,
+      "id": "kh-indep-002",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « lœu » ?",
+      "c": [
+        "ឮ",
+        "ឯ",
+        "ឥ",
+        "ឪ"
+      ],
+      "why": "« lœu » s'écrit ឮ.",
+      "kh": true,
+      "id": "kh-indep-003",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « rœ » ?",
+      "c": [
+        "ឫ",
+        "ឯ",
+        "ឮ",
+        "ឭ"
+      ],
+      "why": "« rœ » s'écrit ឫ.",
+      "kh": true,
+      "id": "kh-indep-004",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "ae",
+        "lœ",
+        "ao",
+        "o / u"
+      ],
+      "why": "ឯ se lit « ae ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឯ",
+      "id": "kh-indep-005",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "lœ",
+        "ao",
+        "lœu",
+        "ae"
+      ],
+      "why": "ឭ se lit « lœ ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឭ",
+      "id": "kh-indep-006",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "rœu",
+        "rœ",
+        "lœ",
+        "ai"
+      ],
+      "why": "ឬ se lit « rœu ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឬ",
+      "id": "kh-indep-007",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "lœu",
+        "rœ",
+        "e / i",
+        "ei / ii"
+      ],
+      "why": "ឮ se lit « lœu ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឮ",
+      "id": "kh-indep-008",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « e / i » ?",
+      "c": [
+        "ឥ",
+        "ឮ",
+        "ឧ",
+        "ឬ"
+      ],
+      "why": "« e / i » s'écrit ឥ.",
+      "kh": true,
+      "id": "kh-indep-009",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "ei / ii",
+        "ai",
+        "e / i",
+        "au"
+      ],
+      "why": "ឦ se lit « ei / ii ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឦ",
+      "id": "kh-indep-010",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « lœ » ?",
+      "c": [
+        "ឭ",
+        "ឮ",
+        "ឥ",
+        "ឬ"
+      ],
+      "why": "« lœ » s'écrit ឭ.",
+      "kh": true,
+      "id": "kh-indep-011",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "ai",
+        "ov / au",
+        "lœ",
+        "ei / ii"
+      ],
+      "why": "ឰ se lit « ai ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឰ",
+      "id": "kh-indep-012",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « ov / au » ?",
+      "c": [
+        "ឪ",
+        "ឰ",
+        "ឫ",
+        "ឬ"
+      ],
+      "why": "« ov / au » s'écrit ឪ.",
+      "kh": true,
+      "id": "kh-indep-013",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « ai » ?",
+      "c": [
+        "ឰ",
+        "ឦ",
+        "ឮ",
+        "ឬ"
+      ],
+      "why": "« ai » s'écrit ឰ.",
+      "kh": true,
+      "id": "kh-indep-014",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "au",
+        "lœu",
+        "ai",
+        "o / u"
+      ],
+      "why": "ឳ se lit « au ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឳ",
+      "id": "kh-indep-015",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "e / i",
+        "lœu",
+        "ei / ii",
+        "ao"
+      ],
+      "why": "ឥ se lit « e / i ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឥ",
+      "id": "kh-indep-016",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « ae » ?",
+      "c": [
+        "ឯ",
+        "ឰ",
+        "ឮ",
+        "ឪ"
+      ],
+      "why": "« ae » s'écrit ឯ.",
+      "kh": true,
+      "id": "kh-indep-017",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "o / u",
+        "e / i",
+        "rœu",
+        "lœu"
+      ],
+      "why": "ឧ se lit « o / u ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឧ",
+      "id": "kh-indep-018",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "rœ",
+        "o / u",
+        "ai",
+        "e / i"
+      ],
+      "why": "ឫ se lit « rœ ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឫ",
+      "id": "kh-indep-019",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « au » ?",
+      "c": [
+        "ឳ",
+        "ឫ",
+        "ឯ",
+        "ឱ"
+      ],
+      "why": "« au » s'écrit ឳ.",
+      "kh": true,
+      "id": "kh-indep-020",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « ei / ii » ?",
+      "c": [
+        "ឦ",
+        "ឰ",
+        "ឱ",
+        "ឧ"
+      ],
+      "why": "« ei / ii » s'écrit ឦ.",
+      "kh": true,
+      "id": "kh-indep-021",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "ov / au",
+        "rœu",
+        "e / i",
+        "rœ"
+      ],
+      "why": "ឪ se lit « ov / au ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឪ",
+      "id": "kh-indep-022",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle voyelle indépendante se lit « ao » ?",
+      "c": [
+        "ឱ",
+        "ឫ",
+        "ឯ",
+        "ឥ"
+      ],
+      "why": "« ao » s'écrit ឱ.",
+      "kh": true,
+      "id": "kh-indep-023",
+      "cat": "indep"
+    },
+    {
+      "t": "m",
+      "q": "Quelle est cette voyelle indépendante ?",
+      "c": [
+        "ao",
+        "au",
+        "rœu",
+        "ae"
+      ],
+      "why": "ឱ se lit « ao ». C'est une lettre à part entière : elle s'écrit seule, sans consonne.",
+      "big": "ឱ",
+      "id": "kh-indep-024",
+      "cat": "indep"
+    }
+  ]
+}

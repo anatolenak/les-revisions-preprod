@@ -1,0 +1,959 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "daily",
+      "icon": "🎵",
+      "name": "Activités du quotidien"
+    }
+  ],
+  "categories": [
+    {
+      "id": "verbes",
+      "icon": "💬",
+      "name": "Verbes du quotidien",
+      "ch": "daily"
+    },
+    {
+      "id": "loisirs",
+      "icon": "🎶",
+      "name": "Loisirs",
+      "ch": "daily"
+    }
+  ],
+  "lessons": {
+    "verbes": {
+      "title": "Verbes du quotidien",
+      "slides": [
+        {
+          "icon": "💬",
+          "h": "Verbes du quotidien",
+          "p": [
+            "**ធ្វើ** · thveu · faire",
+            "**មើល** · meul · regarder",
+            "**ស្តាប់** · sdab · écouter",
+            "**អាន** · aan · lire",
+            "**សរសេរ** · sasee · écrire",
+            "**រៀន** · rien · apprendre, étudier",
+            "**គេង** · keng · dormir"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Verbes du quotidien (suite)",
+          "p": [
+            "**ដឹង** · doeng · savoir",
+            "**យល់** · yol · comprendre",
+            "**ចូលចិត្ត** · chol-chet · aimer"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំរៀនភាសាខ្មែរ។** · knhom rien phiesaa khmae · J'apprends le khmer."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Pas de conjugaison : រៀន veut dire à la fois « apprends, apprenez, apprend ». Pour le passé on ajoute បាន avant le verbe : ខ្ញុំបានរៀន = j'ai appris ; pour le futur, នឹង : ខ្ញុំនឹងរៀន."
+          ]
+        }
+      ]
+    },
+    "loisirs": {
+      "title": "Loisirs",
+      "slides": [
+        {
+          "icon": "🎶",
+          "h": "Loisirs",
+          "p": [
+            "**លេង** · leng · jouer",
+            "**ច្រៀង** · chreang · chanter",
+            "**រាំ** · roam · danser",
+            "**ហែលទឹក** · hael-tuk · nager",
+            "**បាល់ទាត់** · baal-toat · football",
+            "**តន្ត្រី** · tontrei · musique",
+            "**កុន** · kon · film"
+          ]
+        },
+        {
+          "icon": "🎶",
+          "h": "Loisirs (suite)",
+          "p": [
+            "**ថតរូប** · thot-rup · prendre des photos",
+            "**សម្រាក** · somrak · se reposer",
+            "**ដើរលេង** · daer-leng · se promener"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំចូលចិត្តលេងបាល់ទាត់។** · knhom chol-chet leng baal-toat · J'aime jouer au football."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ចូលចិត្ត + verbe = « aimer faire » : ចូលចិត្តរាំ (aimer danser). លេង veut dire jouer, mais aussi s'amuser ou se promener : ដើរលេង."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment dit-on « faire » en khmer ?",
+      "c": [
+        "ធ្វើ",
+        "មើល",
+        "អាន",
+        "យល់"
+      ],
+      "why": "« faire » se dit ធ្វើ (« thveu »).",
+      "kh": true,
+      "id": "kh-verbes-001",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "lire",
+        "dormir",
+        "écouter",
+        "comprendre"
+      ],
+      "why": "អាន se lit « aan » : lire.",
+      "big": "អាន",
+      "id": "kh-verbes-002",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "yol",
+        "rien",
+        "chol-chet",
+        "keng"
+      ],
+      "why": "យល់ se lit « yol » : comprendre.",
+      "big": "យល់",
+      "id": "kh-verbes-003",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "faire",
+        "écouter",
+        "lire",
+        "écrire"
+      ],
+      "why": "ធ្វើ se lit « thveu » : faire.",
+      "big": "ធ្វើ",
+      "id": "kh-verbes-004",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « écrire » en khmer ?",
+      "c": [
+        "សរសេរ",
+        "ធ្វើ",
+        "អាន",
+        "ដឹង"
+      ],
+      "why": "« écrire » se dit សរសេរ (« sasee »).",
+      "kh": true,
+      "id": "kh-verbes-005",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « dormir » en khmer ?",
+      "c": [
+        "គេង",
+        "យល់",
+        "មើល",
+        "ធ្វើ"
+      ],
+      "why": "« dormir » se dit គេង (« keng »).",
+      "kh": true,
+      "id": "kh-verbes-006",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « regarder » en khmer ?",
+      "c": [
+        "មើល",
+        "រៀន",
+        "យល់",
+        "ស្តាប់"
+      ],
+      "why": "« regarder » se dit មើល (« meul »).",
+      "kh": true,
+      "id": "kh-verbes-007",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "comprendre",
+        "regarder",
+        "savoir",
+        "écrire"
+      ],
+      "why": "យល់ se lit « yol » : comprendre.",
+      "big": "យល់",
+      "id": "kh-verbes-008",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « lire » en khmer ?",
+      "c": [
+        "អាន",
+        "យល់",
+        "ដឹង",
+        "រៀន"
+      ],
+      "why": "« lire » se dit អាន (« aan »).",
+      "kh": true,
+      "id": "kh-verbes-009",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thveu",
+        "aan",
+        "sasee",
+        "chol-chet"
+      ],
+      "why": "ធ្វើ se lit « thveu » : faire.",
+      "big": "ធ្វើ",
+      "id": "kh-verbes-010",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « comprendre » en khmer ?",
+      "c": [
+        "យល់",
+        "មើល",
+        "គេង",
+        "ចូលចិត្ត"
+      ],
+      "why": "« comprendre » se dit យល់ (« yol »).",
+      "kh": true,
+      "id": "kh-verbes-011",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "dormir",
+        "apprendre, étudier",
+        "lire",
+        "faire"
+      ],
+      "why": "គេង se lit « keng » : dormir.",
+      "big": "គេង",
+      "id": "kh-verbes-012",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sasee",
+        "keng",
+        "thveu",
+        "doeng"
+      ],
+      "why": "សរសេរ se lit « sasee » : écrire.",
+      "big": "សរសេរ",
+      "id": "kh-verbes-013",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "doeng",
+        "sasee",
+        "sdab",
+        "keng"
+      ],
+      "why": "ដឹង se lit « doeng » : savoir.",
+      "big": "ដឹង",
+      "id": "kh-verbes-014",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "écrire",
+        "écouter",
+        "savoir",
+        "faire"
+      ],
+      "why": "សរសេរ se lit « sasee » : écrire.",
+      "big": "សរសេរ",
+      "id": "kh-verbes-015",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "meul",
+        "doeng",
+        "thveu",
+        "keng"
+      ],
+      "why": "មើល se lit « meul » : regarder.",
+      "big": "មើល",
+      "id": "kh-verbes-016",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sdab",
+        "yol",
+        "rien",
+        "chol-chet"
+      ],
+      "why": "ស្តាប់ se lit « sdab » : écouter.",
+      "big": "ស្តាប់",
+      "id": "kh-verbes-017",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "aimer",
+        "savoir",
+        "faire",
+        "comprendre"
+      ],
+      "why": "ចូលចិត្ត se lit « chol-chet » : aimer.",
+      "big": "ចូលចិត្ត",
+      "id": "kh-verbes-018",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "regarder",
+        "écrire",
+        "écouter",
+        "faire"
+      ],
+      "why": "មើល se lit « meul » : regarder.",
+      "big": "មើល",
+      "id": "kh-verbes-019",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "écouter",
+        "dormir",
+        "apprendre, étudier",
+        "savoir"
+      ],
+      "why": "ស្តាប់ se lit « sdab » : écouter.",
+      "big": "ស្តាប់",
+      "id": "kh-verbes-020",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « écouter » en khmer ?",
+      "c": [
+        "ស្តាប់",
+        "ធ្វើ",
+        "ចូលចិត្ត",
+        "មើល"
+      ],
+      "why": "« écouter » se dit ស្តាប់ (« sdab »).",
+      "kh": true,
+      "id": "kh-verbes-021",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "rien",
+        "thveu",
+        "chol-chet",
+        "keng"
+      ],
+      "why": "រៀន se lit « rien » : apprendre, étudier.",
+      "big": "រៀន",
+      "id": "kh-verbes-022",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "aan",
+        "sasee",
+        "chol-chet",
+        "sdab"
+      ],
+      "why": "អាន se lit « aan » : lire.",
+      "big": "អាន",
+      "id": "kh-verbes-023",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "savoir",
+        "comprendre",
+        "dormir",
+        "écrire"
+      ],
+      "why": "ដឹង se lit « doeng » : savoir.",
+      "big": "ដឹង",
+      "id": "kh-verbes-024",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « savoir » en khmer ?",
+      "c": [
+        "ដឹង",
+        "ស្តាប់",
+        "ធ្វើ",
+        "សរសេរ"
+      ],
+      "why": "« savoir » se dit ដឹង (« doeng »).",
+      "kh": true,
+      "id": "kh-verbes-025",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chol-chet",
+        "meul",
+        "yol",
+        "sdab"
+      ],
+      "why": "ចូលចិត្ត se lit « chol-chet » : aimer.",
+      "big": "ចូលចិត្ត",
+      "id": "kh-verbes-026",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « aimer » en khmer ?",
+      "c": [
+        "ចូលចិត្ត",
+        "ស្តាប់",
+        "អាន",
+        "មើល"
+      ],
+      "why": "« aimer » se dit ចូលចិត្ត (« chol-chet »).",
+      "kh": true,
+      "id": "kh-verbes-027",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "apprendre, étudier",
+        "comprendre",
+        "faire",
+        "savoir"
+      ],
+      "why": "រៀន se lit « rien » : apprendre, étudier.",
+      "big": "រៀន",
+      "id": "kh-verbes-028",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « apprendre, étudier » en khmer ?",
+      "c": [
+        "រៀន",
+        "ដឹង",
+        "ធ្វើ",
+        "យល់"
+      ],
+      "why": "« apprendre, étudier » se dit រៀន (« rien »).",
+      "kh": true,
+      "id": "kh-verbes-029",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "keng",
+        "sasee",
+        "chol-chet",
+        "rien"
+      ],
+      "why": "គេង se lit « keng » : dormir.",
+      "big": "គេង",
+      "id": "kh-verbes-030",
+      "cat": "verbes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "musique",
+        "prendre des photos",
+        "se reposer",
+        "nager"
+      ],
+      "why": "តន្ត្រី se lit « tontrei » : musique.",
+      "big": "តន្ត្រី",
+      "id": "kh-loisirs-001",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thot-rup",
+        "somrak",
+        "tontrei",
+        "daer-leng"
+      ],
+      "why": "ថតរូប se lit « thot-rup » : prendre des photos.",
+      "big": "ថតរូប",
+      "id": "kh-loisirs-002",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kon",
+        "chreang",
+        "thot-rup",
+        "leng"
+      ],
+      "why": "កុន se lit « kon » : film.",
+      "big": "កុន",
+      "id": "kh-loisirs-003",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "jouer",
+        "musique",
+        "nager",
+        "se promener"
+      ],
+      "why": "លេង se lit « leng » : jouer.",
+      "big": "លេង",
+      "id": "kh-loisirs-004",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chanter",
+        "musique",
+        "film",
+        "se reposer"
+      ],
+      "why": "ច្រៀង se lit « chreang » : chanter.",
+      "big": "ច្រៀង",
+      "id": "kh-loisirs-005",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "nager",
+        "se promener",
+        "prendre des photos",
+        "se reposer"
+      ],
+      "why": "ហែលទឹក se lit « hael-tuk » : nager.",
+      "big": "ហែលទឹក",
+      "id": "kh-loisirs-006",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "roam",
+        "somrak",
+        "baal-toat",
+        "daer-leng"
+      ],
+      "why": "រាំ se lit « roam » : danser.",
+      "big": "រាំ",
+      "id": "kh-loisirs-007",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "se reposer",
+        "football",
+        "film",
+        "musique"
+      ],
+      "why": "សម្រាក se lit « somrak » : se reposer.",
+      "big": "សម្រាក",
+      "id": "kh-loisirs-008",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tontrei",
+        "thot-rup",
+        "chreang",
+        "leng"
+      ],
+      "why": "តន្ត្រី se lit « tontrei » : musique.",
+      "big": "តន្ត្រី",
+      "id": "kh-loisirs-009",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "leng",
+        "thot-rup",
+        "daer-leng",
+        "baal-toat"
+      ],
+      "why": "លេង se lit « leng » : jouer.",
+      "big": "លេង",
+      "id": "kh-loisirs-010",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "football",
+        "se reposer",
+        "prendre des photos",
+        "musique"
+      ],
+      "why": "បាល់ទាត់ se lit « baal-toat » : football.",
+      "big": "បាល់ទាត់",
+      "id": "kh-loisirs-011",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "prendre des photos",
+        "nager",
+        "film",
+        "chanter"
+      ],
+      "why": "ថតរូប se lit « thot-rup » : prendre des photos.",
+      "big": "ថតរូប",
+      "id": "kh-loisirs-012",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « se promener » en khmer ?",
+      "c": [
+        "ដើរលេង",
+        "សម្រាក",
+        "រាំ",
+        "លេង"
+      ],
+      "why": "« se promener » se dit ដើរលេង (« daer-leng »).",
+      "kh": true,
+      "id": "kh-loisirs-013",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "daer-leng",
+        "baal-toat",
+        "leng",
+        "roam"
+      ],
+      "why": "ដើរលេង se lit « daer-leng » : se promener.",
+      "big": "ដើរលេង",
+      "id": "kh-loisirs-014",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « musique » en khmer ?",
+      "c": [
+        "តន្ត្រី",
+        "ច្រៀង",
+        "ហែលទឹក",
+        "រាំ"
+      ],
+      "why": "« musique » se dit តន្ត្រី (« tontrei »).",
+      "kh": true,
+      "id": "kh-loisirs-015",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "baal-toat",
+        "tontrei",
+        "daer-leng",
+        "chreang"
+      ],
+      "why": "បាល់ទាត់ se lit « baal-toat » : football.",
+      "big": "បាល់ទាត់",
+      "id": "kh-loisirs-016",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « danser » en khmer ?",
+      "c": [
+        "រាំ",
+        "លេង",
+        "សម្រាក",
+        "បាល់ទាត់"
+      ],
+      "why": "« danser » se dit រាំ (« roam »).",
+      "kh": true,
+      "id": "kh-loisirs-017",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « prendre des photos » en khmer ?",
+      "c": [
+        "ថតរូប",
+        "កុន",
+        "លេង",
+        "រាំ"
+      ],
+      "why": "« prendre des photos » se dit ថតរូប (« thot-rup »).",
+      "kh": true,
+      "id": "kh-loisirs-018",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « film » en khmer ?",
+      "c": [
+        "កុន",
+        "ថតរូប",
+        "តន្ត្រី",
+        "លេង"
+      ],
+      "why": "« film » se dit កុន (« kon »).",
+      "kh": true,
+      "id": "kh-loisirs-019",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "se promener",
+        "football",
+        "se reposer",
+        "nager"
+      ],
+      "why": "ដើរលេង se lit « daer-leng » : se promener.",
+      "big": "ដើរលេង",
+      "id": "kh-loisirs-020",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « football » en khmer ?",
+      "c": [
+        "បាល់ទាត់",
+        "ច្រៀង",
+        "សម្រាក",
+        "តន្ត្រី"
+      ],
+      "why": "« football » se dit បាល់ទាត់ (« baal-toat »).",
+      "kh": true,
+      "id": "kh-loisirs-021",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chreang",
+        "baal-toat",
+        "hael-tuk",
+        "tontrei"
+      ],
+      "why": "ច្រៀង se lit « chreang » : chanter.",
+      "big": "ច្រៀង",
+      "id": "kh-loisirs-022",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « se reposer » en khmer ?",
+      "c": [
+        "សម្រាក",
+        "លេង",
+        "ថតរូប",
+        "ដើរលេង"
+      ],
+      "why": "« se reposer » se dit សម្រាក (« somrak »).",
+      "kh": true,
+      "id": "kh-loisirs-023",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "danser",
+        "se reposer",
+        "chanter",
+        "film"
+      ],
+      "why": "រាំ se lit « roam » : danser.",
+      "big": "រាំ",
+      "id": "kh-loisirs-024",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "somrak",
+        "baal-toat",
+        "kon",
+        "tontrei"
+      ],
+      "why": "សម្រាក se lit « somrak » : se reposer.",
+      "big": "សម្រាក",
+      "id": "kh-loisirs-025",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "film",
+        "prendre des photos",
+        "musique",
+        "nager"
+      ],
+      "why": "កុន se lit « kon » : film.",
+      "big": "កុន",
+      "id": "kh-loisirs-026",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « nager » en khmer ?",
+      "c": [
+        "ហែលទឹក",
+        "បាល់ទាត់",
+        "ដើរលេង",
+        "សម្រាក"
+      ],
+      "why": "« nager » se dit ហែលទឹក (« hael-tuk »).",
+      "kh": true,
+      "id": "kh-loisirs-027",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "hael-tuk",
+        "chreang",
+        "leng",
+        "kon"
+      ],
+      "why": "ហែលទឹក se lit « hael-tuk » : nager.",
+      "big": "ហែលទឹក",
+      "id": "kh-loisirs-028",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « jouer » en khmer ?",
+      "c": [
+        "លេង",
+        "ដើរលេង",
+        "តន្ត្រី",
+        "កុន"
+      ],
+      "why": "« jouer » se dit លេង (« leng »).",
+      "kh": true,
+      "id": "kh-loisirs-029",
+      "cat": "loisirs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chanter » en khmer ?",
+      "c": [
+        "ច្រៀង",
+        "បាល់ទាត់",
+        "លេង",
+        "សម្រាក"
+      ],
+      "why": "« chanter » se dit ច្រៀង (« chreang »).",
+      "kh": true,
+      "id": "kh-loisirs-030",
+      "cat": "loisirs"
+    }
+  ]
+}

@@ -1,0 +1,789 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "hello",
+      "icon": "👋",
+      "name": "Premiers mots"
+    }
+  ],
+  "categories": [
+    {
+      "id": "saluer",
+      "icon": "👋",
+      "name": "Saluer",
+      "ch": "hello"
+    },
+    {
+      "id": "politesse",
+      "icon": "🙏",
+      "name": "Politesse",
+      "ch": "hello"
+    }
+  ],
+  "lessons": {
+    "saluer": {
+      "title": "Saluer",
+      "slides": [
+        {
+          "icon": "👋",
+          "h": "Saluer",
+          "p": [
+            "**ជំរាបសួរ** · chomreab-suor · bonjour (poli)",
+            "**សួស្តី** · suosdei · salut",
+            "**ជំរាបលា** · chomreab-lea · au revoir (poli)",
+            "**លាហើយ** · lea-haeuy · au revoir (familier)",
+            "**សុខសប្បាយទេ** · sok-sabay-te · comment allez-vous ?",
+            "**សុខសប្បាយ** · sok-sabay · je vais bien",
+            "**រីករាយបានស្គាល់** · rik-reay-baan-skal · enchanté"
+          ]
+        },
+        {
+          "icon": "👋",
+          "h": "Saluer (suite)",
+          "p": [
+            "**ជួបគ្នាថ្មី** · chuop-knea-thmei · à bientôt"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ជំរាបសួរ! សុខសប្បាយទេ?** · chomreab-suor! sok-sabay-te? · Bonjour ! Comment allez-vous ?",
+            "**ខ្ញុំសុខសប្បាយ អរគុណ។** · knhom sok-sabay, arkun · Je vais bien, merci."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Pour dire bonjour, on joint les mains devant soi (le « sampeah ») : plus les mains sont hautes, plus on marque le respect. ជំរាបសួរ est la forme polie, សួស្តី la forme amicale."
+          ]
+        }
+      ]
+    },
+    "politesse": {
+      "title": "Politesse",
+      "slides": [
+        {
+          "icon": "🙏",
+          "h": "Politesse",
+          "p": [
+            "**អរគុណ** · arkun · merci",
+            "**សូម** · som · s'il vous plaît ; je voudrais",
+            "**សុំទោស** · som-toh · pardon, excusez-moi",
+            "**បាទ** · baat · oui (homme)",
+            "**ចាស** · chaas · oui (femme)",
+            "**ទេ** · te · non, pas (fin de phrase négative)",
+            "**មិនអីទេ** · min-ei-te · ce n'est rien"
+          ]
+        },
+        {
+          "icon": "🙏",
+          "h": "Politesse (suite)",
+          "p": [
+            "**អរគុណច្រើន** · arkun-chraen · merci beaucoup"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**អរគុណច្រើន បាទ។** · arkun-chraen, baat · Merci beaucoup (dit par un homme).",
+            "**សុំទោស ចាស។** · som-toh, chaas · Pardon (dit par une femme)."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Un homme répond បាទ, une femme ចាស : ce sont aussi des marques de politesse en fin de phrase. Pour dire « non », on met មិន avant le verbe et ទេ à la fin."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "comment allez-vous ?",
+        "je vais bien",
+        "au revoir (familier)",
+        "bonjour (poli)"
+      ],
+      "why": "សុខសប្បាយទេ se lit « sok-sabay-te » : comment allez-vous ?.",
+      "big": "សុខសប្បាយទេ",
+      "id": "kh-saluer-001",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « je vais bien » en khmer ?",
+      "c": [
+        "សុខសប្បាយ",
+        "ជំរាបសួរ",
+        "សួស្តី",
+        "សុខសប្បាយទេ"
+      ],
+      "why": "« je vais bien » se dit សុខសប្បាយ (« sok-sabay »).",
+      "kh": true,
+      "id": "kh-saluer-002",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « comment allez-vous ? » en khmer ?",
+      "c": [
+        "សុខសប្បាយទេ",
+        "ជួបគ្នាថ្មី",
+        "សួស្តី",
+        "លាហើយ"
+      ],
+      "why": "« comment allez-vous ? » se dit សុខសប្បាយទេ (« sok-sabay-te »).",
+      "kh": true,
+      "id": "kh-saluer-003",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sok-sabay",
+        "sok-sabay-te",
+        "lea-haeuy",
+        "chomreab-suor"
+      ],
+      "why": "សុខសប្បាយ se lit « sok-sabay » : je vais bien.",
+      "big": "សុខសប្បាយ",
+      "id": "kh-saluer-004",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « salut » en khmer ?",
+      "c": [
+        "សួស្តី",
+        "រីករាយបានស្គាល់",
+        "សុខសប្បាយ",
+        "លាហើយ"
+      ],
+      "why": "« salut » se dit សួស្តី (« suosdei »).",
+      "kh": true,
+      "id": "kh-saluer-005",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "enchanté",
+        "je vais bien",
+        "au revoir (poli)",
+        "bonjour (poli)"
+      ],
+      "why": "រីករាយបានស្គាល់ se lit « rik-reay-baan-skal » : enchanté.",
+      "big": "រីករាយបានស្គាល់",
+      "id": "kh-saluer-006",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bonjour (poli)",
+        "salut",
+        "je vais bien",
+        "au revoir (poli)"
+      ],
+      "why": "ជំរាបសួរ se lit « chomreab-suor » : bonjour (poli).",
+      "big": "ជំរាបសួរ",
+      "id": "kh-saluer-007",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chomreab-suor",
+        "rik-reay-baan-skal",
+        "suosdei",
+        "sok-sabay"
+      ],
+      "why": "ជំរាបសួរ se lit « chomreab-suor » : bonjour (poli).",
+      "big": "ជំរាបសួរ",
+      "id": "kh-saluer-008",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "lea-haeuy",
+        "chomreab-suor",
+        "sok-sabay-te",
+        "chuop-knea-thmei"
+      ],
+      "why": "លាហើយ se lit « lea-haeuy » : au revoir (familier).",
+      "big": "លាហើយ",
+      "id": "kh-saluer-009",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sok-sabay-te",
+        "chomreab-suor",
+        "chuop-knea-thmei",
+        "chomreab-lea"
+      ],
+      "why": "សុខសប្បាយទេ se lit « sok-sabay-te » : comment allez-vous ?.",
+      "big": "សុខសប្បាយទេ",
+      "id": "kh-saluer-010",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "je vais bien",
+        "salut",
+        "au revoir (poli)",
+        "bonjour (poli)"
+      ],
+      "why": "សុខសប្បាយ se lit « sok-sabay » : je vais bien.",
+      "big": "សុខសប្បាយ",
+      "id": "kh-saluer-011",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chuop-knea-thmei",
+        "lea-haeuy",
+        "suosdei",
+        "rik-reay-baan-skal"
+      ],
+      "why": "ជួបគ្នាថ្មី se lit « chuop-knea-thmei » : à bientôt.",
+      "big": "ជួបគ្នាថ្មី",
+      "id": "kh-saluer-012",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « au revoir (poli) » en khmer ?",
+      "c": [
+        "ជំរាបលា",
+        "សុខសប្បាយ",
+        "ជំរាបសួរ",
+        "សុខសប្បាយទេ"
+      ],
+      "why": "« au revoir (poli) » se dit ជំរាបលា (« chomreab-lea »).",
+      "kh": true,
+      "id": "kh-saluer-013",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « au revoir (familier) » en khmer ?",
+      "c": [
+        "លាហើយ",
+        "ជំរាបសួរ",
+        "ជំរាបលា",
+        "សុខសប្បាយ"
+      ],
+      "why": "« au revoir (familier) » se dit លាហើយ (« lea-haeuy »).",
+      "kh": true,
+      "id": "kh-saluer-014",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « à bientôt » en khmer ?",
+      "c": [
+        "ជួបគ្នាថ្មី",
+        "ជំរាបសួរ",
+        "រីករាយបានស្គាល់",
+        "ជំរាបលា"
+      ],
+      "why": "« à bientôt » se dit ជួបគ្នាថ្មី (« chuop-knea-thmei »).",
+      "kh": true,
+      "id": "kh-saluer-015",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "salut",
+        "je vais bien",
+        "au revoir (familier)",
+        "bonjour (poli)"
+      ],
+      "why": "សួស្តី se lit « suosdei » : salut.",
+      "big": "សួស្តី",
+      "id": "kh-saluer-016",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "au revoir (familier)",
+        "à bientôt",
+        "au revoir (poli)",
+        "je vais bien"
+      ],
+      "why": "លាហើយ se lit « lea-haeuy » : au revoir (familier).",
+      "big": "លាហើយ",
+      "id": "kh-saluer-017",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "rik-reay-baan-skal",
+        "chomreab-suor",
+        "lea-haeuy",
+        "chuop-knea-thmei"
+      ],
+      "why": "រីករាយបានស្គាល់ se lit « rik-reay-baan-skal » : enchanté.",
+      "big": "រីករាយបានស្គាល់",
+      "id": "kh-saluer-018",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chomreab-lea",
+        "sok-sabay-te",
+        "lea-haeuy",
+        "suosdei"
+      ],
+      "why": "ជំរាបលា se lit « chomreab-lea » : au revoir (poli).",
+      "big": "ជំរាបលា",
+      "id": "kh-saluer-019",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "à bientôt",
+        "je vais bien",
+        "au revoir (familier)",
+        "bonjour (poli)"
+      ],
+      "why": "ជួបគ្នាថ្មី se lit « chuop-knea-thmei » : à bientôt.",
+      "big": "ជួបគ្នាថ្មី",
+      "id": "kh-saluer-020",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "suosdei",
+        "sok-sabay-te",
+        "chomreab-lea",
+        "rik-reay-baan-skal"
+      ],
+      "why": "សួស្តី se lit « suosdei » : salut.",
+      "big": "សួស្តី",
+      "id": "kh-saluer-021",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « enchanté » en khmer ?",
+      "c": [
+        "រីករាយបានស្គាល់",
+        "សួស្តី",
+        "ជំរាបលា",
+        "លាហើយ"
+      ],
+      "why": "« enchanté » se dit រីករាយបានស្គាល់ (« rik-reay-baan-skal »).",
+      "kh": true,
+      "id": "kh-saluer-022",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "au revoir (poli)",
+        "salut",
+        "enchanté",
+        "comment allez-vous ?"
+      ],
+      "why": "ជំរាបលា se lit « chomreab-lea » : au revoir (poli).",
+      "big": "ជំរាបលា",
+      "id": "kh-saluer-023",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bonjour (poli) » en khmer ?",
+      "c": [
+        "ជំរាបសួរ",
+        "លាហើយ",
+        "សុខសប្បាយ",
+        "សួស្តី"
+      ],
+      "why": "« bonjour (poli) » se dit ជំរាបសួរ (« chomreab-suor »).",
+      "kh": true,
+      "id": "kh-saluer-024",
+      "cat": "saluer"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chaas",
+        "som",
+        "arkun-chraen",
+        "arkun"
+      ],
+      "why": "ចាស se lit « chaas » : oui (femme).",
+      "big": "ចាស",
+      "id": "kh-politesse-001",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ce n'est rien",
+        "pardon, excusez-moi",
+        "oui (homme)",
+        "non, pas (fin de phrase négative)"
+      ],
+      "why": "មិនអីទេ se lit « min-ei-te » : ce n'est rien.",
+      "big": "មិនអីទេ",
+      "id": "kh-politesse-002",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « merci beaucoup » en khmer ?",
+      "c": [
+        "អរគុណច្រើន",
+        "សូម",
+        "ទេ",
+        "សុំទោស"
+      ],
+      "why": "« merci beaucoup » se dit អរគុណច្រើន (« arkun-chraen »).",
+      "kh": true,
+      "id": "kh-politesse-003",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ce n'est rien » en khmer ?",
+      "c": [
+        "មិនអីទេ",
+        "អរគុណច្រើន",
+        "អរគុណ",
+        "បាទ"
+      ],
+      "why": "« ce n'est rien » se dit មិនអីទេ (« min-ei-te »).",
+      "kh": true,
+      "id": "kh-politesse-004",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « oui (homme) » en khmer ?",
+      "c": [
+        "បាទ",
+        "មិនអីទេ",
+        "អរគុណច្រើន",
+        "សុំទោស"
+      ],
+      "why": "« oui (homme) » se dit បាទ (« baat »).",
+      "kh": true,
+      "id": "kh-politesse-005",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "merci",
+        "oui (femme)",
+        "pardon, excusez-moi",
+        "s'il vous plaît ; je voudrais"
+      ],
+      "why": "អរគុណ se lit « arkun » : merci.",
+      "big": "អរគុណ",
+      "id": "kh-politesse-006",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "arkun-chraen",
+        "min-ei-te",
+        "baat",
+        "te"
+      ],
+      "why": "អរគុណច្រើន se lit « arkun-chraen » : merci beaucoup.",
+      "big": "អរគុណច្រើន",
+      "id": "kh-politesse-007",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « merci » en khmer ?",
+      "c": [
+        "អរគុណ",
+        "ទេ",
+        "សូម",
+        "បាទ"
+      ],
+      "why": "« merci » se dit អរគុណ (« arkun »).",
+      "kh": true,
+      "id": "kh-politesse-008",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "s'il vous plaît ; je voudrais",
+        "ce n'est rien",
+        "pardon, excusez-moi",
+        "oui (homme)"
+      ],
+      "why": "សូម se lit « som » : s'il vous plaît ; je voudrais.",
+      "big": "សូម",
+      "id": "kh-politesse-009",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « non, pas (fin de phrase négative) » en khmer ?",
+      "c": [
+        "ទេ",
+        "ចាស",
+        "អរគុណ",
+        "សូម"
+      ],
+      "why": "« non, pas (fin de phrase négative) » se dit ទេ (« te »).",
+      "kh": true,
+      "id": "kh-politesse-010",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pardon, excusez-moi",
+        "oui (femme)",
+        "merci beaucoup",
+        "non, pas (fin de phrase négative)"
+      ],
+      "why": "សុំទោស se lit « som-toh » : pardon, excusez-moi.",
+      "big": "សុំទោស",
+      "id": "kh-politesse-011",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « oui (femme) » en khmer ?",
+      "c": [
+        "ចាស",
+        "បាទ",
+        "ទេ",
+        "មិនអីទេ"
+      ],
+      "why": "« oui (femme) » se dit ចាស (« chaas »).",
+      "kh": true,
+      "id": "kh-politesse-012",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pardon, excusez-moi » en khmer ?",
+      "c": [
+        "សុំទោស",
+        "សូម",
+        "អរគុណច្រើន",
+        "ចាស"
+      ],
+      "why": "« pardon, excusez-moi » se dit សុំទោស (« som-toh »).",
+      "kh": true,
+      "id": "kh-politesse-013",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "merci beaucoup",
+        "pardon, excusez-moi",
+        "oui (homme)",
+        "non, pas (fin de phrase négative)"
+      ],
+      "why": "អរគុណច្រើន se lit « arkun-chraen » : merci beaucoup.",
+      "big": "អរគុណច្រើន",
+      "id": "kh-politesse-014",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "min-ei-te",
+        "baat",
+        "som-toh",
+        "arkun"
+      ],
+      "why": "មិនអីទេ se lit « min-ei-te » : ce n'est rien.",
+      "big": "មិនអីទេ",
+      "id": "kh-politesse-015",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "arkun",
+        "som-toh",
+        "chaas",
+        "te"
+      ],
+      "why": "អរគុណ se lit « arkun » : merci.",
+      "big": "អរគុណ",
+      "id": "kh-politesse-016",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "som-toh",
+        "min-ei-te",
+        "baat",
+        "arkun"
+      ],
+      "why": "សុំទោស se lit « som-toh » : pardon, excusez-moi.",
+      "big": "សុំទោស",
+      "id": "kh-politesse-017",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "oui (femme)",
+        "non, pas (fin de phrase négative)",
+        "merci beaucoup",
+        "pardon, excusez-moi"
+      ],
+      "why": "ចាស se lit « chaas » : oui (femme).",
+      "big": "ចាស",
+      "id": "kh-politesse-018",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "som",
+        "te",
+        "baat",
+        "arkun-chraen"
+      ],
+      "why": "សូម se lit « som » : s'il vous plaît ; je voudrais.",
+      "big": "សូម",
+      "id": "kh-politesse-019",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "oui (homme)",
+        "non, pas (fin de phrase négative)",
+        "oui (femme)",
+        "s'il vous plaît ; je voudrais"
+      ],
+      "why": "បាទ se lit « baat » : oui (homme).",
+      "big": "បាទ",
+      "id": "kh-politesse-020",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "non, pas (fin de phrase négative)",
+        "merci",
+        "s'il vous plaît ; je voudrais",
+        "oui (femme)"
+      ],
+      "why": "ទេ se lit « te » : non, pas (fin de phrase négative).",
+      "big": "ទេ",
+      "id": "kh-politesse-021",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "baat",
+        "arkun",
+        "som-toh",
+        "min-ei-te"
+      ],
+      "why": "បាទ se lit « baat » : oui (homme).",
+      "big": "បាទ",
+      "id": "kh-politesse-022",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « s'il vous plaît ; je voudrais » en khmer ?",
+      "c": [
+        "សូម",
+        "មិនអីទេ",
+        "ទេ",
+        "បាទ"
+      ],
+      "why": "« s'il vous plaît ; je voudrais » se dit សូម (« som »).",
+      "kh": true,
+      "id": "kh-politesse-023",
+      "cat": "politesse"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "te",
+        "som",
+        "chaas",
+        "baat"
+      ],
+      "why": "ទេ se lit « te » : non, pas (fin de phrase négative).",
+      "big": "ទេ",
+      "id": "kh-politesse-024",
+      "cat": "politesse"
+    }
+  ]
+}

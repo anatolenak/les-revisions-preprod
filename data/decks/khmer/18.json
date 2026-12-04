@@ -1,0 +1,867 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "travel",
+      "icon": "✈️",
+      "name": "Voyager"
+    }
+  ],
+  "categories": [
+    {
+      "id": "voyage",
+      "icon": "🧳",
+      "name": "Voyage",
+      "ch": "travel"
+    },
+    {
+      "id": "urgences",
+      "icon": "🆘",
+      "name": "Phrases utiles",
+      "ch": "travel"
+    }
+  ],
+  "lessons": {
+    "voyage": {
+      "title": "Voyage",
+      "slides": [
+        {
+          "icon": "🧳",
+          "h": "Voyage",
+          "p": [
+            "**សំបុត្រ** · sombot · billet, lettre",
+            "**លិខិតឆ្លងដែន** · likhet-chhlong-daen · passeport",
+            "**សណ្ឋាគារ** · sonthakea · hôtel",
+            "**បន្ទប់ទំនេរ** · bontoub-tumne · chambre libre",
+            "**អាកាសយានដ្ឋាន** · akas-yean-than · aéroport",
+            "**ស្ថានីយ៍** · sthani · gare, station",
+            "**ធ្វើដំណើរ** · thveu-domnoe · voyager"
+          ]
+        },
+        {
+          "icon": "🧳",
+          "h": "Voyage (suite)",
+          "p": [
+            "**ទេសចរណ៍** · tesachor · tourisme",
+            "**ផែនទី** · phaen-tii · carte",
+            "**វង្វេងផ្លូវ** · vongveng-phlov · être perdu"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំចង់ទិញសំបុត្រមួយ។** · knhom chong tinh sombot muoy · Je voudrais acheter un billet.",
+            "**ខ្ញុំវង្វេងផ្លូវ។** · knhom vongveng-phlov · Je suis perdu."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ចង់ (vouloir) + verbe est la formule de base pour demander quelque chose : ចង់ទិញ (je veux acheter), ចង់ទៅ (je veux aller)."
+          ]
+        }
+      ]
+    },
+    "urgences": {
+      "title": "Phrases utiles",
+      "slides": [
+        {
+          "icon": "🆘",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំមិនយល់ទេ** · knhom min yol te · je ne comprends pas",
+            "**និយាយយឺតៗបានទេ** · niyeay yuet-yuet baan te · pouvez-vous parler lentement ?",
+            "**ម្តងទៀត** · mdong-tiet · encore une fois",
+            "**បង្គន់នៅឯណា** · bongkun nov ena · où sont les toilettes ?",
+            "**ជួយខ្ញុំផង** · chuoy knhom phong · aidez-moi",
+            "**ប៉ូលីស** · polis · police",
+            "**គ្រោះថ្នាក់** · kroh-thnak · accident, danger"
+          ]
+        },
+        {
+          "icon": "🆘",
+          "h": "Phrases utiles (suite)",
+          "p": [
+            "**ខ្ញុំត្រូវការជំនួយ** · knhom trov-kaa chomnuoy · j'ai besoin d'aide"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "បានទេ ? (est-ce possible ?) permet de demander poliment presque n'importe quoi : il suffit d'ajouter ces deux mots à la fin d'une phrase."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tesachor",
+        "thveu-domnoe",
+        "sonthakea",
+        "sombot"
+      ],
+      "why": "ទេសចរណ៍ se lit « tesachor » : tourisme.",
+      "big": "ទេសចរណ៍",
+      "id": "kh-voyage-001",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "gare, station",
+        "chambre libre",
+        "carte",
+        "voyager"
+      ],
+      "why": "ស្ថានីយ៍ se lit « sthani » : gare, station.",
+      "big": "ស្ថានីយ៍",
+      "id": "kh-voyage-002",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « billet, lettre » en khmer ?",
+      "c": [
+        "សំបុត្រ",
+        "អាកាសយានដ្ឋាន",
+        "លិខិតឆ្លងដែន",
+        "វង្វេងផ្លូវ"
+      ],
+      "why": "« billet, lettre » se dit សំបុត្រ (« sombot »).",
+      "kh": true,
+      "id": "kh-voyage-003",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "tourisme",
+        "hôtel",
+        "aéroport",
+        "passeport"
+      ],
+      "why": "ទេសចរណ៍ se lit « tesachor » : tourisme.",
+      "big": "ទេសចរណ៍",
+      "id": "kh-voyage-004",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « voyager » en khmer ?",
+      "c": [
+        "ធ្វើដំណើរ",
+        "វង្វេងផ្លូវ",
+        "ទេសចរណ៍",
+        "ស្ថានីយ៍"
+      ],
+      "why": "« voyager » se dit ធ្វើដំណើរ (« thveu-domnoe »).",
+      "kh": true,
+      "id": "kh-voyage-005",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « carte » en khmer ?",
+      "c": [
+        "ផែនទី",
+        "សំបុត្រ",
+        "ទេសចរណ៍",
+        "ធ្វើដំណើរ"
+      ],
+      "why": "« carte » se dit ផែនទី (« phaen-tii »).",
+      "kh": true,
+      "id": "kh-voyage-006",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "billet, lettre",
+        "aéroport",
+        "gare, station",
+        "carte"
+      ],
+      "why": "សំបុត្រ se lit « sombot » : billet, lettre.",
+      "big": "សំបុត្រ",
+      "id": "kh-voyage-007",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chambre libre",
+        "gare, station",
+        "passeport",
+        "voyager"
+      ],
+      "why": "បន្ទប់ទំនេរ se lit « bontoub-tumne » : chambre libre.",
+      "big": "បន្ទប់ទំនេរ",
+      "id": "kh-voyage-008",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "likhet-chhlong-daen",
+        "sombot",
+        "vongveng-phlov",
+        "sonthakea"
+      ],
+      "why": "លិខិតឆ្លងដែន se lit « likhet-chhlong-daen » : passeport.",
+      "big": "លិខិតឆ្លងដែន",
+      "id": "kh-voyage-009",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phaen-tii",
+        "sthani",
+        "sonthakea",
+        "tesachor"
+      ],
+      "why": "ផែនទី se lit « phaen-tii » : carte.",
+      "big": "ផែនទី",
+      "id": "kh-voyage-010",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « passeport » en khmer ?",
+      "c": [
+        "លិខិតឆ្លងដែន",
+        "សណ្ឋាគារ",
+        "បន្ទប់ទំនេរ",
+        "វង្វេងផ្លូវ"
+      ],
+      "why": "« passeport » se dit លិខិតឆ្លងដែន (« likhet-chhlong-daen »).",
+      "kh": true,
+      "id": "kh-voyage-011",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "voyager",
+        "tourisme",
+        "carte",
+        "hôtel"
+      ],
+      "why": "ធ្វើដំណើរ se lit « thveu-domnoe » : voyager.",
+      "big": "ធ្វើដំណើរ",
+      "id": "kh-voyage-012",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sombot",
+        "akas-yean-than",
+        "phaen-tii",
+        "sonthakea"
+      ],
+      "why": "សំបុត្រ se lit « sombot » : billet, lettre.",
+      "big": "សំបុត្រ",
+      "id": "kh-voyage-013",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « hôtel » en khmer ?",
+      "c": [
+        "សណ្ឋាគារ",
+        "ទេសចរណ៍",
+        "ស្ថានីយ៍",
+        "ធ្វើដំណើរ"
+      ],
+      "why": "« hôtel » se dit សណ្ឋាគារ (« sonthakea »).",
+      "kh": true,
+      "id": "kh-voyage-014",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « aéroport » en khmer ?",
+      "c": [
+        "អាកាសយានដ្ឋាន",
+        "លិខិតឆ្លងដែន",
+        "សណ្ឋាគារ",
+        "វង្វេងផ្លូវ"
+      ],
+      "why": "« aéroport » se dit អាកាសយានដ្ឋាន (« akas-yean-than »).",
+      "kh": true,
+      "id": "kh-voyage-015",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « être perdu » en khmer ?",
+      "c": [
+        "វង្វេងផ្លូវ",
+        "ធ្វើដំណើរ",
+        "លិខិតឆ្លងដែន",
+        "សំបុត្រ"
+      ],
+      "why": "« être perdu » se dit វង្វេងផ្លូវ (« vongveng-phlov »).",
+      "kh": true,
+      "id": "kh-voyage-016",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "akas-yean-than",
+        "tesachor",
+        "sonthakea",
+        "sthani"
+      ],
+      "why": "អាកាសយានដ្ឋាន se lit « akas-yean-than » : aéroport.",
+      "big": "អាកាសយានដ្ឋាន",
+      "id": "kh-voyage-017",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « gare, station » en khmer ?",
+      "c": [
+        "ស្ថានីយ៍",
+        "សំបុត្រ",
+        "ទេសចរណ៍",
+        "ធ្វើដំណើរ"
+      ],
+      "why": "« gare, station » se dit ស្ថានីយ៍ (« sthani »).",
+      "kh": true,
+      "id": "kh-voyage-018",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "vongveng-phlov",
+        "likhet-chhlong-daen",
+        "sombot",
+        "tesachor"
+      ],
+      "why": "វង្វេងផ្លូវ se lit « vongveng-phlov » : être perdu.",
+      "big": "វង្វេងផ្លូវ",
+      "id": "kh-voyage-019",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "être perdu",
+        "billet, lettre",
+        "voyager",
+        "aéroport"
+      ],
+      "why": "វង្វេងផ្លូវ se lit « vongveng-phlov » : être perdu.",
+      "big": "វង្វេងផ្លូវ",
+      "id": "kh-voyage-020",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "carte",
+        "aéroport",
+        "chambre libre",
+        "voyager"
+      ],
+      "why": "ផែនទី se lit « phaen-tii » : carte.",
+      "big": "ផែនទី",
+      "id": "kh-voyage-021",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "hôtel",
+        "billet, lettre",
+        "tourisme",
+        "chambre libre"
+      ],
+      "why": "សណ្ឋាគារ se lit « sonthakea » : hôtel.",
+      "big": "សណ្ឋាគារ",
+      "id": "kh-voyage-022",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chambre libre » en khmer ?",
+      "c": [
+        "បន្ទប់ទំនេរ",
+        "សំបុត្រ",
+        "វង្វេងផ្លូវ",
+        "ស្ថានីយ៍"
+      ],
+      "why": "« chambre libre » se dit បន្ទប់ទំនេរ (« bontoub-tumne »).",
+      "kh": true,
+      "id": "kh-voyage-023",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sonthakea",
+        "thveu-domnoe",
+        "tesachor",
+        "bontoub-tumne"
+      ],
+      "why": "សណ្ឋាគារ se lit « sonthakea » : hôtel.",
+      "big": "សណ្ឋាគារ",
+      "id": "kh-voyage-024",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "aéroport",
+        "billet, lettre",
+        "carte",
+        "tourisme"
+      ],
+      "why": "អាកាសយានដ្ឋាន se lit « akas-yean-than » : aéroport.",
+      "big": "អាកាសយានដ្ឋាន",
+      "id": "kh-voyage-025",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bontoub-tumne",
+        "sonthakea",
+        "sombot",
+        "sthani"
+      ],
+      "why": "បន្ទប់ទំនេរ se lit « bontoub-tumne » : chambre libre.",
+      "big": "បន្ទប់ទំនេរ",
+      "id": "kh-voyage-026",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sthani",
+        "akas-yean-than",
+        "bontoub-tumne",
+        "vongveng-phlov"
+      ],
+      "why": "ស្ថានីយ៍ se lit « sthani » : gare, station.",
+      "big": "ស្ថានីយ៍",
+      "id": "kh-voyage-027",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « tourisme » en khmer ?",
+      "c": [
+        "ទេសចរណ៍",
+        "វង្វេងផ្លូវ",
+        "សណ្ឋាគារ",
+        "អាកាសយានដ្ឋាន"
+      ],
+      "why": "« tourisme » se dit ទេសចរណ៍ (« tesachor »).",
+      "kh": true,
+      "id": "kh-voyage-028",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "passeport",
+        "chambre libre",
+        "voyager",
+        "billet, lettre"
+      ],
+      "why": "លិខិតឆ្លងដែន se lit « likhet-chhlong-daen » : passeport.",
+      "big": "លិខិតឆ្លងដែន",
+      "id": "kh-voyage-029",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thveu-domnoe",
+        "tesachor",
+        "akas-yean-than",
+        "phaen-tii"
+      ],
+      "why": "ធ្វើដំណើរ se lit « thveu-domnoe » : voyager.",
+      "big": "ធ្វើដំណើរ",
+      "id": "kh-voyage-030",
+      "cat": "voyage"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "encore une fois",
+        "accident, danger",
+        "aidez-moi",
+        "police"
+      ],
+      "why": "ម្តងទៀត se lit « mdong-tiet » : encore une fois.",
+      "big": "ម្តងទៀត",
+      "id": "kh-urgences-001",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kroh-thnak",
+        "knhom trov-kaa chomnuoy",
+        "knhom min yol te",
+        "niyeay yuet-yuet baan te"
+      ],
+      "why": "គ្រោះថ្នាក់ se lit « kroh-thnak » : accident, danger.",
+      "big": "គ្រោះថ្នាក់",
+      "id": "kh-urgences-002",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « j'ai besoin d'aide » en khmer ?",
+      "c": [
+        "ខ្ញុំត្រូវការជំនួយ",
+        "ប៉ូលីស",
+        "បង្គន់នៅឯណា",
+        "ម្តងទៀត"
+      ],
+      "why": "« j'ai besoin d'aide » se dit ខ្ញុំត្រូវការជំនួយ (« knhom trov-kaa chomnuoy »).",
+      "kh": true,
+      "id": "kh-urgences-003",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « police » en khmer ?",
+      "c": [
+        "ប៉ូលីស",
+        "ខ្ញុំមិនយល់ទេ",
+        "គ្រោះថ្នាក់",
+        "ម្តងទៀត"
+      ],
+      "why": "« police » se dit ប៉ូលីស (« polis »).",
+      "kh": true,
+      "id": "kh-urgences-004",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pouvez-vous parler lentement ? » en khmer ?",
+      "c": [
+        "និយាយយឺតៗបានទេ",
+        "ជួយខ្ញុំផង",
+        "ខ្ញុំត្រូវការជំនួយ",
+        "បង្គន់នៅឯណា"
+      ],
+      "why": "« pouvez-vous parler lentement ? » se dit និយាយយឺតៗបានទេ (« niyeay yuet-yuet baan te »).",
+      "kh": true,
+      "id": "kh-urgences-005",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "niyeay yuet-yuet baan te",
+        "bongkun nov ena",
+        "kroh-thnak",
+        "knhom trov-kaa chomnuoy"
+      ],
+      "why": "និយាយយឺតៗបានទេ se lit « niyeay yuet-yuet baan te » : pouvez-vous parler lentement ?.",
+      "big": "និយាយយឺតៗបានទេ",
+      "id": "kh-urgences-006",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "je ne comprends pas",
+        "police",
+        "où sont les toilettes ?",
+        "accident, danger"
+      ],
+      "why": "ខ្ញុំមិនយល់ទេ se lit « knhom min yol te » : je ne comprends pas.",
+      "big": "ខ្ញុំមិនយល់ទេ",
+      "id": "kh-urgences-007",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "j'ai besoin d'aide",
+        "aidez-moi",
+        "encore une fois",
+        "où sont les toilettes ?"
+      ],
+      "why": "ខ្ញុំត្រូវការជំនួយ se lit « knhom trov-kaa chomnuoy » : j'ai besoin d'aide.",
+      "big": "ខ្ញុំត្រូវការជំនួយ",
+      "id": "kh-urgences-008",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "accident, danger",
+        "encore une fois",
+        "j'ai besoin d'aide",
+        "aidez-moi"
+      ],
+      "why": "គ្រោះថ្នាក់ se lit « kroh-thnak » : accident, danger.",
+      "big": "គ្រោះថ្នាក់",
+      "id": "kh-urgences-009",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chuoy knhom phong",
+        "niyeay yuet-yuet baan te",
+        "knhom min yol te",
+        "kroh-thnak"
+      ],
+      "why": "ជួយខ្ញុំផង se lit « chuoy knhom phong » : aidez-moi.",
+      "big": "ជួយខ្ញុំផង",
+      "id": "kh-urgences-010",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pouvez-vous parler lentement ?",
+        "aidez-moi",
+        "j'ai besoin d'aide",
+        "encore une fois"
+      ],
+      "why": "និយាយយឺតៗបានទេ se lit « niyeay yuet-yuet baan te » : pouvez-vous parler lentement ?.",
+      "big": "និយាយយឺតៗបានទេ",
+      "id": "kh-urgences-011",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mdong-tiet",
+        "kroh-thnak",
+        "knhom trov-kaa chomnuoy",
+        "polis"
+      ],
+      "why": "ម្តងទៀត se lit « mdong-tiet » : encore une fois.",
+      "big": "ម្តងទៀត",
+      "id": "kh-urgences-012",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "aidez-moi",
+        "accident, danger",
+        "où sont les toilettes ?",
+        "police"
+      ],
+      "why": "ជួយខ្ញុំផង se lit « chuoy knhom phong » : aidez-moi.",
+      "big": "ជួយខ្ញុំផង",
+      "id": "kh-urgences-013",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bongkun nov ena",
+        "niyeay yuet-yuet baan te",
+        "kroh-thnak",
+        "knhom min yol te"
+      ],
+      "why": "បង្គន់នៅឯណា se lit « bongkun nov ena » : où sont les toilettes ?.",
+      "big": "បង្គន់នៅឯណា",
+      "id": "kh-urgences-014",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "où sont les toilettes ?",
+        "je ne comprends pas",
+        "pouvez-vous parler lentement ?",
+        "accident, danger"
+      ],
+      "why": "បង្គន់នៅឯណា se lit « bongkun nov ena » : où sont les toilettes ?.",
+      "big": "បង្គន់នៅឯណា",
+      "id": "kh-urgences-015",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "police",
+        "pouvez-vous parler lentement ?",
+        "j'ai besoin d'aide",
+        "où sont les toilettes ?"
+      ],
+      "why": "ប៉ូលីស se lit « polis » : police.",
+      "big": "ប៉ូលីស",
+      "id": "kh-urgences-016",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « aidez-moi » en khmer ?",
+      "c": [
+        "ជួយខ្ញុំផង",
+        "គ្រោះថ្នាក់",
+        "និយាយយឺតៗបានទេ",
+        "ខ្ញុំមិនយល់ទេ"
+      ],
+      "why": "« aidez-moi » se dit ជួយខ្ញុំផង (« chuoy knhom phong »).",
+      "kh": true,
+      "id": "kh-urgences-017",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « je ne comprends pas » en khmer ?",
+      "c": [
+        "ខ្ញុំមិនយល់ទេ",
+        "ខ្ញុំត្រូវការជំនួយ",
+        "បង្គន់នៅឯណា",
+        "ប៉ូលីស"
+      ],
+      "why": "« je ne comprends pas » se dit ខ្ញុំមិនយល់ទេ (« knhom min yol te »).",
+      "kh": true,
+      "id": "kh-urgences-018",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "knhom min yol te",
+        "niyeay yuet-yuet baan te",
+        "mdong-tiet",
+        "chuoy knhom phong"
+      ],
+      "why": "ខ្ញុំមិនយល់ទេ se lit « knhom min yol te » : je ne comprends pas.",
+      "big": "ខ្ញុំមិនយល់ទេ",
+      "id": "kh-urgences-019",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « où sont les toilettes ? » en khmer ?",
+      "c": [
+        "បង្គន់នៅឯណា",
+        "ជួយខ្ញុំផង",
+        "និយាយយឺតៗបានទេ",
+        "ម្តងទៀត"
+      ],
+      "why": "« où sont les toilettes ? » se dit បង្គន់នៅឯណា (« bongkun nov ena »).",
+      "kh": true,
+      "id": "kh-urgences-020",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « accident, danger » en khmer ?",
+      "c": [
+        "គ្រោះថ្នាក់",
+        "ប៉ូលីស",
+        "ម្តងទៀត",
+        "ជួយខ្ញុំផង"
+      ],
+      "why": "« accident, danger » se dit គ្រោះថ្នាក់ (« kroh-thnak »).",
+      "kh": true,
+      "id": "kh-urgences-021",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « encore une fois » en khmer ?",
+      "c": [
+        "ម្តងទៀត",
+        "បង្គន់នៅឯណា",
+        "ខ្ញុំត្រូវការជំនួយ",
+        "ខ្ញុំមិនយល់ទេ"
+      ],
+      "why": "« encore une fois » se dit ម្តងទៀត (« mdong-tiet »).",
+      "kh": true,
+      "id": "kh-urgences-022",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "knhom trov-kaa chomnuoy",
+        "chuoy knhom phong",
+        "bongkun nov ena",
+        "knhom min yol te"
+      ],
+      "why": "ខ្ញុំត្រូវការជំនួយ se lit « knhom trov-kaa chomnuoy » : j'ai besoin d'aide.",
+      "big": "ខ្ញុំត្រូវការជំនួយ",
+      "id": "kh-urgences-023",
+      "cat": "urgences"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "polis",
+        "knhom min yol te",
+        "niyeay yuet-yuet baan te",
+        "kroh-thnak"
+      ],
+      "why": "ប៉ូលីស se lit « polis » : police.",
+      "big": "ប៉ូលីស",
+      "id": "kh-urgences-024",
+      "cat": "urgences"
+    }
+  ]
+}

@@ -1,0 +1,1144 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "alpha1",
+      "icon": "🔤",
+      "name": "L'alphabet : les consonnes"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cons1",
+      "icon": "🔤",
+      "name": "Consonnes : ក à ញ",
+      "ch": "alpha1"
+    },
+    {
+      "id": "cons2",
+      "icon": "🔡",
+      "name": "Consonnes : ដ à ន",
+      "ch": "alpha1"
+    },
+    {
+      "id": "cons3",
+      "icon": "🔠",
+      "name": "Consonnes : ប à អ",
+      "ch": "alpha1"
+    }
+  ],
+  "lessons": {
+    "cons1": {
+      "title": "Consonnes : ក à ញ",
+      "slides": [
+        {
+          "icon": "🧭",
+          "h": "Comment fonctionne l'écriture khmère",
+          "p": [
+            "Le khmer s'écrit de gauche à droite, avec 33 **consonnes** et un jeu de **voyelles** qui s'accrochent autour des consonnes (avant, après, dessus, dessous).",
+            "Chaque consonne porte une petite voyelle « cachée » : ក se lit **ka**, គ se lit **ko**.",
+            "On lit donc une consonne seule avec un **a** ou un **o** selon sa série."
+          ],
+          "key": "ក = ka · គ = ko"
+        },
+        {
+          "icon": "⚖️",
+          "h": "Deux séries : A et O",
+          "p": [
+            "Chaque consonne appartient à la **série A** (voyelle cachée « a ») ou à la **série O** (voyelle cachée « o »).",
+            "La série change aussi la lecture des **voyelles** qui accompagnent la consonne. Par exemple ក + ា se lit **kaa**, mais គ + ា se lit **kea**.",
+            "Pour chaque consonne, retiens donc sa lecture et sa série en même temps."
+          ],
+          "key": "série A : ka · série O : ko"
+        },
+        {
+          "icon": "🔤",
+          "h": "Groupe 1 : 10 consonnes",
+          "p": [
+            "**ក** · « ka » · série A",
+            "**ខ** · « kha » · série A",
+            "**គ** · « ko » · série O",
+            "**ឃ** · « kho » · série O",
+            "**ង** · « ngo » · série O",
+            "**ច** · « cha » · série A",
+            "**ឆ** · « chha » · série A",
+            "**ជ** · « cho » · série O",
+            "**ឈ** · « chho » · série O",
+            "**ញ** · « nho » · série O"
+          ],
+          "key": "ក ខ ច ឆ sont de série A ; គ ឃ ង ជ ឈ ញ de série O"
+        }
+      ]
+    },
+    "cons2": {
+      "title": "Consonnes : ដ à ន",
+      "slides": [
+        {
+          "icon": "🔤",
+          "h": "Groupe 2 : 10 consonnes",
+          "p": [
+            "**ដ** · « da » · série A",
+            "**ឋ** · « tha » · série A",
+            "**ឌ** · « do » · série O",
+            "**ឍ** · « tho » · série O",
+            "**ណ** · « na » · série A",
+            "**ត** · « ta » · série A",
+            "**ថ** · « tha » · série A",
+            "**ទ** · « to » · série O",
+            "**ធ** · « tho » · série O",
+            "**ន** · « no » · série O"
+          ],
+          "key": "ដ/ឌ, ត/ទ, ថ/ធ : une consonne de série A et sa « jumelle » de série O"
+        },
+        {
+          "icon": "💡",
+          "h": "Bon à savoir",
+          "p": [
+            "ឋ et ថ se lisent tous deux « tha » : ឋ est rare, on le trouve surtout dans des mots savants.",
+            "Le **tableau des lettres** (onglet Apprendre) te montre celles que tu maîtrises."
+          ]
+        }
+      ]
+    },
+    "cons3": {
+      "title": "Consonnes : ប à អ",
+      "slides": [
+        {
+          "icon": "🔤",
+          "h": "Groupe 3 : les 13 dernières consonnes",
+          "p": [
+            "**ប** · « ba » · série A",
+            "**ផ** · « pha » · série A",
+            "**ព** · « po » · série O",
+            "**ភ** · « pho » · série O",
+            "**ម** · « mo » · série O",
+            "**យ** · « yo » · série O",
+            "**រ** · « ro » · série O",
+            "**ល** · « lo » · série O",
+            "**វ** · « vo » · série O",
+            "**ស** · « sa » · série A",
+            "**ហ** · « ha » · série A",
+            "**ឡ** · « la » · série A",
+            "**អ** · « a » · série A"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "Bon à savoir",
+          "p": [
+            "**អ** est une consonne un peu à part : elle sert de support aux voyelles quand un mot commence par une voyelle (par exemple អា = « aa »).",
+            "**ហ** est un « h » aspiré, très léger.",
+            "Bravo : tu connais maintenant les 33 consonnes. Place aux voyelles !"
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "ngo",
+        "a",
+        "vo",
+        "ha"
+      ],
+      "why": "ង se lit « ngo » (consonne de série O).",
+      "big": "ង",
+      "id": "kh-cons1-001",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "ka",
+        "vo",
+        "kho",
+        "do"
+      ],
+      "why": "ក se lit « ka » (consonne de série A).",
+      "big": "ក",
+      "id": "kh-cons1-002",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « kha » ?",
+      "c": [
+        "ខ",
+        "ន",
+        "ហ",
+        "រ"
+      ],
+      "why": "« kha » s'écrit ខ (série A).",
+      "kh": true,
+      "id": "kh-cons1-003",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "cho",
+        "yo",
+        "ro",
+        "nho"
+      ],
+      "why": "ជ se lit « cho » (consonne de série O).",
+      "big": "ជ",
+      "id": "kh-cons1-004",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « kho » ?",
+      "c": [
+        "ឃ",
+        "ព",
+        "ខ",
+        "ណ"
+      ],
+      "why": "« kho » s'écrit ឃ (série O).",
+      "kh": true,
+      "id": "kh-cons1-005",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « cho » ?",
+      "c": [
+        "ជ",
+        "ឡ",
+        "ហ",
+        "ណ"
+      ],
+      "why": "« cho » s'écrit ជ (série O).",
+      "kh": true,
+      "id": "kh-cons1-006",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "kha",
+        "lo",
+        "ha",
+        "yo"
+      ],
+      "why": "ខ se lit « kha » (consonne de série A).",
+      "big": "ខ",
+      "id": "kh-cons1-007",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « chha » ?",
+      "c": [
+        "ឆ",
+        "ល",
+        "ផ",
+        "អ"
+      ],
+      "why": "« chha » s'écrit ឆ (série A).",
+      "kh": true,
+      "id": "kh-cons1-008",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "chha",
+        "mo",
+        "la",
+        "kha"
+      ],
+      "why": "ឆ se lit « chha » (consonne de série A).",
+      "big": "ឆ",
+      "id": "kh-cons1-009",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « nho » ?",
+      "c": [
+        "ញ",
+        "គ",
+        "រ",
+        "អ"
+      ],
+      "why": "« nho » s'écrit ញ (série O).",
+      "kh": true,
+      "id": "kh-cons1-010",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "nho",
+        "po",
+        "cha",
+        "da"
+      ],
+      "why": "ញ se lit « nho » (consonne de série O).",
+      "big": "ញ",
+      "id": "kh-cons1-011",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "ko",
+        "nho",
+        "lo",
+        "ha"
+      ],
+      "why": "គ se lit « ko » (consonne de série O).",
+      "big": "គ",
+      "id": "kh-cons1-012",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « ngo » ?",
+      "c": [
+        "ង",
+        "ព",
+        "ថ",
+        "ញ"
+      ],
+      "why": "« ngo » s'écrit ង (série O).",
+      "kh": true,
+      "id": "kh-cons1-013",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « chho » ?",
+      "c": [
+        "ឈ",
+        "ក",
+        "ឍ",
+        "ឌ"
+      ],
+      "why": "« chho » s'écrit ឈ (série O).",
+      "kh": true,
+      "id": "kh-cons1-014",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "kho",
+        "tho",
+        "nho",
+        "ro"
+      ],
+      "why": "ឃ se lit « kho » (consonne de série O).",
+      "big": "ឃ",
+      "id": "kh-cons1-015",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "chho",
+        "do",
+        "ro",
+        "ngo"
+      ],
+      "why": "ឈ se lit « chho » (consonne de série O).",
+      "big": "ឈ",
+      "id": "kh-cons1-016",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "cha",
+        "a",
+        "ha",
+        "po"
+      ],
+      "why": "ច se lit « cha » (consonne de série A).",
+      "big": "ច",
+      "id": "kh-cons1-017",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « ko » ?",
+      "c": [
+        "គ",
+        "ឡ",
+        "ផ",
+        "ស"
+      ],
+      "why": "« ko » s'écrit គ (série O).",
+      "kh": true,
+      "id": "kh-cons1-018",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « ka » ?",
+      "c": [
+        "ក",
+        "យ",
+        "ព",
+        "ន"
+      ],
+      "why": "« ka » s'écrit ក (série A).",
+      "kh": true,
+      "id": "kh-cons1-019",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « cha » ?",
+      "c": [
+        "ច",
+        "ឋ",
+        "ឍ",
+        "ឌ"
+      ],
+      "why": "« cha » s'écrit ច (série A).",
+      "kh": true,
+      "id": "kh-cons1-020",
+      "cat": "cons1"
+    },
+    {
+      "t": "w",
+      "q": "Trace la consonne « chha »",
+      "big": "ឆ",
+      "why": "ឆ = « chha ».",
+      "id": "kh-cons1-021",
+      "cat": "cons1"
+    },
+    {
+      "t": "w",
+      "q": "Trace la consonne « chho »",
+      "big": "ឈ",
+      "why": "ឈ = « chho ».",
+      "id": "kh-cons1-022",
+      "cat": "cons1"
+    },
+    {
+      "t": "w",
+      "q": "Trace la consonne « kho »",
+      "big": "ឃ",
+      "why": "ឃ = « kho ».",
+      "id": "kh-cons1-023",
+      "cat": "cons1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "tha",
+        "ka",
+        "pho",
+        "mo"
+      ],
+      "why": "ថ se lit « tha » (consonne de série A).",
+      "big": "ថ",
+      "id": "kh-cons2-001",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « do » ?",
+      "c": [
+        "ឌ",
+        "ធ",
+        "ន",
+        "ថ"
+      ],
+      "why": "« do » s'écrit ឌ (série O).",
+      "kh": true,
+      "id": "kh-cons2-002",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "no",
+        "la",
+        "do",
+        "sa"
+      ],
+      "why": "ន se lit « no » (consonne de série O).",
+      "big": "ន",
+      "id": "kh-cons2-003",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « no » ?",
+      "c": [
+        "ន",
+        "ក",
+        "ម",
+        "ខ"
+      ],
+      "why": "« no » s'écrit ន (série O).",
+      "kh": true,
+      "id": "kh-cons2-004",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "tho",
+        "ta",
+        "sa",
+        "cho"
+      ],
+      "why": "ឍ se lit « tho » (consonne de série O).",
+      "big": "ឍ",
+      "id": "kh-cons2-005",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « to » ?",
+      "c": [
+        "ទ",
+        "ណ",
+        "ឌ",
+        "យ"
+      ],
+      "why": "« to » s'écrit ទ (série O).",
+      "kh": true,
+      "id": "kh-cons2-006",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « ta » ?",
+      "c": [
+        "ត",
+        "ប",
+        "ឡ",
+        "អ"
+      ],
+      "why": "« ta » s'écrit ត (série A).",
+      "kh": true,
+      "id": "kh-cons2-007",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "to",
+        "la",
+        "na",
+        "do"
+      ],
+      "why": "ទ se lit « to » (consonne de série O).",
+      "big": "ទ",
+      "id": "kh-cons2-008",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « tha » ?",
+      "c": [
+        "ថ",
+        "ឆ",
+        "គ",
+        "ភ"
+      ],
+      "why": "« tha » s'écrit ថ (série A).",
+      "kh": true,
+      "id": "kh-cons2-009",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "da",
+        "tha",
+        "tho",
+        "ro"
+      ],
+      "why": "ដ se lit « da » (consonne de série A).",
+      "big": "ដ",
+      "id": "kh-cons2-010",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "ta",
+        "pha",
+        "chho",
+        "da"
+      ],
+      "why": "ត se lit « ta » (consonne de série A).",
+      "big": "ត",
+      "id": "kh-cons2-011",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « tho » ?",
+      "c": [
+        "ធ",
+        "ត",
+        "យ",
+        "ទ"
+      ],
+      "why": "« tho » s'écrit ធ (série O).",
+      "kh": true,
+      "id": "kh-cons2-012",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "na",
+        "vo",
+        "cha",
+        "po"
+      ],
+      "why": "ណ se lit « na » (consonne de série A).",
+      "big": "ណ",
+      "id": "kh-cons2-013",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "tha",
+        "no",
+        "nho",
+        "sa"
+      ],
+      "why": "ឋ se lit « tha » (consonne de série A).",
+      "big": "ឋ",
+      "id": "kh-cons2-014",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "tho",
+        "pha",
+        "nho",
+        "la"
+      ],
+      "why": "ធ se lit « tho » (consonne de série O).",
+      "big": "ធ",
+      "id": "kh-cons2-015",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « da » ?",
+      "c": [
+        "ដ",
+        "ភ",
+        "ថ",
+        "ញ"
+      ],
+      "why": "« da » s'écrit ដ (série A).",
+      "kh": true,
+      "id": "kh-cons2-016",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "do",
+        "po",
+        "ko",
+        "lo"
+      ],
+      "why": "ឌ se lit « do » (consonne de série O).",
+      "big": "ឌ",
+      "id": "kh-cons2-017",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « na » ?",
+      "c": [
+        "ណ",
+        "ល",
+        "ញ",
+        "ឋ"
+      ],
+      "why": "« na » s'écrit ណ (série A).",
+      "kh": true,
+      "id": "kh-cons2-018",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « tho » ?",
+      "c": [
+        "ឍ",
+        "ត",
+        "ច",
+        "ម"
+      ],
+      "why": "« tho » s'écrit ឍ (série O).",
+      "kh": true,
+      "id": "kh-cons2-019",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « tha » ?",
+      "c": [
+        "ឋ",
+        "ហ",
+        "ទ",
+        "យ"
+      ],
+      "why": "« tha » s'écrit ឋ (série A).",
+      "kh": true,
+      "id": "kh-cons2-020",
+      "cat": "cons2"
+    },
+    {
+      "t": "w",
+      "q": "Trace la consonne « tha »",
+      "big": "ឋ",
+      "why": "ឋ = « tha ».",
+      "id": "kh-cons2-021",
+      "cat": "cons2"
+    },
+    {
+      "t": "w",
+      "q": "Trace la consonne « da »",
+      "big": "ដ",
+      "why": "ដ = « da ».",
+      "id": "kh-cons2-022",
+      "cat": "cons2"
+    },
+    {
+      "t": "w",
+      "q": "Trace la consonne « tho »",
+      "big": "ឍ",
+      "why": "ឍ = « tho ».",
+      "id": "kh-cons2-023",
+      "cat": "cons2"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « ba » ?",
+      "c": [
+        "ប",
+        "ឌ",
+        "ខ",
+        "ឍ"
+      ],
+      "why": "« ba » s'écrit ប (série A).",
+      "kh": true,
+      "id": "kh-cons3-001",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "ba",
+        "no",
+        "cho",
+        "ta"
+      ],
+      "why": "ប se lit « ba » (consonne de série A).",
+      "big": "ប",
+      "id": "kh-cons3-002",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "vo",
+        "na",
+        "ba",
+        "tho"
+      ],
+      "why": "វ se lit « vo » (consonne de série O).",
+      "big": "វ",
+      "id": "kh-cons3-003",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « lo » ?",
+      "c": [
+        "ល",
+        "ណ",
+        "ព",
+        "ដ"
+      ],
+      "why": "« lo » s'écrit ល (série O).",
+      "kh": true,
+      "id": "kh-cons3-004",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « a » ?",
+      "c": [
+        "អ",
+        "រ",
+        "ដ",
+        "ស"
+      ],
+      "why": "« a » s'écrit អ (série A).",
+      "kh": true,
+      "id": "kh-cons3-005",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "a",
+        "ba",
+        "kha",
+        "mo"
+      ],
+      "why": "អ se lit « a » (consonne de série A).",
+      "big": "អ",
+      "id": "kh-cons3-006",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « ro » ?",
+      "c": [
+        "រ",
+        "ល",
+        "ផ",
+        "ខ"
+      ],
+      "why": "« ro » s'écrit រ (série O).",
+      "kh": true,
+      "id": "kh-cons3-007",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "pha",
+        "da",
+        "tho",
+        "ba"
+      ],
+      "why": "ផ se lit « pha » (consonne de série A).",
+      "big": "ផ",
+      "id": "kh-cons3-008",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « mo » ?",
+      "c": [
+        "ម",
+        "យ",
+        "ក",
+        "ឈ"
+      ],
+      "why": "« mo » s'écrit ម (série O).",
+      "kh": true,
+      "id": "kh-cons3-009",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « pho » ?",
+      "c": [
+        "ភ",
+        "ឍ",
+        "ង",
+        "អ"
+      ],
+      "why": "« pho » s'écrit ភ (série O).",
+      "kh": true,
+      "id": "kh-cons3-010",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "pho",
+        "cha",
+        "no",
+        "chha"
+      ],
+      "why": "ភ se lit « pho » (consonne de série O).",
+      "big": "ភ",
+      "id": "kh-cons3-011",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « sa » ?",
+      "c": [
+        "ស",
+        "ញ",
+        "ដ",
+        "ន"
+      ],
+      "why": "« sa » s'écrit ស (série A).",
+      "kh": true,
+      "id": "kh-cons3-012",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "mo",
+        "la",
+        "chho",
+        "no"
+      ],
+      "why": "ម se lit « mo » (consonne de série O).",
+      "big": "ម",
+      "id": "kh-cons3-013",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "la",
+        "mo",
+        "ha",
+        "na"
+      ],
+      "why": "ឡ se lit « la » (consonne de série A).",
+      "big": "ឡ",
+      "id": "kh-cons3-014",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « pha » ?",
+      "c": [
+        "ផ",
+        "ឍ",
+        "ង",
+        "ឆ"
+      ],
+      "why": "« pha » s'écrit ផ (série A).",
+      "kh": true,
+      "id": "kh-cons3-015",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « vo » ?",
+      "c": [
+        "វ",
+        "ឡ",
+        "ឌ",
+        "ព"
+      ],
+      "why": "« vo » s'écrit វ (série O).",
+      "kh": true,
+      "id": "kh-cons3-016",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « po » ?",
+      "c": [
+        "ព",
+        "ឋ",
+        "ឃ",
+        "ភ"
+      ],
+      "why": "« po » s'écrit ព (série O).",
+      "kh": true,
+      "id": "kh-cons3-017",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « la » ?",
+      "c": [
+        "ឡ",
+        "ដ",
+        "ខ",
+        "ឃ"
+      ],
+      "why": "« la » s'écrit ឡ (série A).",
+      "kh": true,
+      "id": "kh-cons3-018",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « yo » ?",
+      "c": [
+        "យ",
+        "ក",
+        "ផ",
+        "ថ"
+      ],
+      "why": "« yo » s'écrit យ (série O).",
+      "kh": true,
+      "id": "kh-cons3-019",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "po",
+        "cha",
+        "nho",
+        "cho"
+      ],
+      "why": "ព se lit « po » (consonne de série O).",
+      "big": "ព",
+      "id": "kh-cons3-020",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se lit « ha » ?",
+      "c": [
+        "ហ",
+        "ច",
+        "ជ",
+        "វ"
+      ],
+      "why": "« ha » s'écrit ហ (série A).",
+      "kh": true,
+      "id": "kh-cons3-021",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "sa",
+        "lo",
+        "to",
+        "kho"
+      ],
+      "why": "ស se lit « sa » (consonne de série A).",
+      "big": "ស",
+      "id": "kh-cons3-022",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "ro",
+        "po",
+        "ngo",
+        "ta"
+      ],
+      "why": "រ se lit « ro » (consonne de série O).",
+      "big": "រ",
+      "id": "kh-cons3-023",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "ha",
+        "yo",
+        "ko",
+        "tho"
+      ],
+      "why": "ហ se lit « ha » (consonne de série A).",
+      "big": "ហ",
+      "id": "kh-cons3-024",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "yo",
+        "cho",
+        "chho",
+        "tho"
+      ],
+      "why": "យ se lit « yo » (consonne de série O).",
+      "big": "យ",
+      "id": "kh-cons3-025",
+      "cat": "cons3"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit cette consonne ?",
+      "c": [
+        "lo",
+        "ha",
+        "pha",
+        "ro"
+      ],
+      "why": "ល se lit « lo » (consonne de série O).",
+      "big": "ល",
+      "id": "kh-cons3-026",
+      "cat": "cons3"
+    },
+    {
+      "t": "w",
+      "q": "Trace la consonne « pha »",
+      "big": "ផ",
+      "why": "ផ = « pha ».",
+      "id": "kh-cons3-027",
+      "cat": "cons3"
+    },
+    {
+      "t": "w",
+      "q": "Trace la consonne « la »",
+      "big": "ឡ",
+      "why": "ឡ = « la ».",
+      "id": "kh-cons3-028",
+      "cat": "cons3"
+    },
+    {
+      "t": "w",
+      "q": "Trace la consonne « ha »",
+      "big": "ហ",
+      "why": "ហ = « ha ».",
+      "id": "kh-cons3-029",
+      "cat": "cons3"
+    }
+  ]
+}
