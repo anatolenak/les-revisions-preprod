@@ -88,10 +88,42 @@ function fly(from, to, corner) {
   to.style.transition = 'transform .38s cubic-bezier(.2,.8,.2,1)'; to.style.transform = '';
   setTimeout(() => { to.style.transition = ''; to.style.transformOrigin = ''; }, 460);
 }
+const topBarTrack = () => { const t = $('tbBar'); return t && t.parentElement; };
+const pnBarTrack = () => { const b = $('pnBar'); return b && b.parentElement; };
 function flyIn() {
+  last = null;
   fly($('tbAv'), $('pnAv'), false);
-  const tb = $('tbBar'), pb = $('pnBar');
-  fly(tb && tb.parentElement, pb && pb.parentElement, true);
+  fly(topBarTrack(), pnBarTrack(), true);
+}
+
+// Effet inverse : en quittant le profil, une copie de l'avatar et de la barre glisse jusqu'à leur place dans la barre du haut.
+let last = null;
+function grab() {
+  const a = $('pnAv'), b = pnBarTrack();
+  if (a && b && a.offsetWidth) last = { av: a.getBoundingClientRect(), bar: b.getBoundingClientRect() };
+}
+function flyOut() {
+  if (!last) return;
+  const from = last; last = null;
+  const jobs = [[$('tbAv'), $('pnAv'), from.av, false], [topBarTrack(), pnBarTrack(), from.bar, true]];
+  const clones = [];
+  jobs.forEach(([top, src, r, corner]) => {
+    if (!top || !src) return;
+    const t = top.getBoundingClientRect();
+    if (!t.width || !t.height) return;
+    const c = src.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+    c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:70;pointer-events:none;transition:none;transform-origin:' + (corner ? '0 0' : '50% 50%');
+    document.body.appendChild(c); clones.push(c);
+    const sx = t.width / r.width, sy = t.height / r.height;
+    const dx = corner ? t.left - r.left : (t.left + t.width / 2) - (r.left + r.width / 2);
+    const dy = corner ? t.top - r.top : (t.top + t.height / 2) - (r.top + r.height / 2);
+    c.getBoundingClientRect();
+    c.style.transition = 'transform .38s cubic-bezier(.4,0,.2,1)';
+    c.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+  });
+  if (!clones.length) return;
+  document.body.classList.add('pn-out');
+  setTimeout(() => { clones.forEach(c => c.remove()); document.body.classList.remove('pn-out'); }, 420);
 }
 
 /* ---------- paramètres (petite fenêtre) ---------- */
@@ -155,8 +187,10 @@ export function initProfile() {
     document.body.classList.toggle('on-profile', vis);   // l'avatar et la barre de niveau de la barre du haut sont masqués pendant que le profil est ouvert
     if (vis) render();
     if (vis && !wasShown) flyIn();
+    if (!vis && wasShown) flyOut();
     wasShown = vis;
   }).observe(v, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', grab, true);   // mémorise la place de l'avatar et de la barre juste avant de quitter le profil
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-pn]'); if (!b || !b.closest('#pfNew')) return;
     if (b.dataset.pn === 'settings') openSettings(); else if (b.dataset.pn === 'chat') openChat();
@@ -168,7 +202,7 @@ const CSS = `
 html,body{overscroll-behavior:none}
 .pn-rows,.pn-log,.pn-win,.cm{overscroll-behavior:none}
 body.no-prof #tch{display:none!important}
-body.on-profile #tbAv,body.on-profile .tlvl{visibility:hidden}
+body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv,body.pn-out .tlvl{visibility:hidden}
 #v-profile>*:not(#pfNew){display:none!important}
 .pn{padding:4px 2px 12px}
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
