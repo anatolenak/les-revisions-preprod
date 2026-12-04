@@ -4,7 +4,7 @@
 // Paramètres : son · professeur · mode nuit · changer de profil · exporter / importer · journal des mises à jour (data/changelog.json) · zone sensible.
 import { app } from './config.js';
 import { me } from './store.js';
-import { levelOf, progress } from './levels.js';
+import { levelOf, progress, threshold } from './levels.js';
 import { isOn } from './audio.js';
 import { EXTRA } from './extra-badges.js';
 import { ic } from './icons.js';
@@ -49,7 +49,7 @@ function render() {
   const pr = progress(p.points), s = summary(p);
   const av = $('pfAv'); if (av) $('pnAv').innerHTML = av.innerHTML;
   $('pnName').textContent = p.name || '';
-  $('pnLvl').textContent = 'Niveau ' + pr.level + ' · ' + p.points + ' points · encore ' + pr.need + ' pour le niveau ' + (pr.level + 1);
+  $('pnLvl').textContent = p.points + ' / ' + threshold(pr.level + 1) + ' XP · prochaine étape : niveau ' + (pr.level + 1);
   $('pnBar').style.width = pr.pct + '%';
   const cards = [
     card(L.clock, 'Temps de jeu total', s.playMs ? fmtDur(s.playMs) : '—', s.quizMs ? 'dont ' + fmtDur(s.quizMs) + ' en quiz' : 'chronométré dès maintenant'),
@@ -57,7 +57,6 @@ function render() {
     card(ic('book', 20), 'Quiz joués', String(s.sessions), s.avgQuizMs ? 'environ ' + fmtDur(s.avgQuizMs) + ' par quiz' : ''),
     card(ic('check', 20), 'Bonnes réponses', String(s.correct), s.totalQ ? s.rate + ' % de réussite' : ''),
     card(ic('flame', 20), 'Série en cours', s.streak + (s.streak > 1 ? ' jours' : ' jour'), 'record : ' + s.bestStreak),
-    card(ic('star', 20), 'Points gagnés', String(p.points), 'solde : ' + (p.points - (p.spent || 0))),
     card(L.bolt, 'Réponse la plus rapide', s.fastest ? fmtSec(s.fastest) : '—', ''),
     card(ic('trophy', 20), 'Quiz sans faute', String(s.perfect), ''),
     card(ic('target', 20), 'Meilleur combo', String(s.bestCombo), ''),
@@ -76,16 +75,23 @@ function render() {
   $('pnNote').textContent = s.answers < 5 ? 'Le temps de jeu et le temps de réponse sont mesurés depuis la version 0.1.25 : ils se rempliront au fil de tes quiz.' : '';
 }
 
-// Effet d'agrandissement : le grand avatar du profil part de la place (et de la taille) de l'avatar de la barre du haut puis glisse jusqu'à sa place.
-function flyIn() {
-  const from = $('tbAv'), to = $('pnAv'); if (!from || !to) return;
+// Effet d'agrandissement : l'élément du profil part de la place (et de la taille) de son équivalent dans la barre du haut puis glisse jusqu'à sa place.
+function fly(from, to, corner) {
+  if (!from || !to) return;
   const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
-  if (!a.width || !b.width) return;
-  const dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2), s = a.width / b.width;
-  to.style.transition = 'none'; to.style.transformOrigin = '50% 50%'; to.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  if (!a.width || !b.width || !a.height || !b.height) return;
+  const sx = a.width / b.width, sy = a.height / b.height;
+  const dx = corner ? a.left - b.left : (a.left + a.width / 2) - (b.left + b.width / 2);
+  const dy = corner ? a.top - b.top : (a.top + a.height / 2) - (b.top + b.height / 2);
+  to.style.transition = 'none'; to.style.transformOrigin = corner ? '0 0' : '50% 50%'; to.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
   to.getBoundingClientRect();
   to.style.transition = 'transform .38s cubic-bezier(.2,.8,.2,1)'; to.style.transform = '';
   setTimeout(() => { to.style.transition = ''; to.style.transformOrigin = ''; }, 460);
+}
+function flyIn() {
+  fly($('tbAv'), $('pnAv'), false);
+  const tb = $('tbBar'), pb = $('pnBar');
+  fly(tb && tb.parentElement, pb && pb.parentElement, true);
 }
 
 /* ---------- paramètres (petite fenêtre) ---------- */
@@ -146,7 +152,7 @@ export function initProfile() {
   let wasShown = false;
   if (v) new MutationObserver(() => {
     const vis = !v.classList.contains('hidden');
-    document.body.classList.toggle('on-profile', vis);   // l'avatar de la barre du haut est masqué pendant que le profil est ouvert
+    document.body.classList.toggle('on-profile', vis);   // l'avatar et la barre de niveau de la barre du haut sont masqués pendant que le profil est ouvert
     if (vis) render();
     if (vis && !wasShown) flyIn();
     wasShown = vis;
@@ -159,8 +165,10 @@ export function initProfile() {
 }
 
 const CSS = `
+html,body{overscroll-behavior:none}
+.pn-rows,.pn-log,.pn-win,.cm{overscroll-behavior:none}
 body.no-prof #tch{display:none!important}
-body.on-profile #tbAv{visibility:hidden}
+body.on-profile #tbAv,body.on-profile .tlvl{visibility:hidden}
 #v-profile>*:not(#pfNew){display:none!important}
 .pn{padding:4px 2px 12px}
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
@@ -172,7 +180,7 @@ body.on-profile #tbAv{visibility:hidden}
 @keyframes pnfade{from{opacity:0}to{opacity:1}}
 .pn-edit:active{transform:scale(.92)}
 .pn-id{flex:1;min-width:0}.pn-id h1{margin:0 0 2px;font-size:24px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}.pn-id p{margin:0 0 8px;color:#5b7a83;font-weight:700;font-size:14px}
-.pn-bar{height:10px;border-radius:5px;background:#e3edf0;overflow:hidden}.pn-bar i{display:block;height:100%;border-radius:5px;background:#58cc02;transition:width .4s}
+.pn-bar{height:10px;border-radius:5px;background:#e3edf0;overflow:hidden;will-change:transform}.pn-bar i{display:block;height:100%;border-radius:5px;background:#58cc02;transition:width .4s}
 .pn-tools{position:absolute;top:-2px;right:0;display:flex;gap:8px}
 .pn-ib{width:42px;height:42px;min-width:0;padding:0;border:0;border-radius:50%;background:rgba(31,122,140,.1);color:#1f7a8c;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:none}
 .pn-ib:active{transform:scale(.93)}
