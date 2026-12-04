@@ -123,7 +123,13 @@
    "icon": "🇬🇧",
    "name": "Anglais",
    "desc": "La chambre, les loisirs, le présent simple, les routines, Thanksgiving",
-   "files": ["anglais.json"],
+   "files": [
+  "anglais/01.json",
+  "anglais/02.json",
+  "anglais/03.json",
+  "anglais/04.json",
+  "anglais/05.json"
+],
    "lessons": "anglais.json",
    "decor": "anglais",
    "typedHint": "Écris ta réponse (en anglais si on te le demande)",
