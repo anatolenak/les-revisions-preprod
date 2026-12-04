@@ -1,13 +1,13 @@
 {
- "version": "0.1.32",
+ "version": "0.1.33",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.32",
+  "version": "0.1.33",
   "date": "4 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Message encourageant quand tu reviens après une pause."
+   "Petite célébration quand tu passes un niveau."
   ]
  },
  "storageKey": "quizHistoire6e",
