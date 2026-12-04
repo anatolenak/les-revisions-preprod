@@ -40,7 +40,7 @@ html.dark img,html.dark video,html.dark canvas,html.dark .prof-img,html.dark .av
   <div class="card"><div class="row between"><h1>Qui joue ?</h1><button class="snd" data-action="toggleSound">🔊</button></div>
   <p class="sub"><span id="nbq"></span> questions disponibles</p><div id="plist"></div>
   <button class="p full" data-action="showNew">➕ Nouveau profil</button></div>
-  <div class="card"><h2>💾 Sauvegarde des profils</h2><p class="sub">Exporte tes profils dans un fichier pour ne rien perdre (ou les copier sur un autre appareil).</p>
+  <div class="card"><h2>💾 Sauvegarde des profils</h2><p class="sub">Exporte tes profils dans un fichier pour ne rien perdre (ou les copie sur un autre appareil).</p>
     <button class="p full" data-action="exportFile">⬇️ Exporter en fichier</button>
     <button class="s full" data-action="exportCopy">📋 Copier le code de sauvegarde</button>
     <button class="s full" data-action="pickFile">⬆️ Importer un fichier</button>
@@ -190,4 +190,5 @@ if (location.protocol === 'file:') {
 try { if (localStorage.getItem('anatole-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}   // mode nuit appliqué dès le départ (pas de flash blanc)
 </script>
 <script type="module" src="js/main.js"></script>
+<script type="module" src="js/menus.js"></script>
 </body></html>
