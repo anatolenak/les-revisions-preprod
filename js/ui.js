@@ -204,7 +204,7 @@ export function checkAlerts(p) {
   });
   const silentR = first('r'), aff = affordable(p).map(r => r.id);
   const gone = n.r.length; n.r = n.r.filter(id => aff.includes(id)); if (n.r.length !== gone) dirty = true;
-  affordable(p).forEach(r => { if (!n.r.includes(id)) { n.r.push(id); dirty = true; if (!silentR) notify({ kind: 'reward', icon: 'gift', title: 'Récompense accessible', text: r.name + ' · ' + r.cost + ' points' }); } });
+  affordable(p).forEach(r => { if (!n.r.includes(r.id)) { n.r.push(id); dirty = true; if (!silentR) notify({ kind: 'reward', icon: 'gift', title: 'Récompense accessible', text: r.name + ' · ' + r.cost + ' points' }); } });
   if (silentR && p.rwSeen === undefined) p.rwSeen = aff.slice();
   p.rwSeen = (p.rwSeen || []).filter(id => aff.includes(id));
   const silentB = first('b');
