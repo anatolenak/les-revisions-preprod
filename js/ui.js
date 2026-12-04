@@ -972,7 +972,7 @@ export async function init() {
   buildQuestScreens();                         // écrans « Quêtes » et « Série »
   initChrome();                                // barre du bas, boutons du haut et menu du cours
 const st = document.createElement('style');
-st.textContent = AVATARSCSS;
+st.textContent = AVATARS_CSS;
 document.head.appendChild(st);
   applyTheme(isDark());
   initSober();                                 // emojis restants en tons de gris (les drapeaux gardent leurs couleurs)
