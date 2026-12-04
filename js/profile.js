@@ -98,29 +98,31 @@ function flyIn() {
   fly(topBarTrack(), pnBarTrack(), true);
 }
 
-// Effet inverse : en quittant le profil, une copie de l'avatar et de la barre glisse jusqu'à leur place dans la barre du haut.
-// Le niveau et la barre du haut réapparaissent en fondu pendant que l'avatar revient ; la barre se remplit de 0 à sa valeur.
+// Effet inverse : en quittant le profil, des copies de l'avatar, de la barre et du niveau glissent ensemble jusqu'à leur place dans la barre du haut.
+// Le texte XP de la copie de la barre s'efface tout de suite ; les vrais éléments du haut apparaissent à l'arrivée.
 let last = null;
 function grab() {
-  const a = $('pnAv'), b = pnBarTrack();
-  if (a && b && a.offsetWidth) last = { av: a.getBoundingClientRect(), bar: b.getBoundingClientRect() };
+  const a = $('pnAv'), b = pnBarTrack(), l = $('pnLvlCur');
+  if (a && b && a.offsetWidth) last = { av: a.getBoundingClientRect(), bar: b.getBoundingClientRect(), lv: l ? l.getBoundingClientRect() : null };
 }
 function flyOut() {
   const p = me();
-  let pct = 0;
-  if (p) { const pr = progress(p.points); pct = pr.pct; const lv = $('tbLvl'), bar = $('tbBar'); if (lv) lv.textContent = 'Niv. ' + pr.level; if (bar) bar.style.width = '0%'; }
+  if (p) { const pr = progress(p.points); const lv = $('tbLvl'), bar = $('tbBar'); if (lv) lv.textContent = 'Niv. ' + pr.level; if (bar) bar.style.width = pr.pct + '%'; }
   if (!last) return;
   const from = last; last = null;
-  const jobs = [[$('tbAv'), $('pnAv'), from.av, false], [topBarTrack(), pnBarTrack(), from.bar, true]];
+  const jobs = [[$('tbAv'), $('pnAv'), from.av, 'av'], [topBarTrack(), pnBarTrack(), from.bar, 'bar'], [$('tbLvl'), $('pnLvlCur'), from.lv, 'lv']];
   const clones = [];
-  jobs.forEach(([top, src, r, corner]) => {
-    if (!top || !src) return;
+  jobs.forEach(([top, src, r, kind]) => {
+    if (!top || !src || !r) return;
     const t = top.getBoundingClientRect();
     if (!t.width || !t.height) return;
+    const corner = kind !== 'av';
     const c = src.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-    c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:70;pointer-events:none;transition:none;transform-origin:' + (corner ? '0 0' : '50% 50%');
+    c.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:70;pointer-events:none;transition:none;transform-origin:' + (corner ? '0 0' : '50% 50%') + (kind === 'lv' ? ';display:flex;align-items:center;white-space:nowrap' : '');
     document.body.appendChild(c); clones.push(c);
-    const sx = t.width / r.width, sy = t.height / r.height;
+    const tx = c.querySelector('.pn-bartxt');
+    if (tx) { tx.style.transition = 'opacity .15s'; requestAnimationFrame(() => { tx.style.opacity = '0'; }); }
+    const sy = t.height / r.height, sx = kind === 'lv' ? sy : t.width / r.width;
     const dx = corner ? t.left - r.left : (t.left + t.width / 2) - (r.left + r.width / 2);
     const dy = corner ? t.top - r.top : (t.top + t.height / 2) - (r.top + r.height / 2);
     c.getBoundingClientRect();
@@ -129,7 +131,6 @@ function flyOut() {
   });
   if (!clones.length) return;
   document.body.classList.add('pn-out');
-  requestAnimationFrame(() => { const bar = $('tbBar'); if (bar) bar.style.width = pct + '%'; });
   setTimeout(() => { clones.forEach(c => c.remove()); document.body.classList.remove('pn-out'); }, 420);
 }
 
@@ -197,7 +198,7 @@ export function initProfile() {
     if (!vis && wasShown) flyOut();
     wasShown = vis;
   }).observe(v, { attributes: true, attributeFilter: ['class'] });
-  document.addEventListener('click', grab, true);   // mémorise la place de l'avatar et de la barre juste avant de quitter le profil
+  document.addEventListener('click', grab, true);   // mémorise la place de l'avatar, de la barre et du niveau juste avant de quitter le profil
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-pn]'); if (!b || !b.closest('#pfNew')) return;
     if (b.dataset.pn === 'settings') openSettings(); else if (b.dataset.pn === 'chat') openChat();
@@ -209,11 +210,9 @@ const CSS = `
 html,body{overscroll-behavior:none}
 .pn-rows,.pn-log,.pn-win,.cm{overscroll-behavior:none}
 body.no-prof #tch{display:none!important}
-body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv{visibility:hidden}
-body.pn-out .tlvl{visibility:visible;animation:tlvlin .38s ease-out both}
-@keyframes tlvlin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv,body.pn-out .tlvl{visibility:hidden}
 #v-profile>*:not(#pfNew){display:none!important}
-#tbBar{background:#58cc02;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#tbBar{background:#58cc02}
 .tav{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;border:3px solid #1f7a8c;box-sizing:border-box}
 .pn{padding:4px 2px 12px}
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}

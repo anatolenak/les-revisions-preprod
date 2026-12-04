@@ -1,5 +1,15 @@
 [
  {
+  "version": "0.1.37",
+  "date": "4 décembre 2026",
+  "items": [
+   "Le niveau 12 coûte maintenant 500 XP, comme les suivants.",
+   "Profil : l'XP s'affiche dans la barre de niveau, avec le niveau actuel à gauche et le suivant à droite.",
+   "La barre du haut devient verte, et en quittant le profil l'avatar, la barre et le niveau glissent ensemble à leur place.",
+   "Correction d'un blocage de l'application à partir de 2000 XP."
+  ]
+ },
+ {
   "version": "0.1.36",
   "date": "4 décembre 2026",
   "items": [
@@ -166,7 +176,7 @@
   "version": "0.1.12",
   "date": "2 décembre 2026",
   "items": [
-   "Quiz sur une page sans réduire les textes, tableau des consonnes en un seul bloc, 13 décors khmers."
+   "Quiz sur une page sans réduire les textes, tableau des consonnes en un seul bloc, 13 décors khmèrs."
   ]
  },
  {

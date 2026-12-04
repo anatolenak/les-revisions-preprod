@@ -1,16 +1,16 @@
 {
- "version": "0.1.36",
+ "version": "0.1.37",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.36",
+  "version": "0.1.37",
   "date": "4 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Profil : l'expérience s'affiche en une ligne légère (par exemple 1950 / 2460) avec la prochaine étape.",
-   "La barre de niveau et l'avatar glissent vers le profil, et reviennent à leur place en le quittant.",
-   "Le doublon « Points gagnés » est retiré des statistiques.",
-   "Plus d'effet d'étirement quand on défile au bout d'une page."
+   "Le niveau 12 coûte maintenant 500 XP, comme les suivants.",
+   "Profil : l'XP s'affiche dans la barre de niveau, avec le niveau actuel à gauche et le suivant à droite.",
+   "La barre du haut devient verte, et en quittant le profil l'avatar, la barre et le niveau glissent ensemble à leur place.",
+   "Correction d'un blocage de l'application à partir de 2000 XP."
   ]
  },
  "storageKey": "quizHistoire6e",
