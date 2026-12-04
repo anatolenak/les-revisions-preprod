@@ -95,7 +95,15 @@
    "name": "Histoire",
    "theme": "Premiers États, premières écritures",
    "desc": "Ur, l'Égypte, les pyramides, les premières écritures et la chronologie",
-   "files": ["hist.json", "hist-2.json"],
+   "files": [
+  "histoire/01.json",
+  "histoire/02.json",
+  "histoire/03.json",
+  "histoire/04.json",
+  "histoire/05.json",
+  "histoire/06.json",
+  "histoire/07.json"
+],
    "lessons": "hist.json",
    "decor": "egypte",
    "typedHint": "Écris ta réponse, avec les accents",
