@@ -38,12 +38,22 @@ function build() {
   const v = $('v-profile'); if (!v || $('pfNew')) return;
   const n = document.createElement('div'); n.id = 'pfNew'; n.className = 'pn';
   n.innerHTML = `<div class="pn-head"><div class="pn-avwrap"><div class="pn-av" id="pnAv"></div><button class="pn-edit" data-action="avEdit" aria-label="Changer de personnage">${L.pencil}</button></div>` +
-    `<div class="pn-id"><h1 id="pnName"></h1><div class="pn-lvlrow"><span class="pn-lv tlvl" id="pnLvlCur"></span><div class="pn-bar"><i id="pnBar"></i><span class="pn-bartxt" id="pnBarTxt"></span></div><span class="pn-lv tlvl" id="pnLvlNext"></span></div></div>` +
+    `<div class="pn-id"><h1 id="pnName"></h1><div class="pn-lvlrow"><span class="pn-lv" id="pnLvlCur"></span><div class="pn-bar"><i id="pnBar"></i><span class="pn-bartxt" id="pnBarTxt"></span></div><span class="pn-lv" id="pnLvlNext"></span></div></div>` +
     `<div class="pn-tools"><button class="pn-ib" data-pn="chat" aria-label="Discuter avec le professeur">${L.chat}</button><button class="pn-ib" data-pn="settings" aria-label="Paramètres">${L.gear}</button></div></div>` +
     `<h2 class="pn-h">Statistiques</h2><div class="pn-grid" id="pnGrid"></div><button class="pn-toggle" id="pnToggle" aria-expanded="false">Voir plus</button><p class="pn-note" id="pnNote"></p>`;
   v.insertBefore(n, v.firstChild);
 }
 const card = (icon, label, value, sub) => `<div class="pn-st"><span class="pn-si">${icon}</span><div><small>${esc(label)}</small><b>${esc(value)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div></div>`;
+// copie la police, la taille, la graisse, la couleur et l'espacement du « Niv. » de la barre du haut vers les niveaux du profil
+function copyLvlStyle() {
+  const tl = $('tbLvl'); if (!tl) return;
+  const cs = getComputedStyle(tl);
+  ['fontFamily', 'fontSize', 'fontWeight', 'color', 'letterSpacing', 'lineHeight'].forEach(k => {
+    const a = $('pnLvlCur'), b = $('pnLvlNext');
+    if (a) a.style[k] = cs[k];
+    if (b) b.style[k] = cs[k];
+  });
+}
 function render() {
   const p = me(); if (!p || !$('pfNew')) return;
   const pr = progress(p.points), s = summary(p);
@@ -51,6 +61,7 @@ function render() {
   $('pnName').textContent = p.name || '';
   $('pnLvlCur').textContent = 'Niv. ' + pr.level;
   $('pnLvlNext').textContent = 'Niv. ' + (pr.level + 1);
+  copyLvlStyle();
   $('pnBarTxt').textContent = p.points + ' / ' + threshold(pr.level + 1) + ' XP';
   $('pnBar').style.width = pr.pct + '%';
   const cards = [
@@ -92,11 +103,28 @@ function fly(from, to, corner) {
 }
 const topBarTrack = () => { const t = $('tbBar'); return t && t.parentElement; };
 const pnBarTrack = () => { const b = $('pnBar'); return b && b.parentElement; };
+// le « Niv. » du profil est animé par une copie exacte de celui de la barre du haut : même police, même couleur, vrai mouvement.
+function flyLvl(from, to) {
+  if (!from || !to) return;
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  if (!a.width || !b.width || !a.height || !b.height) return;
+  const c = from.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  c.style.cssText = 'position:fixed;left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px;margin:0;z-index:70;pointer-events:none;transition:none;transform-origin:50% 50%;display:flex;align-items:center;white-space:nowrap';
+  document.body.appendChild(c);
+  to.style.visibility = 'hidden';
+  const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+  const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+  const sx = b.width / a.width, sy = b.height / a.height;
+  c.getBoundingClientRect();
+  c.style.transition = 'transform .38s cubic-bezier(.2,.8,.2,1)';
+  c.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+  setTimeout(() => { c.remove(); to.style.visibility = ''; }, 420);
+}
 function flyIn() {
   last = null;
   fly($('tbAv'), $('pnAv'), false);
   fly(topBarTrack(), pnBarTrack(), true);
-  fly($('tbLvl'), $('pnLvlCur'), false);   // le niveau part aussi de la barre du haut : même police et même couleur pendant la transition
+  flyLvl($('tbLvl'), $('pnLvlCur'));
 }
 
 // Effet inverse : en quittant le profil, des copies de l'avatar, de la barre et du niveau glissent ensemble jusqu'à leur place dans la barre du haut.
@@ -212,14 +240,13 @@ html,body{overscroll-behavior:none}
 .pn-rows,.pn-log,.pn-win,.cm{overscroll-behavior:none}
 body.no-prof #tch{display:none!important}
 body.on-profile #tbAv,body.on-profile .tlvl,body.pn-out #tbAv,body.pn-out .tlvl{visibility:hidden}
-body.on-profile #pnLvlCur,body.on-profile #pnLvlNext{visibility:visible!important}
 #v-profile>*:not(#pfNew){display:none!important}
 #tbBar{background:#58cc02}
 .tav{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;border:3px solid #1f7a8c;box-sizing:border-box}
 .pn{padding:4px 2px 12px}
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
 .pn-avwrap{position:relative;flex:none;width:104px;height:104px}
-.pn-av{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#e8f3f6;border:7px solid #1f7a8c;box-sizing:border-box;display:flex;align-items:center;justify-content:center;will-change:transform}
+.pn-av{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#e8f3f6;border:3px solid #1f7a8c;box-sizing:border-box;display:flex;align-items:center;justify-content:center;will-change:transform}
 .pn-av .avimg,.pn-av img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important}
 .pn-av .avemoji{font-size:48px}
 .pn-edit{position:absolute;right:-4px;bottom:-4px;width:36px;height:36px;min-width:0;padding:0;border:3px solid #fff;border-radius:50%;background:#1f7a8c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(10,30,38,.3);animation:pnfade .25s .3s both}
