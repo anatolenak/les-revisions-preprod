@@ -40,7 +40,7 @@ function build() {
   n.innerHTML = `<div class="pn-head"><div class="pn-avwrap"><div class="pn-av" id="pnAv"></div><button class="pn-edit" data-action="avEdit" aria-label="Changer de personnage">${L.pencil}</button></div>` +
     `<div class="pn-id"><h1 id="pnName"></h1><p id="pnLvl"></p><div class="pn-bar"><i id="pnBar"></i></div></div>` +
     `<div class="pn-tools"><button class="pn-ib" data-pn="chat" aria-label="Discuter avec le professeur">${L.chat}</button><button class="pn-ib" data-pn="settings" aria-label="Paramètres">${L.gear}</button></div></div>` +
-    `<h2 class="pn-h">Statistiques</h2><div class="pn-grid" id="pnGrid"></div><p class="pn-note" id="pnNote"></p>`;
+    `<h2 class="pn-h">Statistiques</h2><div class="pn-grid" id="pnGrid"></div><button class="pn-toggle" id="pnToggle" aria-expanded="false">Voir plus</button><p class="pn-note" id="pnNote"></p>`;
   v.insertBefore(n, v.firstChild);
 }
 const card = (icon, label, value, sub) => `<div class="pn-st"><span class="pn-si">${icon}</span><div><small>${esc(label)}</small><b>${esc(value)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div></div>`;
@@ -51,19 +51,28 @@ function render() {
   $('pnName').textContent = p.name || '';
   $('pnLvl').textContent = 'Niveau ' + pr.level + ' · ' + p.points + ' points · encore ' + pr.need + ' pour le niveau ' + (pr.level + 1);
   $('pnBar').style.width = pr.pct + '%';
-  $('pnGrid').innerHTML =
-    card(L.clock, 'Temps de jeu total', s.playMs ? fmtDur(s.playMs) : '—', s.quizMs ? 'dont ' + fmtDur(s.quizMs) + ' en quiz' : 'chronométré dès maintenant') +
-    card(L.bolt, 'Temps moyen de réponse', s.answers ? fmtSec(s.avgMs) : '—', s.answers ? s.answers + ' réponses mesurées' : 'à mesurer au prochain quiz') +
-    card(L.bolt, 'Réponse la plus rapide', s.fastest ? fmtSec(s.fastest) : '—', '') +
-    card(ic('book', 20), 'Quiz joués', String(s.sessions), s.avgQuizMs ? 'environ ' + fmtDur(s.avgQuizMs) + ' par quiz' : '') +
-    card(ic('check', 20), 'Bonnes réponses', String(s.correct), s.totalQ ? s.rate + ' % de réussite' : '') +
-    card(ic('trophy', 20), 'Quiz sans faute', String(s.perfect), '') +
-    card(ic('flame', 20), 'Série en cours', s.streak + (s.streak > 1 ? ' jours' : ' jour'), 'record : ' + s.bestStreak) +
-    card(ic('target', 20), 'Meilleur combo', String(s.bestCombo), '') +
-    card(ic('calendar', 20), 'Jours d\'entraînement', String(s.days), '') +
-    card(ic('star', 20), 'Points gagnés', String(p.points), 'solde : ' + (p.points - (p.spent || 0))) +
-    card(ic('badges', 20), 'Badges', (p.badges || []).length + ' / ' + allBadgesN(), '') +
-    card(ic('book', 20), 'Cours préféré', s.fav || '—', s.favN ? s.favN + ' quiz' : '');
+  const cards = [
+    card(L.clock, 'Temps de jeu total', s.playMs ? fmtDur(s.playMs) : '—', s.quizMs ? 'dont ' + fmtDur(s.quizMs) + ' en quiz' : 'chronométré dès maintenant'),
+    card(L.bolt, 'Temps moyen de réponse', s.answers ? fmtSec(s.avgMs) : '—', s.answers ? s.answers + ' réponses mesurées' : 'à mesurer au prochain quiz'),
+    card(ic('book', 20), 'Quiz joués', String(s.sessions), s.avgQuizMs ? 'environ ' + fmtDur(s.avgQuizMs) + ' par quiz' : ''),
+    card(ic('check', 20), 'Bonnes réponses', String(s.correct), s.totalQ ? s.rate + ' % de réussite' : ''),
+    card(ic('flame', 20), 'Série en cours', s.streak + (s.streak > 1 ? ' jours' : ' jour'), 'record : ' + s.bestStreak),
+    card(ic('star', 20), 'Points gagnés', String(p.points), 'solde : ' + (p.points - (p.spent || 0))),
+    card(L.bolt, 'Réponse la plus rapide', s.fastest ? fmtSec(s.fastest) : '—', ''),
+    card(ic('trophy', 20), 'Quiz sans faute', String(s.perfect), ''),
+    card(ic('target', 20), 'Meilleur combo', String(s.bestCombo), ''),
+    card(ic('calendar', 20), 'Jours d\'entraînement', String(s.days), ''),
+    card(ic('badges', 20), 'Badges', (p.badges || []).length + ' / ' + allBadgesN(), ''),
+    card(ic('book', 20), 'Cours préféré', s.fav || '—', s.favN ? s.favN + ' quiz' : '')
+  ];
+  $('pnGrid').innerHTML = cards.slice(0, 6).join('') + '<div id="pnMore" class="pn-more hidden">' + cards.slice(6).join('') + '</div>';
+  const tg = $('pnToggle');
+  if (tg) tg.onclick = () => {
+    const m = $('pnMore'); if (!m) return;
+    const open = m.classList.toggle('hidden') === false;
+    tg.textContent = open ? 'Voir moins' : 'Voir plus';
+    tg.setAttribute('aria-expanded', String(open));
+  };
   $('pnNote').textContent = s.answers < 5 ? 'Le temps de jeu et le temps de réponse sont mesurés depuis la version 0.1.25 : ils se rempliront au fil de tes quiz.' : '';
 }
 
@@ -152,6 +161,9 @@ body.no-prof #tch{display:none!important}
 .pn-st{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:18px;background:#f3f8fa;border:1px solid #e2edf0;min-width:0}
 .pn-si{flex:none;width:34px;height:34px;border-radius:12px;background:rgba(31,122,140,.13);color:#1f7a8c;display:flex;align-items:center;justify-content:center}
 .pn-st div{min-width:0}.pn-st small{display:block;font-size:11.5px;font-weight:700;color:#6b8790;line-height:1.2}.pn-st b{display:block;font-size:19px;line-height:1.25;margin-top:1px}.pn-st em{display:block;font-style:normal;font-size:11.5px;color:#7a8e96;margin-top:1px;line-height:1.2}
+.pn-toggle{display:block;width:100%;margin:10px 0 0;padding:10px;border:0;border-radius:14px;background:rgba(31,122,140,.08);color:#1f7a8c;font:800 14px system-ui,sans-serif;cursor:pointer}
+.pn-toggle:active{background:rgba(31,122,140,.14)}
+.pn-more.hidden{display:none}
 .pn-note{margin:12px 6px 0;font-size:12px;color:#7a8e96;line-height:1.35;text-align:center}
 .pn-ov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,30,38,.45);opacity:0;transition:opacity .2s}
 .pn-ov.open{opacity:1}
@@ -177,5 +189,6 @@ body.no-prof #tch{display:none!important}
 .pn-ver{flex:none;margin:0;padding:6px 0 16px;text-align:center;font-size:12px;color:#8aa0a8}
 html.dark .pn-av{background:#10222a;border-color:#8fd3e3}html.dark .pn-id p{color:#9fb8c0}html.dark .pn-bar{background:#1d3a45}
 html.dark .pn-st{background:#10222a;border-color:#1d3a45}html.dark .pn-st small{color:#9fb8c0}html.dark .pn-edit{border-color:#0b1a20}
+html.dark .pn-toggle{background:rgba(143,211,227,.08);color:#8fd3e3}
 html.dark .pn-win{background:#10222a;color:#e8f1f4}html.dark .pn-sep{background:#1d3a45}html.dark .pn-sw{background:#34505a}html.dark .pn-log{border-color:#27424d}html.dark .pn-v ul{color:#b9cdd3}
 `;
