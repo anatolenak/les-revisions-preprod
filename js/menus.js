@@ -92,6 +92,11 @@ function refresh(){
   hideOld();
   buildTrainActions();
   chapters();
+  // le bouton ក n'apparaît que si le cours courant a vraiment un tableau de lettres
+  const card=document.querySelector('#v-train .card');
+  const ab=card&&card.querySelector('.mn-ab');
+  const t=card&&card.querySelector('#trDash [data-action=showTable]');
+  if(ab) ab.classList.toggle('mn-hide', !t);
 }
 
 function init(){
