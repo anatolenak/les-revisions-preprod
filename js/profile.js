@@ -76,6 +76,18 @@ function render() {
   $('pnNote').textContent = s.answers < 5 ? 'Le temps de jeu et le temps de réponse sont mesurés depuis la version 0.1.25 : ils se rempliront au fil de tes quiz.' : '';
 }
 
+// Effet d'agrandissement : le grand avatar du profil part de la place (et de la taille) de l'avatar de la barre du haut puis glisse jusqu'à sa place.
+function flyIn() {
+  const from = $('tbAv'), to = $('pnAv'); if (!from || !to) return;
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  if (!a.width || !b.width) return;
+  const dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2), s = a.width / b.width;
+  to.style.transition = 'none'; to.style.transformOrigin = '50% 50%'; to.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  to.getBoundingClientRect();
+  to.style.transition = 'transform .38s cubic-bezier(.2,.8,.2,1)'; to.style.transform = '';
+  setTimeout(() => { to.style.transition = ''; to.style.transformOrigin = ''; }, 460);
+}
+
 /* ---------- paramètres (petite fenêtre) ---------- */
 let win = null, changelog = null;
 const sw = (key, on, label, icon) => `<div class="pn-row"><span class="pn-ri">${icon}</span><span class="pn-rl">${label}</span><button class="pn-sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" data-set="${key}" aria-label="${label}"><i></i></button></div>`;
@@ -131,7 +143,14 @@ export function initProfile() {
   document.body.classList.toggle('no-prof', profOff());
   build(); initStats();
   const v = $('v-profile');
-  if (v) new MutationObserver(() => { if (!v.classList.contains('hidden')) render(); }).observe(v, { attributes: true, attributeFilter: ['class'] });
+  let wasShown = false;
+  if (v) new MutationObserver(() => {
+    const vis = !v.classList.contains('hidden');
+    document.body.classList.toggle('on-profile', vis);   // l'avatar de la barre du haut est masqué pendant que le profil est ouvert
+    if (vis) render();
+    if (vis && !wasShown) flyIn();
+    wasShown = vis;
+  }).observe(v, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-pn]'); if (!b || !b.closest('#pfNew')) return;
     if (b.dataset.pn === 'settings') openSettings(); else if (b.dataset.pn === 'chat') openChat();
@@ -141,14 +160,16 @@ export function initProfile() {
 
 const CSS = `
 body.no-prof #tch{display:none!important}
+body.on-profile #tbAv{visibility:hidden}
 #v-profile>*:not(#pfNew){display:none!important}
 .pn{padding:4px 2px 12px}
 .pn-head{position:relative;display:flex;align-items:center;gap:16px;padding:6px 4px 14px}
 .pn-avwrap{position:relative;flex:none;width:104px;height:104px}
-.pn-av{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#e8f3f6;border:3px solid #1f7a8c;display:flex;align-items:center;justify-content:center}
+.pn-av{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#e8f3f6;border:3px solid #1f7a8c;display:flex;align-items:center;justify-content:center;will-change:transform}
 .pn-av .avimg,.pn-av img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;object-position:50% 14%;margin:0!important}
 .pn-av .avemoji{font-size:48px}
-.pn-edit{position:absolute;right:-4px;bottom:-4px;width:36px;height:36px;min-width:0;padding:0;border:3px solid #fff;border-radius:50%;background:#1f7a8c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(10,30,38,.3)}
+.pn-edit{position:absolute;right:-4px;bottom:-4px;width:36px;height:36px;min-width:0;padding:0;border:3px solid #fff;border-radius:50%;background:#1f7a8c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(10,30,38,.3);animation:pnfade .25s .3s both}
+@keyframes pnfade{from{opacity:0}to{opacity:1}}
 .pn-edit:active{transform:scale(.92)}
 .pn-id{flex:1;min-width:0}.pn-id h1{margin:0 0 2px;font-size:24px;line-height:1.15;overflow:hidden;text-overflow:ellipsis}.pn-id p{margin:0 0 8px;color:#5b7a83;font-weight:700;font-size:14px}
 .pn-bar{height:10px;border-radius:5px;background:#e3edf0;overflow:hidden}.pn-bar i{display:block;height:100%;border-radius:5px;background:#58cc02;transition:width .4s}
