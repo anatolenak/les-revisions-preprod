@@ -155,8 +155,8 @@ body.with-tabs{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important
 .cbtn .ring{position:relative;width:40px;height:40px;display:block}.cbtn .ring svg{position:absolute;inset:0}
 .cbtn .rb{stroke:#e1eaee}.cbtn .rf{stroke:#58cc02;transition:stroke-dashoffset .5s}
 .cbtn .rico{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
-.rsm{position:fixed;right:16px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:60;padding:12px 18px;border:0;border-radius:22px;background:#1f7a8c;color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(10,30,38,.28);transition:transform .15s,opacity .2s}
-.rsm:active{transform:scale(.94)}
+.rsm{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:60;padding:12px 18px;border:0;border-radius:22px;background:#1f7a8c;color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(10,30,38,.28);transition:transform .15s,opacity .2s}
+.rsm:active{transform:translateX(-50%) scale(.94)}
 .rsm.hidden{display:none!important}
 .cmo{position:fixed;inset:0;z-index:58;background:rgba(10,30,38,.35)}
 .cm{position:fixed;left:10px;right:10px;z-index:59;max-width:500px;margin:0 auto;max-height:68vh;overflow:auto;padding:8px;background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(10,30,38,.28);animation:cmdrop .18s ease-out}
