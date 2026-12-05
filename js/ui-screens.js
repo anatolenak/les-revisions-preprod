@@ -317,7 +317,9 @@ function itemLevel(p, qs) {
 async function loadTable(d) {
   app.tables = app.tables || {};
   if (!app.tables[d.id]) {
-    const url = d.table.includes('/') ? d.table : 'data/tables/' + d.table;
+    const url = d.table.startsWith('data/')
+  ? d.table
+  : (d.table.includes('/') ? 'data/decks/' + d.table : 'data/tables/' + d.table);
     try { app.tables[d.id] = await (await fetch(url, { cache: 'no-cache' })).json(); } catch (e) { return null; }
   }
   return app.tables[d.id];
