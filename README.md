@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.39**
+**Version actuelle : v0.1.40**
 
 ## Contenu
 
@@ -91,22 +91,27 @@ index.html
 sw.js
 manifest.webmanifest
 css/
-js/                  ui.js, chrome.js, layout.js, daily.js, profile.js, stats.js, chat.js, feed.js, prof.js, icons.js, notify.js, course-loader.js, quests.js, monthly.js, extra-badges.js, decors.js, khmer-decor.js, avatars.js, ...
+js/
 data/
-  config.json        cours, niveaux, réglages du parcours, professeur, mise en page, nouveautés (release), fichiers de cours, version
-  changelog.json     journal des mises à jour affiché dans les paramètres (version, date, changements)
-  avatars.json       personnages, niveaux et conditions de déblocage
-  badges.json        badges de base
-  ids.lock.json      identifiants de questions déjà publiés (ne jamais en retirer)
-  decks/             questions : anglais, histoire, maths
-  lessons/           leçons à lire : anglais, histoire
+  config.json
+  changelog.json
+  avatars.json
+  badges.json
+  ids.lock.json
+  decks/
+    6e/
+      anglais/
+      histoire/
+    cm1/
+      maths/
+    tous/
+      khmer/
+  lessons/
   khmer/
-    course.json      tout le cours de khmer : chapitres, unités, leçons, questions
-    table.json       tableau des lettres
 assets/
-  hero.jpg           image de l'écran de démarrage
-  prof-sheet.png     expressions du professeur (3 colonnes × 2 lignes)
-  avatars/           planches de personnages (sheet-1.png à sheet-5.png)
+  hero.jpg
+  prof-sheet.png
+  avatars/
 ```
 
 `js/chrome.js` construit la barre du bas (avec le fil au milieu), les boutons du haut, les points d'alerte et le menu qui descend, et lance les autres modules : le professeur (`js/prof.js`), le profil (`js/profile.js`), la mise en page des boutons (`js/layout.js`) et le bonus de connexion (`js/daily.js`). `js/stats.js` mesure le temps de jeu et de réponse. `js/chat.js` contient le chatbot. `js/feed.js` crée l'écran du fil d'actualité. `js/notify.js` gère les bandeaux de notification et la fenêtre des nouveautés. `js/icons.js` contient les icônes.
@@ -142,6 +147,11 @@ Règles à respecter :
 ## Historique des versions
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues. Le détail de chaque version est aussi consultable dans l'application (Profil, Paramètres, Journal des mises à jour).
+
+### v0.1.40 · 5 décembre 2026
+- Réorganisation des dossiers de questions par niveau : `6e`, `cm1` et `tous`.
+- Mise à jour des chemins dans `data/config.json`.
+- Mise à jour du cache dans `sw.js`.
 
 ### v0.1.39 · 5 décembre 2026
 - **Badges** : les descriptions réapparaissent et les badges ne sont plus cliquables, comme dans la version de production.
