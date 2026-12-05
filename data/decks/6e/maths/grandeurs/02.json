@@ -1,0 +1,192 @@
+[
+ {
+  "t": "m",
+  "cat": "masses",
+  "q": "Quelle unité utilise-t-on pour peser une pomme ?",
+  "c": [
+   "mg",
+   "g",
+   "kg",
+   "t"
+  ],
+  "why": "Le gramme est adapté à une pomme.",
+  "id": "grm001",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "2 kg = combien de g ? (nombre seulement)",
+  "a": [
+   "2000"
+  ],
+  "show": "2 000 g",
+  "why": "1 kg = 1 000 g, donc 2 kg = 2 000 g.",
+  "id": "grm002",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "1,5 t = combien de kg ? (nombre seulement)",
+  "a": [
+   "1500"
+  ],
+  "show": "1 500 kg",
+  "why": "1 t = 1 000 kg, donc 1,5 t = 1 500 kg.",
+  "id": "grm003",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "750 g = combien de kg ? (nombre seulement)",
+  "a": [
+   "0.75"
+  ],
+  "show": "0,75 kg",
+  "why": "1 000 g = 1 kg, donc 750 g = 0,75 kg.",
+  "id": "grm004",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "masses",
+  "q": "1 kg = combien de g ?",
+  "c": [
+   "100 g",
+   "1 000 g",
+   "10 000 g",
+   "100 000 g"
+  ],
+  "why": "1 kg = 1 000 g.",
+  "id": "grm005",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "3 t = combien de kg ? (nombre seulement)",
+  "a": [
+   "3000"
+  ],
+  "show": "3 000 kg",
+  "why": "1 t = 1 000 kg, donc 3 t = 3 000 kg.",
+  "id": "grm006",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "250 g = combien de kg ? (nombre seulement)",
+  "a": [
+   "0.25"
+  ],
+  "show": "0,25 kg",
+  "why": "1 000 g = 1 kg, donc 250 g = 0,25 kg.",
+  "id": "grm007",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "masses",
+  "q": "1 t = combien de kg ?",
+  "c": [
+   "100 kg",
+   "1 000 kg",
+   "10 000 kg",
+   "100 000 kg"
+  ],
+  "why": "1 tonne = 1 000 kg.",
+  "id": "grm008",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "4,2 kg = combien de g ? (nombre seulement)",
+  "a": [
+   "4200"
+  ],
+  "show": "4 200 g",
+  "why": "1 kg = 1 000 g, donc 4,2 kg = 4 200 g.",
+  "id": "grm009",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "80 g = combien de kg ? (nombre seulement)",
+  "a": [
+   "0.08"
+  ],
+  "show": "0,08 kg",
+  "why": "1 000 g = 1 kg, donc 80 g = 0,08 kg.",
+  "id": "grm010",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "masses",
+  "q": "Quelle unité utilise-t-on pour un camion ?",
+  "c": [
+   "mg",
+   "g",
+   "kg",
+   "t"
+  ],
+  "why": "La tonne sert aux très grandes masses.",
+  "id": "grm011",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "1,25 kg = combien de g ? (nombre seulement)",
+  "a": [
+   "1250"
+  ],
+  "show": "1 250 g",
+  "why": "1 kg = 1 000 g, donc 1,25 kg = 1 250 g.",
+  "id": "grm012",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "500 g = combien de kg ? (nombre seulement)",
+  "a": [
+   "0.5"
+  ],
+  "show": "0,5 kg",
+  "why": "1 000 g = 1 kg, donc 500 g = 0,5 kg.",
+  "id": "grm013",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "masses",
+  "q": "1 g = combien de mg ?",
+  "c": [
+   "10 mg",
+   "100 mg",
+   "1 000 mg",
+   "10 000 mg"
+  ],
+  "why": "1 g = 1 000 mg.",
+  "id": "grm014",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "masses",
+  "q": "2,5 kg = combien de g ? (nombre seulement)",
+  "a": [
+   "2500"
+  ],
+  "show": "2 500 g",
+  "why": "1 kg = 1 000 g, donc 2,5 kg = 2 500 g.",
+  "id": "grm015",
+  "deck": "grandeurs"
+ }
+]

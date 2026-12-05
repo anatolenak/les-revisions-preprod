@@ -1,0 +1,192 @@
+[
+ {
+  "t": "m",
+  "cat": "capacites",
+  "q": "Quelle unité utilise-t-on pour une bouteille d’eau ?",
+  "c": [
+   "mL",
+   "cL",
+   "L",
+   "kL"
+  ],
+  "why": "Le litre est adapté à une bouteille.",
+  "id": "grc001",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "2 L = combien de mL ? (nombre seulement)",
+  "a": [
+   "2000"
+  ],
+  "show": "2 000 mL",
+  "why": "1 L = 1 000 mL, donc 2 L = 2 000 mL.",
+  "id": "grc002",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "1,5 L = combien de cL ? (nombre seulement)",
+  "a": [
+   "150"
+  ],
+  "show": "150 cL",
+  "why": "1 L = 100 cL, donc 1,5 L = 150 cL.",
+  "id": "grc003",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "250 mL = combien de L ? (nombre seulement)",
+  "a": [
+   "0.25"
+  ],
+  "show": "0,25 L",
+  "why": "1 000 mL = 1 L, donc 250 mL = 0,25 L.",
+  "id": "grc004",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "capacites",
+  "q": "1 L = combien de mL ?",
+  "c": [
+   "100 mL",
+   "1 000 mL",
+   "10 000 mL",
+   "100 000 mL"
+  ],
+  "why": "1 L = 1 000 mL.",
+  "id": "grc005",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "3 L = combien de cL ? (nombre seulement)",
+  "a": [
+   "300"
+  ],
+  "show": "300 cL",
+  "why": "1 L = 100 cL, donc 3 L = 300 cL.",
+  "id": "grc006",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "75 cL = combien de L ? (nombre seulement)",
+  "a": [
+   "0.75"
+  ],
+  "show": "0,75 L",
+  "why": "100 cL = 1 L, donc 75 cL = 0,75 L.",
+  "id": "grc007",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "capacites",
+  "q": "1 cL = combien de mL ?",
+  "c": [
+   "10 mL",
+   "100 mL",
+   "1 000 mL",
+   "1 mL"
+  ],
+  "why": "1 cL = 10 mL.",
+  "id": "grc008",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "4,2 L = combien de mL ? (nombre seulement)",
+  "a": [
+   "4200"
+  ],
+  "show": "4 200 mL",
+  "why": "1 L = 1 000 mL, donc 4,2 L = 4 200 mL.",
+  "id": "grc009",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "500 mL = combien de L ? (nombre seulement)",
+  "a": [
+   "0.5"
+  ],
+  "show": "0,5 L",
+  "why": "1 000 mL = 1 L, donc 500 mL = 0,5 L.",
+  "id": "grc010",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "capacites",
+  "q": "Quelle unité utilise-t-on pour une cuillère à café ?",
+  "c": [
+   "L",
+   "cL",
+   "mL",
+   "kL"
+  ],
+  "why": "Le millilitre est adapté à une petite quantité.",
+  "id": "grc011",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "1,25 L = combien de mL ? (nombre seulement)",
+  "a": [
+   "1250"
+  ],
+  "show": "1 250 mL",
+  "why": "1 L = 1 000 mL, donc 1,25 L = 1 250 mL.",
+  "id": "grc012",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "2,5 L = combien de cL ? (nombre seulement)",
+  "a": [
+   "250"
+  ],
+  "show": "250 cL",
+  "why": "1 L = 100 cL, donc 2,5 L = 250 cL.",
+  "id": "grc013",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "capacites",
+  "q": "1 L = combien de cL ?",
+  "c": [
+   "10 cL",
+   "100 cL",
+   "1 000 cL",
+   "10 000 cL"
+  ],
+  "why": "1 L = 100 cL.",
+  "id": "grc014",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "capacites",
+  "q": "350 mL = combien de cL ? (nombre seulement)",
+  "a": [
+   "35"
+  ],
+  "show": "35 cL",
+  "why": "10 mL = 1 cL, donc 350 mL = 35 cL.",
+  "id": "grc015",
+  "deck": "grandeurs"
+ }
+]

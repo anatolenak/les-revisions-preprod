@@ -1,7 +1,5 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
-// Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
-// hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
-const VERSION = '0.1.40';
+const VERSION = '0.1.41';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
@@ -12,7 +10,6 @@ const CORE = [
   'data/config.json', 'data/badges.json', 'data/changelog.json',
   'assets/hero.jpg', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'
 ];
-
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
@@ -41,14 +38,12 @@ self.addEventListener('install', e => {
     self.skipWaiting();
   })());
 });
-
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
     await self.clients.claim();
   })());
 });
-
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;

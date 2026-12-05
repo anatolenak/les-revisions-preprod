@@ -1,0 +1,252 @@
+[
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un carré a un côté de 5 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "20"
+  ],
+  "show": "20 cm",
+  "why": "Périmètre du carré = 4 × côté = 4 × 5 = 20 cm.",
+  "id": "grp001",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un rectangle mesure 8 cm sur 3 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "22"
+  ],
+  "show": "22 cm",
+  "why": "Périmètre = 2 × (8 + 3) = 22 cm.",
+  "id": "grp002",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "perimetre",
+  "q": "Quelle est la formule du périmètre d’un carré ?",
+  "c": [
+   "côté × côté",
+   "4 × côté",
+   "2 × (longueur + largeur)",
+   "longueur × largeur"
+  ],
+  "why": "Le périmètre d’un carré est 4 × côté.",
+  "id": "grp003",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un carré a un côté de 7 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "28"
+  ],
+  "show": "28 cm",
+  "why": "4 × 7 = 28 cm.",
+  "id": "grp004",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un rectangle mesure 10 cm sur 4 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "28"
+  ],
+  "show": "28 cm",
+  "why": "2 × (10 + 4) = 28 cm.",
+  "id": "grp005",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "perimetre",
+  "q": "Quelle est la formule du périmètre d’un rectangle ?",
+  "c": [
+   "longueur × largeur",
+   "2 × (longueur + largeur)",
+   "4 × côté",
+   "côté × côté"
+  ],
+  "why": "Périmètre = 2 × (longueur + largeur).",
+  "id": "grp006",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un triangle a des côtés de 3 cm, 4 cm et 5 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "12"
+  ],
+  "show": "12 cm",
+  "why": "3 + 4 + 5 = 12 cm.",
+  "id": "grp007",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un carré a un côté de 12 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "48"
+  ],
+  "show": "48 cm",
+  "why": "4 × 12 = 48 cm.",
+  "id": "grp008",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un rectangle mesure 6 cm sur 9 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "30"
+  ],
+  "show": "30 cm",
+  "why": "2 × (6 + 9) = 30 cm.",
+  "id": "grp009",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "perimetre",
+  "q": "Quel est le périmètre d’un carré de côté 10 cm ?",
+  "c": [
+   "20 cm",
+   "30 cm",
+   "40 cm",
+   "100 cm"
+  ],
+  "why": "4 × 10 = 40 cm.",
+  "id": "grp010",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un triangle a trois côtés de 5 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "15"
+  ],
+  "show": "15 cm",
+  "why": "5 + 5 + 5 = 15 cm.",
+  "id": "grp011",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un rectangle mesure 12 cm sur 5 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "34"
+  ],
+  "show": "34 cm",
+  "why": "2 × (12 + 5) = 34 cm.",
+  "id": "grp012",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un carré a un côté de 25 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "100"
+  ],
+  "show": "100 cm",
+  "why": "4 × 25 = 100 cm.",
+  "id": "grp013",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "perimetre",
+  "q": "Quel est le périmètre d’un rectangle de 8 cm sur 3 cm ?",
+  "c": [
+   "11 cm",
+   "22 cm",
+   "24 cm",
+   "30 cm"
+  ],
+  "why": "2 × (8 + 3) = 22 cm.",
+  "id": "grp014",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un triangle a des côtés de 6 cm, 7 cm et 8 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "21"
+  ],
+  "show": "21 cm",
+  "why": "6 + 7 + 8 = 21 cm.",
+  "id": "grp015",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un carré a un côté de 15 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "60"
+  ],
+  "show": "60 cm",
+  "why": "4 × 15 = 60 cm.",
+  "id": "grp016",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un rectangle mesure 20 cm sur 10 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "60"
+  ],
+  "show": "60 cm",
+  "why": "2 × (20 + 10) = 60 cm.",
+  "id": "grp017",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "perimetre",
+  "q": "Quel est le périmètre d’un triangle de 4 cm, 5 cm et 6 cm ?",
+  "c": [
+   "15 cm",
+   "20 cm",
+   "24 cm",
+   "30 cm"
+  ],
+  "why": "4 + 5 + 6 = 15 cm.",
+  "id": "grp018",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un carré a un côté de 30 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "120"
+  ],
+  "show": "120 cm",
+  "why": "4 × 30 = 120 cm.",
+  "id": "grp019",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "perimetre",
+  "q": "Un rectangle mesure 15 cm sur 8 cm. Quel est son périmètre ? (nombre seulement)",
+  "a": [
+   "46"
+  ],
+  "show": "46 cm",
+  "why": "2 × (15 + 8) = 46 cm.",
+  "id": "grp020",
+  "deck": "grandeurs"
+ }
+]

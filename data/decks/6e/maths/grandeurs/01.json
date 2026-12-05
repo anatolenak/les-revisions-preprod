@@ -1,0 +1,254 @@
+[
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "Quelle unité utilise-t-on pour mesurer la longueur d’un crayon ?",
+  "a": [
+   "cm"
+  ],
+  "show": "cm",
+  "why": "Le centimètre est adapté à un petit objet comme un crayon.",
+  "id": "grl001",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "longueurs",
+  "q": "1 km = combien de m ?",
+  "c": [
+   "100 m",
+   "1 000 m",
+   "10 000 m",
+   "100 000 m"
+  ],
+  "why": "1 km = 1 000 m.",
+  "id": "grl002",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "3 m = combien de cm ? (nombre seulement)",
+  "a": [
+   "300"
+  ],
+  "show": "300 cm",
+  "why": "1 m = 100 cm, donc 3 m = 300 cm.",
+  "id": "grl003",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "2,5 km = combien de m ? (nombre seulement)",
+  "a": [
+   "2500"
+  ],
+  "show": "2 500 m",
+  "why": "1 km = 1 000 m, donc 2,5 km = 2 500 m.",
+  "id": "grl004",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "450 cm = combien de m ? (nombre seulement)",
+  "a": [
+   "4.5"
+  ],
+  "show": "4,5 m",
+  "why": "100 cm = 1 m, donc 450 cm = 4,5 m.",
+  "id": "grl005",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "5 m = combien de mm ? (nombre seulement)",
+  "a": [
+   "5000"
+  ],
+  "show": "5 000 mm",
+  "why": "1 m = 1 000 mm, donc 5 m = 5 000 mm.",
+  "id": "grl006",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "120 mm = combien de cm ? (nombre seulement)",
+  "a": [
+   "12"
+  ],
+  "show": "12 cm",
+  "why": "10 mm = 1 cm, donc 120 mm = 12 cm.",
+  "id": "grl007",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "longueurs",
+  "q": "Quelle est la plus grande unité de longueur ?",
+  "c": [
+   "mm",
+   "cm",
+   "m",
+   "km"
+  ],
+  "why": "Le kilomètre est la plus grande unité proposée.",
+  "id": "grl008",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "7 km = combien de m ? (nombre seulement)",
+  "a": [
+   "7000"
+  ],
+  "show": "7 000 m",
+  "why": "1 km = 1 000 m, donc 7 km = 7 000 m.",
+  "id": "grl009",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "3,2 m = combien de cm ? (nombre seulement)",
+  "a": [
+   "320"
+  ],
+  "show": "320 cm",
+  "why": "1 m = 100 cm, donc 3,2 m = 320 cm.",
+  "id": "grl010",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "longueurs",
+  "q": "1 m = combien de mm ?",
+  "c": [
+   "100 mm",
+   "1 000 mm",
+   "10 000 mm",
+   "100 mm"
+  ],
+  "why": "1 m = 1 000 mm.",
+  "id": "grl011",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "250 cm = combien de m ? (nombre seulement)",
+  "a": [
+   "2.5"
+  ],
+  "show": "2,5 m",
+  "why": "100 cm = 1 m, donc 250 cm = 2,5 m.",
+  "id": "grl012",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "1,8 km = combien de m ? (nombre seulement)",
+  "a": [
+   "1800"
+  ],
+  "show": "1 800 m",
+  "why": "1 km = 1 000 m, donc 1,8 km = 1 800 m.",
+  "id": "grl013",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "longueurs",
+  "q": "Quelle unité utilise-t-on pour la distance entre deux villes ?",
+  "c": [
+   "mm",
+   "cm",
+   "m",
+   "km"
+  ],
+  "why": "Le kilomètre sert aux grandes distances.",
+  "id": "grl014",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "65 mm = combien de cm ? (nombre seulement)",
+  "a": [
+   "6.5"
+  ],
+  "show": "6,5 cm",
+  "why": "10 mm = 1 cm, donc 65 mm = 6,5 cm.",
+  "id": "grl015",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "0,8 m = combien de cm ? (nombre seulement)",
+  "a": [
+   "80"
+  ],
+  "show": "80 cm",
+  "why": "1 m = 100 cm, donc 0,8 m = 80 cm.",
+  "id": "grl016",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "longueurs",
+  "q": "1 cm = combien de mm ?",
+  "c": [
+   "10 mm",
+   "100 mm",
+   "1 000 mm",
+   "1 mm"
+  ],
+  "why": "1 cm = 10 mm.",
+  "id": "grl017",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "4 m 50 cm = combien de cm ? (nombre seulement)",
+  "a": [
+   "450"
+  ],
+  "show": "450 cm",
+  "why": "4 m = 400 cm, plus 50 cm = 450 cm.",
+  "id": "grl018",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "longueurs",
+  "q": "2 km 500 m = combien de m ? (nombre seulement)",
+  "a": [
+   "2500"
+  ],
+  "show": "2 500 m",
+  "why": "2 km = 2 000 m, plus 500 m = 2 500 m.",
+  "id": "grl019",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "longueurs",
+  "q": "Quel instrument sert à mesurer une longueur ?",
+  "c": [
+   "Une règle",
+   "Une balance",
+   "Un verre mesureur",
+   "Un chronomètre"
+  ],
+  "why": "La règle sert à mesurer une longueur.",
+  "id": "grl020",
+  "deck": "grandeurs"
+ }
+]

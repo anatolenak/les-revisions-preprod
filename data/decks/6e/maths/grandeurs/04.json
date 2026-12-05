@@ -1,0 +1,190 @@
+[
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "2 h = combien de min ? (nombre seulement)",
+  "a": [
+   "120"
+  ],
+  "show": "120 min",
+  "why": "1 h = 60 min, donc 2 h = 120 min.",
+  "id": "grd001",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "90 min = combien de h ? (nombre seulement)",
+  "a": [
+   "1.5"
+  ],
+  "show": "1,5 h",
+  "why": "60 min = 1 h, donc 90 min = 1,5 h.",
+  "id": "grd002",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "3 h 15 min = combien de min ? (nombre seulement)",
+  "a": [
+   "195"
+  ],
+  "show": "195 min",
+  "why": "3 h = 180 min, plus 15 min = 195 min.",
+  "id": "grd003",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "durees",
+  "q": "1 h = combien de min ?",
+  "c": [
+   "30 min",
+   "60 min",
+   "100 min",
+   "120 min"
+  ],
+  "why": "1 heure = 60 minutes.",
+  "id": "grd004",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "45 min = combien de h ? (nombre seulement)",
+  "a": [
+   "0.75"
+  ],
+  "show": "0,75 h",
+  "why": "60 min = 1 h, donc 45 min = 0,75 h.",
+  "id": "grd005",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "2 h 30 min = combien de min ? (nombre seulement)",
+  "a": [
+   "150"
+  ],
+  "show": "150 min",
+  "why": "2 h = 120 min, plus 30 min = 150 min.",
+  "id": "grd006",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "durees",
+  "q": "1 min = combien de s ?",
+  "c": [
+   "10 s",
+   "60 s",
+   "100 s",
+   "600 s"
+  ],
+  "why": "1 minute = 60 secondes.",
+  "id": "grd007",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "5 min = combien de s ? (nombre seulement)",
+  "a": [
+   "300"
+  ],
+  "show": "300 s",
+  "why": "1 min = 60 s, donc 5 min = 300 s.",
+  "id": "grd008",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "1 h 20 min = combien de min ? (nombre seulement)",
+  "a": [
+   "80"
+  ],
+  "show": "80 min",
+  "why": "1 h = 60 min, plus 20 min = 80 min.",
+  "id": "grd009",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "durees",
+  "q": "Quelle unité utilise-t-on pour un film de 2 h ?",
+  "c": [
+   "secondes",
+   "minutes",
+   "heures",
+   "jours"
+  ],
+  "why": "L’heure est adaptée à la durée d’un film.",
+  "id": "grd010",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "180 min = combien de h ? (nombre seulement)",
+  "a": [
+   "3"
+  ],
+  "show": "3 h",
+  "why": "60 min = 1 h, donc 180 min = 3 h.",
+  "id": "grd011",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "2,5 h = combien de min ? (nombre seulement)",
+  "a": [
+   "150"
+  ],
+  "show": "150 min",
+  "why": "1 h = 60 min, donc 2,5 h = 150 min.",
+  "id": "grd012",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "1 h 45 min = combien de min ? (nombre seulement)",
+  "a": [
+   "105"
+  ],
+  "show": "105 min",
+  "why": "1 h = 60 min, plus 45 min = 105 min.",
+  "id": "grd013",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "durees",
+  "q": "1 jour = combien de h ?",
+  "c": [
+   "12 h",
+   "24 h",
+   "48 h",
+   "60 h"
+  ],
+  "why": "1 jour = 24 heures.",
+  "id": "grd014",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "durees",
+  "q": "3 jours = combien de h ? (nombre seulement)",
+  "a": [
+   "72"
+  ],
+  "show": "72 h",
+  "why": "1 jour = 24 h, donc 3 jours = 72 h.",
+  "id": "grd015",
+  "deck": "grandeurs"
+ }
+]

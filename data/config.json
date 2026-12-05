@@ -1,14 +1,14 @@
 {
- "version": "0.1.40",
+ "version": "0.1.41",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.40",
+  "version": "0.1.41",
   "date": "5 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Réorganisation des dossiers de questions par niveau : 6e, CM1 et Pour tous.",
-   "Les chemins des cours ont été mis à jour dans la configuration."
+   "Nouveau cours de Grandeurs pour la 6e : longueurs, masses, capacités, durées, périmètre et aire.",
+   "120 questions avec tableaux d’aide et problèmes type contrôle."
   ]
  },
  "storageKey": "quizHistoire6e",
@@ -149,7 +149,7 @@
    "id": "s6e",
    "icon": "🎒",
    "name": "6e",
-   "sub": "Histoire et anglais",
+   "sub": "Histoire, anglais et grandeurs",
    "levels": [
     "6e"
    ]
@@ -178,7 +178,7 @@
    "id": "6e",
    "icon": "🎒",
    "name": "6e",
-   "sub": "Histoire et anglais"
+   "sub": "Histoire, anglais et grandeurs"
   },
   {
    "id": "cm1",
@@ -343,8 +343,8 @@
     },
     {
      "id": "grandeurs",
-     "icon": "📏",
-     "name": "Grandeurs et mesures"
+     "icon": "📐",
+     "name": "Grandeurs"
     },
     {
      "id": "geometrie",
@@ -355,6 +355,61 @@
      "id": "problemes",
      "icon": "🧩",
      "name": "Problèmes"
+    }
+   ]
+  },
+  {
+   "id": "grandeurs",
+   "level": "6e",
+   "icon": "📐",
+   "name": "Grandeurs",
+   "desc": "Longueurs, masses, capacités, durées, périmètre et aire",
+   "files": [
+    "6e/maths/grandeurs/01.json",
+    "6e/maths/grandeurs/02.json",
+    "6e/maths/grandeurs/03.json",
+    "6e/maths/grandeurs/04.json",
+    "6e/maths/grandeurs/05.json",
+    "6e/maths/grandeurs/06.json",
+    "6e/maths/grandeurs/07.json"
+   ],
+   "decor": "maths",
+   "typedHint": "Écris ta réponse",
+   "categories": [
+    {
+     "id": "longueurs",
+     "icon": "📏",
+     "name": "Longueurs"
+    },
+    {
+     "id": "masses",
+     "icon": "⚖️",
+     "name": "Masses"
+    },
+    {
+     "id": "capacites",
+     "icon": "🥤",
+     "name": "Capacités et volumes"
+    },
+    {
+     "id": "durees",
+     "icon": "⏰",
+     "name": "Durées"
+    },
+    {
+     "id": "perimetre",
+     "icon": "🔲",
+     "name": "Périmètre"
+    },
+    {
+     "id": "aire",
+     "icon": "🟦",
+     "name": "Aire"
+    },
+    {
+     "id": "problemes",
+     "icon": "🧩",
+     "name": "Problèmes type contrôle"
     }
    ]
   }

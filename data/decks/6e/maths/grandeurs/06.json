@@ -1,0 +1,254 @@
+[
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un carré a un côté de 5 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "25"
+  ],
+  "show": "25 cm²",
+  "why": "Aire du carré = côté × côté = 5 × 5 = 25 cm².",
+  "id": "gra001",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un rectangle mesure 8 cm sur 3 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "24"
+  ],
+  "show": "24 cm²",
+  "why": "Aire = longueur × largeur = 8 × 3 = 24 cm².",
+  "id": "gra002",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "aire",
+  "q": "Quelle est la formule de l’aire d’un carré ?",
+  "c": [
+   "4 × côté",
+   "côté × côté",
+   "2 × (longueur + largeur)",
+   "longueur + largeur"
+  ],
+  "why": "Aire du carré = côté × côté.",
+  "id": "gra003",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un carré a un côté de 7 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "49"
+  ],
+  "show": "49 cm²",
+  "why": "7 × 7 = 49 cm².",
+  "id": "gra004",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un rectangle mesure 10 cm sur 4 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "40"
+  ],
+  "show": "40 cm²",
+  "why": "10 × 4 = 40 cm².",
+  "id": "gra005",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "aire",
+  "q": "Quelle est la formule de l’aire d’un rectangle ?",
+  "c": [
+   "longueur × largeur",
+   "2 × (longueur + largeur)",
+   "4 × côté",
+   "côté + côté"
+  ],
+  "why": "Aire = longueur × largeur.",
+  "id": "gra006",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un carré a un côté de 12 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "144"
+  ],
+  "show": "144 cm²",
+  "why": "12 × 12 = 144 cm².",
+  "id": "gra007",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un rectangle mesure 6 cm sur 9 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "54"
+  ],
+  "show": "54 cm²",
+  "why": "6 × 9 = 54 cm².",
+  "id": "gra008",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "aire",
+  "q": "Quelle est l’aire d’un carré de côté 10 cm ?",
+  "c": [
+   "40 cm²",
+   "100 cm²",
+   "20 cm²",
+   "50 cm²"
+  ],
+  "why": "10 × 10 = 100 cm².",
+  "id": "gra009",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un rectangle mesure 12 cm sur 5 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "60"
+  ],
+  "show": "60 cm²",
+  "why": "12 × 5 = 60 cm².",
+  "id": "gra010",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un carré a un côté de 25 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "625"
+  ],
+  "show": "625 cm²",
+  "why": "25 × 25 = 625 cm².",
+  "id": "gra011",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "aire",
+  "q": "Quelle est l’aire d’un rectangle de 8 cm sur 3 cm ?",
+  "c": [
+   "11 cm²",
+   "22 cm²",
+   "24 cm²",
+   "30 cm²"
+  ],
+  "why": "8 × 3 = 24 cm².",
+  "id": "gra012",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un carré a un côté de 15 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "225"
+  ],
+  "show": "225 cm²",
+  "why": "15 × 15 = 225 cm².",
+  "id": "gra013",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un rectangle mesure 20 cm sur 10 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "200"
+  ],
+  "show": "200 cm²",
+  "why": "20 × 10 = 200 cm².",
+  "id": "gra014",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "aire",
+  "q": "Quelle est l’aire d’un carré de côté 4 cm ?",
+  "c": [
+   "8 cm²",
+   "16 cm²",
+   "12 cm²",
+   "20 cm²"
+  ],
+  "why": "4 × 4 = 16 cm².",
+  "id": "gra015",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un rectangle mesure 15 cm sur 8 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "120"
+  ],
+  "show": "120 cm²",
+  "why": "15 × 8 = 120 cm².",
+  "id": "gra016",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un carré a un côté de 30 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "900"
+  ],
+  "show": "900 cm²",
+  "why": "30 × 30 = 900 cm².",
+  "id": "gra017",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "m",
+  "cat": "aire",
+  "q": "Quelle est l’aire d’un rectangle de 6 cm sur 4 cm ?",
+  "c": [
+   "10 cm²",
+   "20 cm²",
+   "24 cm²",
+   "30 cm²"
+  ],
+  "why": "6 × 4 = 24 cm².",
+  "id": "gra018",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un carré a un côté de 8 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "64"
+  ],
+  "show": "64 cm²",
+  "why": "8 × 8 = 64 cm².",
+  "id": "gra019",
+  "deck": "grandeurs"
+ },
+ {
+  "t": "t",
+  "cat": "aire",
+  "q": "Un rectangle mesure 25 cm sur 4 cm. Quelle est son aire ? (nombre seulement)",
+  "a": [
+   "100"
+  ],
+  "show": "100 cm²",
+  "why": "25 × 4 = 100 cm².",
+  "id": "gra020",
+  "deck": "grandeurs"
+ }
+]

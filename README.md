@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.40**
+**Version actuelle : v0.1.41**
 
 ## Contenu
 
@@ -11,8 +11,25 @@ Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base d
 |---|---|---|
 | 6e | Histoire | Ur, l'Égypte, les pyramides, les premières écritures, chronologie |
 | 6e | Anglais | La chambre de Julie, les loisirs, le présent simple, les routines, Thanksgiving |
+| 6e | Grandeurs | Longueurs, masses, capacités, durées, périmètre, aire, problèmes type contrôle (7 unités, 120 questions) |
 | CM1 | Mathématiques | Nombres, calcul, fractions, décimaux, grandeurs, géométrie, problèmes |
 | Pour tous | Khmer | 23 chapitres, 57 unités, 1 696 questions |
+
+### Le cours de grandeurs (6e)
+
+Sept unités pour préparer un contrôle de mathématiques, du plus simple au plus avancé : **longueurs**, **masses**, **capacités et volumes**, **durées**, **périmètre**, **aire**, puis **problèmes type contrôle** qui mélangent toutes les notions. Les questions rappellent les équivalences utiles (1 km = 1 000 m, 1 kg = 1 000 g, 1 L = 100 cL = 1 000 mL, 1 h = 60 min…) et les formules (périmètre du carré 4 × côté, du rectangle 2 × (longueur + largeur), aire du carré côté × côté, du rectangle longueur × largeur).
+
+| Unité | Questions |
+|---|---:|
+| Longueurs | 20 |
+| Masses | 15 |
+| Capacités et volumes | 15 |
+| Durées | 15 |
+| Périmètre | 20 |
+| Aire | 20 |
+| Problèmes type contrôle | 15 |
+
+Les fichiers sont dans `data/decks/6e/maths/grandeurs/` (`01.json` à `07.json`). Les réponses numériques s'écrivent avec un point ou une virgule décimale.
 
 ### Le parcours khmer
 
@@ -102,6 +119,8 @@ data/
     6e/
       anglais/
       histoire/
+      maths/
+        grandeurs/       01.json à 07.json
     cm1/
       maths/
     tous/
@@ -120,12 +139,12 @@ assets/
 
 - **Bonus de connexion** : paliers `LADDER` en haut de `js/daily.js` (10, 15, 20, 25, 30, 40, 50).
 - **Mise en page des boutons** : `layout.fixedActions` dans `data/config.json`.
-- **Journal des mises à jour** : `data/changelog.json` (une entrée par version : `version`, `date` ou `null` si inconnue, `items`). À compléter à chaque version, en même temps que `release` dans `data/config.json`.
+- **Journal des mises à jour** : `data/changelog.json` (une entrée par version : `version`, `date` ou `null` si inconnue, `items`). À compléter à chaque version, en même temps que `release` dans `data/config.json`, `sw.js` (constante `VERSION`) et `README.md`.
 - **Professeur** : bloc `professor` de `data/config.json` : `idleMin` et `idleMax`, `reactChance`, `size`, `zoom` et `faceY`. Les phrases se trouvent dans `js/prof.js`.
 - **Nouveautés** : bloc `release` de `data/config.json`. Changer `version` fait réapparaître la fenêtre une fois. Le champ `news` est laissé vide.
 - **Journal du fil** : taille maximale `MAX` et nombre d'anciens quiz repris `OLD` en haut de `js/feed.js`.
 - **Verrouillage du parcours** : `path.locked` (`true` = unités dans l'ordre, `false` = tout ouvert pour tester).
-- **Ajouter un cours en un seul fichier** : le décrire comme `data/khmer/course.json` puis l'ajouter à `courseFiles`.
+- **Ajouter un cours** : décrire le cours dans le tableau `decks` de `data/config.json` (`files` relatifs à `data/decks/`, `level`, `categories`), ou en un seul fichier comme `data/khmer/course.json` puis l'ajouter à `courseFiles`.
 - **Quêtes de la semaine et objectifs de série** : `QUESTS` et `GOALS` dans `js/quests.js`. **Quêtes du mois** : `MONTHLY` et `MONTH_BONUS` dans `js/monthly.js`.
 - **Personnages** : dans `data/avatars.json`, `lvl` = niveau de déblocage ; `need` = `{ "deck": "khmer", "units": 2 }`, `{ "perfect": 10 }` ou `{ "points": 10000 }` ; `hint` = texte du cadenas. `sheet` = numéro de planche en partant de 0 (4 = `sheet-5.png`).
 - **Décor d'un cours** : champ `decor`. **Icônes** : constante `P` de `js/icons.js` ; onglets du bas dans `TABS` de `js/chrome.js`.
@@ -135,6 +154,7 @@ assets/
 L'application est publiée avec GitHub Pages :
 
 - `les-revisions` : version de production.
+- `les-revisions-preprod` : version de pré-production.
 - `les-revisions-test` : version de test.
 
 À chaque mise à jour, on remplace uniquement les fichiers concernés. L'adresse publique ne change pas, ce qui préserve les profils enregistrés sur chaque appareil.
@@ -143,10 +163,16 @@ Règles à respecter :
 
 - Ne jamais supprimer un identifiant dans `data/ids.lock.json` : la progression des enfants en dépend.
 - Le paramètre `unlockAll` de `data/config.json` doit rester à `false` pour appliquer les conditions de déblocage.
+- À chaque version : mettre à jour ensemble `README.md`, `data/changelog.json`, `data/config.json` (`version` et `release`) et `sw.js` (`VERSION`).
 
 ## Historique des versions
 
 Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont indiquées que lorsqu'elles sont connues. Le détail de chaque version est aussi consultable dans l'application (Profil, Paramètres, Journal des mises à jour).
+
+### v0.1.41 · 5 décembre 2026
+- **Nouveau cours de Grandeurs (6e)** : longueurs, masses, capacités et volumes, durées, périmètre, aire et problèmes type contrôle.
+- 7 unités et 120 questions, avec rappels des équivalences et des formules.
+- Nouveaux fichiers : `data/decks/6e/maths/grandeurs/01.json` à `07.json`. Fichiers modifiés : `data/config.json`, `data/changelog.json`, `sw.js`, `README.md`.
 
 ### v0.1.40 · 5 décembre 2026
 - Réorganisation des dossiers de questions par niveau : `6e`, `cm1` et `tous`.
@@ -156,7 +182,7 @@ Les anciennes versions 1.x ont été renumérotées en 0.1.x. Les dates ne sont 
 ### v0.1.39 · 5 décembre 2026
 - **Badges** : les descriptions réapparaissent et les badges ne sont plus cliquables, comme dans la version de production.
 - La page des badges conserve la grille et les badges non obtenus grisés.
-- Fichier à modifier : `js/ui-screens.js` (fonction `showBadges`), voir `PATCH-ui-screens.md`.
+- Fichier à modifier : `js/ui-screens.js` (fonction `showBadges`).
 
 ### v0.1.38 · 5 décembre 2026
 - **Badges** : la page des badges retrouve l'affichage de la version de production (grille sur deux colonnes, badges centrés, non obtenus grisés).
