@@ -28,7 +28,10 @@ function tick() {
 }
 function keepQuestionVisible() {
   const v = $('v-quiz'); if (!v || v.classList.contains('hidden')) return;
-  const q = $('question'); if (q) q.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  // On remonte au début de l'écran du quiz (barre du haut incluse),
+  // pas seulement à la question : ainsi le compteur, le son et la fermeture restent visibles.
+  const top = v.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 }
 export function initLayout() {
   if (((app.cfg || {}).layout || {}).fixedActions === false || $('actQuiz')) return;
