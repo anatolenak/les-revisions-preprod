@@ -317,10 +317,17 @@ function itemLevel(p, qs) {
 async function loadTable(d) {
   app.tables = app.tables || {};
   if (!app.tables[d.id]) {
-    const url = d.table.startsWith('data/')
-  ? d.table
-  : (d.table.includes('/') ? 'data/decks/' + d.table : 'data/tables/' + d.table);
-    try { app.tables[d.id] = await (await fetch(url, { cache: 'no-cache' })).json(); } catch (e) { return null; }
+    let url = d.table.startsWith('data/')
+      ? d.table
+      : (d.table.includes('/') ? 'data/decks/' + d.table : 'data/tables/' + d.table);
+    let res = await fetch(url, { cache: 'no-cache' });
+    // Ancien chemin du khmer : data/decks/khmer/... → nouveau chemin data/decks/tous/khmer/...
+    if (!res.ok && url.includes('data/decks/khmer/')) {
+      url = url.replace('data/decks/khmer/', 'data/decks/tous/khmer/');
+      res = await fetch(url, { cache: 'no-cache' });
+    }
+    if (!res.ok) return null;
+    app.tables[d.id] = await res.json();
   }
   return app.tables[d.id];
 }
