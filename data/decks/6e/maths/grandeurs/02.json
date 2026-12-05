@@ -4,8 +4,8 @@
   "cat": "masses",
   "q": "Quelle unité utilise-t-on pour peser une pomme ?",
   "c": [
-   "mg",
    "g",
+   "mg",
    "kg",
    "t"
   ],
@@ -54,8 +54,8 @@
   "cat": "masses",
   "q": "1 kg = combien de g ?",
   "c": [
-   "100 g",
    "1 000 g",
+   "100 g",
    "10 000 g",
    "100 000 g"
   ],
@@ -92,8 +92,8 @@
   "cat": "masses",
   "q": "1 t = combien de kg ?",
   "c": [
-   "100 kg",
    "1 000 kg",
+   "100 kg",
    "10 000 kg",
    "100 000 kg"
   ],
@@ -130,10 +130,10 @@
   "cat": "masses",
   "q": "Quelle unité utilise-t-on pour un camion ?",
   "c": [
+   "t",
    "mg",
    "g",
-   "kg",
-   "t"
+   "kg"
   ],
   "why": "La tonne sert aux très grandes masses.",
   "id": "grm011",
@@ -168,9 +168,9 @@
   "cat": "masses",
   "q": "1 g = combien de mg ?",
   "c": [
+   "1 000 mg",
    "10 mg",
    "100 mg",
-   "1 000 mg",
    "10 000 mg"
   ],
   "why": "1 g = 1 000 mg.",

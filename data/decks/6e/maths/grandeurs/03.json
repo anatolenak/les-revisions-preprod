@@ -4,9 +4,9 @@
   "cat": "capacites",
   "q": "Quelle unité utilise-t-on pour une bouteille d’eau ?",
   "c": [
+   "L",
    "mL",
    "cL",
-   "L",
    "kL"
   ],
   "why": "Le litre est adapté à une bouteille.",
@@ -54,8 +54,8 @@
   "cat": "capacites",
   "q": "1 L = combien de mL ?",
   "c": [
-   "100 mL",
    "1 000 mL",
+   "100 mL",
    "10 000 mL",
    "100 000 mL"
   ],
@@ -130,9 +130,9 @@
   "cat": "capacites",
   "q": "Quelle unité utilise-t-on pour une cuillère à café ?",
   "c": [
+   "mL",
    "L",
    "cL",
-   "mL",
    "kL"
   ],
   "why": "Le millilitre est adapté à une petite quantité.",
@@ -168,8 +168,8 @@
   "cat": "capacites",
   "q": "1 L = combien de cL ?",
   "c": [
-   "10 cL",
    "100 cL",
+   "10 cL",
    "1 000 cL",
    "10 000 cL"
   ],

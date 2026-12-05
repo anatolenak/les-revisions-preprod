@@ -16,8 +16,8 @@
   "cat": "longueurs",
   "q": "1 km = combien de m ?",
   "c": [
-   "100 m",
    "1 000 m",
+   "100 m",
    "10 000 m",
    "100 000 m"
   ],
@@ -90,10 +90,10 @@
   "cat": "longueurs",
   "q": "Quelle est la plus grande unité de longueur ?",
   "c": [
+   "km",
    "mm",
    "cm",
-   "m",
-   "km"
+   "m"
   ],
   "why": "Le kilomètre est la plus grande unité proposée.",
   "id": "grl008",
@@ -128,10 +128,9 @@
   "cat": "longueurs",
   "q": "1 m = combien de mm ?",
   "c": [
-   "100 mm",
    "1 000 mm",
-   "10 000 mm",
-   "100 mm"
+   "100 mm",
+   "10 000 mm"
   ],
   "why": "1 m = 1 000 mm.",
   "id": "grl011",
@@ -166,10 +165,10 @@
   "cat": "longueurs",
   "q": "Quelle unité utilise-t-on pour la distance entre deux villes ?",
   "c": [
+   "km",
    "mm",
    "cm",
-   "m",
-   "km"
+   "m"
   ],
   "why": "Le kilomètre sert aux grandes distances.",
   "id": "grl014",

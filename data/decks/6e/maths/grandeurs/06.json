@@ -28,8 +28,8 @@
   "cat": "aire",
   "q": "Quelle est la formule de l’aire d’un carré ?",
   "c": [
-   "4 × côté",
    "côté × côté",
+   "4 × côté",
    "2 × (longueur + largeur)",
    "longueur + largeur"
   ],
@@ -104,8 +104,8 @@
   "cat": "aire",
   "q": "Quelle est l’aire d’un carré de côté 10 cm ?",
   "c": [
-   "40 cm²",
    "100 cm²",
+   "40 cm²",
    "20 cm²",
    "50 cm²"
   ],
@@ -142,9 +142,9 @@
   "cat": "aire",
   "q": "Quelle est l’aire d’un rectangle de 8 cm sur 3 cm ?",
   "c": [
+   "24 cm²",
    "11 cm²",
    "22 cm²",
-   "24 cm²",
    "30 cm²"
   ],
   "why": "8 × 3 = 24 cm².",
@@ -180,8 +180,8 @@
   "cat": "aire",
   "q": "Quelle est l’aire d’un carré de côté 4 cm ?",
   "c": [
-   "8 cm²",
    "16 cm²",
+   "8 cm²",
    "12 cm²",
    "20 cm²"
   ],
@@ -218,9 +218,9 @@
   "cat": "aire",
   "q": "Quelle est l’aire d’un rectangle de 6 cm sur 4 cm ?",
   "c": [
+   "24 cm²",
    "10 cm²",
    "20 cm²",
-   "24 cm²",
    "30 cm²"
   ],
   "why": "6 × 4 = 24 cm².",

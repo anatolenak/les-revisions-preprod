@@ -40,8 +40,8 @@
   "cat": "durees",
   "q": "1 h = combien de min ?",
   "c": [
-   "30 min",
    "60 min",
+   "30 min",
    "100 min",
    "120 min"
   ],
@@ -78,8 +78,8 @@
   "cat": "durees",
   "q": "1 min = combien de s ?",
   "c": [
-   "10 s",
    "60 s",
+   "10 s",
    "100 s",
    "600 s"
   ],
@@ -116,9 +116,9 @@
   "cat": "durees",
   "q": "Quelle unité utilise-t-on pour un film de 2 h ?",
   "c": [
+   "heures",
    "secondes",
    "minutes",
-   "heures",
    "jours"
   ],
   "why": "L’heure est adaptée à la durée d’un film.",
@@ -166,8 +166,8 @@
   "cat": "durees",
   "q": "1 jour = combien de h ?",
   "c": [
-   "12 h",
    "24 h",
+   "12 h",
    "48 h",
    "60 h"
   ],

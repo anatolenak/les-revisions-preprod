@@ -28,8 +28,8 @@
   "cat": "perimetre",
   "q": "Quelle est la formule du périmètre d’un carré ?",
   "c": [
-   "côté × côté",
    "4 × côté",
+   "côté × côté",
    "2 × (longueur + largeur)",
    "longueur × largeur"
   ],
@@ -66,8 +66,8 @@
   "cat": "perimetre",
   "q": "Quelle est la formule du périmètre d’un rectangle ?",
   "c": [
-   "longueur × largeur",
    "2 × (longueur + largeur)",
+   "longueur × largeur",
    "4 × côté",
    "côté × côté"
   ],
@@ -116,9 +116,9 @@
   "cat": "perimetre",
   "q": "Quel est le périmètre d’un carré de côté 10 cm ?",
   "c": [
+   "40 cm",
    "20 cm",
    "30 cm",
-   "40 cm",
    "100 cm"
   ],
   "why": "4 × 10 = 40 cm.",
@@ -166,8 +166,8 @@
   "cat": "perimetre",
   "q": "Quel est le périmètre d’un rectangle de 8 cm sur 3 cm ?",
   "c": [
-   "11 cm",
    "22 cm",
+   "11 cm",
    "24 cm",
    "30 cm"
   ],
