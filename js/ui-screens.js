@@ -190,7 +190,7 @@ export function goTrain() {
   $('trBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
   $('trProg').textContent = progressTxt(p, qs);
   $('trDash').innerHTML = (d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">Tableau de bord</button>` : '') +
-    (d.table ? `<button class="p full" data-action="showTable" data-arg="${d.id}">Tableau des lettres</button>` : '');
+    (d.table ? `<button class="p full" data-action="showTable" data-arg="${d.id}">${d.id === 'khmer' ? 'Tableau des lettres' : 'Tableau des conversions'}</button>` : '');
   $('trSessions').innerHTML = app.cfg.sessions.map(s =>
     `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${s.primary ? ic('play', 16) + ' ' : ''}${esc(s.label.replace(/^▶\s*/, ''))}</button>`).join('');
   let html = '', last = null;
