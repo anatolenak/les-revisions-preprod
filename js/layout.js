@@ -52,7 +52,8 @@ const CSS = `
 .act-bar>button.hidden{display:none!important}
 #v-quiz.has-bar .card,#v-lesson.has-bar .card,#v-end.has-bar .card{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
 #v-quiz .card{display:flex;flex-direction:column}
-#v-quiz #mcq:not(:empty),#v-quiz #txt:not(.hidden){margin-top:auto}
+#v-quiz #mcq:not(:empty){margin-top:auto}
+#v-quiz #txt:not(.hidden){margin-top:14px}
 #v-quiz #fb{display:block!important;min-height:84px;box-sizing:border-box}
 #v-quiz #fb[style*="none"]{visibility:hidden}
 html.dark .act-bar{background:#10222a;border-top-color:#1d3a45}html.dark .act-bar.empty{background:none}
