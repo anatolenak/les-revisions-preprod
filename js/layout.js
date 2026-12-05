@@ -15,6 +15,7 @@ function bar(viewId, barId, buttons) {
   v.querySelectorAll('.row').forEach(r => { if (!r.children.length) r.style.display = 'none'; });   // rangée vidée : on la masque
 }
 const visible = el => !el.classList.contains('hidden') && el.style.visibility !== 'hidden' && getComputedStyle(el).display !== 'none';
+const viewH = () => (window.visualViewport ? window.visualViewport.height : window.innerHeight);
 function tick() {
   VIEWS.forEach(id => {
     const v = $(id); if (!v || v.classList.contains('hidden')) return;
@@ -23,9 +24,13 @@ function tick() {
       const card = v.querySelector('.card'); if (!card) return;
       card.style.minHeight = '';
       const top = card.getBoundingClientRect().top + window.scrollY;
-      card.style.minHeight = Math.max(0, window.innerHeight - top - 12) + 'px';
+      card.style.minHeight = Math.max(0, viewH() - top - 12) + 'px';
     }
   });
+}
+function keepQuestionVisible() {
+  const v = $('v-quiz'); if (!v || v.classList.contains('hidden')) return;
+  const q = $('question'); if (q) q.scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 export function initLayout() {
   if (((app.cfg || {}).layout || {}).fixedActions === false || $('actQuiz')) return;
@@ -34,6 +39,10 @@ export function initLayout() {
   bar('v-lesson', 'actLesson', [$('lsPrev'), $('lsNext')]);
   const end = $('v-end'); bar('v-end', 'actEnd', end ? [...end.querySelectorAll('button')].filter(b => !b.classList.contains('snd')) : []);
   setInterval(tick, 350); window.addEventListener('resize', tick);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => { tick(); keepQuestionVisible(); });
+    window.visualViewport.addEventListener('scroll', () => { tick(); });
+  }
 }
 
 const CSS = `
