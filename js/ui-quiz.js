@@ -78,7 +78,7 @@ function render() {
     $('txt').classList.remove('hidden');
     const i = $('answer'); i.value = ''; i.disabled = false; i.className = 'answer';
     $('check').classList.remove('hidden'); $('skip').classList.remove('hidden');
-    setTimeout(() => { i.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); }, 50);
+    setTimeout(() => i.focus(), 50);
   }
   fitNow();
 }
@@ -98,7 +98,6 @@ function showFb(cls, html) {
   const f = $('fb'); f.className = 'fb ' + cls; f.style.display = 'block'; f.innerHTML = html;
   $('check').classList.add('hidden'); $('skip').classList.add('hidden'); $('next').classList.remove('hidden'); $('next').focus();
   fitNow();
-window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 export function choose(b) {
   if (S.answered) return; S.answered = true;
