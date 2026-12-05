@@ -18,7 +18,7 @@ const esc = s => { const d = document.createElement('div'); d.textContent = s; r
 const TABS = [
   { arg: 'v-path', label: 'Accueil', icon: 'home' },
   { arg: 'v-train', label: 'Apprendre', icon: 'book' },
-  { arg: 'v-feed', label: 'Fil d\\'actualité', icon: 'bell', feed: true, dot: 'dotN' },
+  { arg: 'v-feed', label: "Fil d'actualité", icon: 'bell', feed: true, dot: 'dotN' },
   { arg: 'v-quests', label: 'Quêtes', icon: 'quests', dot: 'dotQ' },
   { arg: 'v-badges', label: 'Badges', icon: 'badges', dot: 'dotB' }
 ];
@@ -73,7 +73,7 @@ export function initChrome() {
   const menu = document.createElement('div'); menu.id = 'courseMenu'; menu.className = 'cm hidden'; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
   // Bouton « Reprendre » : visible sur l'accueil quand une étape est en cours ; il ouvre directement cette étape.
   const resume = document.createElement('button'); resume.id = 'resumeBtn'; resume.className = 'rsm hidden';
-  resume.setAttribute('data-action', 'resumePath'); resume.setAttribute('aria-label', 'Reprendre où j\\'en étais'); resume.textContent = 'Reprendre';
+  resume.setAttribute('data-action', 'resumePath'); resume.setAttribute('aria-label', "Reprendre où j'en étais"); resume.textContent = 'Reprendre';
   document.body.appendChild(resume);
   ov.addEventListener('click', closeMenu);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
