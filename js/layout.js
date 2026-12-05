@@ -40,8 +40,15 @@ export function initLayout() {
   bar('v-lesson', 'actLesson', [$('lsPrev'), $('lsNext')]);
   const end = $('v-end'); bar('v-end', 'actEnd', end ? [...end.querySelectorAll('button')].filter(b => !b.classList.contains('snd')) : []);
   setInterval(tick, 350); window.addEventListener('resize', tick);
+let lastVV = window.visualViewport ? window.visualViewport.height : window.innerHeight;
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => { tick(); keepQuestionVisible(); });
+    window.visualViewport.addEventListener('resize', () => {
+      const h = window.visualViewport.height;
+      tick();
+      // Clavier qui se ferme : la hauteur augmente → on remonte au début du quiz.
+      if (h > lastVV + 1) keepQuestionVisible();
+      lastVV = h;
+    });
     window.visualViewport.addEventListener('scroll', () => { tick(); });
   }
 }
