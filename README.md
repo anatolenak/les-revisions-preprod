@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.43**
+**Version actuelle : v0.1.44**
 
 ## Contenu
 
@@ -15,13 +15,29 @@ Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base d
 | CM1 | Mathématiques | Mathématiques CM1 | Nombres, calcul, fractions, décimaux, grandeurs, géométrie, problèmes |
 | Pour tous | Khmer | Khmer | 23 chapitres, 57 unités, 1 696 questions |
 
-### Choix de la matière puis du thème
+### Menu du bouton du cours : matières puis thèmes
 
-Dans le choix des cours, on choisit d’abord la **matière** (Histoire, Anglais, Mathématiques…), puis le **thème** (par exemple Grandeurs). Cela permettra d’ajouter facilement de nouveaux thèmes dans chaque matière.
+Dans le menu du bouton du cours (en haut), on choisit d’abord la **matière** (Histoire, Anglais, Mathématiques…), puis le **thème** (par exemple Grandeurs). Le menu affiche donc :
+
+```text
+6e
+├── Histoire
+├── Anglais
+└── Mathématiques
+```
+
+Puis, après avoir choisi Mathématiques :
+
+```text
+Mathématiques
+└── Grandeurs
+```
+
+Le menu est géré dans `js/chrome.js` (fonction `renderMenu`).
 
 ### Le cours de grandeurs (6e)
 
-Sept unités pour préparer un contrôle de mathématiques, du plus simple au plus avancé : **longueurs**, **masses**, **capacités et volumes**, **durées**, **périmètre**, **aire**, puis **problèmes type contrôle**. Les questions rappellent les équivalences utiles (1 km = 1 000 m, 1 kg = 1 000 g, 1 L = 100 cL = 1 000 mL, 1 h = 60 min…) et les formules (périmètre du carré 4 × côté, du rectangle 2 × (longueur + largeur), aire du carré côté × côté, du rectangle longueur × largeur).
+Sept unités pour préparer un contrôle de mathématiques : **longueurs**, **masses**, **capacités et volumes**, **durées**, **périmètre**, **aire**, puis **problèmes type contrôle**.
 
 | Unité | Questions |
 |---|---:|
@@ -33,18 +49,29 @@ Sept unités pour préparer un contrôle de mathématiques, du plus simple au pl
 | Aire | 20 |
 | Problèmes type contrôle | 15 |
 
-Les fichiers sont dans `data/decks/6e/maths/grandeurs/` (`01.json` à `07.json`). Les réponses numériques s'écrivent avec un point ou une virgule décimale.
+Les fichiers sont dans `data/decks/6e/maths/grandeurs/` (`01.json` à `07.json`).
 
 ### Tableau des conversions
 
-Le cours Grandeurs dispose d’un **tableau des conversions**, accessible depuis l’onglet **Apprendre** (bouton « Tableau des conversions »). Il regroupe :
+Le cours Grandeurs dispose d’un **tableau des conversions**, accessible depuis l’onglet **Apprendre** (bouton « Tableau des conversions »). Il affiche de vrais tableaux à colonnes, du plus grand au plus petit :
 
-- Longueurs : km, m, cm, mm.
-- Masses : t, kg, g, mg.
-- Capacités : L, cL, mL.
-- Durées : h, min, s.
-- Périmètre : carré, rectangle, triangle.
-- Aire : carré, rectangle.
+| Grandeur | Colonnes du tableau |
+|---|---|
+| Longueurs | km · hm · dam · m · dm · cm · mm |
+| Masses | kg · hg · dag · g · dg · cg · mg |
+| Capacités | kL · hL · daL · L · dL · cL · mL |
+| Durées | h · min · s |
+| Périmètre | formules |
+| Aire | formules |
+
+Équivalences rappelées :
+
+- 1 km = 1 000 m, 1 hm = 100 m, 1 dam = 10 m, 1 m = 10 dm = 100 cm = 1 000 mm.
+- 1 kg = 1 000 g, 1 hg = 100 g, 1 dag = 10 g, 1 g = 10 dg = 100 cg = 1 000 mg.
+- 1 kL = 1 000 L, 1 hL = 100 L, 1 daL = 10 L, 1 L = 10 dL = 100 cL = 1 000 mL.
+- 1 h = 60 min, 1 min = 60 s.
+- Périmètre du carré : 4 × côté ; du rectangle : 2 × (longueur + largeur).
+- Aire du carré : côté × côté ; du rectangle : longueur × largeur.
 
 Le fichier est `data/tables/grandeurs.json`.
 
@@ -85,7 +112,7 @@ Un seul parcours, du plus simple au plus avancé. Chaque unité a une leçon à 
 - **Nouveautés** : fenêtre une fois par version (bloc `release` de `data/config.json`).
 - **Quêtes** : 6 quêtes de la semaine avec un bonus de semaine, et 6 quêtes du mois avec un bonus du mois.
 - **Série (flamme)** : jours d'affilée, record, objectifs de série récompensés et calendrier mensuel.
-- **Choix du cours** : menu du bouton du cours, qui reste sur l'écran en cours.
+- **Choix du cours** : menu du bouton du cours, qui reste sur l'écran en cours ; matières puis thèmes.
 - **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Les unités se débloquent dans l'ordre, avec au moins 80 % de réussite.
 - **Icônes** : icônes SVG sobres (`js/icons.js`), emojis en tons de gris, drapeaux en couleur.
 - **Badges** : ceux de `data/badges.json` plus 25 badges supplémentaires définis dans `js/extra-badges.js` (dont 3 pour le cours Grandeurs).
@@ -133,6 +160,7 @@ assets/
 - **Professeur** : bloc `professor` de `data/config.json`.
 - **Nouveautés** : bloc `release` de `data/config.json`.
 - **Verrouillage du parcours** : `path.locked`.
+- **Menu des matières** : `js/chrome.js`, fonction `renderMenu` (matières puis thèmes).
 - **Ajouter un cours** : décrire le cours dans le tableau `decks` de `data/config.json` (`files`, `level`, `subject`, `theme`, `categories`).
 - **Quêtes de la semaine et objectifs de série** : `QUESTS` et `GOALS` dans `js/quests.js`. **Quêtes du mois** : `MONTHLY` et `MONTH_BONUS` dans `js/monthly.js`.
 - **Personnages** : dans `data/avatars.json`.
@@ -155,6 +183,11 @@ Règles à respecter :
 - À chaque version : mettre à jour ensemble `README.md`, `data/changelog.json`, `data/config.json` (`version` et `release`) et `sw.js` (`VERSION`).
 
 ## Historique des versions
+
+### v0.1.44 · 5 décembre 2026
+- **Tableau des conversions** pour Grandeurs : vrais tableaux à colonnes avec toutes les unités (km, hm, dam, m, dm, cm, mm ; kg, hg, dag, g, dg, cg, mg ; kL, hL, daL, L, dL, cL, mL), équivalences, périmètre et aire.
+- **Menu du bouton du cours** : on choisit d’abord la **matière**, puis le **thème** (modification de `js/chrome.js`).
+- Fichiers modifiés : `data/config.json`, `data/tables/grandeurs.json`, `js/chrome.js`, `data/changelog.json`, `sw.js`, `README.md`.
 
 ### v0.1.43 · 5 décembre 2026
 - Les quiz se débloquent avec au moins **80 % de réussite** (`path.passScore` = 0.8).

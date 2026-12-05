@@ -1,110 +1,196 @@
 {
  "title": "Tableau des conversions",
- "note": "Touche une case pour t’entraîner sur cette grandeur.",
+ "note": "Les unités sont rangées du plus grand au plus petit.",
  "groups": [
   {
    "title": "Longueurs",
-   "cols": 4,
+   "cols": 7,
    "items": [
     {
      "g": "km",
-     "l": "1 km = 1 000 m"
+     "l": "kilomètre"
+    },
+    {
+     "g": "hm",
+     "l": "hectomètre"
+    },
+    {
+     "g": "dam",
+     "l": "décamètre"
     },
     {
      "g": "m",
-     "l": "1 m = 100 cm"
+     "l": "mètre"
+    },
+    {
+     "g": "dm",
+     "l": "décimètre"
     },
     {
      "g": "cm",
-     "l": "1 cm = 10 mm"
+     "l": "centimètre"
     },
     {
      "g": "mm",
-     "l": "1 m = 1 000 mm"
+     "l": "millimètre"
+    }
+   ]
+  },
+  {
+   "title": "Longueurs : équivalences",
+   "cols": 2,
+   "items": [
+    {
+     "g": "1 km",
+     "l": "= 1 000 m"
     },
     {
-     "g": "km → m",
-     "l": "× 1 000"
+     "g": "1 hm",
+     "l": "= 100 m"
     },
     {
-     "g": "m → cm",
-     "l": "× 100"
+     "g": "1 dam",
+     "l": "= 10 m"
     },
     {
-     "g": "cm → mm",
-     "l": "× 10"
+     "g": "1 m",
+     "l": "= 10 dm"
     },
     {
-     "g": "m → km",
-     "l": "÷ 1 000"
+     "g": "1 m",
+     "l": "= 100 cm"
+    },
+    {
+     "g": "1 m",
+     "l": "= 1 000 mm"
     }
    ]
   },
   {
    "title": "Masses",
-   "cols": 4,
+   "cols": 7,
    "items": [
     {
-     "g": "t",
-     "l": "1 t = 1 000 kg"
+     "g": "kg",
+     "l": "kilogramme"
     },
     {
-     "g": "kg",
-     "l": "1 kg = 1 000 g"
+     "g": "hg",
+     "l": "hectogramme"
+    },
+    {
+     "g": "dag",
+     "l": "décagramme"
     },
     {
      "g": "g",
-     "l": "1 g = 1 000 mg"
+     "l": "gramme"
+    },
+    {
+     "g": "dg",
+     "l": "décigramme"
+    },
+    {
+     "g": "cg",
+     "l": "centigramme"
     },
     {
      "g": "mg",
-     "l": "1 kg = 1 000 000 mg"
+     "l": "milligramme"
+    }
+   ]
+  },
+  {
+   "title": "Masses : équivalences",
+   "cols": 2,
+   "items": [
+    {
+     "g": "1 kg",
+     "l": "= 1 000 g"
     },
     {
-     "g": "t → kg",
-     "l": "× 1 000"
+     "g": "1 hg",
+     "l": "= 100 g"
     },
     {
-     "g": "kg → g",
-     "l": "× 1 000"
+     "g": "1 dag",
+     "l": "= 10 g"
     },
     {
-     "g": "g → mg",
-     "l": "× 1 000"
+     "g": "1 g",
+     "l": "= 10 dg"
     },
     {
-     "g": "kg → t",
-     "l": "÷ 1 000"
+     "g": "1 g",
+     "l": "= 100 cg"
+    },
+    {
+     "g": "1 g",
+     "l": "= 1 000 mg"
     }
    ]
   },
   {
    "title": "Capacités",
-   "cols": 3,
+   "cols": 7,
    "items": [
     {
+     "g": "kL",
+     "l": "kilolitre"
+    },
+    {
+     "g": "hL",
+     "l": "hectolitre"
+    },
+    {
+     "g": "daL",
+     "l": "décalitre"
+    },
+    {
      "g": "L",
-     "l": "1 L = 100 cL"
+     "l": "litre"
+    },
+    {
+     "g": "dL",
+     "l": "décilitre"
     },
     {
      "g": "cL",
-     "l": "1 cL = 10 mL"
+     "l": "centilitre"
     },
     {
      "g": "mL",
-     "l": "1 L = 1 000 mL"
+     "l": "millilitre"
+    }
+   ]
+  },
+  {
+   "title": "Capacités : équivalences",
+   "cols": 2,
+   "items": [
+    {
+     "g": "1 kL",
+     "l": "= 1 000 L"
     },
     {
-     "g": "L → cL",
-     "l": "× 100"
+     "g": "1 hL",
+     "l": "= 100 L"
     },
     {
-     "g": "cL → mL",
-     "l": "× 10"
+     "g": "1 daL",
+     "l": "= 10 L"
     },
     {
-     "g": "mL → L",
-     "l": "÷ 1 000"
+     "g": "1 L",
+     "l": "= 10 dL"
+    },
+    {
+     "g": "1 L",
+     "l": "= 100 cL"
+    },
+    {
+     "g": "1 L",
+     "l": "= 1 000 mL"
     }
    ]
   },
@@ -113,28 +199,34 @@
    "cols": 3,
    "items": [
     {
+     "g": "h",
+     "l": "heure"
+    },
+    {
+     "g": "min",
+     "l": "minute"
+    },
+    {
+     "g": "s",
+     "l": "seconde"
+    }
+   ]
+  },
+  {
+   "title": "Durées : équivalences",
+   "cols": 2,
+   "items": [
+    {
      "g": "1 h",
-     "l": "60 min"
+     "l": "= 60 min"
     },
     {
      "g": "1 min",
-     "l": "60 s"
+     "l": "= 60 s"
     },
     {
      "g": "1 jour",
-     "l": "24 h"
-    },
-    {
-     "g": "h → min",
-     "l": "× 60"
-    },
-    {
-     "g": "min → s",
-     "l": "× 60"
-    },
-    {
-     "g": "min → h",
-     "l": "÷ 60"
+     "l": "= 24 h"
     }
    ]
   },

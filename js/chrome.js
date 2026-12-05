@@ -18,7 +18,7 @@ const esc = s => { const d = document.createElement('div'); d.textContent = s; r
 const TABS = [
   { arg: 'v-path', label: 'Accueil', icon: 'home' },
   { arg: 'v-train', label: 'Apprendre', icon: 'book' },
-  { arg: 'v-feed', label: 'Fil d\'actualité', icon: 'bell', feed: true, dot: 'dotN' },
+  { arg: 'v-feed', label: 'Fil d\\'actualité', icon: 'bell', feed: true, dot: 'dotN' },
   { arg: 'v-quests', label: 'Quêtes', icon: 'quests', dot: 'dotQ' },
   { arg: 'v-badges', label: 'Badges', icon: 'badges', dot: 'dotB' }
 ];
@@ -73,12 +73,14 @@ export function initChrome() {
   const menu = document.createElement('div'); menu.id = 'courseMenu'; menu.className = 'cm hidden'; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
   // Bouton « Reprendre » : visible sur l'accueil quand une étape est en cours ; il ouvre directement cette étape.
   const resume = document.createElement('button'); resume.id = 'resumeBtn'; resume.className = 'rsm hidden';
-  resume.setAttribute('data-action', 'resumePath'); resume.setAttribute('aria-label', 'Reprendre où j\'en étais'); resume.textContent = 'Reprendre';
+  resume.setAttribute('data-action', 'resumePath'); resume.setAttribute('aria-label', 'Reprendre où j\\'en étais'); resume.textContent = 'Reprendre';
   document.body.appendChild(resume);
   ov.addEventListener('click', closeMenu);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-action=toggleCourseMenu]'); if (t) { menuOpen() ? closeMenu() : openMenu(); return; }
+    const s = e.target.closest('[data-subject]'); if (s && menu.contains(s)) { menuSubject = s.dataset.subject; renderMenu(); return; }
+    const b = e.target.closest('[data-back]'); if (b && menu.contains(b)) { menuSubject = null; renderMenu(); return; }
     const r = e.target.closest('[data-course]'); if (r && menu.contains(r)) pick(r.dataset.course);
     if (e.target.closest('#resumeBtn')) {
       const cur = document.querySelector('#v-path .node.cur');
@@ -113,18 +115,29 @@ export function markTab(id) {
   closeMenu();
 }
 
+let menuSubject = null;
 const menuOpen = () => !$('courseMenu').classList.contains('hidden');
 function placeMenu() { const top = $('topbar'); $('courseMenu').style.top = (top ? top.getBoundingClientRect().bottom : 56) + 'px'; }
 function renderMenu() {
   const p = me(), cur = curDeck(p).id;
-  const rows = d => { const pct = courseProgress(p, d.id);
+  const row = d => { const pct = courseProgress(p, d.id);
     return `<button class="cmrow${d.id === cur ? ' sel' : ''}" data-course="${esc(d.id)}" role="menuitem"><span class="cmi">${d.icon}</span><span class="cmt"><b>${esc(d.name)}</b><small>${esc(d.subject && d.theme ? d.theme : (d.desc || ''))}</small><span class="cmbar"><i style="width:${pct}%"></i></span></span><span class="cmp">${pct}%</span></button>`; };
-  $('courseMenu').innerHTML = (app.cfg.sections || []).map(s => {
-    const ds = app.cfg.decks.filter(d => s.levels.includes(d.level)); if (!ds.length) return '';
-    return `<div class="cmh">${s.icon} ${esc(s.name)}</div>` + ds.map(rows).join('');
-  }).join('');
+  if (!menuSubject) {
+    // Étape 1 : uniquement les matières.
+    $('courseMenu').innerHTML = (app.cfg.sections || []).map(s => {
+      const subs = (app.cfg.subjects || []).filter(x => s.levels.includes(x.level)); if (!subs.length) return '';
+      return `<div class="cmh">${s.icon} ${esc(s.name)}</div>` + subs.map(x =>
+        `<button class="cmrow" data-subject="${esc(x.id)}" role="menuitem"><span class="cmi">${x.icon}</span><span class="cmt"><b>${esc(x.name)}</b><small>${esc(x.desc || 'Choisis un thème')}</small></span></button>`).join('');
+    }).join('');
+  } else {
+    // Étape 2 : les thèmes de la matière choisie.
+    const sub = (app.cfg.subjects || []).find(x => x.id === menuSubject);
+    const ds = (app.cfg.decks || []).filter(d => d.subject === menuSubject);
+    $('courseMenu').innerHTML = `<button class="cmrow" data-back="1" role="menuitem"><span class="cmi">←</span><span class="cmt"><b>Toutes les matières</b></span></button>` +
+      `<div class="cmh">${sub ? sub.icon + ' ' + esc(sub.name) : ''}</div>` + ds.map(row).join('');
+  }
 }
-function openMenu() { renderMenu(); placeMenu(); $('cmOverlay').classList.remove('hidden'); $('courseMenu').classList.remove('hidden'); $('tbCourse').classList.add('open'); }
+function openMenu() { menuSubject = null; renderMenu(); placeMenu(); $('cmOverlay').classList.remove('hidden'); $('courseMenu').classList.remove('hidden'); $('tbCourse').classList.add('open'); }
 function closeMenu() { const m = $('courseMenu'); if (!m) return; m.classList.add('hidden'); $('cmOverlay').classList.add('hidden'); const b = $('tbCourse'); if (b) b.classList.remove('open'); }
 function pick(id) {
   const p = me(), onTrain = !$('v-train').classList.contains('hidden');
