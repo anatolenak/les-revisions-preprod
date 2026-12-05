@@ -20,11 +20,9 @@ function tick() {
   VIEWS.forEach(id => {
     const v = $(id); if (!v || v.classList.contains('hidden')) return;
     const b = v.querySelector('.act-bar'); if (b) b.classList.toggle('empty', ![...b.children].some(visible));
-    if (id === 'v-quiz') {                                                  // la carte remplit l'écran : les réponses restent en bas, à la même place
+    if (id === 'v-quiz') {
       const card = v.querySelector('.card'); if (!card) return;
-      card.style.minHeight = '';
-      const top = card.getBoundingClientRect().top + window.scrollY;
-      card.style.minHeight = Math.max(0, viewH() - top - 12) + 'px';
+      card.style.minHeight = '';   // la carte prend seulement la place nécessaire
     }
   });
 }
