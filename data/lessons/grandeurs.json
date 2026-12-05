@@ -1,0 +1,180 @@
+{
+ "longueurs": {
+  "title": "Les longueurs",
+  "slides": [
+   {
+    "icon": "📏",
+    "h": "Les unités de longueur",
+    "p": [
+     "Du plus grand au plus petit : **km · hm · dam · m · dm · cm · mm**.",
+     "**km** = kilomètre · **hm** = hectomètre · **dam** = décamètre",
+     "**m** = mètre · **dm** = décimètre · **cm** = centimètre · **mm** = millimètre"
+    ],
+    "key": "km · hm · dam · m · dm · cm · mm"
+   },
+   {
+    "icon": "🔁",
+    "h": "Les conversions",
+    "p": [
+     "1 km = 1 000 m · 1 hm = 100 m · 1 dam = 10 m",
+     "1 m = 10 dm = 100 cm = 1 000 mm",
+     "Pour passer à l’unité suivante, on multiplie par 10 ; pour revenir en arrière, on divise par 10."
+    ],
+    "key": "1 m = 100 cm = 1 000 mm"
+   }
+  ]
+ },
+ "masses": {
+  "title": "Les masses",
+  "slides": [
+   {
+    "icon": "⚖️",
+    "h": "Les unités de masse",
+    "p": [
+     "Du plus grand au plus petit : **kg · hg · dag · g · dg · cg · mg**.",
+     "**kg** = kilogramme · **hg** = hectogramme · **dag** = décagramme",
+     "**g** = gramme · **dg** = décigramme · **cg** = centigramme · **mg** = milligramme",
+     "1 tonne (t) = 1 000 kg."
+    ],
+    "key": "1 kg = 1 000 g"
+   },
+   {
+    "icon": "🔁",
+    "h": "Les conversions",
+    "p": [
+     "1 kg = 1 000 g · 1 hg = 100 g · 1 dag = 10 g",
+     "1 g = 10 dg = 100 cg = 1 000 mg",
+     "1 t = 1 000 kg."
+    ],
+    "key": "1 g = 1 000 mg"
+   }
+  ]
+ },
+ "capacites": {
+  "title": "Les capacités et les volumes",
+  "slides": [
+   {
+    "icon": "🥤",
+    "h": "Les unités de capacité",
+    "p": [
+     "Du plus grand au plus petit : **kL · hL · daL · L · dL · cL · mL**.",
+     "**kL** = kilolitre · **hL** = hectolitre · **daL** = décalitre",
+     "**L** = litre · **dL** = décilitre · **cL** = centilitre · **mL** = millilitre"
+    ],
+    "key": "1 L = 100 cL = 1 000 mL"
+   },
+   {
+    "icon": "🔁",
+    "h": "Les conversions",
+    "p": [
+     "1 kL = 1 000 L · 1 hL = 100 L · 1 daL = 10 L",
+     "1 L = 10 dL = 100 cL = 1 000 mL",
+     "1 mL = 1 cm³."
+    ],
+    "key": "1 L = 1 000 mL"
+   }
+  ]
+ },
+ "durees": {
+  "title": "Les durées",
+  "slides": [
+   {
+    "icon": "⏰",
+    "h": "Les unités de durée",
+    "p": [
+     "1 jour = 24 h",
+     "1 h = 60 min",
+     "1 min = 60 s"
+    ],
+    "key": "1 h = 60 min"
+   },
+   {
+    "icon": "🔁",
+    "h": "Les conversions",
+    "p": [
+     "Pour passer des heures aux minutes : on multiplie par 60.",
+     "Pour passer des minutes aux secondes : on multiplie par 60.",
+     "Pour passer des minutes aux heures : on divise par 60."
+    ],
+    "key": "h → min : × 60"
+   }
+  ]
+ },
+ "perimetre": {
+  "title": "Le périmètre",
+  "slides": [
+   {
+    "icon": "🔲",
+    "h": "Le périmètre",
+    "p": [
+     "Le périmètre est la longueur du contour d’une figure.",
+     "Carré : **P = 4 × côté**",
+     "Rectangle : **P = 2 × (longueur + largeur)**",
+     "Triangle : **P = côté 1 + côté 2 + côté 3**"
+    ],
+    "key": "P = somme des côtés"
+   },
+   {
+    "icon": "✏️",
+    "h": "Exemples",
+    "p": [
+     "Carré de 5 cm : P = 4 × 5 = 20 cm",
+     "Rectangle de 8 cm sur 3 cm : P = 2 × (8 + 3) = 22 cm"
+    ],
+    "key": "P en cm, m…"
+   }
+  ]
+ },
+ "aire": {
+  "title": "L’aire",
+  "slides": [
+   {
+    "icon": "🟦",
+    "h": "L’aire",
+    "p": [
+     "L’aire est la mesure de la surface à l’intérieur d’une figure.",
+     "Carré : **A = côté × côté**",
+     "Rectangle : **A = longueur × largeur**"
+    ],
+    "key": "A = L × l"
+   },
+   {
+    "icon": "✏️",
+    "h": "Exemples",
+    "p": [
+     "Carré de 5 cm : A = 5 × 5 = 25 cm²",
+     "Rectangle de 8 cm sur 3 cm : A = 8 × 3 = 24 cm²",
+     "L’aire s’exprime en unités carrées : cm², m²…"
+    ],
+    "key": "A en cm², m²…"
+   }
+  ]
+ },
+ "problemes": {
+  "title": "Problèmes type contrôle",
+  "slides": [
+   {
+    "icon": "🧩",
+    "h": "Méthode",
+    "p": [
+     "1. Lire le problème et repérer les données.",
+     "2. Choisir la bonne formule ou la bonne conversion.",
+     "3. Calculer.",
+     "4. Vérifier l’unité de la réponse."
+    ],
+    "key": "Lire · convertir · calculer · vérifier"
+   },
+   {
+    "icon": "✅",
+    "h": "À retenir",
+    "p": [
+     "Longueurs : km, hm, dam, m, dm, cm, mm.",
+     "Masses : kg, hg, dag, g, dg, cg, mg.",
+     "Capacités : kL, hL, daL, L, dL, cL, mL.",
+     "Périmètre : somme des côtés · Aire : côté × côté ou longueur × largeur."
+    ],
+    "key": "Connaître les tableaux de conversion"
+   }
+  ]
+ }
+}

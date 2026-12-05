@@ -1,10 +1,18 @@
 [
  {
+  "version": "0.1.45",
+  "date": "5 décembre 2026",
+  "items": [
+   "Ajout des leçons avant les quiz dans le cours Grandeurs (7 leçons).",
+   "Le khmer réapparaît dans le menu des cours."
+  ]
+ },
+ {
   "version": "0.1.44",
   "date": "5 décembre 2026",
   "items": [
-   "Nouveau tableau des conversions pour Grandeurs, avec toutes les unités (km, hm, dam, m, dm, cm, mm ; kg, hg, dag, g, dg, cg, mg ; kL, hL, daL, L, dL, cL, mL).",
-   "Dans le menu du bouton du cours, on choisit d’abord la matière, puis le thème."
+   "Nouveau tableau des conversions pour Grandeurs.",
+   "Menu du bouton du cours : matières puis thèmes."
   ]
  },
  {
@@ -13,14 +21,6 @@
   "items": [
    "Les quiz se débloquent avec au moins 80 % de réussite.",
    "Trois nouveaux badges pour le cours Grandeurs."
-  ]
- },
- {
-  "version": "0.1.42",
-  "date": "5 décembre 2026",
-  "items": [
-   "Dans le choix des cours, on choisit d’abord la matière, puis le thème.",
-   "Nouveau tableau des conversions pour le cours Grandeurs."
   ]
  }
 ]

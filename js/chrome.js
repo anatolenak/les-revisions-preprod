@@ -122,18 +122,18 @@ function renderMenu() {
   const p = me(), cur = curDeck(p).id;
   const row = d => { const pct = courseProgress(p, d.id);
     return `<button class="cmrow${d.id === cur ? ' sel' : ''}" data-course="${esc(d.id)}" role="menuitem"><span class="cmi">${d.icon}</span><span class="cmt"><b>${esc(d.name)}</b><small>${esc(d.subject && d.theme ? d.theme : (d.desc || ''))}</small><span class="cmbar"><i style="width:${pct}%"></i></span></span><span class="cmp">${pct}%</span></button>`; };
-	if (!menuSubject) {
-		// Étape 1 : matières, puis cours directs (comme le khmer).
-		$('courseMenu').innerHTML = (app.cfg.sections || []).map(s => {
-			const subs = (app.cfg.subjects || []).filter(x => s.levels.includes(x.level));
-			const direct = (app.cfg.decks || []).filter(d => s.levels.includes(d.level) && !d.subject);
-			if (!subs.length && !direct.length) return '';
-			return `<div class="cmh">${s.icon} ${esc(s.name)}</div>` +
-				subs.map(x =>
-					`<button class="cmrow" data-subject="${esc(x.id)}" role="menuitem"><span class="cmi">${x.icon}</span><span class="cmt"><b>${esc(x.name)}</b><small>${esc(x.desc || 'Choisis un thème')}</small></span></button>`).join('') +
-				direct.map(row).join('');
-			}).join('');
-	} else {
+  if (!menuSubject) {
+    // Étape 1 : matières, puis cours directs (comme le khmer).
+    $('courseMenu').innerHTML = (app.cfg.sections || []).map(s => {
+      const subs = (app.cfg.subjects || []).filter(x => s.levels.includes(x.level));
+      const direct = (app.cfg.decks || []).filter(d => s.levels.includes(d.level) && !d.subject);
+      if (!subs.length && !direct.length) return '';
+      return `<div class="cmh">${s.icon} ${esc(s.name)}</div>` +
+        subs.map(x =>
+          `<button class="cmrow" data-subject="${esc(x.id)}" role="menuitem"><span class="cmi">${x.icon}</span><span class="cmt"><b>${esc(x.name)}</b><small>${esc(x.desc || 'Choisis un thème')}</small></span></button>`).join('') +
+        direct.map(row).join('');
+    }).join('');
+  } else {
     // Étape 2 : les thèmes de la matière choisie.
     const sub = (app.cfg.subjects || []).find(x => x.id === menuSubject);
     const ds = (app.cfg.decks || []).filter(d => d.subject === menuSubject);

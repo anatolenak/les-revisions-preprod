@@ -1,14 +1,14 @@
 {
- "version": "0.1.44",
+ "version": "0.1.45",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.44",
+  "version": "0.1.45",
   "date": "5 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Nouveau tableau des conversions pour Grandeurs, avec toutes les unités (km, hm, dam, m, dm, cm, mm…).",
-   "Dans le menu du bouton du cours, on choisit d’abord la matière, puis le thème."
+   "Ajout des leçons avant les quiz dans le cours Grandeurs.",
+   "Le khmer réapparaît dans le menu des cours."
   ]
  },
  "storageKey": "quizHistoire6e",
@@ -335,6 +335,7 @@
    "theme": "Grandeurs",
    "desc": "Longueurs, masses, capacités, durées, périmètre et aire",
    "table": "grandeurs.json",
+   "lessons": "grandeurs.json",
    "files": [
     "6e/maths/grandeurs/01.json",
     "6e/maths/grandeurs/02.json",

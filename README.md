@@ -3,7 +3,7 @@
 Application de révision familiale, en français : parcours par unités, leçons à lire, quiz, quêtes, badges, récompenses et plusieurs profils.
 Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base de données : tout est stocké dans le navigateur de chaque appareil.
 
-**Version actuelle : v0.1.44**
+**Version actuelle : v0.1.45**
 
 ## Contenu
 
@@ -17,20 +17,19 @@ Elle est écrite en HTML, CSS et JavaScript (modules ES), sans serveur ni base d
 
 ### Menu du bouton du cours : matières puis thèmes
 
-Dans le menu du bouton du cours (en haut), on choisit d’abord la **matière** (Histoire, Anglais, Mathématiques…), puis le **thème** (par exemple Grandeurs). Le menu affiche donc :
+Dans le menu du bouton du cours (en haut), on choisit d’abord la **matière** (Histoire, Anglais, Mathématiques…), puis le **thème** (par exemple Grandeurs). Le khmer reste un **cours direct** dans « Pour tous ».
 
 ```text
 6e
 ├── Histoire
 ├── Anglais
 └── Mathématiques
-```
 
-Puis, après avoir choisi Mathématiques :
+CM1
+└── Mathématiques
 
-```text
-Mathématiques
-└── Grandeurs
+Pour tous
+└── Khmer
 ```
 
 Le menu est géré dans `js/chrome.js` (fonction `renderMenu`).
@@ -39,17 +38,19 @@ Le menu est géré dans `js/chrome.js` (fonction `renderMenu`).
 
 Sept unités pour préparer un contrôle de mathématiques : **longueurs**, **masses**, **capacités et volumes**, **durées**, **périmètre**, **aire**, puis **problèmes type contrôle**.
 
-| Unité | Questions |
-|---|---:|
-| Longueurs | 20 |
-| Masses | 15 |
-| Capacités et volumes | 15 |
-| Durées | 15 |
-| Périmètre | 20 |
-| Aire | 20 |
-| Problèmes type contrôle | 15 |
+Chaque unité commence par une **leçon à lire**, puis propose les quiz, la révision et le coffre.
 
-Les fichiers sont dans `data/decks/6e/maths/grandeurs/` (`01.json` à `07.json`).
+| Unité | Leçon | Questions |
+|---|---|---:|
+| Longueurs | Les longueurs | 20 |
+| Masses | Les masses | 15 |
+| Capacités et volumes | Les capacités et les volumes | 15 |
+| Durées | Les durées | 15 |
+| Périmètre | Le périmètre | 20 |
+| Aire | L’aire | 20 |
+| Problèmes type contrôle | Problèmes type contrôle | 15 |
+
+Les leçons sont dans `data/lessons/grandeurs.json`. Les questions sont dans `data/decks/6e/maths/grandeurs/` (`01.json` à `07.json`).
 
 ### Tableau des conversions
 
@@ -112,7 +113,7 @@ Un seul parcours, du plus simple au plus avancé. Chaque unité a une leçon à 
 - **Nouveautés** : fenêtre une fois par version (bloc `release` de `data/config.json`).
 - **Quêtes** : 6 quêtes de la semaine avec un bonus de semaine, et 6 quêtes du mois avec un bonus du mois.
 - **Série (flamme)** : jours d'affilée, record, objectifs de série récompensés et calendrier mensuel.
-- **Choix du cours** : menu du bouton du cours, qui reste sur l'écran en cours ; matières puis thèmes.
+- **Choix du cours** : menu du bouton du cours, qui reste sur l'écran en cours ; matières puis thèmes, khmer en cours direct.
 - **Parcours** : chaque catégorie est une unité (leçon à lire, quiz, révision, coffre). Les unités se débloquent dans l'ordre, avec au moins 80 % de réussite.
 - **Icônes** : icônes SVG sobres (`js/icons.js`), emojis en tons de gris, drapeaux en couleur.
 - **Badges** : ceux de `data/badges.json` plus 25 badges supplémentaires définis dans `js/extra-badges.js` (dont 3 pour le cours Grandeurs).
@@ -145,6 +146,7 @@ data/
     tous/
       khmer/
   lessons/
+    grandeurs.json
   tables/
     grandeurs.json
   khmer/
@@ -160,8 +162,8 @@ assets/
 - **Professeur** : bloc `professor` de `data/config.json`.
 - **Nouveautés** : bloc `release` de `data/config.json`.
 - **Verrouillage du parcours** : `path.locked`.
-- **Menu des matières** : `js/chrome.js`, fonction `renderMenu` (matières puis thèmes).
-- **Ajouter un cours** : décrire le cours dans le tableau `decks` de `data/config.json` (`files`, `level`, `subject`, `theme`, `categories`).
+- **Menu des matières** : `js/chrome.js`, fonction `renderMenu` (matières puis thèmes, khmer en cours direct).
+- **Ajouter un cours** : décrire le cours dans le tableau `decks` de `data/config.json` (`files`, `level`, `subject`, `theme`, `categories`, `lessons`, `table`).
 - **Quêtes de la semaine et objectifs de série** : `QUESTS` et `GOALS` dans `js/quests.js`. **Quêtes du mois** : `MONTHLY` et `MONTH_BONUS` dans `js/monthly.js`.
 - **Personnages** : dans `data/avatars.json`.
 - **Décor d'un cours** : champ `decor`. **Icônes** : constante `P` de `js/icons.js` ; onglets du bas dans `TABS` de `js/chrome.js`.
@@ -183,6 +185,11 @@ Règles à respecter :
 - À chaque version : mettre à jour ensemble `README.md`, `data/changelog.json`, `data/config.json` (`version` et `release`) et `sw.js` (`VERSION`).
 
 ## Historique des versions
+
+### v0.1.45 · 5 décembre 2026
+- Ajout des **leçons avant les quiz** dans le cours Grandeurs (7 leçons, une par unité).
+- Le **khmer réapparaît** dans le menu des cours (cours direct, sans thème).
+- Nouveau fichier : `data/lessons/grandeurs.json`. Fichiers modifiés : `data/config.json`, `js/chrome.js`, `data/changelog.json`, `sw.js`, `README.md`.
 
 ### v0.1.44 · 5 décembre 2026
 - **Tableau des conversions** pour Grandeurs : vrais tableaux à colonnes avec toutes les unités (km, hm, dam, m, dm, cm, mm ; kg, hg, dag, g, dg, cg, mg ; kL, hL, daL, L, dL, cL, mL), équivalences, périmètre et aire.
