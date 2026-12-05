@@ -1,0 +1,186 @@
+{
+ "title": "Tableau des conversions",
+ "note": "Touche une case pour t’entraîner sur cette grandeur.",
+ "groups": [
+  {
+   "title": "Longueurs",
+   "cols": 4,
+   "items": [
+    {
+     "g": "km",
+     "l": "1 km = 1 000 m"
+    },
+    {
+     "g": "m",
+     "l": "1 m = 100 cm"
+    },
+    {
+     "g": "cm",
+     "l": "1 cm = 10 mm"
+    },
+    {
+     "g": "mm",
+     "l": "1 m = 1 000 mm"
+    },
+    {
+     "g": "km → m",
+     "l": "× 1 000"
+    },
+    {
+     "g": "m → cm",
+     "l": "× 100"
+    },
+    {
+     "g": "cm → mm",
+     "l": "× 10"
+    },
+    {
+     "g": "m → km",
+     "l": "÷ 1 000"
+    }
+   ]
+  },
+  {
+   "title": "Masses",
+   "cols": 4,
+   "items": [
+    {
+     "g": "t",
+     "l": "1 t = 1 000 kg"
+    },
+    {
+     "g": "kg",
+     "l": "1 kg = 1 000 g"
+    },
+    {
+     "g": "g",
+     "l": "1 g = 1 000 mg"
+    },
+    {
+     "g": "mg",
+     "l": "1 kg = 1 000 000 mg"
+    },
+    {
+     "g": "t → kg",
+     "l": "× 1 000"
+    },
+    {
+     "g": "kg → g",
+     "l": "× 1 000"
+    },
+    {
+     "g": "g → mg",
+     "l": "× 1 000"
+    },
+    {
+     "g": "kg → t",
+     "l": "÷ 1 000"
+    }
+   ]
+  },
+  {
+   "title": "Capacités",
+   "cols": 3,
+   "items": [
+    {
+     "g": "L",
+     "l": "1 L = 100 cL"
+    },
+    {
+     "g": "cL",
+     "l": "1 cL = 10 mL"
+    },
+    {
+     "g": "mL",
+     "l": "1 L = 1 000 mL"
+    },
+    {
+     "g": "L → cL",
+     "l": "× 100"
+    },
+    {
+     "g": "cL → mL",
+     "l": "× 10"
+    },
+    {
+     "g": "mL → L",
+     "l": "÷ 1 000"
+    }
+   ]
+  },
+  {
+   "title": "Durées",
+   "cols": 3,
+   "items": [
+    {
+     "g": "1 h",
+     "l": "60 min"
+    },
+    {
+     "g": "1 min",
+     "l": "60 s"
+    },
+    {
+     "g": "1 jour",
+     "l": "24 h"
+    },
+    {
+     "g": "h → min",
+     "l": "× 60"
+    },
+    {
+     "g": "min → s",
+     "l": "× 60"
+    },
+    {
+     "g": "min → h",
+     "l": "÷ 60"
+    }
+   ]
+  },
+  {
+   "title": "Périmètre",
+   "cols": 2,
+   "items": [
+    {
+     "g": "Carré",
+     "l": "P = 4 × côté"
+    },
+    {
+     "g": "Rectangle",
+     "l": "P = 2 × (L + l)"
+    },
+    {
+     "g": "Triangle",
+     "l": "P = côté 1 + côté 2 + côté 3"
+    },
+    {
+     "g": "Exemple",
+     "l": "Carré de 5 cm : P = 20 cm"
+    }
+   ]
+  },
+  {
+   "title": "Aire",
+   "cols": 2,
+   "items": [
+    {
+     "g": "Carré",
+     "l": "A = côté × côté"
+    },
+    {
+     "g": "Rectangle",
+     "l": "A = longueur × largeur"
+    },
+    {
+     "g": "Exemple",
+     "l": "Carré de 5 cm : A = 25 cm²"
+    },
+    {
+     "g": "Exemple",
+     "l": "Rectangle 8 × 3 : A = 24 cm²"
+    }
+   ]
+  }
+ ]
+}

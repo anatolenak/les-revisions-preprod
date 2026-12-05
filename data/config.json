@@ -1,14 +1,14 @@
 {
- "version": "0.1.41",
+ "version": "0.1.43",
  "name": "Les révisions d'Anatole",
  "news": "",
  "release": {
-  "version": "0.1.41",
+  "version": "0.1.43",
   "date": "5 décembre 2026",
   "title": "Nouveautés",
   "items": [
-   "Nouveau cours de Grandeurs pour la 6e : longueurs, masses, capacités, durées, périmètre et aire.",
-   "120 questions avec tableaux d’aide et problèmes type contrôle."
+   "Les quiz se débloquent avec au moins 80 % de réussite.",
+   "Trois nouveaux badges pour le cours Grandeurs."
   ]
  },
  "storageKey": "quizHistoire6e",
@@ -85,7 +85,7 @@
  },
  "path": {
   "lessonSize": 10,
-  "passScore": 0.6,
+  "passScore": 0.8,
   "chestBonus": 30,
   "reviewSize": 10,
   "lessonPoints": 10,
@@ -149,7 +149,7 @@
    "id": "s6e",
    "icon": "🎒",
    "name": "6e",
-   "sub": "Histoire, anglais et grandeurs",
+   "sub": "Histoire, anglais et mathématiques",
    "levels": [
     "6e"
    ]
@@ -178,7 +178,7 @@
    "id": "6e",
    "icon": "🎒",
    "name": "6e",
-   "sub": "Histoire, anglais et grandeurs"
+   "sub": "Histoire, anglais et mathématiques"
   },
   {
    "id": "cm1",
@@ -200,6 +200,27 @@
    "icon": "📜",
    "name": "Histoire",
    "desc": "Choisis un thème du programme"
+  },
+  {
+   "id": "anglais",
+   "level": "6e",
+   "icon": "🇬🇧",
+   "name": "Anglais",
+   "desc": "Choisis un thème"
+  },
+  {
+   "id": "maths",
+   "level": "6e",
+   "icon": "➗",
+   "name": "Mathématiques",
+   "desc": "Choisis un thème"
+  },
+  {
+   "id": "maths-cm1",
+   "level": "cm1",
+   "icon": "➗",
+   "name": "Mathématiques",
+   "desc": "Choisis un thème"
   }
  ],
  "decks": [
@@ -262,9 +283,11 @@
   },
   {
    "id": "anglais",
+   "subject": "anglais",
    "level": "6e",
    "icon": "🇬🇧",
    "name": "Anglais",
+   "theme": "Anglais 6e",
    "desc": "La chambre, les loisirs, le présent simple, les routines, Thanksgiving",
    "files": [
     "6e/anglais/01.json",
@@ -304,10 +327,70 @@
    ]
   },
   {
+   "id": "grandeurs",
+   "subject": "maths",
+   "level": "6e",
+   "icon": "📐",
+   "name": "Grandeurs",
+   "theme": "Grandeurs",
+   "desc": "Longueurs, masses, capacités, durées, périmètre et aire",
+   "table": "grandeurs.json",
+   "files": [
+    "6e/maths/grandeurs/01.json",
+    "6e/maths/grandeurs/02.json",
+    "6e/maths/grandeurs/03.json",
+    "6e/maths/grandeurs/04.json",
+    "6e/maths/grandeurs/05.json",
+    "6e/maths/grandeurs/06.json",
+    "6e/maths/grandeurs/07.json"
+   ],
+   "decor": "maths",
+   "typedHint": "Écris ta réponse",
+   "categories": [
+    {
+     "id": "longueurs",
+     "icon": "📏",
+     "name": "Longueurs"
+    },
+    {
+     "id": "masses",
+     "icon": "⚖️",
+     "name": "Masses"
+    },
+    {
+     "id": "capacites",
+     "icon": "🥤",
+     "name": "Capacités et volumes"
+    },
+    {
+     "id": "durees",
+     "icon": "⏰",
+     "name": "Durées"
+    },
+    {
+     "id": "perimetre",
+     "icon": "🔲",
+     "name": "Périmètre"
+    },
+    {
+     "id": "aire",
+     "icon": "🟦",
+     "name": "Aire"
+    },
+    {
+     "id": "problemes",
+     "icon": "🧩",
+     "name": "Problèmes type contrôle"
+    }
+   ]
+  },
+  {
    "id": "maths",
+   "subject": "maths-cm1",
    "level": "cm1",
    "icon": "➗",
    "name": "Mathématiques",
+   "theme": "Mathématiques CM1",
    "desc": "Nombres, calcul, fractions, décimaux, grandeurs, géométrie",
    "files": [
     "cm1/maths/01.json",
@@ -355,61 +438,6 @@
      "id": "problemes",
      "icon": "🧩",
      "name": "Problèmes"
-    }
-   ]
-  },
-  {
-   "id": "grandeurs",
-   "level": "6e",
-   "icon": "📐",
-   "name": "Grandeurs",
-   "desc": "Longueurs, masses, capacités, durées, périmètre et aire",
-   "files": [
-    "6e/maths/grandeurs/01.json",
-    "6e/maths/grandeurs/02.json",
-    "6e/maths/grandeurs/03.json",
-    "6e/maths/grandeurs/04.json",
-    "6e/maths/grandeurs/05.json",
-    "6e/maths/grandeurs/06.json",
-    "6e/maths/grandeurs/07.json"
-   ],
-   "decor": "maths",
-   "typedHint": "Écris ta réponse",
-   "categories": [
-    {
-     "id": "longueurs",
-     "icon": "📏",
-     "name": "Longueurs"
-    },
-    {
-     "id": "masses",
-     "icon": "⚖️",
-     "name": "Masses"
-    },
-    {
-     "id": "capacites",
-     "icon": "🥤",
-     "name": "Capacités et volumes"
-    },
-    {
-     "id": "durees",
-     "icon": "⏰",
-     "name": "Durées"
-    },
-    {
-     "id": "perimetre",
-     "icon": "🔲",
-     "name": "Périmètre"
-    },
-    {
-     "id": "aire",
-     "icon": "🟦",
-     "name": "Aire"
-    },
-    {
-     "id": "problemes",
-     "icon": "🧩",
-     "name": "Problèmes type contrôle"
     }
    ]
   }

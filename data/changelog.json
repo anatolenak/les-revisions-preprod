@@ -1,18 +1,26 @@
 [
  {
-  "version": "0.1.41",
+  "version": "0.1.43",
   "date": "5 décembre 2026",
   "items": [
-   "Nouveau cours de Grandeurs pour la 6e : longueurs, masses, capacités, durées, périmètre et aire.",
-   "120 questions avec tableaux d’aide et problèmes type contrôle."
+   "Les quiz se débloquent avec au moins 80 % de réussite.",
+   "Trois nouveaux badges pour le cours Grandeurs : Grandeurs en herbe (3 unités), As des mesures (5 unités) et Maître des mesures (7 unités)."
   ]
  },
  {
-  "version": "0.1.40",
+  "version": "0.1.42",
   "date": "5 décembre 2026",
   "items": [
-   "Réorganisation des dossiers de questions par niveau : 6e, CM1 et Pour tous.",
-   "Les chemins des cours ont été mis à jour dans la configuration."
+   "Dans le choix des cours, on choisit d’abord la matière, puis le thème.",
+   "Nouveau tableau des conversions pour le cours Grandeurs."
+  ]
+ },
+ {
+  "version": "0.1.41",
+  "date": "5 décembre 2026",
+  "items": [
+   "Nouveau cours de Grandeurs pour la 6e.",
+   "120 questions avec tableaux d’aide et problèmes type contrôle."
   ]
  }
 ]

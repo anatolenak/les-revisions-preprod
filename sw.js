@@ -1,5 +1,5 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
-const VERSION = '0.1.41';
+const VERSION = '0.1.43';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',

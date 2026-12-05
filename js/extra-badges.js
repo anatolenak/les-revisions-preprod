@@ -23,6 +23,9 @@ export const EXTRA = [
   { id: 'x_khmer5', icon: '🇰🇭', name: 'Khmer en herbe', desc: '5 unités de khmer terminées', test: p => chests(p, 'khmer') >= 5 },
   { id: 'x_khmer20', icon: '🏯', name: 'Khmer confirmé', desc: '20 unités de khmer terminées', test: p => chests(p, 'khmer') >= 20 },
   { id: 'x_hist4', icon: '🏺', name: 'Égyptologue', desc: "4 unités d'histoire terminées", test: p => chests(p, 'hist') >= 4 },
+  { id: 'x_grand3', icon: '📏', name: 'Grandeurs en herbe', desc: 'Terminer 3 unités de Grandeurs', test: p => chests(p, 'grandeurs') >= 3 },
+  { id: 'x_grand5', icon: '⚖️', name: 'As des mesures', desc: 'Terminer 5 unités de Grandeurs', test: p => chests(p, 'grandeurs') >= 5 },
+  { id: 'x_grand7', icon: '🏆', name: 'Maître des mesures', desc: 'Terminer les 7 unités de Grandeurs', test: p => chests(p, 'grandeurs') >= 7 },
   { id: 'x_quest1', icon: '⚔️', name: 'Premier défi', desc: 'Réussir une quête', test: p => (p.questsDone || 0) >= 1 },
   { id: 'x_quest10', icon: '🗡️', name: 'Chasseur de quêtes', desc: 'Réussir 10 quêtes', test: p => (p.questsDone || 0) >= 10 },
   { id: 'x_week', icon: '👑', name: 'Semaine parfaite', desc: 'Toutes les quêtes de la semaine', test: p => (p.weekPerfect || 0) >= 1 },
@@ -31,7 +34,7 @@ export const EXTRA = [
   { id: 'x_level10', icon: '⭐', name: 'Niveau 10', desc: 'Atteindre le niveau 10', test: p => level(p) >= 10 },
   { id: 'x_level25', icon: '🌟', name: 'Niveau 25', desc: 'Atteindre le niveau 25', test: p => level(p) >= 25 }
 ];
-export function checkExtra(p) {                          // ajoute au profil les badges mérités et renvoie la liste des nouveaux
+export function checkExtra(p) {
   const gained = [];
   EXTRA.forEach(b => { if (!(p.badges || []).includes(b.id) && b.test(p)) { p.badges.push(b.id); gained.push(b); } });
   return gained;
