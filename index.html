@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révisions Anatole">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f7a8c">
+<title>Les révisions d'Anatole</title>
+<script src="js/splash.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+/* mode nuit : un voile blanc en mode « différence » inverse toute la page, puis les couleurs sont ré-tournées ; les images sont ré-inversées pour garder leurs vraies couleurs */
+html.dark::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483646;pointer-events:none;background:#fff;mix-blend-mode:difference}
+html.dark::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;pointer-events:none;-webkit-backdrop-filter:hue-rotate(180deg);backdrop-filter:hue-rotate(180deg)}
+html.dark img,html.dark video,html.dark canvas,html.dark .prof-img,html.dark .avimg,html.dark .decor svg{-webkit-filter:invert(1) hue-rotate(180deg);filter:invert(1) hue-rotate(180deg)}
+</style>
+</head><body>
+<div class="app">
+<div class="toast" id="toast"></div>
+
+<!-- BARRE DU HAUT (fixe, écrans à onglets) : avatar + niveau = profil · ⭐ = changer de cours · 🎁 = solde de récompenses · 🔥 = série, calendrier et quêtes -->
+<div class="topbar hidden" id="topbar">
+  <button class="tprof" id="tbProf" data-action="goTab" data-arg="v-profile" aria-label="Mon profil">
+    <span class="tav" id="tbAv"></span>
+    <span class="tlvl"><b id="tbLvl"></b><span class="lvl"><span id="tbBar"></span></span></span>
+  </button>
+  <span class="chip" role="button" tabindex="0" data-action="topCourses" aria-label="Changer de cours">⭐ <span id="tbPts">0</span></span>
+  <span class="chip" role="button" tabindex="0" data-action="goTab" data-arg="v-rewards" aria-label="Récompenses">🎁 <span id="tbBal">0</span></span>
+  <span class="chip" role="button" tabindex="0" data-action="topQuests" aria-label="Série, calendrier et quêtes">🔥 <span id="tbStreak">0</span></span>
+</div>
+
+<!-- PROFILS -->
+<div id="v-profiles" class="hidden">
+  <img class="hero" src="assets/hero.jpg" alt="Les révisions d'Anatole">
+  <div class="card"><div class="row between"><h1>Qui joue ?</h1><button class="snd" data-action="toggleSound">🔊</button></div>
+  <p class="sub"><span id="nbq"></span> questions disponibles</p><div id="plist"></div>
+  <button class="p full" data-action="showNew">➕ Nouveau profil</button></div>
+  <div class="card"><h2>💾 Sauvegarde des profils</h2><p class="sub">Exporte tes profils dans un fichier pour ne rien perdre (ou les copier sur un autre appareil).</p>
+    <button class="p full" data-action="exportFile">⬇️ Exporter en fichier</button>
+    <button class="s full" data-action="exportCopy">📋 Copier le code de sauvegarde</button>
+    <button class="s full" data-action="pickFile">⬆️ Importer un fichier</button>
+    <input type="file" id="impFile" accept=".json,application/json,text/plain" class="hidden">
+    <button class="s full" data-action="toggleImpBox">📝 Importer en collant le code</button>
+    <div id="impBox" class="hidden" style="margin-top:10px"><textarea id="impText" placeholder="Colle ici le code de sauvegarde"></textarea><button class="p full" data-action="importPasted">Importer</button></div>
+    <p class="sub small">À l'import, les profils du fichier sont ajoutés. Si un profil existe déjà, la version avec le plus de points est conservée.</p>
+  </div>
+</div>
+
+<div id="v-new" class="hidden"><div class="card center"><h1>Nouveau profil</h1>
+  <input type="text" id="newName" placeholder="Prénom" maxlength="20">
+  <div class="big-av" id="newAv"></div>
+  <button class="s" data-action="newRandom">🎲 Un autre personnage</button>
+  <p class="sub small">Tu pourras choisir parmi tous les personnages juste après.</p>
+  <div class="row" style="justify-content:center"><button class="p" data-action="createProfile">Créer</button><button class="s" data-action="goProfiles">Annuler</button></div></div></div>
+
+<!-- CHOIX DU PERSONNAGE -->
+<div id="v-avatar" class="hidden">
+  <div class="card center"><h1>✨ Mon personnage</h1>
+    <div class="av-preview" id="avPrev"></div><p class="sub flat" id="avName"></p>
+    <div class="row" style="justify-content:center"><button class="s" data-action="avRandom">🎲 Au hasard</button></div>
+  </div>
+  <div class="card"><h2>Choisis ton personnage</h2><div class="av-grid" id="avGrid"></div><p class="sub small" id="avInfo"></p></div>
+  <div class="row"><button class="p grow" data-action="avDone">✅ Terminé</button><button class="s" data-action="avCancel">Annuler</button></div>
+</div>
+
+<!-- ONGLET PARCOURS -->
+<div id="v-path" class="hidden">
+  <div class="banner" id="banner"><div><small id="banUnit"></small><b id="banName"></b></div></div>
+  <div class="profslot"></div>
+  <div id="pathBox" class="path"></div>
+</div>
+
+<!-- LEÇON (lecture) -->
+<div id="v-lesson" class="hidden">
+  <div class="top"><span class="x" data-action="closeLesson">✕</span><div class="bar"><div class="fill" id="lsFill"></div></div><div class="count" id="lsCount"></div></div>
+  <div class="card lesson-card">
+    <div class="lesson-ico" id="lsIcon"></div><small class="lesson-unit" id="lsUnit"></small><h1 id="lsH"></h1>
+    <ul class="lesson-list" id="lsBody"></ul>
+    <div class="keybox hidden" id="lsKey"></div>
+    <div class="row end"><button class="s" id="lsPrev">⬅ Précédent</button><button class="p" id="lsNext">Suivant ➡</button></div>
+  </div>
+</div>
+
+<!-- CHOIX DU COURS / DU THÈME -->
+<div id="v-courses" class="hidden">
+  <div class="card"><div class="pagehead"><button class="backbtn" id="coBack" data-action="leaveCourses" aria-label="Retour">‹</button><h1 id="coTitle">📚 Choisis ton cours</h1></div>
+  <div id="coList"></div></div>
+</div>
+
+<!-- ONGLET S'ENTRAÎNER -->
+<div id="v-train" class="hidden">
+  <div class="card"><div class="row between"><h1>🎯 S'entraîner</h1><button class="s" data-action="showCourses" data-arg="train" id="trCourse"></button></div>
+  <div class="prog"><div id="trBar"></div></div><small class="sub" id="trProg"></small>
+  <div id="trDash"></div>
+  <h2 class="mt">🎲 Tout mélanger</h2><div id="trSessions"></div></div>
+  <div class="card"><h2>📂 Par catégorie</h2><div id="trCats"></div></div>
+</div>
+
+<!-- SÉRIE, CALENDRIER ET QUÊTES (ouvert avec la flamme 🔥 de la barre du haut) -->
+<div id="v-quests" class="hidden">
+  <div class="card" id="qsStreak"></div>
+  <div class="card"><div class="calhead"><button class="backbtn" data-action="calPrev" aria-label="Mois précédent">‹</button><h2 id="calTitle"></h2><button class="backbtn" data-action="calNext" aria-label="Mois suivant">›</button></div>
+    <div class="calgrid" id="calGrid"></div><p class="sub small" id="calNote"></p></div>
+  <div class="card"><h1>⚔️ Quêtes de la semaine</h1><p class="sub" id="qsInfo"></p><div id="qsList"></div><div id="qsBonus"></div></div>
+</div>
+
+<!-- TABLEAU DE BORD -->
+<div id="v-dash" class="hidden">
+  <div class="card"><div class="pagehead"><button class="backbtn" data-action="goTrain" aria-label="Retour">‹</button><h1 id="dTitle"></h1></div>
+  <p class="sub" id="dSub"></p><div class="legend" id="dLegend"></div><div id="dGroups"></div>
+  <button class="p full" data-action="startWeak">🎯 Réviser mes points faibles</button>
+  <p class="sub small">Touche une case pour t'entraîner sur cet élément.</p></div>
+</div>
+
+<!-- TABLEAU DES LETTRES (consonnes, voyelles, chiffres) -->
+<div id="v-table" class="hidden">
+  <div class="card"><div class="pagehead"><button class="backbtn" data-action="goTrain" aria-label="Retour">‹</button><h1 id="tblTitle">🔤 Tableau des lettres</h1></div>
+  <p class="sub" id="tblSub"></p><div class="legend" id="tblLegend"></div>
+  <div class="serkey"><span><i style="background:#6fa3d8"></i>Série A</span><span><i style="background:#e0877e"></i>Série O</span></div>
+  <div id="tblGroups"></div>
+  <button class="p full" data-action="startWeakTable">🎯 Réviser mes points faibles</button>
+  <p class="sub small" id="tblNote">Touche une case pour t'entraîner sur cet élément.</p></div>
+</div>
+
+<!-- ONGLET BADGES -->
+<div id="v-badges" class="hidden"><div class="card"><h1>🏅 Badges</h1><p class="sub" id="bSub"></p><div class="badges" id="bList"></div></div></div>
+
+<!-- ONGLET CADEAUX -->
+<div id="v-rewards" class="hidden"><div class="card"><h1>🎁 Récompenses</h1><p class="sub" id="rBal"></p><div id="rList"></div></div>
+  <div class="card"><h2>⚙️ Espace parent</h2><p class="sub">Ajouter une récompense</p>
+    <input type="text" id="rName" placeholder="Ex : 30 min de jeu vidéo" maxlength="50" class="mb">
+    <input type="number" id="rCost" placeholder="Coût en points (ex : 200)" min="10">
+    <div class="row"><button class="p" data-action="addReward">Ajouter</button></div>
+    <h2 class="mt">Historique des échanges</h2><div id="rHist" class="sub"></div>
+    <button class="s full" data-action="exportFile">💾 Exporter les profils</button>
+    <button class="d full" data-action="resetProfile">Réinitialiser ce profil</button>
+    <button class="d full" data-action="deleteProfile">Supprimer ce profil</button></div></div>
+
+<!-- PROFIL (ouvert depuis l'avatar de la barre du haut) -->
+<div id="v-profile" class="hidden">
+  <div class="card center"><div class="big-av" id="pfAv"></div><h1 id="pfName"></h1><p class="sub flat" id="pfLvl"></p>
+    <div class="lvl"><div id="pfBar"></div></div>
+    <button class="p full" data-action="avEdit">✏️ Changer de personnage</button>
+    <div class="stats" id="pfStats"></div></div>
+  <div class="card"><h2>📈 Dernières parties</h2><div id="pfHist"></div></div>
+  <div class="card"><button class="s full" id="themeBtn" data-action="toggleTheme">🌙 Mode nuit</button>
+    <button class="s full" data-action="goProfiles">🔄 Changer de profil</button>
+    <button class="s full" data-action="exportFile">💾 Exporter mes profils</button>
+    <button class="s full" data-action="toggleSound">🔊 Son : activer / couper</button></div>
+</div>
+
+<!-- QUIZ -->
+<div id="v-quiz" class="hidden">
+  <div class="top"><span class="x" data-action="quitQuiz">✕</span><div class="bar"><div class="fill" id="fill"></div></div><div class="count" id="count"></div><button class="snd" data-action="toggleSound">🔊</button></div>
+  <div class="card"><div><span class="pts" id="qPts">⭐ 0</span><span class="tag" id="qTag"></span></div>
+    <h1 id="question"></h1><div class="glyph hidden" id="glyph"></div><p class="sub" id="combo"></p>
+    <div id="mcq"></div>
+    <div id="txt"><input type="text" class="answer" id="answer" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ta réponse…"></div>
+    <div class="fb" id="fb"></div>
+    <div class="row end"><button class="s" id="skip">Passer</button><button class="p" id="check">Valider</button><button class="p hidden" id="next">Continuer</button></div>
+  </div>
+</div>
+
+<div id="v-end" class="hidden"><div class="card center"><div class="bigemoji" id="eEmoji"></div><h1 id="eTitle"></h1>
+  <p class="score" id="eScore"></p><p id="ePts"></p><div id="eNew"></div>
+  <button class="p full" data-action="leaveQuiz">Continuer</button></div></div>
+
+<footer class="foot" id="foot"></footer>
+</div>
+
+<!-- BARRE D'ONGLETS -->
+<nav class="tabbar hidden" id="tabbar"><div class="in">
+  <button class="tab" data-action="goTab" data-arg="v-path"><span class="ti">🗺️</span>Parcours</button>
+  <button class="tab" data-action="goTab" data-arg="v-train"><span class="ti">🎯</span>S'entraîner</button>
+  <button class="tab" data-action="goTab" data-arg="v-badges"><span class="ti">🏅</span>Badges</button>
+  <button class="tab" data-action="goTab" data-arg="v-rewards"><span class="ti">🎁</span>Cadeaux</button>
+</div></nav>
+
+<script>
+if (location.protocol === 'file:') {
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelector('.app').innerHTML = '<div class="card"><h1>Ouvre l\'app via un serveur</h1><p>Ce fichier ne peut pas s\'exécuter par double-clic. Publie le dossier en ligne, ou lance <code>python -m http.server 8080</code> dans le dossier puis ouvre http://localhost:8080</p></div>';
+  });
+}
+try { if (localStorage.getItem('anatole-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}   // mode nuit appliqué dès le départ (pas de flash blanc)
+</script>
+<script type="module" src="js/main.js"></script>
+</body></html>
