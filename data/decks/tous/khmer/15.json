@@ -1,0 +1,493 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "weather",
+      "icon": "⛅",
+      "name": "Météo et saisons"
+    }
+  ],
+  "categories": [
+    {
+      "id": "meteo",
+      "icon": "⛅",
+      "name": "Météo et saisons",
+      "ch": "weather"
+    }
+  ],
+  "lessons": {
+    "meteo": {
+      "title": "Météo et saisons",
+      "slides": [
+        {
+          "icon": "⛅",
+          "h": "Météo et saisons",
+          "p": [
+            "**អាកាសធាតុ** · akas-thet · météo, climat",
+            "**ភ្លៀង** · phliang · pluie, pleuvoir",
+            "**ខ្យល់** · khyol · vent",
+            "**ព្រះអាទិត្យ** · preah-atit · soleil",
+            "**ពពក** · popok · nuage",
+            "**ព្យុះ** · pyoh · tempête",
+            "**រដូវ** · rodov · saison"
+          ]
+        },
+        {
+          "icon": "⛅",
+          "h": "Météo et saisons (suite)",
+          "p": [
+            "**រដូវវស្សា** · rodov-vossaa · saison des pluies",
+            "**រដូវប្រាំង** · rodov-prang · saison sèche",
+            "**ក្តៅ** · kdau · chaud"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ថ្ងៃនេះភ្លៀង។** · thngai-nih phliang · Il pleut aujourd'hui.",
+            "**អាកាសធាតុក្តៅណាស់។** · akas-thet kdau nas · Il fait très chaud."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Le Cambodge a surtout deux saisons : la saison des pluies (de mai à octobre environ) et la saison sèche. On dit ភ្លៀង pour « pleuvoir » comme pour « la pluie »."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "pyoh",
+        "popok",
+        "rodov",
+        "rodov-prang"
+      ],
+      "why": "ព្យុះ se lit « pyoh » : tempête.",
+      "big": "ព្យុះ",
+      "id": "kh-meteo-001",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "rodov",
+        "preah-atit",
+        "popok",
+        "phliang"
+      ],
+      "why": "រដូវ se lit « rodov » : saison.",
+      "big": "រដូវ",
+      "id": "kh-meteo-002",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "saison des pluies",
+        "saison sèche",
+        "pluie, pleuvoir",
+        "tempête"
+      ],
+      "why": "រដូវវស្សា se lit « rodov-vossaa » : saison des pluies.",
+      "big": "រដូវវស្សា",
+      "id": "kh-meteo-003",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chaud",
+        "vent",
+        "saison",
+        "tempête"
+      ],
+      "why": "ក្តៅ se lit « kdau » : chaud.",
+      "big": "ក្តៅ",
+      "id": "kh-meteo-004",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "saison sèche",
+        "saison des pluies",
+        "saison",
+        "soleil"
+      ],
+      "why": "រដូវប្រាំង se lit « rodov-prang » : saison sèche.",
+      "big": "រដូវប្រាំង",
+      "id": "kh-meteo-005",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "rodov-prang",
+        "khyol",
+        "akas-thet",
+        "pyoh"
+      ],
+      "why": "រដូវប្រាំង se lit « rodov-prang » : saison sèche.",
+      "big": "រដូវប្រាំង",
+      "id": "kh-meteo-006",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « vent » en khmer ?",
+      "c": [
+        "ខ្យល់",
+        "អាកាសធាតុ",
+        "ពពក",
+        "ក្តៅ"
+      ],
+      "why": "« vent » se dit ខ្យល់ (« khyol »).",
+      "kh": true,
+      "id": "kh-meteo-007",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "popok",
+        "akas-thet",
+        "preah-atit",
+        "rodov-prang"
+      ],
+      "why": "ពពក se lit « popok » : nuage.",
+      "big": "ពពក",
+      "id": "kh-meteo-008",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "nuage",
+        "vent",
+        "saison des pluies",
+        "météo, climat"
+      ],
+      "why": "ពពក se lit « popok » : nuage.",
+      "big": "ពពក",
+      "id": "kh-meteo-009",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pluie, pleuvoir",
+        "tempête",
+        "saison sèche",
+        "soleil"
+      ],
+      "why": "ភ្លៀង se lit « phliang » : pluie, pleuvoir.",
+      "big": "ភ្លៀង",
+      "id": "kh-meteo-010",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « soleil » en khmer ?",
+      "c": [
+        "ព្រះអាទិត្យ",
+        "រដូវ",
+        "រដូវវស្សា",
+        "រដូវប្រាំង"
+      ],
+      "why": "« soleil » se dit ព្រះអាទិត្យ (« preah-atit »).",
+      "kh": true,
+      "id": "kh-meteo-011",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « saison sèche » en khmer ?",
+      "c": [
+        "រដូវប្រាំង",
+        "អាកាសធាតុ",
+        "រដូវវស្សា",
+        "ក្តៅ"
+      ],
+      "why": "« saison sèche » se dit រដូវប្រាំង (« rodov-prang »).",
+      "kh": true,
+      "id": "kh-meteo-012",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "tempête",
+        "nuage",
+        "vent",
+        "pluie, pleuvoir"
+      ],
+      "why": "ព្យុះ se lit « pyoh » : tempête.",
+      "big": "ព្យុះ",
+      "id": "kh-meteo-013",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "akas-thet",
+        "kdau",
+        "rodov",
+        "popok"
+      ],
+      "why": "អាកាសធាតុ se lit « akas-thet » : météo, climat.",
+      "big": "អាកាសធាតុ",
+      "id": "kh-meteo-014",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kdau",
+        "khyol",
+        "phliang",
+        "rodov-vossaa"
+      ],
+      "why": "ក្តៅ se lit « kdau » : chaud.",
+      "big": "ក្តៅ",
+      "id": "kh-meteo-015",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « tempête » en khmer ?",
+      "c": [
+        "ព្យុះ",
+        "រដូវប្រាំង",
+        "រដូវ",
+        "រដូវវស្សា"
+      ],
+      "why": "« tempête » se dit ព្យុះ (« pyoh »).",
+      "kh": true,
+      "id": "kh-meteo-016",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « nuage » en khmer ?",
+      "c": [
+        "ពពក",
+        "ភ្លៀង",
+        "រដូវ",
+        "ព្យុះ"
+      ],
+      "why": "« nuage » se dit ពពក (« popok »).",
+      "kh": true,
+      "id": "kh-meteo-017",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "saison",
+        "soleil",
+        "pluie, pleuvoir",
+        "vent"
+      ],
+      "why": "រដូវ se lit « rodov » : saison.",
+      "big": "រដូវ",
+      "id": "kh-meteo-018",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "soleil",
+        "nuage",
+        "saison sèche",
+        "vent"
+      ],
+      "why": "ព្រះអាទិត្យ se lit « preah-atit » : soleil.",
+      "big": "ព្រះអាទិត្យ",
+      "id": "kh-meteo-019",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phliang",
+        "popok",
+        "rodov-prang",
+        "kdau"
+      ],
+      "why": "ភ្លៀង se lit « phliang » : pluie, pleuvoir.",
+      "big": "ភ្លៀង",
+      "id": "kh-meteo-020",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khyol",
+        "rodov",
+        "preah-atit",
+        "kdau"
+      ],
+      "why": "ខ្យល់ se lit « khyol » : vent.",
+      "big": "ខ្យល់",
+      "id": "kh-meteo-021",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « saison » en khmer ?",
+      "c": [
+        "រដូវ",
+        "ពពក",
+        "ភ្លៀង",
+        "ខ្យល់"
+      ],
+      "why": "« saison » se dit រដូវ (« rodov »).",
+      "kh": true,
+      "id": "kh-meteo-022",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « météo, climat » en khmer ?",
+      "c": [
+        "អាកាសធាតុ",
+        "រដូវប្រាំង",
+        "ភ្លៀង",
+        "ព្រះអាទិត្យ"
+      ],
+      "why": "« météo, climat » se dit អាកាសធាតុ (« akas-thet »).",
+      "kh": true,
+      "id": "kh-meteo-023",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chaud » en khmer ?",
+      "c": [
+        "ក្តៅ",
+        "អាកាសធាតុ",
+        "ព្រះអាទិត្យ",
+        "ពពក"
+      ],
+      "why": "« chaud » se dit ក្តៅ (« kdau »).",
+      "kh": true,
+      "id": "kh-meteo-024",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "vent",
+        "soleil",
+        "saison des pluies",
+        "pluie, pleuvoir"
+      ],
+      "why": "ខ្យល់ se lit « khyol » : vent.",
+      "big": "ខ្យល់",
+      "id": "kh-meteo-025",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "preah-atit",
+        "rodov-vossaa",
+        "popok",
+        "phliang"
+      ],
+      "why": "ព្រះអាទិត្យ se lit « preah-atit » : soleil.",
+      "big": "ព្រះអាទិត្យ",
+      "id": "kh-meteo-026",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "rodov-vossaa",
+        "akas-thet",
+        "kdau",
+        "khyol"
+      ],
+      "why": "រដូវវស្សា se lit « rodov-vossaa » : saison des pluies.",
+      "big": "រដូវវស្សា",
+      "id": "kh-meteo-027",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pluie, pleuvoir » en khmer ?",
+      "c": [
+        "ភ្លៀង",
+        "ពពក",
+        "ព្យុះ",
+        "រដូវ"
+      ],
+      "why": "« pluie, pleuvoir » se dit ភ្លៀង (« phliang »).",
+      "kh": true,
+      "id": "kh-meteo-028",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "météo, climat",
+        "chaud",
+        "nuage",
+        "vent"
+      ],
+      "why": "អាកាសធាតុ se lit « akas-thet » : météo, climat.",
+      "big": "អាកាសធាតុ",
+      "id": "kh-meteo-029",
+      "cat": "meteo"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « saison des pluies » en khmer ?",
+      "c": [
+        "រដូវវស្សា",
+        "ព្រះអាទិត្យ",
+        "ព្យុះ",
+        "អាកាសធាតុ"
+      ],
+      "why": "« saison des pluies » se dit រដូវវស្សា (« rodov-vossaa »).",
+      "kh": true,
+      "id": "kh-meteo-030",
+      "cat": "meteo"
+    }
+  ]
+}

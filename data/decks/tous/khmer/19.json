@@ -1,0 +1,536 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "resto",
+      "icon": "🍽️",
+      "name": "Au restaurant"
+    }
+  ],
+  "categories": [
+    {
+      "id": "restaurant",
+      "icon": "🍽️",
+      "name": "Au restaurant",
+      "ch": "resto"
+    }
+  ],
+  "lessons": {
+    "restaurant": {
+      "title": "Au restaurant",
+      "slides": [
+        {
+          "icon": "🍽️",
+          "h": "Au restaurant",
+          "p": [
+            "**ភោជនីយដ្ឋាន** · phochaniy-than · restaurant",
+            "**ម៉ឺនុយ** · meunu · menu",
+            "**ចាន** · chaan · assiette",
+            "**កែវ** · kaev · verre",
+            "**ស្លាបព្រា** · slap-prea · cuillère",
+            "**ចង្កឹះ** · chongkeh · baguettes",
+            "**គិតលុយ** · kit-luy · l'addition"
+          ]
+        },
+        {
+          "icon": "🍽️",
+          "h": "Au restaurant (suite)",
+          "p": [
+            "**ញ៉ាំ** · nhoam · manger",
+            "**ខ្ញុំចង់ញ៉ាំ** · knhom chong nhoam · je voudrais manger",
+            "**បាយឆា** · baay-chhaa · riz sauté",
+            "**គុយទាវ** · kuy-teav · soupe de nouilles"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**សូមមើលម៉ឺនុយ។** · som meul meunu · Le menu, s'il vous plaît.",
+            "**សូមគិតលុយ។** · som kit-luy · L'addition, s'il vous plaît."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "សូម + nom ou verbe = « s'il vous plaît, donnez-moi / pourriez-vous… ». C'est la formule parfaite pour commander : សូមទឹកមួយកែវ, សូមបាយឆាមួយចាន."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "manger",
+        "assiette",
+        "cuillère",
+        "restaurant"
+      ],
+      "why": "ញ៉ាំ se lit « nhoam » : manger.",
+      "big": "ញ៉ាំ",
+      "id": "kh-restaurant-001",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « menu » en khmer ?",
+      "c": [
+        "ម៉ឺនុយ",
+        "ស្លាបព្រា",
+        "ចាន",
+        "កែវ"
+      ],
+      "why": "« menu » se dit ម៉ឺនុយ (« meunu »).",
+      "kh": true,
+      "id": "kh-restaurant-002",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "verre",
+        "cuillère",
+        "restaurant",
+        "menu"
+      ],
+      "why": "កែវ se lit « kaev » : verre.",
+      "big": "កែវ",
+      "id": "kh-restaurant-003",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "knhom chong nhoam",
+        "slap-prea",
+        "chaan",
+        "phochaniy-than"
+      ],
+      "why": "ខ្ញុំចង់ញ៉ាំ se lit « knhom chong nhoam » : je voudrais manger.",
+      "big": "ខ្ញុំចង់ញ៉ាំ",
+      "id": "kh-restaurant-004",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « manger » en khmer ?",
+      "c": [
+        "ញ៉ាំ",
+        "ចង្កឹះ",
+        "បាយឆា",
+        "ភោជនីយដ្ឋាន"
+      ],
+      "why": "« manger » se dit ញ៉ាំ (« nhoam »).",
+      "kh": true,
+      "id": "kh-restaurant-005",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chaan",
+        "meunu",
+        "baay-chhaa",
+        "phochaniy-than"
+      ],
+      "why": "ចាន se lit « chaan » : assiette.",
+      "big": "ចាន",
+      "id": "kh-restaurant-006",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « baguettes » en khmer ?",
+      "c": [
+        "ចង្កឹះ",
+        "ម៉ឺនុយ",
+        "ភោជនីយដ្ឋាន",
+        "បាយឆា"
+      ],
+      "why": "« baguettes » se dit ចង្កឹះ (« chongkeh »).",
+      "kh": true,
+      "id": "kh-restaurant-007",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « l'addition » en khmer ?",
+      "c": [
+        "គិតលុយ",
+        "ចាន",
+        "ភោជនីយដ្ឋាន",
+        "ខ្ញុំចង់ញ៉ាំ"
+      ],
+      "why": "« l'addition » se dit គិតលុយ (« kit-luy »).",
+      "kh": true,
+      "id": "kh-restaurant-008",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « verre » en khmer ?",
+      "c": [
+        "កែវ",
+        "គុយទាវ",
+        "ខ្ញុំចង់ញ៉ាំ",
+        "គិតលុយ"
+      ],
+      "why": "« verre » se dit កែវ (« kaev »).",
+      "kh": true,
+      "id": "kh-restaurant-009",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "je voudrais manger",
+        "l'addition",
+        "manger",
+        "soupe de nouilles"
+      ],
+      "why": "ខ្ញុំចង់ញ៉ាំ se lit « knhom chong nhoam » : je voudrais manger.",
+      "big": "ខ្ញុំចង់ញ៉ាំ",
+      "id": "kh-restaurant-010",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « riz sauté » en khmer ?",
+      "c": [
+        "បាយឆា",
+        "ចង្កឹះ",
+        "ស្លាបព្រា",
+        "ភោជនីយដ្ឋាន"
+      ],
+      "why": "« riz sauté » se dit បាយឆា (« baay-chhaa »).",
+      "kh": true,
+      "id": "kh-restaurant-011",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaev",
+        "kit-luy",
+        "meunu",
+        "chongkeh"
+      ],
+      "why": "កែវ se lit « kaev » : verre.",
+      "big": "កែវ",
+      "id": "kh-restaurant-012",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « je voudrais manger » en khmer ?",
+      "c": [
+        "ខ្ញុំចង់ញ៉ាំ",
+        "ចង្កឹះ",
+        "គិតលុយ",
+        "ចាន"
+      ],
+      "why": "« je voudrais manger » se dit ខ្ញុំចង់ញ៉ាំ (« knhom chong nhoam »).",
+      "kh": true,
+      "id": "kh-restaurant-013",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « restaurant » en khmer ?",
+      "c": [
+        "ភោជនីយដ្ឋាន",
+        "គិតលុយ",
+        "បាយឆា",
+        "កែវ"
+      ],
+      "why": "« restaurant » se dit ភោជនីយដ្ឋាន (« phochaniy-than »).",
+      "kh": true,
+      "id": "kh-restaurant-014",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "menu",
+        "restaurant",
+        "soupe de nouilles",
+        "l'addition"
+      ],
+      "why": "ម៉ឺនុយ se lit « meunu » : menu.",
+      "big": "ម៉ឺនុយ",
+      "id": "kh-restaurant-015",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phochaniy-than",
+        "kit-luy",
+        "meunu",
+        "slap-prea"
+      ],
+      "why": "ភោជនីយដ្ឋាន se lit « phochaniy-than » : restaurant.",
+      "big": "ភោជនីយដ្ឋាន",
+      "id": "kh-restaurant-016",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "assiette",
+        "soupe de nouilles",
+        "restaurant",
+        "verre"
+      ],
+      "why": "ចាន se lit « chaan » : assiette.",
+      "big": "ចាន",
+      "id": "kh-restaurant-017",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "cuillère",
+        "soupe de nouilles",
+        "manger",
+        "riz sauté"
+      ],
+      "why": "ស្លាបព្រា se lit « slap-prea » : cuillère.",
+      "big": "ស្លាបព្រា",
+      "id": "kh-restaurant-018",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "baay-chhaa",
+        "slap-prea",
+        "meunu",
+        "knhom chong nhoam"
+      ],
+      "why": "បាយឆា se lit « baay-chhaa » : riz sauté.",
+      "big": "បាយឆា",
+      "id": "kh-restaurant-019",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chongkeh",
+        "slap-prea",
+        "knhom chong nhoam",
+        "nhoam"
+      ],
+      "why": "ចង្កឹះ se lit « chongkeh » : baguettes.",
+      "big": "ចង្កឹះ",
+      "id": "kh-restaurant-020",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kuy-teav",
+        "baay-chhaa",
+        "nhoam",
+        "phochaniy-than"
+      ],
+      "why": "គុយទាវ se lit « kuy-teav » : soupe de nouilles.",
+      "big": "គុយទាវ",
+      "id": "kh-restaurant-021",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "riz sauté",
+        "manger",
+        "cuillère",
+        "soupe de nouilles"
+      ],
+      "why": "បាយឆា se lit « baay-chhaa » : riz sauté.",
+      "big": "បាយឆា",
+      "id": "kh-restaurant-022",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "nhoam",
+        "chongkeh",
+        "knhom chong nhoam",
+        "meunu"
+      ],
+      "why": "ញ៉ាំ se lit « nhoam » : manger.",
+      "big": "ញ៉ាំ",
+      "id": "kh-restaurant-023",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « soupe de nouilles » en khmer ?",
+      "c": [
+        "គុយទាវ",
+        "ភោជនីយដ្ឋាន",
+        "គិតលុយ",
+        "ស្លាបព្រា"
+      ],
+      "why": "« soupe de nouilles » se dit គុយទាវ (« kuy-teav »).",
+      "kh": true,
+      "id": "kh-restaurant-024",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « assiette » en khmer ?",
+      "c": [
+        "ចាន",
+        "ភោជនីយដ្ឋាន",
+        "គុយទាវ",
+        "កែវ"
+      ],
+      "why": "« assiette » se dit ចាន (« chaan »).",
+      "kh": true,
+      "id": "kh-restaurant-025",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "slap-prea",
+        "meunu",
+        "phochaniy-than",
+        "baay-chhaa"
+      ],
+      "why": "ស្លាបព្រា se lit « slap-prea » : cuillère.",
+      "big": "ស្លាបព្រា",
+      "id": "kh-restaurant-026",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "baguettes",
+        "verre",
+        "l'addition",
+        "cuillère"
+      ],
+      "why": "ចង្កឹះ se lit « chongkeh » : baguettes.",
+      "big": "ចង្កឹះ",
+      "id": "kh-restaurant-027",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kit-luy",
+        "slap-prea",
+        "baay-chhaa",
+        "chongkeh"
+      ],
+      "why": "គិតលុយ se lit « kit-luy » : l'addition.",
+      "big": "គិតលុយ",
+      "id": "kh-restaurant-028",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "meunu",
+        "phochaniy-than",
+        "nhoam",
+        "kit-luy"
+      ],
+      "why": "ម៉ឺនុយ se lit « meunu » : menu.",
+      "big": "ម៉ឺនុយ",
+      "id": "kh-restaurant-029",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "l'addition",
+        "assiette",
+        "je voudrais manger",
+        "riz sauté"
+      ],
+      "why": "គិតលុយ se lit « kit-luy » : l'addition.",
+      "big": "គិតលុយ",
+      "id": "kh-restaurant-030",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « cuillère » en khmer ?",
+      "c": [
+        "ស្លាបព្រា",
+        "គិតលុយ",
+        "បាយឆា",
+        "ញ៉ាំ"
+      ],
+      "why": "« cuillère » se dit ស្លាបព្រា (« slap-prea »).",
+      "kh": true,
+      "id": "kh-restaurant-031",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "restaurant",
+        "soupe de nouilles",
+        "cuillère",
+        "je voudrais manger"
+      ],
+      "why": "ភោជនីយដ្ឋាន se lit « phochaniy-than » : restaurant.",
+      "big": "ភោជនីយដ្ឋាន",
+      "id": "kh-restaurant-032",
+      "cat": "restaurant"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "soupe de nouilles",
+        "je voudrais manger",
+        "cuillère",
+        "verre"
+      ],
+      "why": "គុយទាវ se lit « kuy-teav » : soupe de nouilles.",
+      "big": "គុយទាវ",
+      "id": "kh-restaurant-033",
+      "cat": "restaurant"
+    }
+  ]
+}

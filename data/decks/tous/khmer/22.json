@@ -1,0 +1,909 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "world",
+      "icon": "🌍",
+      "name": "Le monde"
+    }
+  ],
+  "categories": [
+    {
+      "id": "continents",
+      "icon": "🌍",
+      "name": "Les continents",
+      "ch": "world"
+    },
+    {
+      "id": "planetes",
+      "icon": "🪐",
+      "name": "Le système solaire",
+      "ch": "world"
+    }
+  ],
+  "lessons": {
+    "continents": {
+      "title": "Les continents",
+      "slides": [
+        {
+          "icon": "🌍",
+          "h": "Les continents",
+          "p": [
+            "**ទ្វីប** · tvip · continent",
+            "**អឺរ៉ុប** · europ · Europe",
+            "**អាហ្វ្រិក** · africk · Afrique",
+            "**អាស៊ី** · asi · Asie",
+            "**អាមេរិកខាងជើង** · amerik khang-chhoeng · Amérique du Nord",
+            "**អាមេរិកខាងត្បូង** · amerik khang-tbong · Amérique du Sud",
+            "**អូស្ត្រាលី** · ostrali · Australie"
+          ]
+        },
+        {
+          "icon": "🌍",
+          "h": "Les continents (suite)",
+          "p": [
+            "**ផែនដី** · phaen-dei · la Terre",
+            "**ពិភពលោក** · pipheap-lok · le monde"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**កម្ពុជានៅទ្វីបអាស៊ី។** · kampuchea nov tvip asi · Le Cambodge est en Asie."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ទ្វីប (continent) se place devant le nom : ទ្វីបអាស៊ី. ខាងជើង (nord) et ខាងត្បូង (sud) précisent l'Amérique."
+          ]
+        }
+      ]
+    },
+    "planetes": {
+      "title": "Le système solaire",
+      "slides": [
+        {
+          "icon": "🪐",
+          "h": "Le système solaire",
+          "p": [
+            "**ព្រះអាទិត្យ** · preah-atit · Soleil",
+            "**ព្រះចន្ទ** · preah-chan · Lune",
+            "**ភពពុធ** · phop-put · Mercure",
+            "**ភពសុក្រ** · phop-sok · Vénus",
+            "**ផែនដី** · phaen-dei · Terre",
+            "**ភពអង្គារ** · phop-angkea · Mars",
+            "**ភពព្រហស្បតិ៍** · phop-prohoat · Jupiter"
+          ]
+        },
+        {
+          "icon": "🪐",
+          "h": "Le système solaire (suite)",
+          "p": [
+            "**ភពសៅរ៍** · phop-sao · Saturne",
+            "**ផ្កាយ** · phkaay · étoile",
+            "**ភព** · phop · planète"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ភព signifie « planète » ; les noms des planètes reprennent ceux des jours de la semaine : ពុធ (mercredi / Mercure), សុក្រ (vendredi / Vénus), អង្គារ (mardi / Mars), ព្រហស្បតិ៍ (jeudi / Jupiter), សៅរ៍ (samedi / Saturne)."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment dit-on « Amérique du Nord » en khmer ?",
+      "c": [
+        "អាមេរិកខាងជើង",
+        "អាហ្វ្រិក",
+        "ផែនដី",
+        "អាស៊ី"
+      ],
+      "why": "« Amérique du Nord » se dit អាមេរិកខាងជើង (« amerik khang-chhoeng »).",
+      "kh": true,
+      "id": "kh-continents-001",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "amerik khang-chhoeng",
+        "asi",
+        "pipheap-lok",
+        "ostrali"
+      ],
+      "why": "អាមេរិកខាងជើង se lit « amerik khang-chhoeng » : Amérique du Nord.",
+      "big": "អាមេរិកខាងជើង",
+      "id": "kh-continents-002",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Amérique du Nord",
+        "continent",
+        "Europe",
+        "la Terre"
+      ],
+      "why": "អាមេរិកខាងជើង se lit « amerik khang-chhoeng » : Amérique du Nord.",
+      "big": "អាមេរិកខាងជើង",
+      "id": "kh-continents-003",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « le monde » en khmer ?",
+      "c": [
+        "ពិភពលោក",
+        "អាហ្វ្រិក",
+        "ផែនដី",
+        "អាមេរិកខាងត្បូង"
+      ],
+      "why": "« le monde » se dit ពិភពលោក (« pipheap-lok »).",
+      "kh": true,
+      "id": "kh-continents-004",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Asie",
+        "continent",
+        "le monde",
+        "la Terre"
+      ],
+      "why": "អាស៊ី se lit « asi » : Asie.",
+      "big": "អាស៊ី",
+      "id": "kh-continents-005",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Europe » en khmer ?",
+      "c": [
+        "អឺរ៉ុប",
+        "អាមេរិកខាងជើង",
+        "ពិភពលោក",
+        "អូស្ត្រាលី"
+      ],
+      "why": "« Europe » se dit អឺរ៉ុប (« europ »).",
+      "kh": true,
+      "id": "kh-continents-006",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "continent",
+        "Asie",
+        "Amérique du Sud",
+        "le monde"
+      ],
+      "why": "ទ្វីប se lit « tvip » : continent.",
+      "big": "ទ្វីប",
+      "id": "kh-continents-007",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phaen-dei",
+        "amerik khang-tbong",
+        "ostrali",
+        "asi"
+      ],
+      "why": "ផែនដី se lit « phaen-dei » : la Terre.",
+      "big": "ផែនដី",
+      "id": "kh-continents-008",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Afrique » en khmer ?",
+      "c": [
+        "អាហ្វ្រិក",
+        "អូស្ត្រាលី",
+        "ទ្វីប",
+        "អឺរ៉ុប"
+      ],
+      "why": "« Afrique » se dit អាហ្វ្រិក (« africk »).",
+      "kh": true,
+      "id": "kh-continents-009",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « continent » en khmer ?",
+      "c": [
+        "ទ្វីប",
+        "អាស៊ី",
+        "អឺរ៉ុប",
+        "អូស្ត្រាលី"
+      ],
+      "why": "« continent » se dit ទ្វីប (« tvip »).",
+      "kh": true,
+      "id": "kh-continents-010",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "la Terre",
+        "Amérique du Sud",
+        "Europe",
+        "Amérique du Nord"
+      ],
+      "why": "ផែនដី se lit « phaen-dei » : la Terre.",
+      "big": "ផែនដី",
+      "id": "kh-continents-011",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Australie",
+        "Asie",
+        "le monde",
+        "Amérique du Nord"
+      ],
+      "why": "អូស្ត្រាលី se lit « ostrali » : Australie.",
+      "big": "អូស្ត្រាលី",
+      "id": "kh-continents-012",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tvip",
+        "europ",
+        "ostrali",
+        "amerik khang-chhoeng"
+      ],
+      "why": "ទ្វីប se lit « tvip » : continent.",
+      "big": "ទ្វីប",
+      "id": "kh-continents-013",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Asie » en khmer ?",
+      "c": [
+        "អាស៊ី",
+        "អឺរ៉ុប",
+        "អូស្ត្រាលី",
+        "អាហ្វ្រិក"
+      ],
+      "why": "« Asie » se dit អាស៊ី (« asi »).",
+      "kh": true,
+      "id": "kh-continents-014",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Amérique du Sud » en khmer ?",
+      "c": [
+        "អាមេរិកខាងត្បូង",
+        "អាមេរិកខាងជើង",
+        "អាស៊ី",
+        "ទ្វីប"
+      ],
+      "why": "« Amérique du Sud » se dit អាមេរិកខាងត្បូង (« amerik khang-tbong »).",
+      "kh": true,
+      "id": "kh-continents-015",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "africk",
+        "amerik khang-tbong",
+        "amerik khang-chhoeng",
+        "europ"
+      ],
+      "why": "អាហ្វ្រិក se lit « africk » : Afrique.",
+      "big": "អាហ្វ្រិក",
+      "id": "kh-continents-016",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Australie » en khmer ?",
+      "c": [
+        "អូស្ត្រាលី",
+        "ពិភពលោក",
+        "អាស៊ី",
+        "អាហ្វ្រិក"
+      ],
+      "why": "« Australie » se dit អូស្ត្រាលី (« ostrali »).",
+      "kh": true,
+      "id": "kh-continents-017",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Amérique du Sud",
+        "Afrique",
+        "Asie",
+        "Amérique du Nord"
+      ],
+      "why": "អាមេរិកខាងត្បូង se lit « amerik khang-tbong » : Amérique du Sud.",
+      "big": "អាមេរិកខាងត្បូង",
+      "id": "kh-continents-018",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "asi",
+        "ostrali",
+        "africk",
+        "europ"
+      ],
+      "why": "អាស៊ី se lit « asi » : Asie.",
+      "big": "អាស៊ី",
+      "id": "kh-continents-019",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Afrique",
+        "Amérique du Nord",
+        "Asie",
+        "la Terre"
+      ],
+      "why": "អាហ្វ្រិក se lit « africk » : Afrique.",
+      "big": "អាហ្វ្រិក",
+      "id": "kh-continents-020",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "europ",
+        "pipheap-lok",
+        "africk",
+        "ostrali"
+      ],
+      "why": "អឺរ៉ុប se lit « europ » : Europe.",
+      "big": "អឺរ៉ុប",
+      "id": "kh-continents-021",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "le monde",
+        "Asie",
+        "Europe",
+        "Amérique du Sud"
+      ],
+      "why": "ពិភពលោក se lit « pipheap-lok » : le monde.",
+      "big": "ពិភពលោក",
+      "id": "kh-continents-022",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "pipheap-lok",
+        "amerik khang-chhoeng",
+        "europ",
+        "ostrali"
+      ],
+      "why": "ពិភពលោក se lit « pipheap-lok » : le monde.",
+      "big": "ពិភពលោក",
+      "id": "kh-continents-023",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « la Terre » en khmer ?",
+      "c": [
+        "ផែនដី",
+        "ពិភពលោក",
+        "អូស្ត្រាលី",
+        "ទ្វីប"
+      ],
+      "why": "« la Terre » se dit ផែនដី (« phaen-dei »).",
+      "kh": true,
+      "id": "kh-continents-024",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ostrali",
+        "amerik khang-tbong",
+        "amerik khang-chhoeng",
+        "asi"
+      ],
+      "why": "អូស្ត្រាលី se lit « ostrali » : Australie.",
+      "big": "អូស្ត្រាលី",
+      "id": "kh-continents-025",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "amerik khang-tbong",
+        "phaen-dei",
+        "pipheap-lok",
+        "asi"
+      ],
+      "why": "អាមេរិកខាងត្បូង se lit « amerik khang-tbong » : Amérique du Sud.",
+      "big": "អាមេរិកខាងត្បូង",
+      "id": "kh-continents-026",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Europe",
+        "Afrique",
+        "Amérique du Sud",
+        "Amérique du Nord"
+      ],
+      "why": "អឺរ៉ុប se lit « europ » : Europe.",
+      "big": "អឺរ៉ុប",
+      "id": "kh-continents-027",
+      "cat": "continents"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Saturne » en khmer ?",
+      "c": [
+        "ភពសៅរ៍",
+        "ផែនដី",
+        "ព្រះចន្ទ",
+        "ភព"
+      ],
+      "why": "« Saturne » se dit ភពសៅរ៍ (« phop-sao »).",
+      "kh": true,
+      "id": "kh-planetes-001",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Jupiter",
+        "étoile",
+        "Saturne",
+        "Lune"
+      ],
+      "why": "ភពព្រហស្បតិ៍ se lit « phop-prohoat » : Jupiter.",
+      "big": "ភពព្រហស្បតិ៍",
+      "id": "kh-planetes-002",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Jupiter » en khmer ?",
+      "c": [
+        "ភពព្រហស្បតិ៍",
+        "ភពពុធ",
+        "ភពសុក្រ",
+        "ព្រះអាទិត្យ"
+      ],
+      "why": "« Jupiter » se dit ភពព្រហស្បតិ៍ (« phop-prohoat »).",
+      "kh": true,
+      "id": "kh-planetes-003",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phaen-dei",
+        "phop-angkea",
+        "preah-atit",
+        "phop"
+      ],
+      "why": "ផែនដី se lit « phaen-dei » : Terre.",
+      "big": "ផែនដី",
+      "id": "kh-planetes-004",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phop-sok",
+        "preah-atit",
+        "phop",
+        "phkaay"
+      ],
+      "why": "ភពសុក្រ se lit « phop-sok » : Vénus.",
+      "big": "ភពសុក្រ",
+      "id": "kh-planetes-005",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phop-angkea",
+        "phkaay",
+        "phop-prohoat",
+        "phop-sok"
+      ],
+      "why": "ភពអង្គារ se lit « phop-angkea » : Mars.",
+      "big": "ភពអង្គារ",
+      "id": "kh-planetes-006",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Soleil",
+        "Mars",
+        "Jupiter",
+        "Terre"
+      ],
+      "why": "ព្រះអាទិត្យ se lit « preah-atit » : Soleil.",
+      "big": "ព្រះអាទិត្យ",
+      "id": "kh-planetes-007",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phop",
+        "phop-sao",
+        "phop-put",
+        "preah-chan"
+      ],
+      "why": "ភព se lit « phop » : planète.",
+      "big": "ភព",
+      "id": "kh-planetes-008",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Lune",
+        "planète",
+        "Mars",
+        "Jupiter"
+      ],
+      "why": "ព្រះចន្ទ se lit « preah-chan » : Lune.",
+      "big": "ព្រះចន្ទ",
+      "id": "kh-planetes-009",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phkaay",
+        "phop-angkea",
+        "phaen-dei",
+        "phop"
+      ],
+      "why": "ផ្កាយ se lit « phkaay » : étoile.",
+      "big": "ផ្កាយ",
+      "id": "kh-planetes-010",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phop-prohoat",
+        "preah-chan",
+        "phaen-dei",
+        "preah-atit"
+      ],
+      "why": "ភពព្រហស្បតិ៍ se lit « phop-prohoat » : Jupiter.",
+      "big": "ភពព្រហស្បតិ៍",
+      "id": "kh-planetes-011",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « planète » en khmer ?",
+      "c": [
+        "ភព",
+        "ភពពុធ",
+        "ភពសៅរ៍",
+        "ភពសុក្រ"
+      ],
+      "why": "« planète » se dit ភព (« phop »).",
+      "kh": true,
+      "id": "kh-planetes-012",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Mars",
+        "Mercure",
+        "Vénus",
+        "étoile"
+      ],
+      "why": "ភពអង្គារ se lit « phop-angkea » : Mars.",
+      "big": "ភពអង្គារ",
+      "id": "kh-planetes-013",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "étoile",
+        "Vénus",
+        "Terre",
+        "Lune"
+      ],
+      "why": "ផ្កាយ se lit « phkaay » : étoile.",
+      "big": "ផ្កាយ",
+      "id": "kh-planetes-014",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Saturne",
+        "Mars",
+        "Soleil",
+        "étoile"
+      ],
+      "why": "ភពសៅរ៍ se lit « phop-sao » : Saturne.",
+      "big": "ភពសៅរ៍",
+      "id": "kh-planetes-015",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Mercure",
+        "planète",
+        "Jupiter",
+        "Vénus"
+      ],
+      "why": "ភពពុធ se lit « phop-put » : Mercure.",
+      "big": "ភពពុធ",
+      "id": "kh-planetes-016",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phop-sao",
+        "preah-chan",
+        "phop-sok",
+        "phaen-dei"
+      ],
+      "why": "ភពសៅរ៍ se lit « phop-sao » : Saturne.",
+      "big": "ភពសៅរ៍",
+      "id": "kh-planetes-017",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Lune » en khmer ?",
+      "c": [
+        "ព្រះចន្ទ",
+        "ភពព្រហស្បតិ៍",
+        "ភពពុធ",
+        "ភពសៅរ៍"
+      ],
+      "why": "« Lune » se dit ព្រះចន្ទ (« preah-chan »).",
+      "kh": true,
+      "id": "kh-planetes-018",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « étoile » en khmer ?",
+      "c": [
+        "ផ្កាយ",
+        "ភពពុធ",
+        "ភពអង្គារ",
+        "ព្រះចន្ទ"
+      ],
+      "why": "« étoile » se dit ផ្កាយ (« phkaay »).",
+      "kh": true,
+      "id": "kh-planetes-019",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Terre",
+        "Lune",
+        "Vénus",
+        "planète"
+      ],
+      "why": "ផែនដី se lit « phaen-dei » : Terre.",
+      "big": "ផែនដី",
+      "id": "kh-planetes-020",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Vénus » en khmer ?",
+      "c": [
+        "ភពសុក្រ",
+        "ព្រះចន្ទ",
+        "ភពសៅរ៍",
+        "ភព"
+      ],
+      "why": "« Vénus » se dit ភពសុក្រ (« phop-sok »).",
+      "kh": true,
+      "id": "kh-planetes-021",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Terre » en khmer ?",
+      "c": [
+        "ផែនដី",
+        "ភពសុក្រ",
+        "ភព",
+        "ព្រះអាទិត្យ"
+      ],
+      "why": "« Terre » se dit ផែនដី (« phaen-dei »).",
+      "kh": true,
+      "id": "kh-planetes-022",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phop-put",
+        "preah-chan",
+        "phkaay",
+        "phop"
+      ],
+      "why": "ភពពុធ se lit « phop-put » : Mercure.",
+      "big": "ភពពុធ",
+      "id": "kh-planetes-023",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Mars » en khmer ?",
+      "c": [
+        "ភពអង្គារ",
+        "ព្រះអាទិត្យ",
+        "ព្រះចន្ទ",
+        "ភពសៅរ៍"
+      ],
+      "why": "« Mars » se dit ភពអង្គារ (« phop-angkea »).",
+      "kh": true,
+      "id": "kh-planetes-024",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Vénus",
+        "Mercure",
+        "Soleil",
+        "Mars"
+      ],
+      "why": "ភពសុក្រ se lit « phop-sok » : Vénus.",
+      "big": "ភពសុក្រ",
+      "id": "kh-planetes-025",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "preah-chan",
+        "phaen-dei",
+        "phop",
+        "phop-sao"
+      ],
+      "why": "ព្រះចន្ទ se lit « preah-chan » : Lune.",
+      "big": "ព្រះចន្ទ",
+      "id": "kh-planetes-026",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "preah-atit",
+        "phkaay",
+        "phop-prohoat",
+        "phaen-dei"
+      ],
+      "why": "ព្រះអាទិត្យ se lit « preah-atit » : Soleil.",
+      "big": "ព្រះអាទិត្យ",
+      "id": "kh-planetes-027",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "planète",
+        "Mercure",
+        "Jupiter",
+        "Saturne"
+      ],
+      "why": "ភព se lit « phop » : planète.",
+      "big": "ភព",
+      "id": "kh-planetes-028",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Mercure » en khmer ?",
+      "c": [
+        "ភពពុធ",
+        "ភពព្រហស្បតិ៍",
+        "ផ្កាយ",
+        "ភពសុក្រ"
+      ],
+      "why": "« Mercure » se dit ភពពុធ (« phop-put »).",
+      "kh": true,
+      "id": "kh-planetes-029",
+      "cat": "planetes"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Soleil » en khmer ?",
+      "c": [
+        "ព្រះអាទិត្យ",
+        "ភពសៅរ៍",
+        "ភពព្រហស្បតិ៍",
+        "ភព"
+      ],
+      "why": "« Soleil » se dit ព្រះអាទិត្យ (« preah-atit »).",
+      "kh": true,
+      "id": "kh-planetes-030",
+      "cat": "planetes"
+    }
+  ]
+}

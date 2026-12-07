@@ -1,0 +1,1046 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "city",
+      "icon": "🏙️",
+      "name": "En ville"
+    }
+  ],
+  "categories": [
+    {
+      "id": "lieux",
+      "icon": "🏙️",
+      "name": "En ville",
+      "ch": "city"
+    },
+    {
+      "id": "directions",
+      "icon": "🧭",
+      "name": "Directions",
+      "ch": "city"
+    }
+  ],
+  "lessons": {
+    "lieux": {
+      "title": "En ville",
+      "slides": [
+        {
+          "icon": "🏙️",
+          "h": "En ville",
+          "p": [
+            "**ទីក្រុង** · ti-krong · ville",
+            "**ភូមិ** · phum · village",
+            "**ផ្លូវ** · phlov · route, rue",
+            "**សាលា** · saalaa · école",
+            "**វត្ត** · vot · pagode",
+            "**ធនាគារ** · thneakea · banque",
+            "**ឱសថស្ថាន** · osoth-sthan · pharmacie"
+          ]
+        },
+        {
+          "icon": "🏙️",
+          "h": "En ville (suite)",
+          "p": [
+            "**ផ្សារ** · phsaa · marché",
+            "**សួនច្បារ** · suon-chbaa · parc, jardin",
+            "**ភ្នំពេញ** · phnom-penh · Phnom Penh",
+            "**សៀមរាប** · siem-reap · Siem Reap"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**សាលានៅឯណា?** · saalaa nov ena? · Où est l'école ?"
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ឯណា signifie « où » et se met en fin de phrase. នៅ signifie « être situé à » : សាលានៅឯណា ? = « l'école est où ? »."
+          ]
+        }
+      ]
+    },
+    "directions": {
+      "title": "Directions",
+      "slides": [
+        {
+          "icon": "🧭",
+          "h": "Directions",
+          "p": [
+            "**ឆ្វេង** · chveng · gauche",
+            "**ស្តាំ** · sdam · droite",
+            "**ត្រង់** · trong · tout droit",
+            "**បត់** · bot · tourner",
+            "**ទីនេះ** · ti-nih · ici",
+            "**ទីនោះ** · ti-nuh · là-bas",
+            "**ក្បែរ** · kbae · près de, à côté"
+          ]
+        },
+        {
+          "icon": "🧭",
+          "h": "Directions (suite)",
+          "p": [
+            "**ខាងមុខ** · khang-mukh · devant",
+            "**ខាងក្រោយ** · khang-kroy · derrière",
+            "**ខាងជើង** · khang-chhoeng · nord",
+            "**ខាងត្បូង** · khang-tbong · sud"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**សូមបត់ឆ្វេង។** · som bot chveng · Tournez à gauche, s'il vous plaît.",
+            "**ទៅត្រង់។** · tov trong · Allez tout droit."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ខាង signifie « côté » : ខាងឆ្វេង = côté gauche, ខាងមុខ = côté avant. Les points cardinaux aussi : ខាងកើត (est), ខាងលិច (ouest), ខាងជើង (nord), ខាងត្បូង (sud)."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment dit-on « banque » en khmer ?",
+      "c": [
+        "ធនាគារ",
+        "សាលា",
+        "ភ្នំពេញ",
+        "សៀមរាប"
+      ],
+      "why": "« banque » se dit ធនាគារ (« thneakea »).",
+      "kh": true,
+      "id": "kh-lieux-001",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "banque",
+        "marché",
+        "village",
+        "route, rue"
+      ],
+      "why": "ធនាគារ se lit « thneakea » : banque.",
+      "big": "ធនាគារ",
+      "id": "kh-lieux-002",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phsaa",
+        "phum",
+        "phlov",
+        "ti-krong"
+      ],
+      "why": "ផ្សារ se lit « phsaa » : marché.",
+      "big": "ផ្សារ",
+      "id": "kh-lieux-003",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pharmacie",
+        "ville",
+        "pagode",
+        "Siem Reap"
+      ],
+      "why": "ឱសថស្ថាន se lit « osoth-sthan » : pharmacie.",
+      "big": "ឱសថស្ថាន",
+      "id": "kh-lieux-004",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "route, rue",
+        "marché",
+        "parc, jardin",
+        "ville"
+      ],
+      "why": "ផ្លូវ se lit « phlov » : route, rue.",
+      "big": "ផ្លូវ",
+      "id": "kh-lieux-005",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phum",
+        "vot",
+        "phlov",
+        "ti-krong"
+      ],
+      "why": "ភូមិ se lit « phum » : village.",
+      "big": "ភូមិ",
+      "id": "kh-lieux-006",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ville » en khmer ?",
+      "c": [
+        "ទីក្រុង",
+        "សាលា",
+        "ភ្នំពេញ",
+        "ផ្សារ"
+      ],
+      "why": "« ville » se dit ទីក្រុង (« ti-krong »).",
+      "kh": true,
+      "id": "kh-lieux-007",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « parc, jardin » en khmer ?",
+      "c": [
+        "សួនច្បារ",
+        "ឱសថស្ថាន",
+        "ធនាគារ",
+        "ផ្លូវ"
+      ],
+      "why": "« parc, jardin » se dit សួនច្បារ (« suon-chbaa »).",
+      "kh": true,
+      "id": "kh-lieux-008",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pagode",
+        "village",
+        "pharmacie",
+        "parc, jardin"
+      ],
+      "why": "វត្ត se lit « vot » : pagode.",
+      "big": "វត្ត",
+      "id": "kh-lieux-009",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « marché » en khmer ?",
+      "c": [
+        "ផ្សារ",
+        "ទីក្រុង",
+        "ធនាគារ",
+        "ភ្នំពេញ"
+      ],
+      "why": "« marché » se dit ផ្សារ (« phsaa »).",
+      "kh": true,
+      "id": "kh-lieux-010",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "osoth-sthan",
+        "phnom-penh",
+        "siem-reap",
+        "phsaa"
+      ],
+      "why": "ឱសថស្ថាន se lit « osoth-sthan » : pharmacie.",
+      "big": "ឱសថស្ថាន",
+      "id": "kh-lieux-011",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pagode » en khmer ?",
+      "c": [
+        "វត្ត",
+        "សួនច្បារ",
+        "ធនាគារ",
+        "សាលា"
+      ],
+      "why": "« pagode » se dit វត្ត (« vot »).",
+      "kh": true,
+      "id": "kh-lieux-012",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "école",
+        "pagode",
+        "parc, jardin",
+        "Siem Reap"
+      ],
+      "why": "សាលា se lit « saalaa » : école.",
+      "big": "សាលា",
+      "id": "kh-lieux-013",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Siem Reap",
+        "marché",
+        "route, rue",
+        "école"
+      ],
+      "why": "សៀមរាប se lit « siem-reap » : Siem Reap.",
+      "big": "សៀមរាប",
+      "id": "kh-lieux-014",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phnom-penh",
+        "osoth-sthan",
+        "siem-reap",
+        "saalaa"
+      ],
+      "why": "ភ្នំពេញ se lit « phnom-penh » : Phnom Penh.",
+      "big": "ភ្នំពេញ",
+      "id": "kh-lieux-015",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "marché",
+        "pharmacie",
+        "pagode",
+        "Siem Reap"
+      ],
+      "why": "ផ្សារ se lit « phsaa » : marché.",
+      "big": "ផ្សារ",
+      "id": "kh-lieux-016",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « village » en khmer ?",
+      "c": [
+        "ភូមិ",
+        "ផ្សារ",
+        "សួនច្បារ",
+        "ធនាគារ"
+      ],
+      "why": "« village » se dit ភូមិ (« phum »).",
+      "kh": true,
+      "id": "kh-lieux-017",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "vot",
+        "phnom-penh",
+        "siem-reap",
+        "thneakea"
+      ],
+      "why": "វត្ត se lit « vot » : pagode.",
+      "big": "វត្ត",
+      "id": "kh-lieux-018",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ville",
+        "Phnom Penh",
+        "Siem Reap",
+        "pagode"
+      ],
+      "why": "ទីក្រុង se lit « ti-krong » : ville.",
+      "big": "ទីក្រុង",
+      "id": "kh-lieux-019",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « école » en khmer ?",
+      "c": [
+        "សាលា",
+        "សួនច្បារ",
+        "ធនាគារ",
+        "ភូមិ"
+      ],
+      "why": "« école » se dit សាលា (« saalaa »).",
+      "kh": true,
+      "id": "kh-lieux-020",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thneakea",
+        "vot",
+        "phsaa",
+        "suon-chbaa"
+      ],
+      "why": "ធនាគារ se lit « thneakea » : banque.",
+      "big": "ធនាគារ",
+      "id": "kh-lieux-021",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phlov",
+        "phsaa",
+        "thneakea",
+        "osoth-sthan"
+      ],
+      "why": "ផ្លូវ se lit « phlov » : route, rue.",
+      "big": "ផ្លូវ",
+      "id": "kh-lieux-022",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "village",
+        "banque",
+        "Phnom Penh",
+        "parc, jardin"
+      ],
+      "why": "ភូមិ se lit « phum » : village.",
+      "big": "ភូមិ",
+      "id": "kh-lieux-023",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ti-krong",
+        "vot",
+        "phlov",
+        "siem-reap"
+      ],
+      "why": "ទីក្រុង se lit « ti-krong » : ville.",
+      "big": "ទីក្រុង",
+      "id": "kh-lieux-024",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "siem-reap",
+        "ti-krong",
+        "vot",
+        "suon-chbaa"
+      ],
+      "why": "សៀមរាប se lit « siem-reap » : Siem Reap.",
+      "big": "សៀមរាប",
+      "id": "kh-lieux-025",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Phnom Penh",
+        "école",
+        "pharmacie",
+        "banque"
+      ],
+      "why": "ភ្នំពេញ se lit « phnom-penh » : Phnom Penh.",
+      "big": "ភ្នំពេញ",
+      "id": "kh-lieux-026",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Siem Reap » en khmer ?",
+      "c": [
+        "សៀមរាប",
+        "ភូមិ",
+        "ទីក្រុង",
+        "ផ្សារ"
+      ],
+      "why": "« Siem Reap » se dit សៀមរាប (« siem-reap »).",
+      "kh": true,
+      "id": "kh-lieux-027",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "saalaa",
+        "suon-chbaa",
+        "vot",
+        "phsaa"
+      ],
+      "why": "សាលា se lit « saalaa » : école.",
+      "big": "សាលា",
+      "id": "kh-lieux-028",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « route, rue » en khmer ?",
+      "c": [
+        "ផ្លូវ",
+        "វត្ត",
+        "ទីក្រុង",
+        "ភ្នំពេញ"
+      ],
+      "why": "« route, rue » se dit ផ្លូវ (« phlov »).",
+      "kh": true,
+      "id": "kh-lieux-029",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "parc, jardin",
+        "Phnom Penh",
+        "route, rue",
+        "village"
+      ],
+      "why": "សួនច្បារ se lit « suon-chbaa » : parc, jardin.",
+      "big": "សួនច្បារ",
+      "id": "kh-lieux-030",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pharmacie » en khmer ?",
+      "c": [
+        "ឱសថស្ថាន",
+        "សួនច្បារ",
+        "ទីក្រុង",
+        "សៀមរាប"
+      ],
+      "why": "« pharmacie » se dit ឱសថស្ថាន (« osoth-sthan »).",
+      "kh": true,
+      "id": "kh-lieux-031",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "suon-chbaa",
+        "phsaa",
+        "thneakea",
+        "phlov"
+      ],
+      "why": "សួនច្បារ se lit « suon-chbaa » : parc, jardin.",
+      "big": "សួនច្បារ",
+      "id": "kh-lieux-032",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Phnom Penh » en khmer ?",
+      "c": [
+        "ភ្នំពេញ",
+        "ផ្លូវ",
+        "ផ្សារ",
+        "ទីក្រុង"
+      ],
+      "why": "« Phnom Penh » se dit ភ្នំពេញ (« phnom-penh »).",
+      "kh": true,
+      "id": "kh-lieux-033",
+      "cat": "lieux"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "là-bas",
+        "devant",
+        "derrière",
+        "nord"
+      ],
+      "why": "ទីនោះ se lit « ti-nuh » : là-bas.",
+      "big": "ទីនោះ",
+      "id": "kh-directions-001",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "sud",
+        "nord",
+        "là-bas",
+        "tourner"
+      ],
+      "why": "ខាងត្បូង se lit « khang-tbong » : sud.",
+      "big": "ខាងត្បូង",
+      "id": "kh-directions-002",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khang-kroy",
+        "khang-tbong",
+        "trong",
+        "ti-nuh"
+      ],
+      "why": "ខាងក្រោយ se lit « khang-kroy » : derrière.",
+      "big": "ខាងក្រោយ",
+      "id": "kh-directions-003",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « droite » en khmer ?",
+      "c": [
+        "ស្តាំ",
+        "ទីនោះ",
+        "ត្រង់",
+        "បត់"
+      ],
+      "why": "« droite » se dit ស្តាំ (« sdam »).",
+      "kh": true,
+      "id": "kh-directions-004",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "droite",
+        "gauche",
+        "sud",
+        "derrière"
+      ],
+      "why": "ស្តាំ se lit « sdam » : droite.",
+      "big": "ស្តាំ",
+      "id": "kh-directions-005",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « devant » en khmer ?",
+      "c": [
+        "ខាងមុខ",
+        "ខាងក្រោយ",
+        "ទីនោះ",
+        "ស្តាំ"
+      ],
+      "why": "« devant » se dit ខាងមុខ (« khang-mukh »).",
+      "kh": true,
+      "id": "kh-directions-006",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "devant",
+        "gauche",
+        "derrière",
+        "tout droit"
+      ],
+      "why": "ខាងមុខ se lit « khang-mukh » : devant.",
+      "big": "ខាងមុខ",
+      "id": "kh-directions-007",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "près de, à côté",
+        "tourner",
+        "là-bas",
+        "derrière"
+      ],
+      "why": "ក្បែរ se lit « kbae » : près de, à côté.",
+      "big": "ក្បែរ",
+      "id": "kh-directions-008",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ici",
+        "devant",
+        "sud",
+        "tout droit"
+      ],
+      "why": "ទីនេះ se lit « ti-nih » : ici.",
+      "big": "ទីនេះ",
+      "id": "kh-directions-009",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « sud » en khmer ?",
+      "c": [
+        "ខាងត្បូង",
+        "ត្រង់",
+        "ស្តាំ",
+        "ខាងក្រោយ"
+      ],
+      "why": "« sud » se dit ខាងត្បូង (« khang-tbong »).",
+      "kh": true,
+      "id": "kh-directions-010",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ici » en khmer ?",
+      "c": [
+        "ទីនេះ",
+        "ខាងក្រោយ",
+        "ខាងជើង",
+        "ទីនោះ"
+      ],
+      "why": "« ici » se dit ទីនេះ (« ti-nih »).",
+      "kh": true,
+      "id": "kh-directions-011",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "tourner",
+        "ici",
+        "droite",
+        "gauche"
+      ],
+      "why": "បត់ se lit « bot » : tourner.",
+      "big": "បត់",
+      "id": "kh-directions-012",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « gauche » en khmer ?",
+      "c": [
+        "ឆ្វេង",
+        "ខាងជើង",
+        "ត្រង់",
+        "ស្តាំ"
+      ],
+      "why": "« gauche » se dit ឆ្វេង (« chveng »).",
+      "kh": true,
+      "id": "kh-directions-013",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bot",
+        "ti-nuh",
+        "khang-mukh",
+        "sdam"
+      ],
+      "why": "បត់ se lit « bot » : tourner.",
+      "big": "បត់",
+      "id": "kh-directions-014",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "nord",
+        "tout droit",
+        "droite",
+        "tourner"
+      ],
+      "why": "ខាងជើង se lit « khang-chhoeng » : nord.",
+      "big": "ខាងជើង",
+      "id": "kh-directions-015",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ti-nih",
+        "khang-kroy",
+        "sdam",
+        "trong"
+      ],
+      "why": "ទីនេះ se lit « ti-nih » : ici.",
+      "big": "ទីនេះ",
+      "id": "kh-directions-016",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « tout droit » en khmer ?",
+      "c": [
+        "ត្រង់",
+        "ទីនោះ",
+        "ស្តាំ",
+        "ឆ្វេង"
+      ],
+      "why": "« tout droit » se dit ត្រង់ (« trong »).",
+      "kh": true,
+      "id": "kh-directions-017",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "gauche",
+        "ici",
+        "devant",
+        "sud"
+      ],
+      "why": "ឆ្វេង se lit « chveng » : gauche.",
+      "big": "ឆ្វេង",
+      "id": "kh-directions-018",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khang-mukh",
+        "bot",
+        "khang-tbong",
+        "ti-nih"
+      ],
+      "why": "ខាងមុខ se lit « khang-mukh » : devant.",
+      "big": "ខាងមុខ",
+      "id": "kh-directions-019",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ti-nuh",
+        "khang-mukh",
+        "kbae",
+        "trong"
+      ],
+      "why": "ទីនោះ se lit « ti-nuh » : là-bas.",
+      "big": "ទីនោះ",
+      "id": "kh-directions-020",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "trong",
+        "ti-nih",
+        "chveng",
+        "sdam"
+      ],
+      "why": "ត្រង់ se lit « trong » : tout droit.",
+      "big": "ត្រង់",
+      "id": "kh-directions-021",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khang-chhoeng",
+        "trong",
+        "kbae",
+        "ti-nuh"
+      ],
+      "why": "ខាងជើង se lit « khang-chhoeng » : nord.",
+      "big": "ខាងជើង",
+      "id": "kh-directions-022",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « là-bas » en khmer ?",
+      "c": [
+        "ទីនោះ",
+        "ក្បែរ",
+        "ត្រង់",
+        "ខាងជើង"
+      ],
+      "why": "« là-bas » se dit ទីនោះ (« ti-nuh »).",
+      "kh": true,
+      "id": "kh-directions-023",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "derrière",
+        "droite",
+        "sud",
+        "nord"
+      ],
+      "why": "ខាងក្រោយ se lit « khang-kroy » : derrière.",
+      "big": "ខាងក្រោយ",
+      "id": "kh-directions-024",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "tout droit",
+        "près de, à côté",
+        "derrière",
+        "ici"
+      ],
+      "why": "ត្រង់ se lit « trong » : tout droit.",
+      "big": "ត្រង់",
+      "id": "kh-directions-025",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « derrière » en khmer ?",
+      "c": [
+        "ខាងក្រោយ",
+        "ឆ្វេង",
+        "ខាងត្បូង",
+        "ស្តាំ"
+      ],
+      "why": "« derrière » se dit ខាងក្រោយ (« khang-kroy »).",
+      "kh": true,
+      "id": "kh-directions-026",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « près de, à côté » en khmer ?",
+      "c": [
+        "ក្បែរ",
+        "ខាងជើង",
+        "ខាងត្បូង",
+        "ស្តាំ"
+      ],
+      "why": "« près de, à côté » se dit ក្បែរ (« kbae »).",
+      "kh": true,
+      "id": "kh-directions-027",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kbae",
+        "khang-chhoeng",
+        "ti-nih",
+        "chveng"
+      ],
+      "why": "ក្បែរ se lit « kbae » : près de, à côté.",
+      "big": "ក្បែរ",
+      "id": "kh-directions-028",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « nord » en khmer ?",
+      "c": [
+        "ខាងជើង",
+        "ត្រង់",
+        "ទីនេះ",
+        "បត់"
+      ],
+      "why": "« nord » se dit ខាងជើង (« khang-chhoeng »).",
+      "kh": true,
+      "id": "kh-directions-029",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « tourner » en khmer ?",
+      "c": [
+        "បត់",
+        "ត្រង់",
+        "ខាងមុខ",
+        "ទីនោះ"
+      ],
+      "why": "« tourner » se dit បត់ (« bot »).",
+      "kh": true,
+      "id": "kh-directions-030",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sdam",
+        "bot",
+        "ti-nuh",
+        "trong"
+      ],
+      "why": "ស្តាំ se lit « sdam » : droite.",
+      "big": "ស្តាំ",
+      "id": "kh-directions-031",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khang-tbong",
+        "trong",
+        "kbae",
+        "bot"
+      ],
+      "why": "ខាងត្បូង se lit « khang-tbong » : sud.",
+      "big": "ខាងត្បូង",
+      "id": "kh-directions-032",
+      "cat": "directions"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chveng",
+        "ti-nih",
+        "khang-kroy",
+        "bot"
+      ],
+      "why": "ឆ្វេង se lit « chveng » : gauche.",
+      "big": "ឆ្វេង",
+      "id": "kh-directions-033",
+      "cat": "directions"
+    }
+  ]
+}

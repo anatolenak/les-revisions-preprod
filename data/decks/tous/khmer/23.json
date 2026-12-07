@@ -1,0 +1,916 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "biz",
+      "icon": "📈",
+      "name": "Business"
+    }
+  ],
+  "categories": [
+    {
+      "id": "biz1",
+      "icon": "🏢",
+      "name": "Entreprise",
+      "ch": "biz"
+    },
+    {
+      "id": "biz2",
+      "icon": "📈",
+      "name": "Finance et commerce",
+      "ch": "biz"
+    }
+  ],
+  "lessons": {
+    "biz1": {
+      "title": "Entreprise",
+      "slides": [
+        {
+          "icon": "🏢",
+          "h": "Entreprise",
+          "p": [
+            "**អាជីវកម្ម** · achivakam · affaires, commerce",
+            "**អតិថិជន** · atitheachon · client",
+            "**ទំនិញ** · tomnenh · marchandise",
+            "**សេវា** · sevea · service",
+            "**កិច្ចសន្យា** · kech-sanya · contrat",
+            "**ដៃគូ** · dai-kuu · partenaire",
+            "**ការចរចា** · kaa-chor-chaa · négociation"
+          ]
+        },
+        {
+          "icon": "🏢",
+          "h": "Entreprise (suite)",
+          "p": [
+            "**ការផ្តល់ជូន** · kaa-phdoal-chun · offre",
+            "**ការប្រកួតប្រជែង** · kaa-prakuot-prachaeng · concurrence"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**យើងត្រូវការដៃគូថ្មី។** · yeung trov-kaa dai-kuu thmei · Nous avons besoin d'un nouveau partenaire."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ការ placé devant un verbe le transforme en nom : ចរចា (négocier) → ការចរចា (la négociation). C'est un mécanisme très courant, utile dans le vocabulaire des affaires."
+          ]
+        }
+      ]
+    },
+    "biz2": {
+      "title": "Finance et commerce",
+      "slides": [
+        {
+          "icon": "📈",
+          "h": "Finance et commerce",
+          "p": [
+            "**ធនាគារ** · thneakea · banque",
+            "**ប្រាក់ចំណូល** · prak-chomnoul · revenu",
+            "**ការចំណាយ** · kaa-chomnay · dépense",
+            "**ប្រាក់ចំណេញ** · prak-chomnenh · bénéfice",
+            "**វិក្កយបត្រ** · vikkoy-bot · facture",
+            "**ពន្ធ** · poun · impôt, taxe",
+            "**ការនាំចូល** · kaa-nom-chol · importation"
+          ]
+        },
+        {
+          "icon": "📈",
+          "h": "Finance et commerce (suite)",
+          "p": [
+            "**ការនាំចេញ** · kaa-nom-chenh · exportation",
+            "**ការបង់ប្រាក់** · kaa-bang-prak · paiement",
+            "**ការវិនិយោគ** · kaa-vinioke · investissement"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**សូមផ្ញើវិក្កយបត្រតាមអ៊ីមែល។** · som phnhaoe vikkoy-bot taam imel · Merci d'envoyer la facture par courriel."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ប្រាក់ signifie « argent » (métal et monnaie) : ប្រាក់ខែ (salaire mensuel), ប្រាក់ចំណេញ (bénéfice). សូម + verbe est la formule de politesse idéale dans un courriel professionnel."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kech-sanya",
+        "sevea",
+        "kaa-chor-chaa",
+        "tomnenh"
+      ],
+      "why": "កិច្ចសន្យា se lit « kech-sanya » : contrat.",
+      "big": "កិច្ចសន្យា",
+      "id": "kh-biz1-001",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sevea",
+        "atitheachon",
+        "achivakam",
+        "tomnenh"
+      ],
+      "why": "សេវា se lit « sevea » : service.",
+      "big": "សេវា",
+      "id": "kh-biz1-002",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « marchandise » en khmer ?",
+      "c": [
+        "ទំនិញ",
+        "អាជីវកម្ម",
+        "អតិថិជន",
+        "សេវា"
+      ],
+      "why": "« marchandise » se dit ទំនិញ (« tomnenh »).",
+      "kh": true,
+      "id": "kh-biz1-003",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "atitheachon",
+        "sevea",
+        "kech-sanya",
+        "dai-kuu"
+      ],
+      "why": "អតិថិជន se lit « atitheachon » : client.",
+      "big": "អតិថិជន",
+      "id": "kh-biz1-004",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "négociation",
+        "affaires, commerce",
+        "contrat",
+        "offre"
+      ],
+      "why": "ការចរចា se lit « kaa-chor-chaa » : négociation.",
+      "big": "ការចរចា",
+      "id": "kh-biz1-005",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaa-prakuot-prachaeng",
+        "kech-sanya",
+        "atitheachon",
+        "achivakam"
+      ],
+      "why": "ការប្រកួតប្រជែង se lit « kaa-prakuot-prachaeng » : concurrence.",
+      "big": "ការប្រកួតប្រជែង",
+      "id": "kh-biz1-006",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaa-phdoal-chun",
+        "sevea",
+        "atitheachon",
+        "achivakam"
+      ],
+      "why": "ការផ្តល់ជូន se lit « kaa-phdoal-chun » : offre.",
+      "big": "ការផ្តល់ជូន",
+      "id": "kh-biz1-007",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tomnenh",
+        "dai-kuu",
+        "kaa-phdoal-chun",
+        "sevea"
+      ],
+      "why": "ទំនិញ se lit « tomnenh » : marchandise.",
+      "big": "ទំនិញ",
+      "id": "kh-biz1-008",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « concurrence » en khmer ?",
+      "c": [
+        "ការប្រកួតប្រជែង",
+        "អាជីវកម្ម",
+        "ទំនិញ",
+        "កិច្ចសន្យា"
+      ],
+      "why": "« concurrence » se dit ការប្រកួតប្រជែង (« kaa-prakuot-prachaeng »).",
+      "kh": true,
+      "id": "kh-biz1-009",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "contrat",
+        "partenaire",
+        "marchandise",
+        "concurrence"
+      ],
+      "why": "កិច្ចសន្យា se lit « kech-sanya » : contrat.",
+      "big": "កិច្ចសន្យា",
+      "id": "kh-biz1-010",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « partenaire » en khmer ?",
+      "c": [
+        "ដៃគូ",
+        "ការផ្តល់ជូន",
+        "អតិថិជន",
+        "ការប្រកួតប្រជែង"
+      ],
+      "why": "« partenaire » se dit ដៃគូ (« dai-kuu »).",
+      "kh": true,
+      "id": "kh-biz1-011",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "affaires, commerce",
+        "concurrence",
+        "partenaire",
+        "offre"
+      ],
+      "why": "អាជីវកម្ម se lit « achivakam » : affaires, commerce.",
+      "big": "អាជីវកម្ម",
+      "id": "kh-biz1-012",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « négociation » en khmer ?",
+      "c": [
+        "ការចរចា",
+        "ការប្រកួតប្រជែង",
+        "អតិថិជន",
+        "កិច្ចសន្យា"
+      ],
+      "why": "« négociation » se dit ការចរចា (« kaa-chor-chaa »).",
+      "kh": true,
+      "id": "kh-biz1-013",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "achivakam",
+        "kaa-prakuot-prachaeng",
+        "sevea",
+        "tomnenh"
+      ],
+      "why": "អាជីវកម្ម se lit « achivakam » : affaires, commerce.",
+      "big": "អាជីវកម្ម",
+      "id": "kh-biz1-014",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « offre » en khmer ?",
+      "c": [
+        "ការផ្តល់ជូន",
+        "កិច្ចសន្យា",
+        "អាជីវកម្ម",
+        "សេវា"
+      ],
+      "why": "« offre » se dit ការផ្តល់ជូន (« kaa-phdoal-chun »).",
+      "kh": true,
+      "id": "kh-biz1-015",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "partenaire",
+        "client",
+        "contrat",
+        "négociation"
+      ],
+      "why": "ដៃគូ se lit « dai-kuu » : partenaire.",
+      "big": "ដៃគូ",
+      "id": "kh-biz1-016",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « client » en khmer ?",
+      "c": [
+        "អតិថិជន",
+        "ទំនិញ",
+        "ការប្រកួតប្រជែង",
+        "ការចរចា"
+      ],
+      "why": "« client » se dit អតិថិជន (« atitheachon »).",
+      "kh": true,
+      "id": "kh-biz1-017",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "concurrence",
+        "partenaire",
+        "offre",
+        "service"
+      ],
+      "why": "ការប្រកួតប្រជែង se lit « kaa-prakuot-prachaeng » : concurrence.",
+      "big": "ការប្រកួតប្រជែង",
+      "id": "kh-biz1-018",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "offre",
+        "partenaire",
+        "concurrence",
+        "négociation"
+      ],
+      "why": "ការផ្តល់ជូន se lit « kaa-phdoal-chun » : offre.",
+      "big": "ការផ្តល់ជូន",
+      "id": "kh-biz1-019",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « affaires, commerce » en khmer ?",
+      "c": [
+        "អាជីវកម្ម",
+        "អតិថិជន",
+        "ការប្រកួតប្រជែង",
+        "កិច្ចសន្យា"
+      ],
+      "why": "« affaires, commerce » se dit អាជីវកម្ម (« achivakam »).",
+      "kh": true,
+      "id": "kh-biz1-020",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaa-chor-chaa",
+        "kech-sanya",
+        "dai-kuu",
+        "sevea"
+      ],
+      "why": "ការចរចា se lit « kaa-chor-chaa » : négociation.",
+      "big": "ការចរចា",
+      "id": "kh-biz1-021",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « service » en khmer ?",
+      "c": [
+        "សេវា",
+        "អាជីវកម្ម",
+        "ការផ្តល់ជូន",
+        "ដៃគូ"
+      ],
+      "why": "« service » se dit សេវា (« sevea »).",
+      "kh": true,
+      "id": "kh-biz1-022",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "dai-kuu",
+        "kaa-chor-chaa",
+        "sevea",
+        "kaa-phdoal-chun"
+      ],
+      "why": "ដៃគូ se lit « dai-kuu » : partenaire.",
+      "big": "ដៃគូ",
+      "id": "kh-biz1-023",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "service",
+        "affaires, commerce",
+        "partenaire",
+        "négociation"
+      ],
+      "why": "សេវា se lit « sevea » : service.",
+      "big": "សេវា",
+      "id": "kh-biz1-024",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "client",
+        "service",
+        "affaires, commerce",
+        "offre"
+      ],
+      "why": "អតិថិជន se lit « atitheachon » : client.",
+      "big": "អតិថិជន",
+      "id": "kh-biz1-025",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « contrat » en khmer ?",
+      "c": [
+        "កិច្ចសន្យា",
+        "ការចរចា",
+        "ការផ្តល់ជូន",
+        "សេវា"
+      ],
+      "why": "« contrat » se dit កិច្ចសន្យា (« kech-sanya »).",
+      "kh": true,
+      "id": "kh-biz1-026",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "marchandise",
+        "partenaire",
+        "affaires, commerce",
+        "concurrence"
+      ],
+      "why": "ទំនិញ se lit « tomnenh » : marchandise.",
+      "big": "ទំនិញ",
+      "id": "kh-biz1-027",
+      "cat": "biz1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "prak-chomnenh",
+        "kaa-nom-chenh",
+        "thneakea",
+        "vikkoy-bot"
+      ],
+      "why": "ប្រាក់ចំណេញ se lit « prak-chomnenh » : bénéfice.",
+      "big": "ប្រាក់ចំណេញ",
+      "id": "kh-biz2-001",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaa-bang-prak",
+        "prak-chomnenh",
+        "prak-chomnoul",
+        "thneakea"
+      ],
+      "why": "ការបង់ប្រាក់ se lit « kaa-bang-prak » : paiement.",
+      "big": "ការបង់ប្រាក់",
+      "id": "kh-biz2-002",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "banque",
+        "bénéfice",
+        "exportation",
+        "facture"
+      ],
+      "why": "ធនាគារ se lit « thneakea » : banque.",
+      "big": "ធនាគារ",
+      "id": "kh-biz2-003",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "impôt, taxe",
+        "paiement",
+        "investissement",
+        "revenu"
+      ],
+      "why": "ពន្ធ se lit « poun » : impôt, taxe.",
+      "big": "ពន្ធ",
+      "id": "kh-biz2-004",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "poun",
+        "kaa-nom-chol",
+        "prak-chomnoul",
+        "vikkoy-bot"
+      ],
+      "why": "ពន្ធ se lit « poun » : impôt, taxe.",
+      "big": "ពន្ធ",
+      "id": "kh-biz2-005",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « facture » en khmer ?",
+      "c": [
+        "វិក្កយបត្រ",
+        "ការវិនិយោគ",
+        "ធនាគារ",
+        "ប្រាក់ចំណូល"
+      ],
+      "why": "« facture » se dit វិក្កយបត្រ (« vikkoy-bot »).",
+      "kh": true,
+      "id": "kh-biz2-006",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « exportation » en khmer ?",
+      "c": [
+        "ការនាំចេញ",
+        "ការនាំចូល",
+        "ការវិនិយោគ",
+        "ធនាគារ"
+      ],
+      "why": "« exportation » se dit ការនាំចេញ (« kaa-nom-chenh »).",
+      "kh": true,
+      "id": "kh-biz2-007",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "importation",
+        "exportation",
+        "facture",
+        "impôt, taxe"
+      ],
+      "why": "ការនាំចូល se lit « kaa-nom-chol » : importation.",
+      "big": "ការនាំចូល",
+      "id": "kh-biz2-008",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "vikkoy-bot",
+        "kaa-nom-chol",
+        "kaa-chomnay",
+        "poun"
+      ],
+      "why": "វិក្កយបត្រ se lit « vikkoy-bot » : facture.",
+      "big": "វិក្កយបត្រ",
+      "id": "kh-biz2-009",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "exportation",
+        "facture",
+        "importation",
+        "investissement"
+      ],
+      "why": "ការនាំចេញ se lit « kaa-nom-chenh » : exportation.",
+      "big": "ការនាំចេញ",
+      "id": "kh-biz2-010",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thneakea",
+        "kaa-bang-prak",
+        "kaa-nom-chol",
+        "kaa-nom-chenh"
+      ],
+      "why": "ធនាគារ se lit « thneakea » : banque.",
+      "big": "ធនាគារ",
+      "id": "kh-biz2-011",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "dépense",
+        "facture",
+        "investissement",
+        "paiement"
+      ],
+      "why": "ការចំណាយ se lit « kaa-chomnay » : dépense.",
+      "big": "ការចំណាយ",
+      "id": "kh-biz2-012",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "facture",
+        "dépense",
+        "paiement",
+        "banque"
+      ],
+      "why": "វិក្កយបត្រ se lit « vikkoy-bot » : facture.",
+      "big": "វិក្កយបត្រ",
+      "id": "kh-biz2-013",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « banque » en khmer ?",
+      "c": [
+        "ធនាគារ",
+        "ការនាំចេញ",
+        "ប្រាក់ចំណេញ",
+        "ប្រាក់ចំណូល"
+      ],
+      "why": "« banque » se dit ធនាគារ (« thneakea »).",
+      "kh": true,
+      "id": "kh-biz2-014",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "revenu",
+        "bénéfice",
+        "facture",
+        "exportation"
+      ],
+      "why": "ប្រាក់ចំណូល se lit « prak-chomnoul » : revenu.",
+      "big": "ប្រាក់ចំណូល",
+      "id": "kh-biz2-015",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « dépense » en khmer ?",
+      "c": [
+        "ការចំណាយ",
+        "ការនាំចេញ",
+        "ការវិនិយោគ",
+        "ប្រាក់ចំណូល"
+      ],
+      "why": "« dépense » se dit ការចំណាយ (« kaa-chomnay »).",
+      "kh": true,
+      "id": "kh-biz2-016",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bénéfice » en khmer ?",
+      "c": [
+        "ប្រាក់ចំណេញ",
+        "ការចំណាយ",
+        "ការនាំចេញ",
+        "ការនាំចូល"
+      ],
+      "why": "« bénéfice » se dit ប្រាក់ចំណេញ (« prak-chomnenh »).",
+      "kh": true,
+      "id": "kh-biz2-017",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaa-nom-chol",
+        "thneakea",
+        "vikkoy-bot",
+        "kaa-chomnay"
+      ],
+      "why": "ការនាំចូល se lit « kaa-nom-chol » : importation.",
+      "big": "ការនាំចូល",
+      "id": "kh-biz2-018",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « paiement » en khmer ?",
+      "c": [
+        "ការបង់ប្រាក់",
+        "ការចំណាយ",
+        "វិក្កយបត្រ",
+        "ប្រាក់ចំណេញ"
+      ],
+      "why": "« paiement » se dit ការបង់ប្រាក់ (« kaa-bang-prak »).",
+      "kh": true,
+      "id": "kh-biz2-019",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « revenu » en khmer ?",
+      "c": [
+        "ប្រាក់ចំណូល",
+        "ប្រាក់ចំណេញ",
+        "ការនាំចេញ",
+        "ការបង់ប្រាក់"
+      ],
+      "why": "« revenu » se dit ប្រាក់ចំណូល (« prak-chomnoul »).",
+      "kh": true,
+      "id": "kh-biz2-020",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bénéfice",
+        "revenu",
+        "impôt, taxe",
+        "banque"
+      ],
+      "why": "ប្រាក់ចំណេញ se lit « prak-chomnenh » : bénéfice.",
+      "big": "ប្រាក់ចំណេញ",
+      "id": "kh-biz2-021",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "prak-chomnoul",
+        "poun",
+        "kaa-chomnay",
+        "thneakea"
+      ],
+      "why": "ប្រាក់ចំណូល se lit « prak-chomnoul » : revenu.",
+      "big": "ប្រាក់ចំណូល",
+      "id": "kh-biz2-022",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaa-nom-chenh",
+        "prak-chomnenh",
+        "prak-chomnoul",
+        "thneakea"
+      ],
+      "why": "ការនាំចេញ se lit « kaa-nom-chenh » : exportation.",
+      "big": "ការនាំចេញ",
+      "id": "kh-biz2-023",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaa-vinioke",
+        "vikkoy-bot",
+        "kaa-nom-chenh",
+        "kaa-chomnay"
+      ],
+      "why": "ការវិនិយោគ se lit « kaa-vinioke » : investissement.",
+      "big": "ការវិនិយោគ",
+      "id": "kh-biz2-024",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaa-chomnay",
+        "thneakea",
+        "prak-chomnoul",
+        "prak-chomnenh"
+      ],
+      "why": "ការចំណាយ se lit « kaa-chomnay » : dépense.",
+      "big": "ការចំណាយ",
+      "id": "kh-biz2-025",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « impôt, taxe » en khmer ?",
+      "c": [
+        "ពន្ធ",
+        "ការវិនិយោគ",
+        "ការនាំចេញ",
+        "ការចំណាយ"
+      ],
+      "why": "« impôt, taxe » se dit ពន្ធ (« poun »).",
+      "kh": true,
+      "id": "kh-biz2-026",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "paiement",
+        "investissement",
+        "facture",
+        "exportation"
+      ],
+      "why": "ការបង់ប្រាក់ se lit « kaa-bang-prak » : paiement.",
+      "big": "ការបង់ប្រាក់",
+      "id": "kh-biz2-027",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "investissement",
+        "banque",
+        "bénéfice",
+        "importation"
+      ],
+      "why": "ការវិនិយោគ se lit « kaa-vinioke » : investissement.",
+      "big": "ការវិនិយោគ",
+      "id": "kh-biz2-028",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « importation » en khmer ?",
+      "c": [
+        "ការនាំចូល",
+        "ប្រាក់ចំណេញ",
+        "ការនាំចេញ",
+        "ពន្ធ"
+      ],
+      "why": "« importation » se dit ការនាំចូល (« kaa-nom-chol »).",
+      "kh": true,
+      "id": "kh-biz2-029",
+      "cat": "biz2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « investissement » en khmer ?",
+      "c": [
+        "ការវិនិយោគ",
+        "ការនាំចូល",
+        "ការចំណាយ",
+        "ធនាគារ"
+      ],
+      "why": "« investissement » se dit ការវិនិយោគ (« kaa-vinioke »).",
+      "kh": true,
+      "id": "kh-biz2-030",
+      "cat": "biz2"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+[
+  {
+    "id": "q141",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Avant J.-C., comment compte-t-on les années ?",
+    "c": [
+      "Plus le nombre est grand, plus l'événement est ancien",
+      "Plus le nombre est grand, plus l'événement est récent",
+      "On les compte comme après J.-C.",
+      "On ne peut pas les comparer"
+    ],
+    "why": "Avant J.-C., on compte à l'envers : -3100 est plus ancien que -2600."
+  },
+  {
+    "id": "q142",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Quel événement est le plus ancien ?",
+    "c": [
+      "L'invention de l'écriture en Mésopotamie (vers -3300)",
+      "Narmer unifie l'Égypte (vers -3100)",
+      "Les pyramides de Gizeh (vers -2600)",
+      "La stèle d'Ur-Nammu (vers -2100)"
+    ],
+    "why": "-3300 est la date la plus ancienne."
+  },
+  {
+    "id": "q143",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Quel événement est le plus récent ?",
+    "c": [
+      "La stèle d'Ur-Nammu (vers -2100)",
+      "Les pyramides de Gizeh (vers -2600)",
+      "Narmer unifie l'Égypte (vers -3100)",
+      "Les hiéroglyphes (vers -3200)"
+    ],
+    "why": "-2100 est la date la plus proche de nous."
+  },
+  {
+    "id": "q144",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Les hiéroglyphes (vers -3200) sont-ils plus anciens ou plus récents que les signes cunéiformes (vers -3000) ?",
+    "c": [
+      "Plus anciens",
+      "Plus récents",
+      "Apparus en même temps",
+      "Impossible à savoir"
+    ],
+    "why": "-3200 est plus ancien que -3000."
+  },
+  {
+    "id": "q145",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Les pictogrammes mésopotamiens (-3300) sont-ils plus anciens ou plus récents que les hiéroglyphes (-3200) ?",
+    "c": [
+      "Plus anciens",
+      "Plus récents",
+      "Apparus en même temps",
+      "Impossible à savoir"
+    ],
+    "why": "-3300 est plus ancien que -3200 : cent ans plus tôt."
+  },
+  {
+    "id": "q146",
+    "t": "t",
+    "cat": "chrono",
+    "q": "Combien d'années séparent l'unification de l'Égypte (-3100) des pyramides de Gizeh (-2600) ? (nombre seulement)",
+    "a": [
+      "500"
+    ],
+    "show": "500",
+    "why": "3100 − 2600 = 500 ans."
+  },
+  {
+    "id": "q147",
+    "t": "t",
+    "cat": "chrono",
+    "q": "Combien d'années séparent les pictogrammes (-3300) des signes cunéiformes (-3000) ? (nombre seulement)",
+    "a": [
+      "300"
+    ],
+    "show": "300",
+    "why": "3300 − 3000 = 300 ans."
+  },
+  {
+    "id": "q148",
+    "t": "t",
+    "cat": "chrono",
+    "q": "Combien d'années séparent l'Étendard d'Ur (-2600) de la stèle d'Ur-Nammu (-2100) ? (nombre seulement)",
+    "a": [
+      "500"
+    ],
+    "show": "500",
+    "why": "2600 − 2100 = 500 ans."
+  },
+  {
+    "id": "q149",
+    "t": "t",
+    "cat": "chrono",
+    "q": "Le roi Shulgi a régné de 2094 à 2047 av. J.-C. Combien d'années a duré son règne ? (nombre seulement)",
+    "a": [
+      "47"
+    ],
+    "show": "47",
+    "why": "2094 − 2047 = 47 ans."
+  },
+  {
+    "id": "q150",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Dans quel millénaire av. J.-C. se situe l'unification de l'Égypte (vers -3100) ?",
+    "c": [
+      "Le IVe millénaire",
+      "Le IIIe millénaire",
+      "Le IIe millénaire",
+      "Le Ve millénaire"
+    ],
+    "why": "Le IVe millénaire va de -4000 à -3001."
+  },
+  {
+    "id": "q151",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Dans quel millénaire av. J.-C. sont construites les pyramides de Gizeh (vers -2600) ?",
+    "c": [
+      "Le IIIe millénaire",
+      "Le IVe millénaire",
+      "Le IIe millénaire",
+      "Le Ier millénaire"
+    ],
+    "why": "Le IIIe millénaire va de -3000 à -2001."
+  },
+  {
+    "id": "q152",
+    "t": "m",
+    "cat": "chrono",
+    "q": "L'Étendard d'Ur a été découvert en 1926. À quel siècle ?",
+    "c": [
+      "Au XXe siècle",
+      "Au XIXe siècle",
+      "Au XXIe siècle",
+      "Au XVIIIe siècle"
+    ],
+    "why": "1926 appartient au XXe siècle (1901-2000)."
+  },
+  {
+    "id": "q153",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Le département des Antiquités orientales du Louvre est créé en 1881. À quel siècle ?",
+    "c": [
+      "Au XIXe siècle",
+      "Au XXe siècle",
+      "Au XVIIIe siècle",
+      "Au XVIe siècle"
+    ],
+    "why": "1881 appartient au XIXe siècle (1801-1900)."
+  },
+  {
+    "id": "q154",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Qu'est-ce qui s'est passé en premier ?",
+    "c": [
+      "La création du département des Antiquités orientales du Louvre (1881)",
+      "La découverte de l'Étendard d'Ur (1926)",
+      "Les deux en même temps",
+      "On ne sait pas"
+    ],
+    "why": "1881 est avant 1926."
+  },
+  {
+    "id": "q155",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Qui règne en premier en Égypte, à Gizeh ?",
+    "c": [
+      "Chéops, puis son successeur Chéphren",
+      "Chéphren, puis Chéops",
+      "Les deux ensemble",
+      "Narmer après Chéphren"
+    ],
+    "why": "Chéphren est le successeur de Chéops."
+  },
+  {
+    "id": "q156",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Laquelle de ces statues est la plus ancienne ?",
+    "c": [
+      "La statue de Gudea (vers -2120)",
+      "La sculpture de Montouhotep II (vers -2020)",
+      "Elles sont du même siècle",
+      "On ne peut pas savoir"
+    ],
+    "why": "-2120 est plus ancien que -2020."
+  },
+  {
+    "id": "q157",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Sur la frise du chapitre, que se passe-t-il en -3100 ?",
+    "c": [
+      "Narmer unifie l'Égypte",
+      "Les pyramides de Gizeh sont construites",
+      "La puissance d'Ur",
+      "La ziggurat d'Ur est bâtie"
+    ],
+    "why": "La frise place l'unification de l'Égypte par Narmer en -3100."
+  },
+  {
+    "id": "q158",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Sur la frise du chapitre, que se passe-t-il vers -2100 ?",
+    "c": [
+      "La puissance d'Ur",
+      "Narmer unifie l'Égypte",
+      "Les pyramides de Gizeh",
+      "Les premières écritures"
+    ],
+    "why": "Vers -2100, c'est la puissance d'Ur (ziggurat d'Ur)."
+  },
+  {
+    "id": "q159",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Quelle liste est dans l'ordre chronologique (du plus ancien au plus récent) ?",
+    "c": [
+      "Écriture en Mésopotamie → Narmer unifie l'Égypte → Chéphren → Stèle d'Ur-Nammu",
+      "Narmer unifie l'Égypte → Écriture en Mésopotamie → Chéphren → Stèle d'Ur-Nammu",
+      "Chéphren → Écriture en Mésopotamie → Narmer unifie l'Égypte → Stèle d'Ur-Nammu",
+      "Stèle d'Ur-Nammu → Chéphren → Narmer unifie l'Égypte → Écriture en Mésopotamie"
+    ],
+    "why": "-3300 (écriture), -3100 (Narmer), -2550 (Chéphren), -2100 (Ur-Nammu)."
+  },
+  {
+    "id": "q160",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Quelle liste est dans l'ordre chronologique (du plus ancien au plus récent) ?",
+    "c": [
+      "Pictogrammes → Signes cunéiformes → Roi de Lagash et ses briques → Statue de Gudea",
+      "Signes cunéiformes → Pictogrammes → Roi de Lagash et ses briques → Statue de Gudea",
+      "Pictogrammes → Roi de Lagash et ses briques → Signes cunéiformes → Statue de Gudea",
+      "Statue de Gudea → Roi de Lagash et ses briques → Signes cunéiformes → Pictogrammes"
+    ],
+    "why": "-3300, -3000, -2500, -2120."
+  },
+  {
+    "id": "q161",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Quelle liste est dans l'ordre chronologique (du plus ancien au plus récent) ?",
+    "c": [
+      "Hiéroglyphes → Pyramides de Gizeh → Tablette des ânes → Règne de Shulgi",
+      "Pyramides de Gizeh → Hiéroglyphes → Tablette des ânes → Règne de Shulgi",
+      "Hiéroglyphes → Tablette des ânes → Pyramides de Gizeh → Règne de Shulgi",
+      "Règne de Shulgi → Tablette des ânes → Pyramides de Gizeh → Hiéroglyphes"
+    ],
+    "why": "-3200, -2600, -2360, -2094."
+  },
+  {
+    "id": "q162",
+    "t": "m",
+    "cat": "chrono",
+    "q": "Quelle liste est dans l'ordre chronologique (du plus ancien au plus récent) ?",
+    "c": [
+      "Tablette de Lagash (-2350) → Création du département du Louvre (1881) → Découverte de l'Étendard (1926)",
+      "Création du département du Louvre (1881) → Tablette de Lagash (-2350) → Découverte de l'Étendard (1926)",
+      "Découverte de l'Étendard (1926) → Création du département du Louvre (1881) → Tablette de Lagash (-2350)",
+      "Tablette de Lagash (-2350) → Découverte de l'Étendard (1926) → Création du département du Louvre (1881)"
+    ],
+    "why": "La tablette date de -2350 ; le département du Louvre est créé en 1881 ; l'Étendard est découvert en 1926."
+  }
+]

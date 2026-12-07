@@ -1,0 +1,906 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "alpha3",
+      "icon": "⚖️",
+      "name": "Séries et jumelles"
+    }
+  ],
+  "categories": [
+    {
+      "id": "binomes",
+      "icon": "👫",
+      "name": "Les jumelles A / O",
+      "ch": "alpha3"
+    },
+    {
+      "id": "series",
+      "icon": "⚖️",
+      "name": "Reconnaître la série",
+      "ch": "alpha3"
+    }
+  ],
+  "lessons": {
+    "binomes": {
+      "title": "Séries et jumelles",
+      "slides": [
+        {
+          "icon": "👫",
+          "h": "Des consonnes jumelles",
+          "p": [
+            "Beaucoup de consonnes forment un **couple** : même son de base, mais l'une est de série A et l'autre de série O.",
+            "Exemples : ក (ka) / គ (ko) · ខ (kha) / ឃ (kho) · ច (cha) / ជ (cho) · ត (ta) / ទ (to) · ផ (pha) / ភ (pho) · ឡ (la) / ល (lo).",
+            "Ce lien aide à mémoriser : en apprenant l'une, tu retrouves l'autre."
+          ]
+        },
+        {
+          "icon": "➕",
+          "h": "Deux signes pour changer de série",
+          "p": [
+            "**◌៉** (muusikatoan) fait passer une consonne de série O en **série A** : ង → ង៉ (nga), ម → ម៉ (ma), យ → យ៉ (ya), រ → រ៉ (ra), វ → វ៉ (va).",
+            "**◌៊** (treisap) fait passer une consonne de série A en **série O** : ប → ប៊ (bo), ស → ស៊ (so), ហ → ហ៊ (ho).",
+            "Ces signes servent à écrire les sons qui manquent dans l'autre série."
+          ],
+          "key": "◌៉ → série A · ◌៊ → série O"
+        }
+      ]
+    },
+    "series": {
+      "title": "Reconnaître la série",
+      "slides": [
+        {
+          "icon": "⚖️",
+          "h": "Série A ou série O ?",
+          "p": [
+            "Série A : ក ខ ច ឆ ដ ឋ ណ ត ថ ប ផ ស ហ ឡ អ",
+            "Série O : គ ឃ ង ជ ឈ ញ ឌ ឍ ទ ធ ន ព ភ ម យ រ ល វ",
+            "Savoir reconnaître la série, c'est savoir lire la voyelle qui l'accompagne : le reste de la lecture en découle."
+          ],
+          "key": "15 consonnes de série A · 18 de série O"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ផ (même son de base, autre série) ?",
+      "c": [
+        "ភ",
+        "ប",
+        "ស",
+        "ក"
+      ],
+      "why": "ផ (« pha », série A) et ភ (« pho », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-001",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ឃ (même son de base, autre série) ?",
+      "c": [
+        "ខ",
+        "ង",
+        "ថ",
+        "អ"
+      ],
+      "why": "ឃ (série O) a pour jumelle ខ (série A).",
+      "kh": true,
+      "id": "kh-binomes-002",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ឡ (même son de base, autre série) ?",
+      "c": [
+        "ល",
+        "ធ",
+        "វ",
+        "យ"
+      ],
+      "why": "ឡ (« la », série A) et ល (« lo », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-003",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe transforme វ (« vo ») en « va » ?",
+      "c": [
+        "◌៉",
+        "◌័",
+        "◌់",
+        "◌៊"
+      ],
+      "why": "Le signe ◌៉ (muusikatoan) donne une lecture de série A : វ៉ se lit « va ».",
+      "kh": true,
+      "id": "kh-binomes-004",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ក (même son de base, autre série) ?",
+      "c": [
+        "គ",
+        "ព",
+        "ឈ",
+        "ភ"
+      ],
+      "why": "ក (« ka », série A) et គ (« ko », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-005",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ទ (même son de base, autre série) ?",
+      "c": [
+        "ត",
+        "រ",
+        "ឃ",
+        "យ"
+      ],
+      "why": "ទ (série O) a pour jumelle ត (série A).",
+      "kh": true,
+      "id": "kh-binomes-006",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe transforme ង (« ngo ») en « nga » ?",
+      "c": [
+        "◌៉",
+        "◌៊",
+        "◌័",
+        "◌់"
+      ],
+      "why": "Le signe ◌៉ (muusikatoan) donne une lecture de série A : ង៉ se lit « nga ».",
+      "kh": true,
+      "id": "kh-binomes-007",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ឋ (même son de base, autre série) ?",
+      "c": [
+        "ឍ",
+        "ង",
+        "ស",
+        "ជ"
+      ],
+      "why": "ឋ (« tha », série A) et ឍ (« tho », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-008",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ធ (même son de base, autre série) ?",
+      "c": [
+        "ថ",
+        "ភ",
+        "ណ",
+        "ឌ"
+      ],
+      "why": "ធ (série O) a pour jumelle ថ (série A).",
+      "kh": true,
+      "id": "kh-binomes-009",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ខ (même son de base, autre série) ?",
+      "c": [
+        "ឃ",
+        "ល",
+        "យ",
+        "ទ"
+      ],
+      "why": "ខ (« kha », série A) et ឃ (« kho », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-010",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ដ (même son de base, autre série) ?",
+      "c": [
+        "ឌ",
+        "ឃ",
+        "យ",
+        "ប"
+      ],
+      "why": "ដ (« da », série A) et ឌ (« do », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-011",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ឌ (même son de base, autre série) ?",
+      "c": [
+        "ដ",
+        "ភ",
+        "ឋ",
+        "វ"
+      ],
+      "why": "ឌ (série O) a pour jumelle ដ (série A).",
+      "kh": true,
+      "id": "kh-binomes-012",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ឈ (même son de base, autre série) ?",
+      "c": [
+        "ឆ",
+        "ណ",
+        "វ",
+        "ហ"
+      ],
+      "why": "ឈ (série O) a pour jumelle ឆ (série A).",
+      "kh": true,
+      "id": "kh-binomes-013",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ឍ (même son de base, autre série) ?",
+      "c": [
+        "ឋ",
+        "ល",
+        "ឃ",
+        "ឆ"
+      ],
+      "why": "ឍ (série O) a pour jumelle ឋ (série A).",
+      "kh": true,
+      "id": "kh-binomes-014",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe transforme ស (« sa ») en « so » ?",
+      "c": [
+        "◌៊",
+        "◌័",
+        "◌់",
+        "◌៉"
+      ],
+      "why": "Le signe ◌៊ (treisap) donne une lecture de série O : ស៊ se lit « so ».",
+      "kh": true,
+      "id": "kh-binomes-015",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ថ (même son de base, autre série) ?",
+      "c": [
+        "ធ",
+        "ឃ",
+        "ញ",
+        "ម"
+      ],
+      "why": "ថ (« tha », série A) et ធ (« tho », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-016",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ឆ (même son de base, autre série) ?",
+      "c": [
+        "ឈ",
+        "ល",
+        "ក",
+        "ជ"
+      ],
+      "why": "ឆ (« chha », série A) et ឈ (« chho », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-017",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ជ (même son de base, autre série) ?",
+      "c": [
+        "ច",
+        "ធ",
+        "ស",
+        "ឈ"
+      ],
+      "why": "ជ (série O) a pour jumelle ច (série A).",
+      "kh": true,
+      "id": "kh-binomes-018",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ន (même son de base, autre série) ?",
+      "c": [
+        "ណ",
+        "ង",
+        "ដ",
+        "ផ"
+      ],
+      "why": "ន (série O) a pour jumelle ណ (série A).",
+      "kh": true,
+      "id": "kh-binomes-019",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ច (même son de base, autre série) ?",
+      "c": [
+        "ជ",
+        "រ",
+        "ឋ",
+        "ឃ"
+      ],
+      "why": "ច (« cha », série A) et ជ (« cho », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-020",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe transforme យ (« yo ») en « ya » ?",
+      "c": [
+        "◌៉",
+        "◌័",
+        "◌់",
+        "◌៊"
+      ],
+      "why": "Le signe ◌៉ (muusikatoan) donne une lecture de série A : យ៉ se lit « ya ».",
+      "kh": true,
+      "id": "kh-binomes-021",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe transforme ប (« ba ») en « bo » ?",
+      "c": [
+        "◌៊",
+        "◌៉",
+        "◌័",
+        "◌់"
+      ],
+      "why": "Le signe ◌៊ (treisap) donne une lecture de série O : ប៊ se lit « bo ».",
+      "kh": true,
+      "id": "kh-binomes-022",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ណ (même son de base, autre série) ?",
+      "c": [
+        "ន",
+        "ភ",
+        "ង",
+        "អ"
+      ],
+      "why": "ណ (« na », série A) et ន (« no », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-023",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ត (même son de base, autre série) ?",
+      "c": [
+        "ទ",
+        "អ",
+        "ឋ",
+        "ផ"
+      ],
+      "why": "ត (« ta », série A) et ទ (« to », série O) sont jumelles.",
+      "kh": true,
+      "id": "kh-binomes-024",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe transforme ហ (« ha ») en « ho » ?",
+      "c": [
+        "◌៊",
+        "◌់",
+        "◌័",
+        "◌៉"
+      ],
+      "why": "Le signe ◌៊ (treisap) donne une lecture de série O : ហ៊ se lit « ho ».",
+      "kh": true,
+      "id": "kh-binomes-025",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ល (même son de base, autre série) ?",
+      "c": [
+        "ឡ",
+        "ឆ",
+        "ល",
+        "រ"
+      ],
+      "why": "ល (série O) a pour jumelle ឡ (série A).",
+      "kh": true,
+      "id": "kh-binomes-026",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de ភ (même son de base, autre série) ?",
+      "c": [
+        "ផ",
+        "គ",
+        "ហ",
+        "ល"
+      ],
+      "why": "ភ (série O) a pour jumelle ផ (série A).",
+      "kh": true,
+      "id": "kh-binomes-027",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe transforme ម (« mo ») en « ma » ?",
+      "c": [
+        "◌៉",
+        "◌់",
+        "◌៊",
+        "◌័"
+      ],
+      "why": "Le signe ◌៉ (muusikatoan) donne une lecture de série A : ម៉ se lit « ma ».",
+      "kh": true,
+      "id": "kh-binomes-028",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe transforme រ (« ro ») en « ra » ?",
+      "c": [
+        "◌៉",
+        "◌់",
+        "◌័",
+        "◌៊"
+      ],
+      "why": "Le signe ◌៉ (muusikatoan) donne une lecture de série A : រ៉ se lit « ra ».",
+      "kh": true,
+      "id": "kh-binomes-029",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe transforme ញ (« nho ») en « nha » ?",
+      "c": [
+        "◌៉",
+        "◌់",
+        "◌័",
+        "◌៊"
+      ],
+      "why": "Le signe ◌៉ (muusikatoan) donne une lecture de série A : ញ៉ se lit « nha ».",
+      "kh": true,
+      "id": "kh-binomes-030",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne est la « jumelle » de គ (même son de base, autre série) ?",
+      "c": [
+        "ក",
+        "ដ",
+        "ណ",
+        "ន"
+      ],
+      "why": "គ (série O) a pour jumelle ក (série A).",
+      "kh": true,
+      "id": "kh-binomes-031",
+      "cat": "binomes"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ឌ (« do ») est de série O.",
+      "big": "ឌ",
+      "id": "kh-series-001",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ណ (« na ») est de série A.",
+      "big": "ណ",
+      "id": "kh-series-002",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ថ (« tha ») est de série A.",
+      "big": "ថ",
+      "id": "kh-series-003",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ដ (« da ») est de série A.",
+      "big": "ដ",
+      "id": "kh-series-004",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ត (« ta ») est de série A.",
+      "big": "ត",
+      "id": "kh-series-005",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ក (« ka ») est de série A.",
+      "big": "ក",
+      "id": "kh-series-006",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ល (« lo ») est de série O.",
+      "big": "ល",
+      "id": "kh-series-007",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ហ (« ha ») est de série A.",
+      "big": "ហ",
+      "id": "kh-series-008",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ឋ (« tha ») est de série A.",
+      "big": "ឋ",
+      "id": "kh-series-009",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ជ (« cho ») est de série O.",
+      "big": "ជ",
+      "id": "kh-series-010",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ប (« ba ») est de série A.",
+      "big": "ប",
+      "id": "kh-series-011",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "រ (« ro ») est de série O.",
+      "big": "រ",
+      "id": "kh-series-012",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "អ (« a ») est de série A.",
+      "big": "អ",
+      "id": "kh-series-013",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ម (« mo ») est de série O.",
+      "big": "ម",
+      "id": "kh-series-014",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ព (« po ») est de série O.",
+      "big": "ព",
+      "id": "kh-series-015",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ឃ (« kho ») est de série O.",
+      "big": "ឃ",
+      "id": "kh-series-016",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ផ (« pha ») est de série A.",
+      "big": "ផ",
+      "id": "kh-series-017",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "គ (« ko ») est de série O.",
+      "big": "គ",
+      "id": "kh-series-018",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ន (« no ») est de série O.",
+      "big": "ន",
+      "id": "kh-series-019",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ង (« ngo ») est de série O.",
+      "big": "ង",
+      "id": "kh-series-020",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ឆ (« chha ») est de série A.",
+      "big": "ឆ",
+      "id": "kh-series-021",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ឈ (« chho ») est de série O.",
+      "big": "ឈ",
+      "id": "kh-series-022",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ភ (« pho ») est de série O.",
+      "big": "ភ",
+      "id": "kh-series-023",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ខ (« kha ») est de série A.",
+      "big": "ខ",
+      "id": "kh-series-024",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "យ (« yo ») est de série O.",
+      "big": "យ",
+      "id": "kh-series-025",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ធ (« tho ») est de série O.",
+      "big": "ធ",
+      "id": "kh-series-026",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "វ (« vo ») est de série O.",
+      "big": "វ",
+      "id": "kh-series-027",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ឍ (« tho ») est de série O.",
+      "big": "ឍ",
+      "id": "kh-series-028",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ឡ (« la ») est de série A.",
+      "big": "ឡ",
+      "id": "kh-series-029",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ញ (« nho ») est de série O.",
+      "big": "ញ",
+      "id": "kh-series-030",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ស (« sa ») est de série A.",
+      "big": "ស",
+      "id": "kh-series-031",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série O (comme គ « ko »)",
+        "Série A (comme ក « ka »)"
+      ],
+      "why": "ទ (« to ») est de série O.",
+      "big": "ទ",
+      "id": "kh-series-032",
+      "cat": "series"
+    },
+    {
+      "t": "m",
+      "q": "Cette consonne est de quelle série ?",
+      "c": [
+        "Série A (comme ក « ka »)",
+        "Série O (comme គ « ko »)"
+      ],
+      "why": "ច (« cha ») est de série A.",
+      "big": "ច",
+      "id": "kh-series-033",
+      "cat": "series"
+    }
+  ]
+}

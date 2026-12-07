@@ -1,0 +1,308 @@
+[
+  {
+    "id": "e058",
+    "t": "m",
+    "cat": "present",
+    "q": "Le présent simple sert à parler…",
+    "c": [
+      "d'habitudes et de goûts",
+      "d'une action en cours",
+      "du passé",
+      "du futur proche"
+    ],
+    "why": "Le présent simple : ce qu'on fait ou aime d'habitude."
+  },
+  {
+    "id": "e059",
+    "t": "m",
+    "cat": "present",
+    "q": "Complète : I ___ pizza.",
+    "c": [
+      "like",
+      "likes",
+      "liking",
+      "am like"
+    ],
+    "why": "I + verbe de base."
+  },
+  {
+    "id": "e060",
+    "t": "m",
+    "cat": "present",
+    "q": "Complète : She ___ pizza.",
+    "c": [
+      "likes",
+      "like",
+      "liking",
+      "do like"
+    ],
+    "why": "She/he/it : on ajoute -s."
+  },
+  {
+    "id": "e061",
+    "t": "m",
+    "cat": "present",
+    "q": "Complète : They ___ football.",
+    "c": [
+      "like",
+      "likes",
+      "liking",
+      "does like"
+    ],
+    "why": "They + verbe sans -s."
+  },
+  {
+    "id": "e062",
+    "t": "m",
+    "cat": "present",
+    "q": "Complète : She ___ like swimming.",
+    "c": [
+      "doesn't",
+      "don't",
+      "isn't",
+      "not"
+    ],
+    "why": "She doesn't like (3e personne)."
+  },
+  {
+    "id": "e063",
+    "t": "m",
+    "cat": "present",
+    "q": "Complète : I ___ like reading.",
+    "c": [
+      "don't",
+      "doesn't",
+      "isn't",
+      "not"
+    ],
+    "why": "I don't like."
+  },
+  {
+    "id": "e064",
+    "t": "m",
+    "cat": "present",
+    "q": "Complète : ___ you like dancing ?",
+    "c": [
+      "Do",
+      "Does",
+      "Are",
+      "Is"
+    ],
+    "why": "Do you like… ?"
+  },
+  {
+    "id": "e065",
+    "t": "m",
+    "cat": "present",
+    "q": "Complète : ___ she like swimming ?",
+    "c": [
+      "Does",
+      "Do",
+      "Is",
+      "Are"
+    ],
+    "why": "Does she like… ?"
+  },
+  {
+    "id": "e066",
+    "t": "m",
+    "cat": "present",
+    "q": "Quelle phrase est correcte ?",
+    "c": [
+      "Does she like music?",
+      "Do she like music?",
+      "Does she likes music?",
+      "She does like music?"
+    ],
+    "why": "Does + sujet + verbe sans -s."
+  },
+  {
+    "id": "e067",
+    "t": "m",
+    "cat": "present",
+    "q": "Quelle phrase est correcte ?",
+    "c": [
+      "She doesn't like swimming.",
+      "She don't like swimming.",
+      "She doesn't likes swimming.",
+      "She not like swimming."
+    ],
+    "why": "Doesn't + verbe sans -s."
+  },
+  {
+    "id": "e068",
+    "t": "m",
+    "cat": "present",
+    "q": "Réponds oui à : Does Kevin like playing video games ?",
+    "c": [
+      "Yes, he does.",
+      "Yes, he is.",
+      "Yes, he likes.",
+      "Yes, he do."
+    ],
+    "why": "Yes, he does."
+  },
+  {
+    "id": "e069",
+    "t": "m",
+    "cat": "present",
+    "q": "Réponds non à : Does Kevin like playing video games ?",
+    "c": [
+      "No, he doesn't.",
+      "No, he don't.",
+      "No, he isn't.",
+      "No, he not."
+    ],
+    "why": "No, he doesn't."
+  },
+  {
+    "id": "e070",
+    "t": "m",
+    "cat": "present",
+    "q": "Réponds oui à : Do you like dancing ?",
+    "c": [
+      "Yes, I do.",
+      "Yes, I am.",
+      "Yes, I like.",
+      "Yes, I does."
+    ],
+    "why": "Yes, I do."
+  },
+  {
+    "id": "e071",
+    "t": "m",
+    "cat": "present",
+    "q": "À la 3e personne du singulier (he, she, it), on ajoute…",
+    "c": [
+      "un -s au verbe",
+      "-ing",
+      "-ed",
+      "rien"
+    ],
+    "why": "He likes, she loves, it works."
+  },
+  {
+    "id": "e072",
+    "t": "m",
+    "cat": "present",
+    "q": "Après do / does / don't / doesn't, le verbe est…",
+    "c": [
+      "à la forme de base, sans -s",
+      "avec un -s",
+      "en -ing",
+      "au passé"
+    ],
+    "why": "Does she like ? (pas likes)."
+  },
+  {
+    "id": "e073",
+    "t": "m",
+    "cat": "present",
+    "q": "Quelle est la forme négative de « I like » ?",
+    "c": [
+      "I don't like",
+      "I doesn't like",
+      "I not like",
+      "I am not like"
+    ],
+    "why": "I don't like."
+  },
+  {
+    "id": "e074",
+    "t": "m",
+    "cat": "present",
+    "q": "Quelle est la forme interrogative de « You like » ?",
+    "c": [
+      "Do you like ?",
+      "Does you like ?",
+      "You do like ?",
+      "Are you like ?"
+    ],
+    "why": "Do you like… ?"
+  },
+  {
+    "id": "e075",
+    "t": "m",
+    "cat": "present",
+    "q": "Avec quel sujet utilise-t-on « Does » dans une question ?",
+    "c": [
+      "she, he, it",
+      "I",
+      "you",
+      "we, you, they"
+    ],
+    "why": "Does she / he / it…"
+  },
+  {
+    "id": "e076",
+    "t": "m",
+    "cat": "present",
+    "q": "Avec quels sujets utilise-t-on « don't » ?",
+    "c": [
+      "I, you, we, they",
+      "she, he, it",
+      "seulement he",
+      "seulement it"
+    ],
+    "why": "I / you / we / they don't."
+  },
+  {
+    "id": "e077",
+    "t": "t",
+    "cat": "present",
+    "q": "Complète : He ___ music. (like)",
+    "a": [
+      "likes"
+    ],
+    "show": "likes",
+    "why": "He + likes (s à la 3e personne)."
+  },
+  {
+    "id": "e078",
+    "t": "t",
+    "cat": "present",
+    "q": "Complète : She ___ like spiders. (doesn't)",
+    "a": [
+      "doesnt",
+      "doesn't",
+      "does not"
+    ],
+    "show": "doesn't",
+    "why": "She doesn't like spiders."
+  },
+  {
+    "id": "e079",
+    "t": "t",
+    "cat": "present",
+    "q": "Complète : ___ they like pizza ? (Do / Does)",
+    "a": [
+      "do"
+    ],
+    "show": "Do",
+    "why": "They → Do."
+  },
+  {
+    "id": "e080",
+    "t": "t",
+    "cat": "present",
+    "q": "Complète : ___ Kevin like football ? (Do / Does)",
+    "a": [
+      "does"
+    ],
+    "show": "Does",
+    "why": "Kevin = he → Does."
+  },
+  {
+    "id": "e081",
+    "t": "t",
+    "cat": "present",
+    "q": "Complète : We ___ like swimming. (négation)",
+    "a": [
+      "dont",
+      "don't",
+      "do not"
+    ],
+    "show": "don't",
+    "why": "We don't like."
+  }
+]

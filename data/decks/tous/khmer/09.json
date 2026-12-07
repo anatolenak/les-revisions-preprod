@@ -1,0 +1,1852 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "food",
+      "icon": "🍜",
+      "name": "Manger et boire"
+    }
+  ],
+  "categories": [
+    {
+      "id": "aliments",
+      "icon": "🍚",
+      "name": "Les repas",
+      "ch": "food"
+    },
+    {
+      "id": "fruits",
+      "icon": "🥭",
+      "name": "Fruits",
+      "ch": "food"
+    },
+    {
+      "id": "boissons",
+      "icon": "🥤",
+      "name": "Boissons",
+      "ch": "food"
+    },
+    {
+      "id": "gouts",
+      "icon": "😋",
+      "name": "Goûts et sensations",
+      "ch": "food"
+    }
+  ],
+  "lessons": {
+    "aliments": {
+      "title": "Les repas",
+      "slides": [
+        {
+          "icon": "🍚",
+          "h": "Les repas",
+          "p": [
+            "**បាយ** · baay · riz, repas",
+            "**នំបុ័ង** · nompang · pain",
+            "**សាច់** · saach · viande",
+            "**សាច់មាន់** · saach-moan · poulet",
+            "**សាច់ជ្រូក** · saach-chruk · porc",
+            "**សាច់គោ** · saach-ko · bœuf",
+            "**ត្រី** · trei · poisson"
+          ]
+        },
+        {
+          "icon": "🍚",
+          "h": "Les repas (suite)",
+          "p": [
+            "**ស៊ុត** · sut · œuf",
+            "**បន្លែ** · bonlae · légumes",
+            "**សម្លរ** · somlor · soupe"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំចង់ញ៉ាំបាយ។** · knhom chong nhoam baay · Je veux manger du riz."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "បាយ veut dire « riz » mais aussi « repas » : ញ៉ាំបាយ (manger du riz) signifie « manger, prendre un repas ». Le riz est la base de tous les repas cambodgiens."
+          ]
+        }
+      ]
+    },
+    "fruits": {
+      "title": "Fruits",
+      "slides": [
+        {
+          "icon": "🥭",
+          "h": "Fruits",
+          "p": [
+            "**ផ្លែឈើ** · phlae-chheu · fruit",
+            "**ស្វាយ** · svaay · mangue",
+            "**ចេក** · chek · banane",
+            "**ក្រូច** · krouch · orange",
+            "**ម្នាស់** · mnoas · ananas",
+            "**ដូង** · doung · noix de coco",
+            "**ល្ហុង** · lhong · papaye"
+          ]
+        },
+        {
+          "icon": "🥭",
+          "h": "Fruits (suite)",
+          "p": [
+            "**ទំពាំងបាយជូរ** · tumpeang-baay-chuu · raisin",
+            "**ផ្លែប៉ោម** · phlae-paom · pomme"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំចូលចិត្តស្វាយ។** · knhom chol-chet svaay · J'aime la mangue."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ផ្លែ (fruit) se place devant le nom de beaucoup de fruits : ផ្លែប៉ោម = une pomme. Pour certains fruits, ផ្លែ est facultatif."
+          ]
+        }
+      ]
+    },
+    "boissons": {
+      "title": "Boissons",
+      "slides": [
+        {
+          "icon": "🥤",
+          "h": "Boissons",
+          "p": [
+            "**ទឹក** · tuk · eau",
+            "**តែ** · tae · thé",
+            "**កាហ្វេ** · kafe · café",
+            "**ទឹកដោះគោ** · tuk-doh-ko · lait",
+            "**ទឹកកក** · tuk-kok · glace, glaçons",
+            "**ទឹកក្រូច** · tuk-krouch · jus d'orange",
+            "**ស្ករ** · skaa · sucre"
+          ]
+        },
+        {
+          "icon": "🥤",
+          "h": "Boissons (suite)",
+          "p": [
+            "**បៀរ** · bia · bière",
+            "**ផឹក** · phuek · boire",
+            "**ស្រេកទឹក** · srek-tuk · avoir soif"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំស្រេកទឹក។** · knhom srek-tuk · J'ai soif.",
+            "**សូមទឹកមួយកែវ។** · som tuk muoy kaev · Un verre d'eau, s'il vous plaît."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ទឹក signifie « eau » mais aussi « liquide » : ទឹកក្រូច (jus d'orange), ទឹកកក (eau gelée = glace). កែវ = verre."
+          ]
+        }
+      ]
+    },
+    "gouts": {
+      "title": "Goûts et sensations",
+      "slides": [
+        {
+          "icon": "😋",
+          "h": "Goûts et sensations",
+          "p": [
+            "**ឆ្ងាញ់** · chhngainh · délicieux",
+            "**ផ្អែម** · phaem · sucré",
+            "**ហឹរ** · hoer · piquant",
+            "**ជូរ** · chuu · acide",
+            "**ប្រៃ** · prai · salé",
+            "**ល្វីង** · lveng · amer",
+            "**ឃ្លាន** · khleaan · avoir faim"
+          ]
+        },
+        {
+          "icon": "😋",
+          "h": "Goûts et sensations (suite)",
+          "p": [
+            "**ឆ្អែត** · chhaet · rassasié",
+            "**ក្តៅ** · kdau · chaud",
+            "**ត្រជាក់** · trachak · froid"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ឆ្ងាញ់ណាស់!** · chhngainh nas! · C'est très bon !",
+            "**ខ្ញុំឃ្លានហើយ។** · knhom khleaan haeuy · J'ai déjà faim."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ណាស់ (très) se place après l'adjectif : ឆ្ងាញ់ណាស់ = très bon. ហើយ à la fin d'une phrase marque quelque chose de déjà fait ou d'arrivé."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "saach-ko",
+        "bonlae",
+        "baay",
+        "saach"
+      ],
+      "why": "សាច់គោ se lit « saach-ko » : bœuf.",
+      "big": "សាច់គោ",
+      "id": "kh-aliments-001",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pain",
+        "porc",
+        "légumes",
+        "poulet"
+      ],
+      "why": "នំបុ័ង se lit « nompang » : pain.",
+      "big": "នំបុ័ង",
+      "id": "kh-aliments-002",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bonlae",
+        "saach-moan",
+        "saach-chruk",
+        "sut"
+      ],
+      "why": "បន្លែ se lit « bonlae » : légumes.",
+      "big": "បន្លែ",
+      "id": "kh-aliments-003",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « légumes » en khmer ?",
+      "c": [
+        "បន្លែ",
+        "នំបុ័ង",
+        "សាច់ជ្រូក",
+        "សាច់"
+      ],
+      "why": "« légumes » se dit បន្លែ (« bonlae »).",
+      "kh": true,
+      "id": "kh-aliments-004",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « poisson » en khmer ?",
+      "c": [
+        "ត្រី",
+        "បាយ",
+        "សាច់គោ",
+        "នំបុ័ង"
+      ],
+      "why": "« poisson » se dit ត្រី (« trei »).",
+      "kh": true,
+      "id": "kh-aliments-005",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "saach-chruk",
+        "sut",
+        "saach-ko",
+        "saach-moan"
+      ],
+      "why": "សាច់ជ្រូក se lit « saach-chruk » : porc.",
+      "big": "សាច់ជ្រូក",
+      "id": "kh-aliments-006",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "soupe",
+        "riz, repas",
+        "œuf",
+        "légumes"
+      ],
+      "why": "សម្លរ se lit « somlor » : soupe.",
+      "big": "សម្លរ",
+      "id": "kh-aliments-007",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « riz, repas » en khmer ?",
+      "c": [
+        "បាយ",
+        "ត្រី",
+        "បន្លែ",
+        "សាច់គោ"
+      ],
+      "why": "« riz, repas » se dit បាយ (« baay »).",
+      "kh": true,
+      "id": "kh-aliments-008",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « porc » en khmer ?",
+      "c": [
+        "សាច់ជ្រូក",
+        "ត្រី",
+        "សាច់",
+        "បន្លែ"
+      ],
+      "why": "« porc » se dit សាច់ជ្រូក (« saach-chruk »).",
+      "kh": true,
+      "id": "kh-aliments-009",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "poulet",
+        "soupe",
+        "bœuf",
+        "œuf"
+      ],
+      "why": "សាច់មាន់ se lit « saach-moan » : poulet.",
+      "big": "សាច់មាន់",
+      "id": "kh-aliments-010",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "somlor",
+        "nompang",
+        "sut",
+        "saach-chruk"
+      ],
+      "why": "សម្លរ se lit « somlor » : soupe.",
+      "big": "សម្លរ",
+      "id": "kh-aliments-011",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "nompang",
+        "bonlae",
+        "saach",
+        "saach-ko"
+      ],
+      "why": "នំបុ័ង se lit « nompang » : pain.",
+      "big": "នំបុ័ង",
+      "id": "kh-aliments-012",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « œuf » en khmer ?",
+      "c": [
+        "ស៊ុត",
+        "បន្លែ",
+        "ត្រី",
+        "សាច់"
+      ],
+      "why": "« œuf » se dit ស៊ុត (« sut »).",
+      "kh": true,
+      "id": "kh-aliments-013",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "baay",
+        "saach-ko",
+        "sut",
+        "somlor"
+      ],
+      "why": "បាយ se lit « baay » : riz, repas.",
+      "big": "បាយ",
+      "id": "kh-aliments-014",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « soupe » en khmer ?",
+      "c": [
+        "សម្លរ",
+        "បន្លែ",
+        "សាច់គោ",
+        "សាច់មាន់"
+      ],
+      "why": "« soupe » se dit សម្លរ (« somlor »).",
+      "kh": true,
+      "id": "kh-aliments-015",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "poisson",
+        "pain",
+        "soupe",
+        "légumes"
+      ],
+      "why": "ត្រី se lit « trei » : poisson.",
+      "big": "ត្រី",
+      "id": "kh-aliments-016",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bœuf",
+        "riz, repas",
+        "poisson",
+        "porc"
+      ],
+      "why": "សាច់គោ se lit « saach-ko » : bœuf.",
+      "big": "សាច់គោ",
+      "id": "kh-aliments-017",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "saach-moan",
+        "bonlae",
+        "saach",
+        "saach-ko"
+      ],
+      "why": "សាច់មាន់ se lit « saach-moan » : poulet.",
+      "big": "សាច់មាន់",
+      "id": "kh-aliments-018",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bœuf » en khmer ?",
+      "c": [
+        "សាច់គោ",
+        "សាច់មាន់",
+        "បាយ",
+        "នំបុ័ង"
+      ],
+      "why": "« bœuf » se dit សាច់គោ (« saach-ko »).",
+      "kh": true,
+      "id": "kh-aliments-019",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "viande",
+        "poulet",
+        "pain",
+        "soupe"
+      ],
+      "why": "សាច់ se lit « saach » : viande.",
+      "big": "សាច់",
+      "id": "kh-aliments-020",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sut",
+        "bonlae",
+        "nompang",
+        "baay"
+      ],
+      "why": "ស៊ុត se lit « sut » : œuf.",
+      "big": "ស៊ុត",
+      "id": "kh-aliments-021",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "œuf",
+        "bœuf",
+        "poisson",
+        "légumes"
+      ],
+      "why": "ស៊ុត se lit « sut » : œuf.",
+      "big": "ស៊ុត",
+      "id": "kh-aliments-022",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « poulet » en khmer ?",
+      "c": [
+        "សាច់មាន់",
+        "បន្លែ",
+        "សាច់គោ",
+        "នំបុ័ង"
+      ],
+      "why": "« poulet » se dit សាច់មាន់ (« saach-moan »).",
+      "kh": true,
+      "id": "kh-aliments-023",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "porc",
+        "pain",
+        "poisson",
+        "légumes"
+      ],
+      "why": "សាច់ជ្រូក se lit « saach-chruk » : porc.",
+      "big": "សាច់ជ្រូក",
+      "id": "kh-aliments-024",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "trei",
+        "bonlae",
+        "somlor",
+        "sut"
+      ],
+      "why": "ត្រី se lit « trei » : poisson.",
+      "big": "ត្រី",
+      "id": "kh-aliments-025",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « viande » en khmer ?",
+      "c": [
+        "សាច់",
+        "សាច់មាន់",
+        "ត្រី",
+        "នំបុ័ង"
+      ],
+      "why": "« viande » se dit សាច់ (« saach »).",
+      "kh": true,
+      "id": "kh-aliments-026",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "riz, repas",
+        "viande",
+        "poisson",
+        "œuf"
+      ],
+      "why": "បាយ se lit « baay » : riz, repas.",
+      "big": "បាយ",
+      "id": "kh-aliments-027",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "saach",
+        "bonlae",
+        "sut",
+        "saach-chruk"
+      ],
+      "why": "សាច់ se lit « saach » : viande.",
+      "big": "សាច់",
+      "id": "kh-aliments-028",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pain » en khmer ?",
+      "c": [
+        "នំបុ័ង",
+        "សាច់មាន់",
+        "បាយ",
+        "សាច់"
+      ],
+      "why": "« pain » se dit នំបុ័ង (« nompang »).",
+      "kh": true,
+      "id": "kh-aliments-029",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "légumes",
+        "poulet",
+        "porc",
+        "viande"
+      ],
+      "why": "បន្លែ se lit « bonlae » : légumes.",
+      "big": "បន្លែ",
+      "id": "kh-aliments-030",
+      "cat": "aliments"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « fruit » en khmer ?",
+      "c": [
+        "ផ្លែឈើ",
+        "ដូង",
+        "ផ្លែប៉ោម",
+        "ចេក"
+      ],
+      "why": "« fruit » se dit ផ្លែឈើ (« phlae-chheu »).",
+      "kh": true,
+      "id": "kh-fruits-001",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « banane » en khmer ?",
+      "c": [
+        "ចេក",
+        "ស្វាយ",
+        "ល្ហុង",
+        "ទំពាំងបាយជូរ"
+      ],
+      "why": "« banane » se dit ចេក (« chek »).",
+      "kh": true,
+      "id": "kh-fruits-002",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ananas",
+        "noix de coco",
+        "fruit",
+        "raisin"
+      ],
+      "why": "ម្នាស់ se lit « mnoas » : ananas.",
+      "big": "ម្នាស់",
+      "id": "kh-fruits-003",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mangue » en khmer ?",
+      "c": [
+        "ស្វាយ",
+        "ល្ហុង",
+        "ទំពាំងបាយជូរ",
+        "ចេក"
+      ],
+      "why": "« mangue » se dit ស្វាយ (« svaay »).",
+      "kh": true,
+      "id": "kh-fruits-004",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chek",
+        "krouch",
+        "lhong",
+        "svaay"
+      ],
+      "why": "ចេក se lit « chek » : banane.",
+      "big": "ចេក",
+      "id": "kh-fruits-005",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « papaye » en khmer ?",
+      "c": [
+        "ល្ហុង",
+        "ស្វាយ",
+        "ម្នាស់",
+        "ទំពាំងបាយជូរ"
+      ],
+      "why": "« papaye » se dit ល្ហុង (« lhong »).",
+      "kh": true,
+      "id": "kh-fruits-006",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mangue",
+        "papaye",
+        "noix de coco",
+        "pomme"
+      ],
+      "why": "ស្វាយ se lit « svaay » : mangue.",
+      "big": "ស្វាយ",
+      "id": "kh-fruits-007",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « noix de coco » en khmer ?",
+      "c": [
+        "ដូង",
+        "ផ្លែប៉ោម",
+        "ក្រូច",
+        "ចេក"
+      ],
+      "why": "« noix de coco » se dit ដូង (« doung »).",
+      "kh": true,
+      "id": "kh-fruits-008",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ananas » en khmer ?",
+      "c": [
+        "ម្នាស់",
+        "ទំពាំងបាយជូរ",
+        "ដូង",
+        "ផ្លែឈើ"
+      ],
+      "why": "« ananas » se dit ម្នាស់ (« mnoas »).",
+      "kh": true,
+      "id": "kh-fruits-009",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "krouch",
+        "phlae-paom",
+        "lhong",
+        "tumpeang-baay-chuu"
+      ],
+      "why": "ក្រូច se lit « krouch » : orange.",
+      "big": "ក្រូច",
+      "id": "kh-fruits-010",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "orange",
+        "mangue",
+        "pomme",
+        "ananas"
+      ],
+      "why": "ក្រូច se lit « krouch » : orange.",
+      "big": "ក្រូច",
+      "id": "kh-fruits-011",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "doung",
+        "svaay",
+        "phlae-paom",
+        "lhong"
+      ],
+      "why": "ដូង se lit « doung » : noix de coco.",
+      "big": "ដូង",
+      "id": "kh-fruits-012",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mnoas",
+        "doung",
+        "svaay",
+        "chek"
+      ],
+      "why": "ម្នាស់ se lit « mnoas » : ananas.",
+      "big": "ម្នាស់",
+      "id": "kh-fruits-013",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "raisin",
+        "noix de coco",
+        "mangue",
+        "pomme"
+      ],
+      "why": "ទំពាំងបាយជូរ se lit « tumpeang-baay-chuu » : raisin.",
+      "big": "ទំពាំងបាយជូរ",
+      "id": "kh-fruits-014",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "noix de coco",
+        "fruit",
+        "pomme",
+        "orange"
+      ],
+      "why": "ដូង se lit « doung » : noix de coco.",
+      "big": "ដូង",
+      "id": "kh-fruits-015",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "fruit",
+        "orange",
+        "mangue",
+        "ananas"
+      ],
+      "why": "ផ្លែឈើ se lit « phlae-chheu » : fruit.",
+      "big": "ផ្លែឈើ",
+      "id": "kh-fruits-016",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « orange » en khmer ?",
+      "c": [
+        "ក្រូច",
+        "ចេក",
+        "ទំពាំងបាយជូរ",
+        "ដូង"
+      ],
+      "why": "« orange » se dit ក្រូច (« krouch »).",
+      "kh": true,
+      "id": "kh-fruits-017",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tumpeang-baay-chuu",
+        "doung",
+        "phlae-chheu",
+        "svaay"
+      ],
+      "why": "ទំពាំងបាយជូរ se lit « tumpeang-baay-chuu » : raisin.",
+      "big": "ទំពាំងបាយជូរ",
+      "id": "kh-fruits-018",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phlae-paom",
+        "doung",
+        "svaay",
+        "phlae-chheu"
+      ],
+      "why": "ផ្លែប៉ោម se lit « phlae-paom » : pomme.",
+      "big": "ផ្លែប៉ោម",
+      "id": "kh-fruits-019",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "lhong",
+        "chek",
+        "tumpeang-baay-chuu",
+        "phlae-paom"
+      ],
+      "why": "ល្ហុង se lit « lhong » : papaye.",
+      "big": "ល្ហុង",
+      "id": "kh-fruits-020",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pomme",
+        "noix de coco",
+        "ananas",
+        "papaye"
+      ],
+      "why": "ផ្លែប៉ោម se lit « phlae-paom » : pomme.",
+      "big": "ផ្លែប៉ោម",
+      "id": "kh-fruits-021",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "papaye",
+        "ananas",
+        "banane",
+        "mangue"
+      ],
+      "why": "ល្ហុង se lit « lhong » : papaye.",
+      "big": "ល្ហុង",
+      "id": "kh-fruits-022",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "svaay",
+        "lhong",
+        "tumpeang-baay-chuu",
+        "doung"
+      ],
+      "why": "ស្វាយ se lit « svaay » : mangue.",
+      "big": "ស្វាយ",
+      "id": "kh-fruits-023",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pomme » en khmer ?",
+      "c": [
+        "ផ្លែប៉ោម",
+        "ដូង",
+        "ផ្លែឈើ",
+        "ម្នាស់"
+      ],
+      "why": "« pomme » se dit ផ្លែប៉ោម (« phlae-paom »).",
+      "kh": true,
+      "id": "kh-fruits-024",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « raisin » en khmer ?",
+      "c": [
+        "ទំពាំងបាយជូរ",
+        "ស្វាយ",
+        "ចេក",
+        "ល្ហុង"
+      ],
+      "why": "« raisin » se dit ទំពាំងបាយជូរ (« tumpeang-baay-chuu »).",
+      "kh": true,
+      "id": "kh-fruits-025",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "banane",
+        "noix de coco",
+        "raisin",
+        "papaye"
+      ],
+      "why": "ចេក se lit « chek » : banane.",
+      "big": "ចេក",
+      "id": "kh-fruits-026",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phlae-chheu",
+        "svaay",
+        "phlae-paom",
+        "chek"
+      ],
+      "why": "ផ្លែឈើ se lit « phlae-chheu » : fruit.",
+      "big": "ផ្លែឈើ",
+      "id": "kh-fruits-027",
+      "cat": "fruits"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « avoir soif » en khmer ?",
+      "c": [
+        "ស្រេកទឹក",
+        "ផឹក",
+        "តែ",
+        "កាហ្វេ"
+      ],
+      "why": "« avoir soif » se dit ស្រេកទឹក (« srek-tuk »).",
+      "kh": true,
+      "id": "kh-boissons-001",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "jus d'orange",
+        "lait",
+        "sucre",
+        "boire"
+      ],
+      "why": "ទឹកក្រូច se lit « tuk-krouch » : jus d'orange.",
+      "big": "ទឹកក្រូច",
+      "id": "kh-boissons-002",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "sucre",
+        "lait",
+        "thé",
+        "café"
+      ],
+      "why": "ស្ករ se lit « skaa » : sucre.",
+      "big": "ស្ករ",
+      "id": "kh-boissons-003",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « lait » en khmer ?",
+      "c": [
+        "ទឹកដោះគោ",
+        "កាហ្វេ",
+        "ស្រេកទឹក",
+        "ផឹក"
+      ],
+      "why": "« lait » se dit ទឹកដោះគោ (« tuk-doh-ko »).",
+      "kh": true,
+      "id": "kh-boissons-004",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tuk-kok",
+        "tuk-krouch",
+        "tuk",
+        "skaa"
+      ],
+      "why": "ទឹកកក se lit « tuk-kok » : glace, glaçons.",
+      "big": "ទឹកកក",
+      "id": "kh-boissons-005",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tae",
+        "tuk",
+        "tuk-doh-ko",
+        "bia"
+      ],
+      "why": "តែ se lit « tae » : thé.",
+      "big": "តែ",
+      "id": "kh-boissons-006",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kafe",
+        "srek-tuk",
+        "tuk-krouch",
+        "skaa"
+      ],
+      "why": "កាហ្វេ se lit « kafe » : café.",
+      "big": "កាហ្វេ",
+      "id": "kh-boissons-007",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « sucre » en khmer ?",
+      "c": [
+        "ស្ករ",
+        "តែ",
+        "ទឹកក្រូច",
+        "បៀរ"
+      ],
+      "why": "« sucre » se dit ស្ករ (« skaa »).",
+      "kh": true,
+      "id": "kh-boissons-008",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "skaa",
+        "phuek",
+        "kafe",
+        "tuk-kok"
+      ],
+      "why": "ស្ករ se lit « skaa » : sucre.",
+      "big": "ស្ករ",
+      "id": "kh-boissons-009",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tuk-krouch",
+        "kafe",
+        "srek-tuk",
+        "tae"
+      ],
+      "why": "ទឹកក្រូច se lit « tuk-krouch » : jus d'orange.",
+      "big": "ទឹកក្រូច",
+      "id": "kh-boissons-010",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "glace, glaçons",
+        "thé",
+        "café",
+        "avoir soif"
+      ],
+      "why": "ទឹកកក se lit « tuk-kok » : glace, glaçons.",
+      "big": "ទឹកកក",
+      "id": "kh-boissons-011",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "café",
+        "boire",
+        "lait",
+        "sucre"
+      ],
+      "why": "កាហ្វេ se lit « kafe » : café.",
+      "big": "កាហ្វេ",
+      "id": "kh-boissons-012",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "thé",
+        "lait",
+        "eau",
+        "jus d'orange"
+      ],
+      "why": "តែ se lit « tae » : thé.",
+      "big": "តែ",
+      "id": "kh-boissons-013",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "boire",
+        "thé",
+        "avoir soif",
+        "glace, glaçons"
+      ],
+      "why": "ផឹក se lit « phuek » : boire.",
+      "big": "ផឹក",
+      "id": "kh-boissons-014",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "avoir soif",
+        "boire",
+        "sucre",
+        "café"
+      ],
+      "why": "ស្រេកទឹក se lit « srek-tuk » : avoir soif.",
+      "big": "ស្រេកទឹក",
+      "id": "kh-boissons-015",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phuek",
+        "kafe",
+        "bia",
+        "tuk-krouch"
+      ],
+      "why": "ផឹក se lit « phuek » : boire.",
+      "big": "ផឹក",
+      "id": "kh-boissons-016",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tuk-doh-ko",
+        "srek-tuk",
+        "kafe",
+        "skaa"
+      ],
+      "why": "ទឹកដោះគោ se lit « tuk-doh-ko » : lait.",
+      "big": "ទឹកដោះគោ",
+      "id": "kh-boissons-017",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bière",
+        "avoir soif",
+        "boire",
+        "glace, glaçons"
+      ],
+      "why": "បៀរ se lit « bia » : bière.",
+      "big": "បៀរ",
+      "id": "kh-boissons-018",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « café » en khmer ?",
+      "c": [
+        "កាហ្វេ",
+        "ទឹកដោះគោ",
+        "បៀរ",
+        "ទឹកកក"
+      ],
+      "why": "« café » se dit កាហ្វេ (« kafe »).",
+      "kh": true,
+      "id": "kh-boissons-019",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "eau",
+        "lait",
+        "avoir soif",
+        "sucre"
+      ],
+      "why": "ទឹក se lit « tuk » : eau.",
+      "big": "ទឹក",
+      "id": "kh-boissons-020",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bière » en khmer ?",
+      "c": [
+        "បៀរ",
+        "ទឹកដោះគោ",
+        "តែ",
+        "ទឹកកក"
+      ],
+      "why": "« bière » se dit បៀរ (« bia »).",
+      "kh": true,
+      "id": "kh-boissons-021",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bia",
+        "kafe",
+        "tuk",
+        "phuek"
+      ],
+      "why": "បៀរ se lit « bia » : bière.",
+      "big": "បៀរ",
+      "id": "kh-boissons-022",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « eau » en khmer ?",
+      "c": [
+        "ទឹក",
+        "ទឹកដោះគោ",
+        "កាហ្វេ",
+        "បៀរ"
+      ],
+      "why": "« eau » se dit ទឹក (« tuk »).",
+      "kh": true,
+      "id": "kh-boissons-023",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « glace, glaçons » en khmer ?",
+      "c": [
+        "ទឹកកក",
+        "ផឹក",
+        "បៀរ",
+        "ទឹកក្រូច"
+      ],
+      "why": "« glace, glaçons » se dit ទឹកកក (« tuk-kok »).",
+      "kh": true,
+      "id": "kh-boissons-024",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tuk",
+        "tuk-doh-ko",
+        "tuk-krouch",
+        "tuk-kok"
+      ],
+      "why": "ទឹក se lit « tuk » : eau.",
+      "big": "ទឹក",
+      "id": "kh-boissons-025",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « thé » en khmer ?",
+      "c": [
+        "តែ",
+        "ទឹកដោះគោ",
+        "កាហ្វេ",
+        "ផឹក"
+      ],
+      "why": "« thé » se dit តែ (« tae »).",
+      "kh": true,
+      "id": "kh-boissons-026",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « jus d'orange » en khmer ?",
+      "c": [
+        "ទឹកក្រូច",
+        "ផឹក",
+        "តែ",
+        "ទឹក"
+      ],
+      "why": "« jus d'orange » se dit ទឹកក្រូច (« tuk-krouch »).",
+      "kh": true,
+      "id": "kh-boissons-027",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "lait",
+        "avoir soif",
+        "eau",
+        "sucre"
+      ],
+      "why": "ទឹកដោះគោ se lit « tuk-doh-ko » : lait.",
+      "big": "ទឹកដោះគោ",
+      "id": "kh-boissons-028",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « boire » en khmer ?",
+      "c": [
+        "ផឹក",
+        "បៀរ",
+        "ទឹកកក",
+        "ទឹក"
+      ],
+      "why": "« boire » se dit ផឹក (« phuek »).",
+      "kh": true,
+      "id": "kh-boissons-029",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "srek-tuk",
+        "bia",
+        "tuk",
+        "phuek"
+      ],
+      "why": "ស្រេកទឹក se lit « srek-tuk » : avoir soif.",
+      "big": "ស្រេកទឹក",
+      "id": "kh-boissons-030",
+      "cat": "boissons"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "hoer",
+        "prai",
+        "chhngainh",
+        "chhaet"
+      ],
+      "why": "ហឹរ se lit « hoer » : piquant.",
+      "big": "ហឹរ",
+      "id": "kh-gouts-001",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chuu",
+        "prai",
+        "chhaet",
+        "lveng"
+      ],
+      "why": "ជូរ se lit « chuu » : acide.",
+      "big": "ជូរ",
+      "id": "kh-gouts-002",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "salé",
+        "froid",
+        "amer",
+        "avoir faim"
+      ],
+      "why": "ប្រៃ se lit « prai » : salé.",
+      "big": "ប្រៃ",
+      "id": "kh-gouts-003",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "lveng",
+        "phaem",
+        "trachak",
+        "chhngainh"
+      ],
+      "why": "ល្វីង se lit « lveng » : amer.",
+      "big": "ល្វីង",
+      "id": "kh-gouts-004",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « chaud » en khmer ?",
+      "c": [
+        "ក្តៅ",
+        "ឆ្ងាញ់",
+        "ល្វីង",
+        "ផ្អែម"
+      ],
+      "why": "« chaud » se dit ក្តៅ (« kdau »).",
+      "kh": true,
+      "id": "kh-gouts-005",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "trachak",
+        "hoer",
+        "prai",
+        "chhaet"
+      ],
+      "why": "ត្រជាក់ se lit « trachak » : froid.",
+      "big": "ត្រជាក់",
+      "id": "kh-gouts-006",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "sucré",
+        "acide",
+        "froid",
+        "délicieux"
+      ],
+      "why": "ផ្អែម se lit « phaem » : sucré.",
+      "big": "ផ្អែម",
+      "id": "kh-gouts-007",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "rassasié",
+        "acide",
+        "chaud",
+        "amer"
+      ],
+      "why": "ឆ្អែត se lit « chhaet » : rassasié.",
+      "big": "ឆ្អែត",
+      "id": "kh-gouts-008",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "prai",
+        "lveng",
+        "khleaan",
+        "chhaet"
+      ],
+      "why": "ប្រៃ se lit « prai » : salé.",
+      "big": "ប្រៃ",
+      "id": "kh-gouts-009",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "acide",
+        "rassasié",
+        "froid",
+        "délicieux"
+      ],
+      "why": "ជូរ se lit « chuu » : acide.",
+      "big": "ជូរ",
+      "id": "kh-gouts-010",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "avoir faim",
+        "piquant",
+        "salé",
+        "chaud"
+      ],
+      "why": "ឃ្លាន se lit « khleaan » : avoir faim.",
+      "big": "ឃ្លាន",
+      "id": "kh-gouts-011",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « sucré » en khmer ?",
+      "c": [
+        "ផ្អែម",
+        "ជូរ",
+        "ប្រៃ",
+        "ហឹរ"
+      ],
+      "why": "« sucré » se dit ផ្អែម (« phaem »).",
+      "kh": true,
+      "id": "kh-gouts-012",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "amer",
+        "rassasié",
+        "avoir faim",
+        "salé"
+      ],
+      "why": "ល្វីង se lit « lveng » : amer.",
+      "big": "ល្វីង",
+      "id": "kh-gouts-013",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « amer » en khmer ?",
+      "c": [
+        "ល្វីង",
+        "ក្តៅ",
+        "ត្រជាក់",
+        "ផ្អែម"
+      ],
+      "why": "« amer » se dit ល្វីង (« lveng »).",
+      "kh": true,
+      "id": "kh-gouts-014",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « avoir faim » en khmer ?",
+      "c": [
+        "ឃ្លាន",
+        "ប្រៃ",
+        "ឆ្ងាញ់",
+        "ហឹរ"
+      ],
+      "why": "« avoir faim » se dit ឃ្លាន (« khleaan »).",
+      "kh": true,
+      "id": "kh-gouts-015",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « rassasié » en khmer ?",
+      "c": [
+        "ឆ្អែត",
+        "ប្រៃ",
+        "ឃ្លាន",
+        "ល្វីង"
+      ],
+      "why": "« rassasié » se dit ឆ្អែត (« chhaet »).",
+      "kh": true,
+      "id": "kh-gouts-016",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "chaud",
+        "froid",
+        "délicieux",
+        "acide"
+      ],
+      "why": "ក្តៅ se lit « kdau » : chaud.",
+      "big": "ក្តៅ",
+      "id": "kh-gouts-017",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « piquant » en khmer ?",
+      "c": [
+        "ហឹរ",
+        "ប្រៃ",
+        "ឆ្ងាញ់",
+        "ជូរ"
+      ],
+      "why": "« piquant » se dit ហឹរ (« hoer »).",
+      "kh": true,
+      "id": "kh-gouts-018",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phaem",
+        "chhngainh",
+        "prai",
+        "chuu"
+      ],
+      "why": "ផ្អែម se lit « phaem » : sucré.",
+      "big": "ផ្អែម",
+      "id": "kh-gouts-019",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « froid » en khmer ?",
+      "c": [
+        "ត្រជាក់",
+        "ផ្អែម",
+        "ជូរ",
+        "ឃ្លាន"
+      ],
+      "why": "« froid » se dit ត្រជាក់ (« trachak »).",
+      "kh": true,
+      "id": "kh-gouts-020",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "froid",
+        "acide",
+        "délicieux",
+        "chaud"
+      ],
+      "why": "ត្រជាក់ se lit « trachak » : froid.",
+      "big": "ត្រជាក់",
+      "id": "kh-gouts-021",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « salé » en khmer ?",
+      "c": [
+        "ប្រៃ",
+        "ក្តៅ",
+        "ត្រជាក់",
+        "ហឹរ"
+      ],
+      "why": "« salé » se dit ប្រៃ (« prai »).",
+      "kh": true,
+      "id": "kh-gouts-022",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhaet",
+        "khleaan",
+        "phaem",
+        "kdau"
+      ],
+      "why": "ឆ្អែត se lit « chhaet » : rassasié.",
+      "big": "ឆ្អែត",
+      "id": "kh-gouts-023",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khleaan",
+        "phaem",
+        "trachak",
+        "lveng"
+      ],
+      "why": "ឃ្លាន se lit « khleaan » : avoir faim.",
+      "big": "ឃ្លាន",
+      "id": "kh-gouts-024",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "délicieux",
+        "acide",
+        "salé",
+        "sucré"
+      ],
+      "why": "ឆ្ងាញ់ se lit « chhngainh » : délicieux.",
+      "big": "ឆ្ងាញ់",
+      "id": "kh-gouts-025",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « délicieux » en khmer ?",
+      "c": [
+        "ឆ្ងាញ់",
+        "ផ្អែម",
+        "ក្តៅ",
+        "ល្វីង"
+      ],
+      "why": "« délicieux » se dit ឆ្ងាញ់ (« chhngainh »).",
+      "kh": true,
+      "id": "kh-gouts-026",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « acide » en khmer ?",
+      "c": [
+        "ជូរ",
+        "ឆ្ងាញ់",
+        "ឆ្អែត",
+        "ល្វីង"
+      ],
+      "why": "« acide » se dit ជូរ (« chuu »).",
+      "kh": true,
+      "id": "kh-gouts-027",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kdau",
+        "lveng",
+        "phaem",
+        "hoer"
+      ],
+      "why": "ក្តៅ se lit « kdau » : chaud.",
+      "big": "ក្តៅ",
+      "id": "kh-gouts-028",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhngainh",
+        "kdau",
+        "trachak",
+        "khleaan"
+      ],
+      "why": "ឆ្ងាញ់ se lit « chhngainh » : délicieux.",
+      "big": "ឆ្ងាញ់",
+      "id": "kh-gouts-029",
+      "cat": "gouts"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "piquant",
+        "avoir faim",
+        "rassasié",
+        "délicieux"
+      ],
+      "why": "ហឹរ se lit « hoer » : piquant.",
+      "big": "ហឹរ",
+      "id": "kh-gouts-030",
+      "cat": "gouts"
+    }
+  ]
+}

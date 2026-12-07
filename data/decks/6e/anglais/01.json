@@ -1,0 +1,371 @@
+[
+  {
+    "id": "e001",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Comment dit-on « une armoire, un placard » en anglais ?",
+    "c": [
+      "a closet",
+      "a carpet",
+      "a lamp",
+      "a night table"
+    ],
+    "why": "A cupboard ou a closet : une armoire, un placard."
+  },
+  {
+    "id": "e002",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Que signifie « shelves » ?",
+    "c": [
+      "des étagères",
+      "des lampes",
+      "des tapis",
+      "des peluches"
+    ],
+    "why": "Shelves = étagères (pluriel de shelf)."
+  },
+  {
+    "id": "e003",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Que signifie « a rug » ?",
+    "c": [
+      "un tapis",
+      "une lampe",
+      "un bureau",
+      "une table basse"
+    ],
+    "why": "A carpet ou a rug : un tapis."
+  },
+  {
+    "id": "e004",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Comment dit-on « une table de nuit » ?",
+    "c": [
+      "a night table",
+      "a coffee table",
+      "a desk",
+      "a cupboard"
+    ],
+    "why": "A night table : à côté du lit."
+  },
+  {
+    "id": "e005",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Comment dit-on « des peluches » ?",
+    "c": [
+      "soft toys",
+      "shelves",
+      "books",
+      "cds"
+    ],
+    "why": "Soft toys = peluches."
+  },
+  {
+    "id": "e006",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Que signifie « a lamp » ?",
+    "c": [
+      "une lampe",
+      "une armoire",
+      "un tapis",
+      "un lit"
+    ],
+    "why": "A lamp = une lampe."
+  },
+  {
+    "id": "e007",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Que signifie « the floor » ?",
+    "c": [
+      "le sol",
+      "le plafond",
+      "la fenêtre",
+      "le jardin"
+    ],
+    "why": "On the floor = par terre, sur le sol."
+  },
+  {
+    "id": "e008",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Que signifie « a coffee table » ?",
+    "c": [
+      "une table basse",
+      "une table de nuit",
+      "un bureau",
+      "une étagère"
+    ],
+    "why": "A coffee table = une table basse."
+  },
+  {
+    "id": "e009",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Que signifie « messy » ?",
+    "c": [
+      "en désordre",
+      "propre",
+      "coloré",
+      "grand"
+    ],
+    "why": "Julie's bedroom's messy : la chambre de Julie est en désordre."
+  },
+  {
+    "id": "e010",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Que signifie « colourful » ?",
+    "c": [
+      "coloré",
+      "en désordre",
+      "petit",
+      "sombre"
+    ],
+    "why": "Colourful = coloré."
+  },
+  {
+    "id": "e011",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Complète : There ___ a desk in the bedroom.",
+    "c": [
+      "is",
+      "are",
+      "am",
+      "be"
+    ],
+    "why": "Un seul objet → There is (There's)."
+  },
+  {
+    "id": "e012",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Complète : There ___ books on the shelves.",
+    "c": [
+      "are",
+      "is",
+      "am",
+      "be"
+    ],
+    "why": "Plusieurs objets → There are."
+  },
+  {
+    "id": "e013",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Complète : There ___ cds on the floor.",
+    "c": [
+      "are",
+      "is",
+      "am",
+      "be"
+    ],
+    "why": "Cds est un pluriel → There are."
+  },
+  {
+    "id": "e014",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "« on the left » signifie…",
+    "c": [
+      "à gauche",
+      "à droite",
+      "sous",
+      "entre"
+    ],
+    "why": "On the left = à gauche."
+  },
+  {
+    "id": "e015",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "« on the right » signifie…",
+    "c": [
+      "à droite",
+      "à gauche",
+      "sur",
+      "à côté de"
+    ],
+    "why": "On the right = à droite."
+  },
+  {
+    "id": "e016",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "« next to » signifie…",
+    "c": [
+      "à côté de",
+      "sous",
+      "entre",
+      "dans"
+    ],
+    "why": "Next to = à côté de."
+  },
+  {
+    "id": "e017",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "« under » signifie…",
+    "c": [
+      "sous",
+      "sur",
+      "entre",
+      "à côté de"
+    ],
+    "why": "Under = sous."
+  },
+  {
+    "id": "e018",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "« between » signifie…",
+    "c": [
+      "entre",
+      "sous",
+      "sur",
+      "dans"
+    ],
+    "why": "Between = entre."
+  },
+  {
+    "id": "e019",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Comment est la chambre de Julie ?",
+    "c": [
+      "messy, colourful and big",
+      "tidy and small",
+      "dark and tiny",
+      "empty and white"
+    ],
+    "why": "Julie's bedroom's messy. It's colourful and big."
+  },
+  {
+    "id": "e020",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Où est le chat de Julie ?",
+    "c": [
+      "on the closet",
+      "under the bed",
+      "in the garden",
+      "next to the desk"
+    ],
+    "why": "She has a cat. It's on the closet."
+  },
+  {
+    "id": "e021",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Où est la table basse ?",
+    "c": [
+      "next to the desk",
+      "on the floor",
+      "on the shelves",
+      "under the bed"
+    ],
+    "why": "There's a coffee table next to the desk."
+  },
+  {
+    "id": "e022",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Où sont les livres ?",
+    "c": [
+      "on the shelves",
+      "on the floor",
+      "in the garden",
+      "next to the lamp"
+    ],
+    "why": "There are books on the shelves."
+  },
+  {
+    "id": "e023",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Où sont les cds ?",
+    "c": [
+      "on the floor",
+      "on the shelves",
+      "on the closet",
+      "in the garden"
+    ],
+    "why": "There are cds on the floor."
+  },
+  {
+    "id": "e024",
+    "t": "m",
+    "cat": "bedroom",
+    "q": "Que voit Julie depuis sa chambre ?",
+    "c": [
+      "a garden",
+      "a street",
+      "a park",
+      "a river"
+    ],
+    "why": "I can see a garden."
+  },
+  {
+    "id": "e025",
+    "t": "t",
+    "cat": "bedroom",
+    "q": "Traduis en anglais : un bureau",
+    "a": [
+      "desk",
+      "a desk"
+    ],
+    "show": "a desk",
+    "why": "Un bureau = a desk."
+  },
+  {
+    "id": "e026",
+    "t": "t",
+    "cat": "bedroom",
+    "q": "Traduis en anglais : un lit",
+    "a": [
+      "bed",
+      "a bed"
+    ],
+    "show": "a bed",
+    "why": "Un lit = a bed."
+  },
+  {
+    "id": "e027",
+    "t": "t",
+    "cat": "bedroom",
+    "q": "Complète : There ___ a computer. (is / are)",
+    "a": [
+      "is"
+    ],
+    "show": "is",
+    "why": "Un seul ordinateur → There is."
+  },
+  {
+    "id": "e028",
+    "t": "t",
+    "cat": "bedroom",
+    "q": "Complète : There ___ soft toys on the bed. (is / are)",
+    "a": [
+      "are"
+    ],
+    "show": "are",
+    "why": "Soft toys est un pluriel → There are."
+  },
+  {
+    "id": "e029",
+    "t": "t",
+    "cat": "bedroom",
+    "q": "Complète : The coffee table is ___ to the desk. (à côté)",
+    "a": [
+      "next"
+    ],
+    "show": "next",
+    "why": "Next to = à côté de."
+  }
+]

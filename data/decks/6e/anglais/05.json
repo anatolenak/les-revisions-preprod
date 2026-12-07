@@ -1,0 +1,219 @@
+[
+  {
+    "id": "e118",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Quand célèbre-t-on Thanksgiving aux États-Unis ?",
+    "c": [
+      "le quatrième jeudi de novembre",
+      "le 4 novembre",
+      "le 25 décembre",
+      "le 4 juillet"
+    ],
+    "why": "It is celebrated on the fourth Thursday in November."
+  },
+  {
+    "id": "e119",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "En quelle année a eu lieu le premier festin de Thanksgiving ?",
+    "c": [
+      "1621",
+      "1492",
+      "1776",
+      "1945"
+    ],
+    "why": "1621 : the first feast."
+  },
+  {
+    "id": "e120",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Entre qui a eu lieu le premier festin ?",
+    "c": [
+      "les colons anglais (pèlerins) et les Amérindiens",
+      "les Français et les Espagnols",
+      "les Américains et les Mexicains",
+      "les Anglais et les habitants de l'Inde"
+    ],
+    "why": "English settlers (Pilgrims) and Native Americans."
+  },
+  {
+    "id": "e121",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Qu'ont-ils célébré ensemble ?",
+    "c": [
+      "une bonne récolte",
+      "la fin d'une guerre",
+      "Noël",
+      "un mariage"
+    ],
+    "why": "They celebrated a good harvest together."
+  },
+  {
+    "id": "e122",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Quel est le plat principal du repas traditionnel ?",
+    "c": [
+      "roast turkey",
+      "fish and chips",
+      "pizza",
+      "hamburger"
+    ],
+    "why": "Traditional meal : roast turkey, corn, potatoes, sweet potatoes, bread, pumpkin pie."
+  },
+  {
+    "id": "e123",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Quel dessert mange-t-on traditionnellement ?",
+    "c": [
+      "pumpkin pie",
+      "chocolate cake",
+      "apple crumble",
+      "ice cream"
+    ],
+    "why": "Pumpkin pie = tarte à la citrouille."
+  },
+  {
+    "id": "e124",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Que signifie « turkey » ?",
+    "c": [
+      "dinde",
+      "poulet",
+      "canard",
+      "oie"
+    ],
+    "why": "Turkey = dinde."
+  },
+  {
+    "id": "e125",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Que signifie « harvest » ?",
+    "c": [
+      "récolte",
+      "fête",
+      "repas",
+      "défilé"
+    ],
+    "why": "Harvest = récolte."
+  },
+  {
+    "id": "e126",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Que signifie « pilgrims » ?",
+    "c": [
+      "pèlerins",
+      "indiens",
+      "marins",
+      "fermiers"
+    ],
+    "why": "Pilgrims = pèlerins."
+  },
+  {
+    "id": "e127",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Que signifie « thankful » ?",
+    "c": [
+      "reconnaissant",
+      "affamé",
+      "fatigué",
+      "joyeux"
+    ],
+    "why": "Thankful = reconnaissant."
+  },
+  {
+    "id": "e128",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Que signifie « pumpkin pie » ?",
+    "c": [
+      "tarte à la citrouille",
+      "tarte aux pommes",
+      "gâteau au chocolat",
+      "soupe de citrouille"
+    ],
+    "why": "Pumpkin pie."
+  },
+  {
+    "id": "e129",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Que signifie « corn » ?",
+    "c": [
+      "maïs",
+      "blé",
+      "riz",
+      "pomme de terre"
+    ],
+    "why": "Corn = maïs."
+  },
+  {
+    "id": "e130",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Que signifie « parade » ?",
+    "c": [
+      "défilé",
+      "repas",
+      "match",
+      "cadeau"
+    ],
+    "why": "Parade = défilé."
+  },
+  {
+    "id": "e131",
+    "t": "m",
+    "cat": "thanksgiving",
+    "q": "Que fait-on à Thanksgiving ?",
+    "c": [
+      "dîner en famille, dire merci, regarder des défilés et du football",
+      "faire un feu d'artifice",
+      "échanger des cadeaux",
+      "se déguiser"
+    ],
+    "why": "Family dinner, say thank you, watch parades and football games."
+  },
+  {
+    "id": "e132",
+    "t": "t",
+    "cat": "thanksgiving",
+    "q": "Complète : It is celebrated on the ___ Thursday in November.",
+    "a": [
+      "fourth"
+    ],
+    "show": "fourth",
+    "why": "Le quatrième jeudi : the fourth Thursday."
+  },
+  {
+    "id": "e133",
+    "t": "t",
+    "cat": "thanksgiving",
+    "q": "Traduis en anglais : une récolte",
+    "a": [
+      "harvest",
+      "a harvest"
+    ],
+    "show": "harvest",
+    "why": "Harvest = récolte."
+  },
+  {
+    "id": "e134",
+    "t": "t",
+    "cat": "thanksgiving",
+    "q": "Traduis en anglais : une dinde",
+    "a": [
+      "turkey",
+      "a turkey"
+    ],
+    "show": "turkey",
+    "why": "Turkey = dinde."
+  }
+]

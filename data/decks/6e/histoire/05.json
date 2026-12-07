@@ -1,0 +1,536 @@
+[
+  {
+    "id": "q064",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Quand apparaissent les premières écritures ?",
+    "c": [
+      "À la fin du IVe millénaire av. J.-C.",
+      "Au Ier siècle",
+      "Au IIe millénaire av. J.-C.",
+      "Au Moyen Âge"
+    ],
+    "why": "Elles apparaissent en Mésopotamie et en Égypte à la fin du IVe millénaire."
+  },
+  {
+    "id": "q065",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Dans quel millénaire (écris-le en chiffres romains) apparaissent les premières écritures ?",
+    "a": [
+      "ive",
+      "iv",
+      "ive millénaire",
+      "iv millénaire",
+      "4e millénaire",
+      "4e"
+    ],
+    "show": "IVe",
+    "why": "À la fin du IVe millénaire av. J.-C."
+  },
+  {
+    "id": "q066",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Dans quelles régions sont apparues les premières écritures ?",
+    "c": [
+      "En Mésopotamie et en Égypte",
+      "En Gaule et en Grèce",
+      "En Chine et au Japon",
+      "En Amérique et en Afrique"
+    ],
+    "why": "Les deux plus anciennes écritures sont mésopotamienne et égyptienne."
+  },
+  {
+    "id": "q067",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Où a été inventée l’écriture en Mésopotamie ?",
+    "c": [
+      "Dans le sud de la Mésopotamie",
+      "Au nord de l’Égypte",
+      "En Gaule",
+      "Sur le Nil"
+    ],
+    "why": "L’écriture a été inventée dans le sud de la Mésopotamie vers 3300 av. J.-C."
+  },
+  {
+    "id": "q068",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Quand l’écriture est-elle inventée en Mésopotamie ?",
+    "c": [
+      "Vers 3300 av. J.-C.",
+      "Vers 2000 av. J.-C.",
+      "Vers 1500 av. J.-C.",
+      "Vers 500 av. J.-C."
+    ],
+    "why": "Vers 3300 av. J.-C."
+  },
+  {
+    "id": "q069",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Comment appelle-t-on un petit dessin qui représente un objet ?",
+    "a": [
+      "pictogramme",
+      "pictogrammes"
+    ],
+    "show": "pictogramme",
+    "why": "La première écriture est faite de pictogrammes."
+  },
+  {
+    "id": "q070",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Comment appelle-t-on les signes en forme de coins utilisés en Mésopotamie ?",
+    "a": [
+      "cunéiforme",
+      "cunéiformes",
+      "signes cunéiformes",
+      "écriture cunéiforme"
+    ],
+    "show": "cunéiforme",
+    "why": "Les signes cunéiformes apparaissent vers 3000 av. J.-C."
+  },
+  {
+    "id": "q071",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Sur quel matériau les cunéiformes sont-ils écrits ?",
+    "a": [
+      "argile",
+      "tablette d’argile",
+      "tablettes d’argile"
+    ],
+    "show": "argile",
+    "why": "Ils sont tracés sur des tablettes d’argile."
+  },
+  {
+    "id": "q072",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Avec quoi trace-t-on les cunéiformes sur l’argile ?",
+    "c": [
+      "Des roseaux taillés",
+      "Des plumes d’oie",
+      "Des pinceaux",
+      "Des ciseaux en bronze"
+    ],
+    "why": "Les scribes utilisent des roseaux taillés."
+  },
+  {
+    "id": "q073",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "À quoi servaient les tablettes cunéiformes ?",
+    "c": [
+      "Inventaires, contrats, lois et légendes",
+      "Seulement à décorer",
+      "À fabriquer des vases",
+      "À construire des tours"
+    ],
+    "why": "Elles servaient à tenir des inventaires, fixer les contrats, les lois, les légendes…"
+  },
+  {
+    "id": "q074",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Que contient la tablette de 2360 av. J.-C. du Louvre ?",
+    "c": [
+      "L’inventaire d’un troupeau d’ânes",
+      "Une loi",
+      "Une prière au roi",
+      "Un poème d’amour"
+    ],
+    "why": "C’est l’inventaire en cunéiforme d’un troupeau d’ânes."
+  },
+  {
+    "id": "q075",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Que contient la tablette de 3300 av. J.-C. du Louvre ?",
+    "c": [
+      "Des pictogrammes",
+      "Des hiéroglyphes",
+      "Des lettres latines",
+      "Des signes alphabétiques"
+    ],
+    "why": "Cette tablette en argile est un exemple de pictogrammes mésopotamiens."
+  },
+  {
+    "id": "q076",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Comment appelle-t-on le métier de celui qui écrit ?",
+    "a": [
+      "scribe"
+    ],
+    "show": "scribe",
+    "why": "Un scribe a pour métier d’écrire."
+  },
+  {
+    "id": "q077",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Comment appelle-t-on l’écriture utilisée par les Égyptiens ?",
+    "a": [
+      "hiéroglyphes",
+      "hiéroglyphe",
+      "écriture hiéroglyphique"
+    ],
+    "show": "hiéroglyphes",
+    "why": "Les hiéroglyphes apparaissent vers 3200 av. J.-C. en Égypte."
+  },
+  {
+    "id": "q078",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Que veut dire « hieros » dans le mot hiéroglyphe ?",
+    "c": [
+      "Sacré",
+      "Soleil",
+      "Roi",
+      "Pierre"
+    ],
+    "why": "Hiéroglyphe vient du grec hieros « sacré » et glyphein « écrire »."
+  },
+  {
+    "id": "q079",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Quand les hiéroglyphes apparaissent-ils en Égypte ?",
+    "c": [
+      "Vers 3200 av. J.-C.",
+      "Vers 2000 av. J.-C.",
+      "Vers 1000 av. J.-C.",
+      "Vers 500 av. J.-C."
+    ],
+    "why": "Vers 3200 av. J.-C."
+  },
+  {
+    "id": "q080",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Environ combien de hiéroglyphes comporte l’écriture égyptienne ? (nombre seulement)",
+    "a": [
+      "5000",
+      "5 000"
+    ],
+    "show": "5000",
+    "why": "L’écriture égyptienne comprend 5 000 hiéroglyphes."
+  },
+  {
+    "id": "q081",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Où trouve-t-on surtout des hiéroglyphes ?",
+    "c": [
+      "Sur les tombeaux et les temples",
+      "Sur les marchés",
+      "Sur les bateaux",
+      "Sur les remparts"
+    ],
+    "why": "Les hiéroglyphes ornent avant tout les tombeaux et les temples."
+  },
+  {
+    "id": "q082",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Qu’est-ce qu’un signe-mot (ou idéogramme) ?",
+    "c": [
+      "Un hiéroglyphe qui représente un mot",
+      "Un hiéroglyphe qui représente un son",
+      "Un chiffre",
+      "Une lettre"
+    ],
+    "why": "Un hiéroglyphe peut représenter un mot : c’est un idéogramme."
+  },
+  {
+    "id": "q083",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Qu’est-ce qu’un signe-son (ou phonogramme) ?",
+    "c": [
+      "Un hiéroglyphe qui représente un son",
+      "Un hiéroglyphe qui représente un mot",
+      "Un dessin d’animal",
+      "Un nombre"
+    ],
+    "why": "Un hiéroglyphe peut représenter un son : c’est un phonogramme."
+  },
+  {
+    "id": "q084",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Comment appelle-t-on l’écriture simplifiée des hiéroglyphes ?",
+    "a": [
+      "hiératique",
+      "écriture hiératique"
+    ],
+    "show": "hiératique",
+    "why": "Le hiératique est une écriture simplifiée."
+  },
+  {
+    "id": "q085",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Sur quelle plante les scribes égyptiens écrivaient-ils les usages courants ?",
+    "a": [
+      "papyrus"
+    ],
+    "show": "papyrus",
+    "why": "Ils écrivaient à l’encre sur des feuilles de papyrus."
+  },
+  {
+    "id": "q086",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Avec quoi fabrique-t-on le papyrus ?",
+    "c": [
+      "Une plante des bords du Nil",
+      "Des peaux d’animaux",
+      "De l’argile",
+      "De la laine"
+    ],
+    "why": "Le papyrus est une plante des bords du Nil."
+  },
+  {
+    "id": "q087",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Avec quoi trace-t-on le hiératique ?",
+    "c": [
+      "De l’encre noire ou rouge",
+      "Du bitume",
+      "Du sang",
+      "De la craie"
+    ],
+    "why": "Les scribes tracent le hiératique à l’encre noire ou rouge."
+  },
+  {
+    "id": "q088",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "À quoi sert le hiératique ?",
+    "c": [
+      "Lettres, inventaires, testaments",
+      "Décorer les temples",
+      "Écrire les lois d’Ur",
+      "Rédiger des prières à Nanna"
+    ],
+    "why": "Pour les usages courants, on utilise le hiératique."
+  },
+  {
+    "id": "q089",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Quelle est la dernière inscription connue en hiéroglyphes ?",
+    "c": [
+      "Dans le temple d’Isis à Philae, en 394 av. J.-C.",
+      "À Gizeh, en 2550 av. J.-C.",
+      "À Ur, en 2100 av. J.-C.",
+      "À Mari, en 1500 av. J.-C."
+    ],
+    "why": "La dernière inscription date de 394 av. J.-C., dans le temple d’Isis, sur l’île de Philae."
+  },
+  {
+    "id": "q090",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "En quelle année av. J.-C. date la dernière inscription en hiéroglyphes ? (nombre seulement)",
+    "a": [
+      "394"
+    ],
+    "show": "394",
+    "why": "Temple d’Isis à Philae, en 394 av. J.-C."
+  },
+  {
+    "id": "q091",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Combien de temps les hiéroglyphes ont-ils été utilisés ?",
+    "c": [
+      "Près de 4 000 ans",
+      "Environ 100 ans",
+      "Environ 500 ans",
+      "Environ 20 000 ans"
+    ],
+    "why": "Cette écriture a été utilisée pendant près de 4 000 ans."
+  },
+  {
+    "id": "q092",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Quel dieu, scribe des dieux, aurait donné l’écriture aux hommes selon les Égyptiens ?",
+    "a": [
+      "thot"
+    ],
+    "show": "Thot",
+    "why": "Les Égyptiens disent que Thot, scribe des dieux, a transmis le savoir."
+  },
+  {
+    "id": "q093",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Que veut dire « medou netcher », le nom que les Égyptiens donnent aux hiéroglyphes ?",
+    "c": [
+      "Paroles divines",
+      "Dessins du Nil",
+      "Écriture des rois",
+      "Lettres du ciel"
+    ],
+    "why": "Medou netcher signifie « paroles divines »."
+  },
+  {
+    "id": "q094",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Quelles sont les deux plus anciennes écritures du monde ?",
+    "c": [
+      "Les hiéroglyphes et l’écriture mésopotamienne",
+      "L’alphabet grec et le latin",
+      "Le chinois et l’arabe",
+      "L’hébreu et le phénicien"
+    ],
+    "why": "Hiéroglyphes et écriture mésopotamienne apparaissent à peu près en même temps."
+  },
+  {
+    "id": "q095",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Que contient la stèle de la princesse Nefertiabet (Gizeh) ?",
+    "c": [
+      "Des noms d’aliments offerts à la défunte",
+      "Une prière à Nanna",
+      "Les lois du royaume",
+      "Un contrat de mariage"
+    ],
+    "why": "Les hiéroglyphes nomment des aliments offerts à la princesse pour l’au-delà."
+  },
+  {
+    "id": "q096",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "De quel pharaon la princesse Nefertiabet est-elle la sœur ?",
+    "a": [
+      "chéops",
+      "khéops"
+    ],
+    "show": "Chéops",
+    "why": "Nefertiabet est la sœur du pharaon Chéops."
+  },
+  {
+    "id": "q097",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Dans quel musée parisien sont conservées de nombreuses tablettes et stèles du chapitre ?",
+    "a": [
+      "louvre",
+      "le louvre",
+      "musée du louvre"
+    ],
+    "show": "musée du Louvre",
+    "why": "Tablettes et stèles de ce chapitre sont au Louvre."
+  },
+  {
+    "id": "q127",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Qui a découvert la tablette d'argile de Lagash ?",
+    "c": [
+      "Ernest de Sarzec",
+      "Léonard Woolley",
+      "Guy Rachet",
+      "Champollion"
+    ],
+    "why": "Le Français Ernest de Sarzec l'a découverte à la fin du XIXe siècle."
+  },
+  {
+    "id": "q128",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Sur quel site a été trouvée la tablette de Lagash ?",
+    "c": [
+      "À Girsu, capitale du royaume de Lagash",
+      "À Gizeh",
+      "À Ur",
+      "À Philae"
+    ],
+    "why": "La tablette vient de l'ancienne Girsu."
+  },
+  {
+    "id": "q129",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "En quelle année a été créé le département des Antiquités orientales du Louvre ? (nombre seulement)",
+    "a": [
+      "1881"
+    ],
+    "show": "1881",
+    "why": "La tablette de Lagash a contribué à sa création en 1881."
+  },
+  {
+    "id": "q130",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Que compte la tablette de Lagash ?",
+    "c": [
+      "Des moutons, des chevreaux et des peaux",
+      "Des soldats",
+      "Des pyramides",
+      "Des jours de fête"
+    ],
+    "why": "C'est un inventaire d'animaux et de peaux."
+  },
+  {
+    "id": "q131",
+    "t": "t",
+    "cat": "ecritures",
+    "q": "Vers quelle date av. J.-C. date la tablette de Lagash ? (nombre seulement)",
+    "a": [
+      "2350"
+    ],
+    "show": "2350",
+    "why": "Elle porte la date « an 5 d'Urukagina », soit 2350 av. J.-C."
+  },
+  {
+    "id": "q132",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Qui était Méry, dont la stèle est au Louvre ?",
+    "c": [
+      "Un scribe des archives royales",
+      "Un pharaon",
+      "Un roi d'Ur",
+      "Un prêtre de Nanna"
+    ],
+    "why": "Méry était scribe des archives royales."
+  },
+  {
+    "id": "q133",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Qu'appelle-t-on le « support » d'une écriture ?",
+    "c": [
+      "Le matériau sur lequel elle est tracée",
+      "Le dieu qui l'a donnée",
+      "Le scribe qui l'écrit",
+      "Le roi qui l'ordonne"
+    ],
+    "why": "Le support peut être l'argile, le papyrus, la pierre…"
+  },
+  {
+    "id": "q134",
+    "t": "m",
+    "cat": "ecritures",
+    "q": "Sur quel support sont gravés les hiéroglyphes des stèles de tombeaux ?",
+    "c": [
+      "Sur la pierre",
+      "Sur l'argile crue",
+      "Sur le papyrus seulement",
+      "Sur le bois flotté"
+    ],
+    "why": "Les stèles de tombeaux sont en pierre (le papyrus sert surtout au hiératique)."
+  }
+]

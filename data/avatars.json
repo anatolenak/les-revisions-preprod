@@ -1,0 +1,334 @@
+{
+ "_aide": "Une planche = une image en grille (3 colonnes × 2 lignes). 'cell' = [colonne, ligne] en partant de 0 ; 'sheet' = numéro de planche en partant de 0 (0 = sheet-1.png). 'lvl' = niveau qui débloque le personnage (1 niveau = 100 points). Les personnages avec 'need' se gagnent autrement : { deck, units } = terminer des unités d'un cours (units = nombre, ou 'all') ; { perfect: N } = N quiz sans faute ; { points: N } = atteindre N points. 'hint' = texte du cadenas.",
+ "sheets": [
+  {
+   "file": "assets/avatars/sheet-1.png",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "file": "assets/avatars/sheet-2.png",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "file": "assets/avatars/sheet-3.png",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "file": "assets/avatars/sheet-4.png",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "file": "assets/avatars/sheet-5.png",
+   "cols": 3,
+   "rows": 2
+  }
+ ],
+ "characters": [
+  {
+   "id": "lune",
+   "name": "Lune",
+   "sheet": 0,
+   "cell": [
+    0,
+    0
+   ],
+   "lvl": 1
+  },
+  {
+   "id": "nekomimi",
+   "name": "Fille-chat",
+   "sheet": 0,
+   "cell": [
+    1,
+    1
+   ],
+   "lvl": 1
+  },
+  {
+   "id": "ecoliere",
+   "name": "Écolière",
+   "sheet": 1,
+   "cell": [
+    0,
+    0
+   ],
+   "lvl": 1
+  },
+  {
+   "id": "capitaine",
+   "name": "Capitaine",
+   "sheet": 0,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 4
+  },
+  {
+   "id": "cuisiniere",
+   "name": "Cuisinière",
+   "sheet": 1,
+   "cell": [
+    1,
+    1
+   ],
+   "lvl": 7
+  },
+  {
+   "id": "idole",
+   "name": "Idole",
+   "sheet": 0,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 10
+  },
+  {
+   "id": "ninja",
+   "name": "Ninja",
+   "sheet": 0,
+   "cell": [
+    2,
+    1
+   ],
+   "lvl": 14
+  },
+  {
+   "id": "pilote",
+   "name": "Pilote",
+   "sheet": 0,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 18
+  },
+  {
+   "id": "samourai",
+   "name": "Samouraï",
+   "sheet": 1,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 22
+  },
+  {
+   "id": "tisse-toile",
+   "name": "Tisse-toile",
+   "sheet": 2,
+   "cell": [
+    0,
+    0
+   ],
+   "lvl": 26
+  },
+  {
+   "id": "magicienne",
+   "name": "Magicienne",
+   "sheet": 1,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 30
+  },
+  {
+   "id": "patriote",
+   "name": "Patriote",
+   "sheet": 2,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 34
+  },
+  {
+   "id": "armure-or",
+   "name": "Armure d'or",
+   "sheet": 2,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 38
+  },
+  {
+   "id": "hero",
+   "name": "Super-héros",
+   "sheet": 1,
+   "cell": [
+    2,
+    1
+   ],
+   "lvl": 42
+  },
+  {
+   "id": "panthere",
+   "name": "Panthère",
+   "sheet": 2,
+   "cell": [
+    1,
+    1
+   ],
+   "lvl": 46
+  },
+  {
+   "id": "astronaute",
+   "name": "Astronaute",
+   "sheet": 1,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 50
+  },
+  {
+   "id": "tonnerre",
+   "name": "Dieu du tonnerre",
+   "sheet": 2,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 54
+  },
+  {
+   "id": "geant-vert",
+   "name": "Géant vert",
+   "sheet": 2,
+   "cell": [
+    2,
+    1
+   ],
+   "lvl": 999,
+   "need": {
+    "points": 10000
+   },
+   "hint": "Atteindre 10 000 points"
+  },
+  {
+   "id": "apsara",
+   "name": "Apsara",
+   "sheet": 3,
+   "cell": [
+    0,
+    0
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "khmer",
+    "units": "all"
+   },
+   "hint": "Terminer tout le parcours khmer"
+  },
+  {
+   "id": "roi-singe",
+   "name": "Roi singe",
+   "sheet": 3,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "khmer",
+    "units": 2
+   },
+   "hint": "Terminer les 2 premières unités de khmer"
+  },
+  {
+   "id": "sphinx",
+   "name": "Sphinx",
+   "sheet": 3,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "hist",
+    "units": "all"
+   },
+   "hint": "Terminer le parcours d'histoire"
+  },
+  {
+   "id": "momie",
+   "name": "Momie",
+   "sheet": 3,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "hist",
+    "units": 1
+   },
+   "hint": "Terminer la 1re unité d'histoire"
+  },
+  {
+   "id": "soldat-anglais",
+   "name": "Soldat anglais",
+   "sheet": 3,
+   "cell": [
+    1,
+    1
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "anglais",
+    "units": 1
+   },
+   "hint": "Terminer la 1re unité d'anglais"
+  },
+  {
+   "id": "reine",
+   "name": "Reine",
+   "sheet": 3,
+   "cell": [
+    2,
+    1
+   ],
+   "lvl": 999,
+   "need": {
+    "deck": "anglais",
+    "units": "all"
+   },
+   "hint": "Terminer le parcours d'anglais"
+  },
+  {
+   "id": "maitre-quiz",
+   "name": "Maître des quiz",
+   "sheet": 4,
+   "cell": [
+    0,
+    0
+   ],
+   "lvl": 999,
+   "need": {
+    "perfect": 10
+   },
+   "hint": "Réussir 10 quiz sans faute"
+  },
+  {
+   "id": "legende",
+   "name": "Légende",
+   "sheet": 4,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 999,
+   "need": {
+    "perfect": 20
+   },
+   "hint": "Réussir 20 quiz sans faute"
+  }
+ ]
+}

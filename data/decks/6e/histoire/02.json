@@ -1,0 +1,205 @@
+[
+  {
+    "id": "q030",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Qu’est-ce que l’« Étendard » d’Ur ?",
+    "c": [
+      "La caisse de résonance d’un instrument de musique",
+      "Un drapeau de guerre",
+      "Une statue de roi",
+      "Un tombeau"
+    ],
+    "why": "Malgré son nom, c’est la caisse de résonance d’un instrument de musique."
+  },
+  {
+    "id": "q031",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Quelles scènes décorent les grands panneaux de l’Étendard ?",
+    "c": [
+      "Une scène de guerre et une scène de banquet",
+      "Deux scènes de chasse",
+      "Une scène de récolte et une de pêche",
+      "Deux scènes de prière"
+    ],
+    "why": "Un panneau représente la guerre, l’autre un banquet après la victoire."
+  },
+  {
+    "id": "q032",
+    "t": "t",
+    "cat": "etendard",
+    "q": "Comment s’appelle la technique qui consiste à incruster des matières différentes dans du bois ?",
+    "a": [
+      "marqueterie"
+    ],
+    "show": "marqueterie",
+    "why": "La marqueterie est faite d’incrustations dans un support en bois."
+  },
+  {
+    "id": "q033",
+    "t": "t",
+    "cat": "etendard",
+    "q": "Quel hydrocarbure, comparable au pétrole, sert de colle pour les incrustations ?",
+    "a": [
+      "bitume"
+    ],
+    "show": "bitume",
+    "why": "Le bitume permet de coller les incrustations."
+  },
+  {
+    "id": "q034",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Quels matériaux composent l’Étendard d’Ur ?",
+    "c": [
+      "Bois, coquillage, lapis-lazuli, cornaline, bitume",
+      "Or et argent seulement",
+      "Pierre et argile",
+      "Papyrus et encre"
+    ],
+    "why": "Structure en bois, coquillage blanc, lapis-lazuli bleu, cornaline rouge et bitume noir."
+  },
+  {
+    "id": "q035",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Vers quelle date l’Étendard d’Ur a-t-il été réalisé ?",
+    "c": [
+      "Vers 2600 av. J.-C.",
+      "Vers 3300 av. J.-C.",
+      "Vers 2100 av. J.-C.",
+      "Vers 1000 av. J.-C."
+    ],
+    "why": "L’Étendard date d’environ 2600 av. J.-C."
+  },
+  {
+    "id": "q036",
+    "t": "m",
+    "cat": "etendard",
+    "q": "En quelle année l’Étendard a-t-il été découvert ?",
+    "c": [
+      "1926",
+      "1881",
+      "1799",
+      "1950"
+    ],
+    "why": "Il a été découvert en 1926 par Leonard Woolley."
+  },
+  {
+    "id": "q037",
+    "t": "t",
+    "cat": "etendard",
+    "q": "Quel archéologue britannique a découvert l’Étendard d’Ur ?",
+    "a": [
+      "woolley",
+      "leonard woolley",
+      "léonard woolley"
+    ],
+    "show": "Léonard Woolley",
+    "why": "Léonard Woolley l’a trouvé dans le cimetière royal d’Ur."
+  },
+  {
+    "id": "q038",
+    "t": "t",
+    "cat": "etendard",
+    "q": "Dans quel musée de Londres l’Étendard d’Ur est-il conservé ?",
+    "a": [
+      "british museum",
+      "le british museum"
+    ],
+    "show": "British Museum",
+    "why": "L’Étendard est au British Museum, à Londres."
+  },
+  {
+    "id": "q039",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Sur la face de la guerre, que reçoit le roi ?",
+    "c": [
+      "Des prisonniers ennemis",
+      "Des offrandes de blé",
+      "Des papyrus",
+      "Des pyramides"
+    ],
+    "why": "Le roi reçoit les prisonniers ennemis."
+  },
+  {
+    "id": "q109",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Quelles sont les dimensions d'un grand panneau de l'Étendard ?",
+    "c": [
+      "48 cm de long et 27 cm de haut",
+      "27 cm de long et 48 cm de haut",
+      "2 m de long et 1 m de haut",
+      "10 cm de long et 5 cm de haut"
+    ],
+    "why": "Deux grands panneaux de 48 cm sur 27 cm."
+  },
+  {
+    "id": "q110",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Qui a fabriqué l'Étendard d'Ur ?",
+    "c": [
+      "Un artisan d'Ur",
+      "Léonard Woolley",
+      "Le pharaon Chéops",
+      "Un scribe égyptien"
+    ],
+    "why": "Son auteur est un artisan d'Ur ; Woolley l'a seulement découvert."
+  },
+  {
+    "id": "q111",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Comment sont vêtus les fantassins du panneau de la guerre ?",
+    "c": [
+      "Avec des capes cloutées",
+      "Avec des casques en or",
+      "Avec un némès",
+      "Nus"
+    ],
+    "why": "Les fantassins portent des capes cloutées."
+  },
+  {
+    "id": "q112",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Que fait le char d'Ur sur le panneau de la guerre ?",
+    "c": [
+      "Il écrase des soldats ennemis",
+      "Il transporte des briques",
+      "Il emmène le roi au temple",
+      "Il livre du blé"
+    ],
+    "why": "Un char d'Ur écrase des soldats ennemis."
+  },
+  {
+    "id": "q113",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Quelle matière rouge est incrustée dans l'Étendard d'Ur ?",
+    "c": [
+      "La cornaline",
+      "Le lapis-lazuli",
+      "Le coquillage",
+      "Le bitume"
+    ],
+    "why": "La cornaline est rouge ; le lapis-lazuli est bleu, le coquillage blanc, le bitume noir."
+  },
+  {
+    "id": "q114",
+    "t": "m",
+    "cat": "etendard",
+    "q": "Comment reconnaît-on le roi sur le panneau de la guerre ?",
+    "c": [
+      "Il est plus grand que les autres personnages",
+      "Il porte une barbe postiche",
+      "Il tient un fléau",
+      "Il est sur un bateau"
+    ],
+    "why": "Le roi est plus grand que les autres."
+  }
+]

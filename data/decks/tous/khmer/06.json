@@ -1,0 +1,1370 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "icon": "🙋",
+      "name": "Se présenter"
+    }
+  ],
+  "categories": [
+    {
+      "id": "pronoms",
+      "icon": "🙋",
+      "name": "Je, tu, il",
+      "ch": "intro"
+    },
+    {
+      "id": "nom",
+      "icon": "🪪",
+      "name": "Dire son nom",
+      "ch": "intro"
+    },
+    {
+      "id": "pays",
+      "icon": "🌐",
+      "name": "Pays et langues",
+      "ch": "intro"
+    }
+  ],
+  "lessons": {
+    "pronoms": {
+      "title": "Je, tu, il",
+      "slides": [
+        {
+          "icon": "🙋",
+          "h": "Je, tu, il",
+          "p": [
+            "**ខ្ញុំ** · knhom · je, moi",
+            "**អ្នក** · neak · tu, vous",
+            "**គាត់** · koat · il, elle (poli)",
+            "**យើង** · yeung · nous",
+            "**ពួកគេ** · puok-ke · ils, elles",
+            "**នេះ** · nih · ceci, ça",
+            "**នោះ** · nuh · cela, là-bas"
+          ]
+        },
+        {
+          "icon": "🙋",
+          "h": "Je, tu, il (suite)",
+          "p": [
+            "**ជា** · chea · être (c'est)"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំជាអ្នកសិក្សា។** · knhom chea neak-sekha · Je suis étudiant(e)."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Le khmer n'a pas de conjugaison : le verbe ne change jamais. Pour changer de temps, on ajoute des petits mots (comme បាន pour le passé)."
+          ]
+        }
+      ]
+    },
+    "nom": {
+      "title": "Dire son nom",
+      "slides": [
+        {
+          "icon": "🪪",
+          "h": "Dire son nom",
+          "p": [
+            "**ឈ្មោះ** · chhmuoh · nom, s'appeler",
+            "**អ្វី** · avei · quoi",
+            "**តើ** · tae · est-ce que (mot de question)",
+            "**ដែរ** · dae · aussi",
+            "**ចុះ** · choh · et… ? (pour renvoyer la question)",
+            "**វិញ** · vinh · en retour",
+            "**អាយុ** · ayu · âge"
+          ]
+        },
+        {
+          "icon": "🪪",
+          "h": "Dire son nom (suite)",
+          "p": [
+            "**ឆ្នាំ** · chhnam · an, année"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**តើអ្នកឈ្មោះអ្វី?** · tae neak chhmuoh avei? · Comment vous appelez-vous ?",
+            "**ខ្ញុំឈ្មោះសុភា។** · knhom chhmuoh sophea · Je m'appelle Sophea.",
+            "**ចុះអ្នកវិញ?** · choh neak vinh? · Et vous ?",
+            "**ខ្ញុំអាយុដប់ពីរឆ្នាំ។** · knhom ayu dop-pii chhnam · J'ai douze ans."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "On forme une question en ajoutant តើ au début, ou ទេ à la fin. Pour retourner la question, on dit simplement ចុះ… វិញ."
+          ]
+        }
+      ]
+    },
+    "pays": {
+      "title": "Pays et langues",
+      "slides": [
+        {
+          "icon": "🌐",
+          "h": "Pays et langues",
+          "p": [
+            "**ប្រទេស** · pratesh · pays",
+            "**កម្ពុជា** · kampuchea · Cambodge",
+            "**បារាំង** · barang · France",
+            "**អង់គ្លេស** · ang-kle · Angleterre, anglais",
+            "**អាមេរិក** · amerik · États-Unis",
+            "**ចិន** · chen · Chine",
+            "**ភាសា** · phiesaa · langue"
+          ]
+        },
+        {
+          "icon": "🌐",
+          "h": "Pays et langues (suite)",
+          "p": [
+            "**ខ្មែរ** · khmae · khmer",
+            "**និយាយ** · niyeay · parler",
+            "**ចេះ** · ches · savoir faire, savoir"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំមកពីប្រទេសបារាំង។** · knhom mok-pi pratesh barang · Je viens de France.",
+            "**ខ្ញុំចេះនិយាយភាសាខ្មែរបន្តិច។** · knhom ches niyeay phiesaa khmae bontoch · Je parle un peu khmer."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "មកពី veut dire « venir de ». Pour un nom de langue, on met ភាសា devant le nom du pays : ភាសាបារាំង = la langue française."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment dit-on « nous » en khmer ?",
+      "c": [
+        "យើង",
+        "នេះ",
+        "អ្នក",
+        "នោះ"
+      ],
+      "why": "« nous » se dit យើង (« yeung »).",
+      "kh": true,
+      "id": "kh-pronoms-001",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ils, elles » en khmer ?",
+      "c": [
+        "ពួកគេ",
+        "នេះ",
+        "ខ្ញុំ",
+        "នោះ"
+      ],
+      "why": "« ils, elles » se dit ពួកគេ (« puok-ke »).",
+      "kh": true,
+      "id": "kh-pronoms-002",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "être (c'est)",
+        "tu, vous",
+        "ils, elles",
+        "cela, là-bas"
+      ],
+      "why": "ជា se lit « chea » : être (c'est).",
+      "big": "ជា",
+      "id": "kh-pronoms-003",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « je, moi » en khmer ?",
+      "c": [
+        "ខ្ញុំ",
+        "នោះ",
+        "ជា",
+        "ពួកគេ"
+      ],
+      "why": "« je, moi » se dit ខ្ញុំ (« knhom »).",
+      "kh": true,
+      "id": "kh-pronoms-004",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "nous",
+        "ceci, ça",
+        "je, moi",
+        "être (c'est)"
+      ],
+      "why": "យើង se lit « yeung » : nous.",
+      "big": "យើង",
+      "id": "kh-pronoms-005",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "je, moi",
+        "être (c'est)",
+        "ils, elles",
+        "tu, vous"
+      ],
+      "why": "ខ្ញុំ se lit « knhom » : je, moi.",
+      "big": "ខ្ញុំ",
+      "id": "kh-pronoms-006",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "koat",
+        "puok-ke",
+        "neak",
+        "knhom"
+      ],
+      "why": "គាត់ se lit « koat » : il, elle (poli).",
+      "big": "គាត់",
+      "id": "kh-pronoms-007",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chea",
+        "koat",
+        "nih",
+        "nuh"
+      ],
+      "why": "ជា se lit « chea » : être (c'est).",
+      "big": "ជា",
+      "id": "kh-pronoms-008",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "nih",
+        "yeung",
+        "puok-ke",
+        "nuh"
+      ],
+      "why": "នេះ se lit « nih » : ceci, ça.",
+      "big": "នេះ",
+      "id": "kh-pronoms-009",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ceci, ça",
+        "cela, là-bas",
+        "être (c'est)",
+        "je, moi"
+      ],
+      "why": "នេះ se lit « nih » : ceci, ça.",
+      "big": "នេះ",
+      "id": "kh-pronoms-010",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "yeung",
+        "chea",
+        "nuh",
+        "koat"
+      ],
+      "why": "យើង se lit « yeung » : nous.",
+      "big": "យើង",
+      "id": "kh-pronoms-011",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « cela, là-bas » en khmer ?",
+      "c": [
+        "នោះ",
+        "ពួកគេ",
+        "ខ្ញុំ",
+        "យើង"
+      ],
+      "why": "« cela, là-bas » se dit នោះ (« nuh »).",
+      "kh": true,
+      "id": "kh-pronoms-012",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « être (c'est) » en khmer ?",
+      "c": [
+        "ជា",
+        "នេះ",
+        "អ្នក",
+        "ខ្ញុំ"
+      ],
+      "why": "« être (c'est) » se dit ជា (« chea »).",
+      "kh": true,
+      "id": "kh-pronoms-013",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "puok-ke",
+        "nih",
+        "neak",
+        "chea"
+      ],
+      "why": "ពួកគេ se lit « puok-ke » : ils, elles.",
+      "big": "ពួកគេ",
+      "id": "kh-pronoms-014",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ceci, ça » en khmer ?",
+      "c": [
+        "នេះ",
+        "នោះ",
+        "យើង",
+        "អ្នក"
+      ],
+      "why": "« ceci, ça » se dit នេះ (« nih »).",
+      "kh": true,
+      "id": "kh-pronoms-015",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "nuh",
+        "knhom",
+        "chea",
+        "neak"
+      ],
+      "why": "នោះ se lit « nuh » : cela, là-bas.",
+      "big": "នោះ",
+      "id": "kh-pronoms-016",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "knhom",
+        "puok-ke",
+        "yeung",
+        "koat"
+      ],
+      "why": "ខ្ញុំ se lit « knhom » : je, moi.",
+      "big": "ខ្ញុំ",
+      "id": "kh-pronoms-017",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "neak",
+        "koat",
+        "knhom",
+        "puok-ke"
+      ],
+      "why": "អ្នក se lit « neak » : tu, vous.",
+      "big": "អ្នក",
+      "id": "kh-pronoms-018",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ils, elles",
+        "nous",
+        "ceci, ça",
+        "tu, vous"
+      ],
+      "why": "ពួកគេ se lit « puok-ke » : ils, elles.",
+      "big": "ពួកគេ",
+      "id": "kh-pronoms-019",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « il, elle (poli) » en khmer ?",
+      "c": [
+        "គាត់",
+        "ខ្ញុំ",
+        "នេះ",
+        "នោះ"
+      ],
+      "why": "« il, elle (poli) » se dit គាត់ (« koat »).",
+      "kh": true,
+      "id": "kh-pronoms-020",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "il, elle (poli)",
+        "je, moi",
+        "ils, elles",
+        "nous"
+      ],
+      "why": "គាត់ se lit « koat » : il, elle (poli).",
+      "big": "គាត់",
+      "id": "kh-pronoms-021",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « tu, vous » en khmer ?",
+      "c": [
+        "អ្នក",
+        "នេះ",
+        "នោះ",
+        "ជា"
+      ],
+      "why": "« tu, vous » se dit អ្នក (« neak »).",
+      "kh": true,
+      "id": "kh-pronoms-022",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "tu, vous",
+        "ils, elles",
+        "nous",
+        "je, moi"
+      ],
+      "why": "អ្នក se lit « neak » : tu, vous.",
+      "big": "អ្នក",
+      "id": "kh-pronoms-023",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "cela, là-bas",
+        "nous",
+        "il, elle (poli)",
+        "je, moi"
+      ],
+      "why": "នោះ se lit « nuh » : cela, là-bas.",
+      "big": "នោះ",
+      "id": "kh-pronoms-024",
+      "cat": "pronoms"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "est-ce que (mot de question)",
+        "nom, s'appeler",
+        "âge",
+        "et… ? (pour renvoyer la question)"
+      ],
+      "why": "តើ se lit « tae » : est-ce que (mot de question).",
+      "big": "តើ",
+      "id": "kh-nom-001",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "vinh",
+        "ayu",
+        "chhnam",
+        "avei"
+      ],
+      "why": "វិញ se lit « vinh » : en retour.",
+      "big": "វិញ",
+      "id": "kh-nom-002",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "an, année",
+        "en retour",
+        "aussi",
+        "est-ce que (mot de question)"
+      ],
+      "why": "ឆ្នាំ se lit « chhnam » : an, année.",
+      "big": "ឆ្នាំ",
+      "id": "kh-nom-003",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "aussi",
+        "nom, s'appeler",
+        "et… ? (pour renvoyer la question)",
+        "est-ce que (mot de question)"
+      ],
+      "why": "ដែរ se lit « dae » : aussi.",
+      "big": "ដែរ",
+      "id": "kh-nom-004",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ayu",
+        "vinh",
+        "tae",
+        "avei"
+      ],
+      "why": "អាយុ se lit « ayu » : âge.",
+      "big": "អាយុ",
+      "id": "kh-nom-005",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "avei",
+        "choh",
+        "chhnam",
+        "dae"
+      ],
+      "why": "អ្វី se lit « avei » : quoi.",
+      "big": "អ្វី",
+      "id": "kh-nom-006",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « quoi » en khmer ?",
+      "c": [
+        "អ្វី",
+        "ចុះ",
+        "អាយុ",
+        "ឈ្មោះ"
+      ],
+      "why": "« quoi » se dit អ្វី (« avei »).",
+      "kh": true,
+      "id": "kh-nom-007",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie cette phrase ?",
+      "c": [
+        "Je m'appelle Sophea.",
+        "Comment vous appelez-vous ?",
+        "Et vous ?",
+        "J'ai douze ans."
+      ],
+      "why": "ខ្ញុំឈ្មោះសុភា។ se lit « knhom chhmuoh sophea » : Je m'appelle Sophea..",
+      "big": "ខ្ញុំឈ្មោះសុភា។",
+      "id": "kh-nom-008",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhmuoh",
+        "avei",
+        "ayu",
+        "vinh"
+      ],
+      "why": "ឈ្មោះ se lit « chhmuoh » : nom, s'appeler.",
+      "big": "ឈ្មោះ",
+      "id": "kh-nom-009",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "dae",
+        "tae",
+        "avei",
+        "choh"
+      ],
+      "why": "ដែរ se lit « dae » : aussi.",
+      "big": "ដែរ",
+      "id": "kh-nom-010",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "nom, s'appeler",
+        "en retour",
+        "aussi",
+        "an, année"
+      ],
+      "why": "ឈ្មោះ se lit « chhmuoh » : nom, s'appeler.",
+      "big": "ឈ្មោះ",
+      "id": "kh-nom-011",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "âge",
+        "et… ? (pour renvoyer la question)",
+        "aussi",
+        "est-ce que (mot de question)"
+      ],
+      "why": "អាយុ se lit « ayu » : âge.",
+      "big": "អាយុ",
+      "id": "kh-nom-012",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « J'ai douze ans. » en khmer ?",
+      "c": [
+        "ខ្ញុំអាយុដប់ពីរឆ្នាំ។",
+        "ចុះអ្នកវិញ?",
+        "តើអ្នកឈ្មោះអ្វី?",
+        "ខ្ញុំឈ្មោះសុភា។"
+      ],
+      "why": "« J'ai douze ans. » se dit ខ្ញុំអាយុដប់ពីរឆ្នាំ។ (« knhom ayu dop-pii chhnam »).",
+      "kh": true,
+      "id": "kh-nom-013",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie cette phrase ?",
+      "c": [
+        "Comment vous appelez-vous ?",
+        "Et vous ?",
+        "Je m'appelle Sophea.",
+        "J'ai douze ans."
+      ],
+      "why": "តើអ្នកឈ្មោះអ្វី? se lit « tae neak chhmuoh avei? » : Comment vous appelez-vous ?.",
+      "big": "តើអ្នកឈ្មោះអ្វី?",
+      "id": "kh-nom-014",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "en retour",
+        "aussi",
+        "an, année",
+        "et… ? (pour renvoyer la question)"
+      ],
+      "why": "វិញ se lit « vinh » : en retour.",
+      "big": "វិញ",
+      "id": "kh-nom-015",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « en retour » en khmer ?",
+      "c": [
+        "វិញ",
+        "អ្វី",
+        "ឆ្នាំ",
+        "ចុះ"
+      ],
+      "why": "« en retour » se dit វិញ (« vinh »).",
+      "kh": true,
+      "id": "kh-nom-016",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie cette phrase ?",
+      "c": [
+        "Et vous ?",
+        "J'ai douze ans.",
+        "Je m'appelle Sophea.",
+        "Comment vous appelez-vous ?"
+      ],
+      "why": "ចុះអ្នកវិញ? se lit « choh neak vinh? » : Et vous ?.",
+      "big": "ចុះអ្នកវិញ?",
+      "id": "kh-nom-017",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Je m'appelle Sophea. » en khmer ?",
+      "c": [
+        "ខ្ញុំឈ្មោះសុភា។",
+        "តើអ្នកឈ្មោះអ្វី?",
+        "ខ្ញុំអាយុដប់ពីរឆ្នាំ។",
+        "ចុះអ្នកវិញ?"
+      ],
+      "why": "« Je m'appelle Sophea. » se dit ខ្ញុំឈ្មោះសុភា។ (« knhom chhmuoh sophea »).",
+      "kh": true,
+      "id": "kh-nom-018",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhnam",
+        "dae",
+        "ayu",
+        "choh"
+      ],
+      "why": "ឆ្នាំ se lit « chhnam » : an, année.",
+      "big": "ឆ្នាំ",
+      "id": "kh-nom-019",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « âge » en khmer ?",
+      "c": [
+        "អាយុ",
+        "ឆ្នាំ",
+        "តើ",
+        "អ្វី"
+      ],
+      "why": "« âge » se dit អាយុ (« ayu »).",
+      "kh": true,
+      "id": "kh-nom-020",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « est-ce que (mot de question) » en khmer ?",
+      "c": [
+        "តើ",
+        "អ្វី",
+        "ឈ្មោះ",
+        "អាយុ"
+      ],
+      "why": "« est-ce que (mot de question) » se dit តើ (« tae »).",
+      "kh": true,
+      "id": "kh-nom-021",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "quoi",
+        "âge",
+        "nom, s'appeler",
+        "et… ? (pour renvoyer la question)"
+      ],
+      "why": "អ្វី se lit « avei » : quoi.",
+      "big": "អ្វី",
+      "id": "kh-nom-022",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « aussi » en khmer ?",
+      "c": [
+        "ដែរ",
+        "ចុះ",
+        "អ្វី",
+        "ឆ្នាំ"
+      ],
+      "why": "« aussi » se dit ដែរ (« dae »).",
+      "kh": true,
+      "id": "kh-nom-023",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Et vous ? » en khmer ?",
+      "c": [
+        "ចុះអ្នកវិញ?",
+        "ខ្ញុំអាយុដប់ពីរឆ្នាំ។",
+        "តើអ្នកឈ្មោះអ្វី?",
+        "ខ្ញុំឈ្មោះសុភា។"
+      ],
+      "why": "« Et vous ? » se dit ចុះអ្នកវិញ? (« choh neak vinh? »).",
+      "kh": true,
+      "id": "kh-nom-024",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « nom, s'appeler » en khmer ?",
+      "c": [
+        "ឈ្មោះ",
+        "វិញ",
+        "អ្វី",
+        "អាយុ"
+      ],
+      "why": "« nom, s'appeler » se dit ឈ្មោះ (« chhmuoh »).",
+      "kh": true,
+      "id": "kh-nom-025",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Comment vous appelez-vous ? » en khmer ?",
+      "c": [
+        "តើអ្នកឈ្មោះអ្វី?",
+        "ខ្ញុំអាយុដប់ពីរឆ្នាំ។",
+        "ខ្ញុំឈ្មោះសុភា។",
+        "ចុះអ្នកវិញ?"
+      ],
+      "why": "« Comment vous appelez-vous ? » se dit តើអ្នកឈ្មោះអ្វី? (« tae neak chhmuoh avei? »).",
+      "kh": true,
+      "id": "kh-nom-026",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « et… ? (pour renvoyer la question) » en khmer ?",
+      "c": [
+        "ចុះ",
+        "ដែរ",
+        "ឈ្មោះ",
+        "អាយុ"
+      ],
+      "why": "« et… ? (pour renvoyer la question) » se dit ចុះ (« choh »).",
+      "kh": true,
+      "id": "kh-nom-027",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie cette phrase ?",
+      "c": [
+        "J'ai douze ans.",
+        "Je m'appelle Sophea.",
+        "Comment vous appelez-vous ?",
+        "Et vous ?"
+      ],
+      "why": "ខ្ញុំអាយុដប់ពីរឆ្នាំ។ se lit « knhom ayu dop-pii chhnam » : J'ai douze ans..",
+      "big": "ខ្ញុំអាយុដប់ពីរឆ្នាំ។",
+      "id": "kh-nom-028",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "choh",
+        "vinh",
+        "ayu",
+        "chhnam"
+      ],
+      "why": "ចុះ se lit « choh » : et… ? (pour renvoyer la question).",
+      "big": "ចុះ",
+      "id": "kh-nom-029",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « an, année » en khmer ?",
+      "c": [
+        "ឆ្នាំ",
+        "ដែរ",
+        "វិញ",
+        "ឈ្មោះ"
+      ],
+      "why": "« an, année » se dit ឆ្នាំ (« chhnam »).",
+      "kh": true,
+      "id": "kh-nom-030",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "et… ? (pour renvoyer la question)",
+        "aussi",
+        "an, année",
+        "en retour"
+      ],
+      "why": "ចុះ se lit « choh » : et… ? (pour renvoyer la question).",
+      "big": "ចុះ",
+      "id": "kh-nom-031",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tae",
+        "ayu",
+        "vinh",
+        "chhmuoh"
+      ],
+      "why": "តើ se lit « tae » : est-ce que (mot de question).",
+      "big": "តើ",
+      "id": "kh-nom-032",
+      "cat": "nom"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "barang",
+        "niyeay",
+        "phiesaa",
+        "ches"
+      ],
+      "why": "បារាំង se lit « barang » : France.",
+      "big": "បារាំង",
+      "id": "kh-pays-001",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « langue » en khmer ?",
+      "c": [
+        "ភាសា",
+        "អង់គ្លេស",
+        "កម្ពុជា",
+        "និយាយ"
+      ],
+      "why": "« langue » se dit ភាសា (« phiesaa »).",
+      "kh": true,
+      "id": "kh-pays-002",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Chine » en khmer ?",
+      "c": [
+        "ចិន",
+        "អង់គ្លេស",
+        "អាមេរិក",
+        "កម្ពុជា"
+      ],
+      "why": "« Chine » se dit ចិន (« chen »).",
+      "kh": true,
+      "id": "kh-pays-003",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chen",
+        "niyeay",
+        "phiesaa",
+        "amerik"
+      ],
+      "why": "ចិន se lit « chen » : Chine.",
+      "big": "ចិន",
+      "id": "kh-pays-004",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kampuchea",
+        "amerik",
+        "pratesh",
+        "phiesaa"
+      ],
+      "why": "កម្ពុជា se lit « kampuchea » : Cambodge.",
+      "big": "កម្ពុជា",
+      "id": "kh-pays-005",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "parler",
+        "États-Unis",
+        "langue",
+        "savoir faire, savoir"
+      ],
+      "why": "និយាយ se lit « niyeay » : parler.",
+      "big": "និយាយ",
+      "id": "kh-pays-006",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "langue",
+        "États-Unis",
+        "savoir faire, savoir",
+        "pays"
+      ],
+      "why": "ភាសា se lit « phiesaa » : langue.",
+      "big": "ភាសា",
+      "id": "kh-pays-007",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Angleterre, anglais",
+        "pays",
+        "khmer",
+        "Cambodge"
+      ],
+      "why": "អង់គ្លេស se lit « ang-kle » : Angleterre, anglais.",
+      "big": "អង់គ្លេស",
+      "id": "kh-pays-008",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ches",
+        "ang-kle",
+        "khmae",
+        "niyeay"
+      ],
+      "why": "ចេះ se lit « ches » : savoir faire, savoir.",
+      "big": "ចេះ",
+      "id": "kh-pays-009",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « pays » en khmer ?",
+      "c": [
+        "ប្រទេស",
+        "អង់គ្លេស",
+        "ខ្មែរ",
+        "អាមេរិក"
+      ],
+      "why": "« pays » se dit ប្រទេស (« pratesh »).",
+      "kh": true,
+      "id": "kh-pays-010",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Cambodge » en khmer ?",
+      "c": [
+        "កម្ពុជា",
+        "ខ្មែរ",
+        "ប្រទេស",
+        "អង់គ្លេស"
+      ],
+      "why": "« Cambodge » se dit កម្ពុជា (« kampuchea »).",
+      "kh": true,
+      "id": "kh-pays-011",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ang-kle",
+        "barang",
+        "phiesaa",
+        "pratesh"
+      ],
+      "why": "អង់គ្លេស se lit « ang-kle » : Angleterre, anglais.",
+      "big": "អង់គ្លេស",
+      "id": "kh-pays-012",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « Angleterre, anglais » en khmer ?",
+      "c": [
+        "អង់គ្លេស",
+        "ប្រទេស",
+        "ចេះ",
+        "ខ្មែរ"
+      ],
+      "why": "« Angleterre, anglais » se dit អង់គ្លេស (« ang-kle »).",
+      "kh": true,
+      "id": "kh-pays-013",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « France » en khmer ?",
+      "c": [
+        "បារាំង",
+        "និយាយ",
+        "អាមេរិក",
+        "ចិន"
+      ],
+      "why": "« France » se dit បារាំង (« barang »).",
+      "kh": true,
+      "id": "kh-pays-014",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "États-Unis",
+        "France",
+        "langue",
+        "Cambodge"
+      ],
+      "why": "អាមេរិក se lit « amerik » : États-Unis.",
+      "big": "អាមេរិក",
+      "id": "kh-pays-015",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "France",
+        "Cambodge",
+        "pays",
+        "savoir faire, savoir"
+      ],
+      "why": "បារាំង se lit « barang » : France.",
+      "big": "បារាំង",
+      "id": "kh-pays-016",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "pays",
+        "Cambodge",
+        "Angleterre, anglais",
+        "langue"
+      ],
+      "why": "ប្រទេស se lit « pratesh » : pays.",
+      "big": "ប្រទេស",
+      "id": "kh-pays-017",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « khmer » en khmer ?",
+      "c": [
+        "ខ្មែរ",
+        "និយាយ",
+        "អង់គ្លេស",
+        "ចិន"
+      ],
+      "why": "« khmer » se dit ខ្មែរ (« khmae »).",
+      "kh": true,
+      "id": "kh-pays-018",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khmae",
+        "amerik",
+        "ches",
+        "barang"
+      ],
+      "why": "ខ្មែរ se lit « khmae » : khmer.",
+      "big": "ខ្មែរ",
+      "id": "kh-pays-019",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « parler » en khmer ?",
+      "c": [
+        "និយាយ",
+        "ចេះ",
+        "អាមេរិក",
+        "ចិន"
+      ],
+      "why": "« parler » se dit និយាយ (« niyeay »).",
+      "kh": true,
+      "id": "kh-pays-020",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « États-Unis » en khmer ?",
+      "c": [
+        "អាមេរិក",
+        "និយាយ",
+        "ភាសា",
+        "ចេះ"
+      ],
+      "why": "« États-Unis » se dit អាមេរិក (« amerik »).",
+      "kh": true,
+      "id": "kh-pays-021",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "khmer",
+        "langue",
+        "États-Unis",
+        "Chine"
+      ],
+      "why": "ខ្មែរ se lit « khmae » : khmer.",
+      "big": "ខ្មែរ",
+      "id": "kh-pays-022",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "pratesh",
+        "ches",
+        "niyeay",
+        "ang-kle"
+      ],
+      "why": "ប្រទេស se lit « pratesh » : pays.",
+      "big": "ប្រទេស",
+      "id": "kh-pays-023",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Chine",
+        "parler",
+        "pays",
+        "France"
+      ],
+      "why": "ចិន se lit « chen » : Chine.",
+      "big": "ចិន",
+      "id": "kh-pays-024",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "niyeay",
+        "phiesaa",
+        "pratesh",
+        "chen"
+      ],
+      "why": "និយាយ se lit « niyeay » : parler.",
+      "big": "និយាយ",
+      "id": "kh-pays-025",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phiesaa",
+        "niyeay",
+        "ches",
+        "pratesh"
+      ],
+      "why": "ភាសា se lit « phiesaa » : langue.",
+      "big": "ភាសា",
+      "id": "kh-pays-026",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « savoir faire, savoir » en khmer ?",
+      "c": [
+        "ចេះ",
+        "ភាសា",
+        "កម្ពុជា",
+        "បារាំង"
+      ],
+      "why": "« savoir faire, savoir » se dit ចេះ (« ches »).",
+      "kh": true,
+      "id": "kh-pays-027",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "amerik",
+        "chen",
+        "barang",
+        "phiesaa"
+      ],
+      "why": "អាមេរិក se lit « amerik » : États-Unis.",
+      "big": "អាមេរិក",
+      "id": "kh-pays-028",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "savoir faire, savoir",
+        "États-Unis",
+        "langue",
+        "Angleterre, anglais"
+      ],
+      "why": "ចេះ se lit « ches » : savoir faire, savoir.",
+      "big": "ចេះ",
+      "id": "kh-pays-029",
+      "cat": "pays"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "Cambodge",
+        "khmer",
+        "savoir faire, savoir",
+        "langue"
+      ],
+      "why": "កម្ពុជា se lit « kampuchea » : Cambodge.",
+      "big": "កម្ពុជា",
+      "id": "kh-pays-030",
+      "cat": "pays"
+    }
+  ]
+}

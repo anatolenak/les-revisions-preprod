@@ -1,0 +1,1002 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "color",
+      "icon": "🎨",
+      "name": "Couleurs et adjectifs"
+    }
+  ],
+  "categories": [
+    {
+      "id": "couleurs",
+      "icon": "🎨",
+      "name": "Les couleurs",
+      "ch": "color"
+    },
+    {
+      "id": "adjectifs",
+      "icon": "📏",
+      "name": "Décrire",
+      "ch": "color"
+    }
+  ],
+  "lessons": {
+    "couleurs": {
+      "title": "Les couleurs",
+      "slides": [
+        {
+          "icon": "🎨",
+          "h": "Les couleurs",
+          "p": [
+            "**ក្រហម** · krahom · rouge",
+            "**លឿង** · lueang · jaune",
+            "**ខៀវ** · khiev · bleu ; vert",
+            "**បៃតង** · baitong · vert",
+            "**ស** · sa · blanc",
+            "**ខ្មៅ** · khmau · noir",
+            "**ត្នោត** · tnaot · marron"
+          ]
+        },
+        {
+          "icon": "🎨",
+          "h": "Les couleurs (suite)",
+          "p": [
+            "**ផ្កាឈូក** · phka-chhuk · rose",
+            "**ស្វាយ** · svaay · violet (comme la mangue)",
+            "**ពណ៌អ្វី** · por-avei · quelle couleur"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**អាវខ្ញុំពណ៌ក្រហម។** · aov knhom por krahom · Ma chemise est rouge."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "ខៀវ désigne à la fois le bleu et le vert, et បៃតង précise le vert des feuilles. On dit ពណ៌ + couleur : ពណ៌ក្រហម = de couleur rouge."
+          ]
+        }
+      ]
+    },
+    "adjectifs": {
+      "title": "Décrire",
+      "slides": [
+        {
+          "icon": "📏",
+          "h": "Décrire",
+          "p": [
+            "**ធំ** · thom · grand, gros",
+            "**តូច** · touch · petit",
+            "**ល្អ** · laa · bon, bien",
+            "**អាក្រក់** · akrak · mauvais, méchant",
+            "**ថ្មី** · thmei · neuf, nouveau",
+            "**ចាស់** · chas · vieux, âgé",
+            "**ស្អាត** · sa-aat · joli, propre"
+          ]
+        },
+        {
+          "icon": "📏",
+          "h": "Décrire (suite)",
+          "p": [
+            "**ឆាប់** · chhaap · rapide",
+            "**យឺត** · yuet · lent",
+            "**ឆ្ងាយ** · chhngay · loin",
+            "**ជិត** · chit · près"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ផ្ទះនេះធំណាស់។** · phteah nih thom nas · Cette maison est très grande."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "En khmer, l'adjectif se place après le nom : ផ្ទះធំ = maison grande. Il n'y a pas de verbe « être » devant un adjectif : ផ្ទះធំ suffit pour dire « la maison est grande »."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Comment dit-on « bleu ; vert » en khmer ?",
+      "c": [
+        "ខៀវ",
+        "ខ្មៅ",
+        "បៃតង",
+        "ផ្កាឈូក"
+      ],
+      "why": "« bleu ; vert » se dit ខៀវ (« khiev »).",
+      "kh": true,
+      "id": "kh-couleurs-001",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « vert » en khmer ?",
+      "c": [
+        "បៃតង",
+        "ខ្មៅ",
+        "ស្វាយ",
+        "ពណ៌អ្វី"
+      ],
+      "why": "« vert » se dit បៃតង (« baitong »).",
+      "kh": true,
+      "id": "kh-couleurs-002",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "marron",
+        "jaune",
+        "violet (comme la mangue)",
+        "noir"
+      ],
+      "why": "ត្នោត se lit « tnaot » : marron.",
+      "big": "ត្នោត",
+      "id": "kh-couleurs-003",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "jaune",
+        "rose",
+        "blanc",
+        "marron"
+      ],
+      "why": "លឿង se lit « lueang » : jaune.",
+      "big": "លឿង",
+      "id": "kh-couleurs-004",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "rose",
+        "violet (comme la mangue)",
+        "bleu ; vert",
+        "noir"
+      ],
+      "why": "ផ្កាឈូក se lit « phka-chhuk » : rose.",
+      "big": "ផ្កាឈូក",
+      "id": "kh-couleurs-005",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « jaune » en khmer ?",
+      "c": [
+        "លឿង",
+        "ផ្កាឈូក",
+        "ពណ៌អ្វី",
+        "ស"
+      ],
+      "why": "« jaune » se dit លឿង (« lueang »).",
+      "kh": true,
+      "id": "kh-couleurs-006",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "noir",
+        "bleu ; vert",
+        "blanc",
+        "rose"
+      ],
+      "why": "ខ្មៅ se lit « khmau » : noir.",
+      "big": "ខ្មៅ",
+      "id": "kh-couleurs-007",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "blanc",
+        "bleu ; vert",
+        "quelle couleur",
+        "jaune"
+      ],
+      "why": "ស se lit « sa » : blanc.",
+      "big": "ស",
+      "id": "kh-couleurs-008",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « blanc » en khmer ?",
+      "c": [
+        "ស",
+        "ខៀវ",
+        "ត្នោត",
+        "បៃតង"
+      ],
+      "why": "« blanc » se dit ស (« sa »).",
+      "kh": true,
+      "id": "kh-couleurs-009",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « rose » en khmer ?",
+      "c": [
+        "ផ្កាឈូក",
+        "ត្នោត",
+        "លឿង",
+        "បៃតង"
+      ],
+      "why": "« rose » se dit ផ្កាឈូក (« phka-chhuk »).",
+      "kh": true,
+      "id": "kh-couleurs-010",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "rouge",
+        "vert",
+        "violet (comme la mangue)",
+        "rose"
+      ],
+      "why": "ក្រហម se lit « krahom » : rouge.",
+      "big": "ក្រហម",
+      "id": "kh-couleurs-011",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "svaay",
+        "baitong",
+        "krahom",
+        "phka-chhuk"
+      ],
+      "why": "ស្វាយ se lit « svaay » : violet (comme la mangue).",
+      "big": "ស្វាយ",
+      "id": "kh-couleurs-012",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "vert",
+        "blanc",
+        "violet (comme la mangue)",
+        "bleu ; vert"
+      ],
+      "why": "បៃតង se lit « baitong » : vert.",
+      "big": "បៃតង",
+      "id": "kh-couleurs-013",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "phka-chhuk",
+        "lueang",
+        "krahom",
+        "tnaot"
+      ],
+      "why": "ផ្កាឈូក se lit « phka-chhuk » : rose.",
+      "big": "ផ្កាឈូក",
+      "id": "kh-couleurs-014",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khmau",
+        "sa",
+        "por-avei",
+        "lueang"
+      ],
+      "why": "ខ្មៅ se lit « khmau » : noir.",
+      "big": "ខ្មៅ",
+      "id": "kh-couleurs-015",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "khiev",
+        "svaay",
+        "phka-chhuk",
+        "por-avei"
+      ],
+      "why": "ខៀវ se lit « khiev » : bleu ; vert.",
+      "big": "ខៀវ",
+      "id": "kh-couleurs-016",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « rouge » en khmer ?",
+      "c": [
+        "ក្រហម",
+        "ខ្មៅ",
+        "ស",
+        "ពណ៌អ្វី"
+      ],
+      "why": "« rouge » se dit ក្រហម (« krahom »).",
+      "kh": true,
+      "id": "kh-couleurs-017",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bleu ; vert",
+        "jaune",
+        "quelle couleur",
+        "noir"
+      ],
+      "why": "ខៀវ se lit « khiev » : bleu ; vert.",
+      "big": "ខៀវ",
+      "id": "kh-couleurs-018",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « marron » en khmer ?",
+      "c": [
+        "ត្នោត",
+        "បៃតង",
+        "ស្វាយ",
+        "ផ្កាឈូក"
+      ],
+      "why": "« marron » se dit ត្នោត (« tnaot »).",
+      "kh": true,
+      "id": "kh-couleurs-019",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "tnaot",
+        "khiev",
+        "sa",
+        "phka-chhuk"
+      ],
+      "why": "ត្នោត se lit « tnaot » : marron.",
+      "big": "ត្នោត",
+      "id": "kh-couleurs-020",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "lueang",
+        "svaay",
+        "phka-chhuk",
+        "khiev"
+      ],
+      "why": "លឿង se lit « lueang » : jaune.",
+      "big": "លឿង",
+      "id": "kh-couleurs-021",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "baitong",
+        "khiev",
+        "lueang",
+        "svaay"
+      ],
+      "why": "បៃតង se lit « baitong » : vert.",
+      "big": "បៃតង",
+      "id": "kh-couleurs-022",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « noir » en khmer ?",
+      "c": [
+        "ខ្មៅ",
+        "ស្វាយ",
+        "ខៀវ",
+        "បៃតង"
+      ],
+      "why": "« noir » se dit ខ្មៅ (« khmau »).",
+      "kh": true,
+      "id": "kh-couleurs-023",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « quelle couleur » en khmer ?",
+      "c": [
+        "ពណ៌អ្វី",
+        "ស",
+        "ត្នោត",
+        "ខៀវ"
+      ],
+      "why": "« quelle couleur » se dit ពណ៌អ្វី (« por-avei »).",
+      "kh": true,
+      "id": "kh-couleurs-024",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "quelle couleur",
+        "jaune",
+        "marron",
+        "bleu ; vert"
+      ],
+      "why": "ពណ៌អ្វី se lit « por-avei » : quelle couleur.",
+      "big": "ពណ៌អ្វី",
+      "id": "kh-couleurs-025",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "violet (comme la mangue)",
+        "bleu ; vert",
+        "noir",
+        "rouge"
+      ],
+      "why": "ស្វាយ se lit « svaay » : violet (comme la mangue).",
+      "big": "ស្វាយ",
+      "id": "kh-couleurs-026",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "por-avei",
+        "khiev",
+        "krahom",
+        "khmau"
+      ],
+      "why": "ពណ៌អ្វី se lit « por-avei » : quelle couleur.",
+      "big": "ពណ៌អ្វី",
+      "id": "kh-couleurs-027",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sa",
+        "tnaot",
+        "khiev",
+        "lueang"
+      ],
+      "why": "ស se lit « sa » : blanc.",
+      "big": "ស",
+      "id": "kh-couleurs-028",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "krahom",
+        "phka-chhuk",
+        "por-avei",
+        "khmau"
+      ],
+      "why": "ក្រហម se lit « krahom » : rouge.",
+      "big": "ក្រហម",
+      "id": "kh-couleurs-029",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « violet (comme la mangue) » en khmer ?",
+      "c": [
+        "ស្វាយ",
+        "ស",
+        "លឿង",
+        "ពណ៌អ្វី"
+      ],
+      "why": "« violet (comme la mangue) » se dit ស្វាយ (« svaay »).",
+      "kh": true,
+      "id": "kh-couleurs-030",
+      "cat": "couleurs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "yuet",
+        "chit",
+        "sa-aat",
+        "thmei"
+      ],
+      "why": "យឺត se lit « yuet » : lent.",
+      "big": "យឺត",
+      "id": "kh-adjectifs-001",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mauvais, méchant",
+        "vieux, âgé",
+        "loin",
+        "petit"
+      ],
+      "why": "អាក្រក់ se lit « akrak » : mauvais, méchant.",
+      "big": "អាក្រក់",
+      "id": "kh-adjectifs-002",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "sa-aat",
+        "chas",
+        "chhaap",
+        "thmei"
+      ],
+      "why": "ស្អាត se lit « sa-aat » : joli, propre.",
+      "big": "ស្អាត",
+      "id": "kh-adjectifs-003",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « près » en khmer ?",
+      "c": [
+        "ជិត",
+        "ធំ",
+        "ឆ្ងាយ",
+        "យឺត"
+      ],
+      "why": "« près » se dit ជិត (« chit »).",
+      "kh": true,
+      "id": "kh-adjectifs-004",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « bon, bien » en khmer ?",
+      "c": [
+        "ល្អ",
+        "ឆាប់",
+        "តូច",
+        "ធំ"
+      ],
+      "why": "« bon, bien » se dit ល្អ (« laa »).",
+      "kh": true,
+      "id": "kh-adjectifs-005",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "vieux, âgé",
+        "rapide",
+        "près",
+        "loin"
+      ],
+      "why": "ចាស់ se lit « chas » : vieux, âgé.",
+      "big": "ចាស់",
+      "id": "kh-adjectifs-006",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « joli, propre » en khmer ?",
+      "c": [
+        "ស្អាត",
+        "ចាស់",
+        "អាក្រក់",
+        "យឺត"
+      ],
+      "why": "« joli, propre » se dit ស្អាត (« sa-aat »).",
+      "kh": true,
+      "id": "kh-adjectifs-007",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "neuf, nouveau",
+        "vieux, âgé",
+        "bon, bien",
+        "près"
+      ],
+      "why": "ថ្មី se lit « thmei » : neuf, nouveau.",
+      "big": "ថ្មី",
+      "id": "kh-adjectifs-008",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « vieux, âgé » en khmer ?",
+      "c": [
+        "ចាស់",
+        "អាក្រក់",
+        "តូច",
+        "ស្អាត"
+      ],
+      "why": "« vieux, âgé » se dit ចាស់ (« chas »).",
+      "kh": true,
+      "id": "kh-adjectifs-009",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "touch",
+        "akrak",
+        "laa",
+        "chas"
+      ],
+      "why": "តូច se lit « touch » : petit.",
+      "big": "តូច",
+      "id": "kh-adjectifs-010",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "grand, gros",
+        "lent",
+        "joli, propre",
+        "bon, bien"
+      ],
+      "why": "ធំ se lit « thom » : grand, gros.",
+      "big": "ធំ",
+      "id": "kh-adjectifs-011",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhaap",
+        "chit",
+        "yuet",
+        "touch"
+      ],
+      "why": "ឆាប់ se lit « chhaap » : rapide.",
+      "big": "ឆាប់",
+      "id": "kh-adjectifs-012",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mauvais, méchant » en khmer ?",
+      "c": [
+        "អាក្រក់",
+        "ជិត",
+        "ចាស់",
+        "ធំ"
+      ],
+      "why": "« mauvais, méchant » se dit អាក្រក់ (« akrak »).",
+      "kh": true,
+      "id": "kh-adjectifs-013",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "rapide",
+        "vieux, âgé",
+        "loin",
+        "lent"
+      ],
+      "why": "ឆាប់ se lit « chhaap » : rapide.",
+      "big": "ឆាប់",
+      "id": "kh-adjectifs-014",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chit",
+        "yuet",
+        "sa-aat",
+        "chhngay"
+      ],
+      "why": "ជិត se lit « chit » : près.",
+      "big": "ជិត",
+      "id": "kh-adjectifs-015",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "joli, propre",
+        "bon, bien",
+        "vieux, âgé",
+        "loin"
+      ],
+      "why": "ស្អាត se lit « sa-aat » : joli, propre.",
+      "big": "ស្អាត",
+      "id": "kh-adjectifs-016",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "près",
+        "mauvais, méchant",
+        "joli, propre",
+        "vieux, âgé"
+      ],
+      "why": "ជិត se lit « chit » : près.",
+      "big": "ជិត",
+      "id": "kh-adjectifs-017",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « loin » en khmer ?",
+      "c": [
+        "ឆ្ងាយ",
+        "ចាស់",
+        "ឆាប់",
+        "ថ្មី"
+      ],
+      "why": "« loin » se dit ឆ្ងាយ (« chhngay »).",
+      "kh": true,
+      "id": "kh-adjectifs-018",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "petit",
+        "bon, bien",
+        "lent",
+        "loin"
+      ],
+      "why": "តូច se lit « touch » : petit.",
+      "big": "តូច",
+      "id": "kh-adjectifs-019",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thmei",
+        "chas",
+        "thom",
+        "yuet"
+      ],
+      "why": "ថ្មី se lit « thmei » : neuf, nouveau.",
+      "big": "ថ្មី",
+      "id": "kh-adjectifs-020",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "akrak",
+        "thom",
+        "touch",
+        "chas"
+      ],
+      "why": "អាក្រក់ se lit « akrak » : mauvais, méchant.",
+      "big": "អាក្រក់",
+      "id": "kh-adjectifs-021",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « petit » en khmer ?",
+      "c": [
+        "តូច",
+        "អាក្រក់",
+        "ឆ្ងាយ",
+        "ឆាប់"
+      ],
+      "why": "« petit » se dit តូច (« touch »).",
+      "kh": true,
+      "id": "kh-adjectifs-022",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « lent » en khmer ?",
+      "c": [
+        "យឺត",
+        "ជិត",
+        "ស្អាត",
+        "អាក្រក់"
+      ],
+      "why": "« lent » se dit យឺត (« yuet »).",
+      "kh": true,
+      "id": "kh-adjectifs-023",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "lent",
+        "près",
+        "rapide",
+        "vieux, âgé"
+      ],
+      "why": "យឺត se lit « yuet » : lent.",
+      "big": "យឺត",
+      "id": "kh-adjectifs-024",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chas",
+        "touch",
+        "chhngay",
+        "sa-aat"
+      ],
+      "why": "ចាស់ se lit « chas » : vieux, âgé.",
+      "big": "ចាស់",
+      "id": "kh-adjectifs-025",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "laa",
+        "chhngay",
+        "yuet",
+        "touch"
+      ],
+      "why": "ល្អ se lit « laa » : bon, bien.",
+      "big": "ល្អ",
+      "id": "kh-adjectifs-026",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « grand, gros » en khmer ?",
+      "c": [
+        "ធំ",
+        "យឺត",
+        "ថ្មី",
+        "ចាស់"
+      ],
+      "why": "« grand, gros » se dit ធំ (« thom »).",
+      "kh": true,
+      "id": "kh-adjectifs-027",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bon, bien",
+        "petit",
+        "près",
+        "loin"
+      ],
+      "why": "ល្អ se lit « laa » : bon, bien.",
+      "big": "ល្អ",
+      "id": "kh-adjectifs-028",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "thom",
+        "chhngay",
+        "akrak",
+        "yuet"
+      ],
+      "why": "ធំ se lit « thom » : grand, gros.",
+      "big": "ធំ",
+      "id": "kh-adjectifs-029",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "loin",
+        "joli, propre",
+        "près",
+        "rapide"
+      ],
+      "why": "ឆ្ងាយ se lit « chhngay » : loin.",
+      "big": "ឆ្ងាយ",
+      "id": "kh-adjectifs-030",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « neuf, nouveau » en khmer ?",
+      "c": [
+        "ថ្មី",
+        "អាក្រក់",
+        "ល្អ",
+        "យឺត"
+      ],
+      "why": "« neuf, nouveau » se dit ថ្មី (« thmei »).",
+      "kh": true,
+      "id": "kh-adjectifs-031",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chhngay",
+        "sa-aat",
+        "touch",
+        "chhaap"
+      ],
+      "why": "ឆ្ងាយ se lit « chhngay » : loin.",
+      "big": "ឆ្ងាយ",
+      "id": "kh-adjectifs-032",
+      "cat": "adjectifs"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « rapide » en khmer ?",
+      "c": [
+        "ឆាប់",
+        "តូច",
+        "ជិត",
+        "ស្អាត"
+      ],
+      "why": "« rapide » se dit ឆាប់ (« chhaap »).",
+      "kh": true,
+      "id": "kh-adjectifs-033",
+      "cat": "adjectifs"
+    }
+  ]
+}

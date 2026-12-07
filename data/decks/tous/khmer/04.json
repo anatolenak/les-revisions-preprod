@@ -1,0 +1,1360 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "alpha4",
+      "icon": "✍️",
+      "name": "Signes et écriture"
+    }
+  ],
+  "categories": [
+    {
+      "id": "signes",
+      "icon": "✨",
+      "name": "Les signes",
+      "ch": "alpha4"
+    },
+    {
+      "id": "pieds",
+      "icon": "⬇️",
+      "name": "Les pieds de consonnes",
+      "ch": "alpha4"
+    },
+    {
+      "id": "ecrire",
+      "icon": "✍️",
+      "name": "Écrire un mot khmer",
+      "ch": "alpha4"
+    },
+    {
+      "id": "superpose",
+      "icon": "🏗️",
+      "name": "Syllabes superposées",
+      "ch": "alpha4"
+    }
+  ],
+  "lessons": {
+    "signes": {
+      "title": "Les signes",
+      "slides": [
+        {
+          "icon": "✨",
+          "h": "Sept petits signes au-dessus ou autour des lettres",
+          "p": [
+            "**◌៉** · Muusikatoan : Change certaines consonnes de série O en série A : ង → ង៉, ម → ម៉, យ → យ៉, រ → រ៉, វ → វ៉.",
+            "**◌៊** · Treisap : Change certaines consonnes de série A en série O : ប → ប៊, ស → ស៊, ហ → ហ៊.",
+            "**◌់** · Bântăk : Raccourcit la voyelle : កក → កក់, បត → បត់.",
+            "**◌៌** · Rôbat : Donne un son vibrant, surtout dans des mots d'origine pâlie : ធម៌, សុជីវធម៌.",
+            "**◌៍** · Tôndăkhéat : Rend la consonne muette : ប្រយោជន៍, វេយ្យាករណ៍.",
+            "**◌៏** · Asda : Raccourcit le son, surtout avec ក៏ : ក៏បាន, ក៏ដោយ.",
+            "**◌័** · Samyok sannya : Aide à lire des mots (souvent d'origine pâlie) : ជ័យ, ន័យ, ទំព័រ."
+          ]
+        },
+        {
+          "icon": "📖",
+          "h": "Exemples à lire",
+          "p": [
+            "**ជ័យ** · chey · victoire",
+            "**ន័យ** · ney · sens, signification",
+            "**ទំព័រ** · tumpo · page",
+            "**ធម៌** · thoa · dharma, enseignement bouddhique",
+            "**ក៏បាន** · ka-baan · aussi bien",
+            "**ក៏ដោយ** · ka-dao · même si",
+            "**ប្រយោជន៍** · prayochn · utilité",
+            "**វេយ្យាករណ៍** · veayakaa · grammaire"
+          ]
+        }
+      ]
+    },
+    "pieds": {
+      "title": "Les pieds de consonnes",
+      "slides": [
+        {
+          "icon": "⬇️",
+          "h": "Une consonne sous une autre",
+          "p": [
+            "Quand deux consonnes se suivent sans voyelle entre elles, la deuxième s'écrit **sous** la première, sous une forme réduite : le **pied** (coeng).",
+            "Le pied de ក s'écrit ◌្ក, celui de ខ ◌្ខ, etc.",
+            "La consonne du dessous se prononce après celle du dessus : ក្ម = « kma », ក្ន = « kna »."
+          ]
+        },
+        {
+          "icon": "📖",
+          "h": "Mots avec pieds",
+          "p": [
+            "**ខ្ញុំ** · knhom · je, moi",
+            "**ខ្មែរ** · khmae · khmer",
+            "**ក្មេង** · kmaeng · enfant",
+            "**ថ្ងៃ** · thngai · jour",
+            "**ស្រុក** · srok · pays, campagne",
+            "**ស្រី** · srei · femme",
+            "**ប្រាំ** · pram · cinq",
+            "**ត្រី** · trei · poisson",
+            "**ក្រុង** · krong · ville",
+            "**ស្វា** · svea · singe"
+          ]
+        }
+      ]
+    },
+    "ecrire": {
+      "title": "Écrire un mot khmer",
+      "slides": [
+        {
+          "icon": "✍️",
+          "h": "Différent de l'alphabet latin",
+          "p": [
+            "Chaque consonne porte une voyelle cachée, donc on peut écrire un mot comme កក (« kok ») sans voyelle.",
+            "Les voyelles se placent **avant** (េ), **après** (ា), **dessus** (ិ), **dessous** (ុ) ou **autour** (ោ) de la consonne.",
+            "Les pieds se glissent sous les lettres : un mot khmer n'est donc pas toujours lu simplement de gauche à droite, lettre par lettre."
+          ]
+        },
+        {
+          "icon": "📖",
+          "h": "Premiers mots",
+          "p": [
+            "**ជំរាបសួរ** · chomreab suor · bonjour",
+            "**សួស្តី** · suosdei · salut",
+            "**កន្ត្រក** · kontrok · panier",
+            "**បង្អួច** · bangovch · fenêtre",
+            "**សាលា** · saalaa · école",
+            "**ទាហាន** · tahaan · soldat"
+          ]
+        }
+      ]
+    },
+    "superpose": {
+      "title": "Syllabes superposées",
+      "slides": [
+        {
+          "icon": "🏗️",
+          "h": "Consonne sur consonne",
+          "p": [
+            "Parfois, une consonne se pose **au-dessus** d'une autre, sans rien accorder entre elles.",
+            "ង se pose sur ក ខ គ ឃ · ណ sur ដ ឋ ឌ ឍ · ន sur ត ថ ទ ធ · ម sur ប ផ ព ភ.",
+            "Dans les cas **spéciaux**, une consonne porte plusieurs pieds."
+          ]
+        },
+        {
+          "icon": "📖",
+          "h": "Mots",
+          "p": [
+            "**ចង្ក្រាន** · changkraan · fourneau, cuisinière",
+            "**កន្ត្រៃ** · kontrei · ciseaux",
+            "**សង្គ្រោះ** · sangkroah · sauver, secourir",
+            "**មន្ត្រី** · montrei · ministre, fonctionnaire",
+            "**កន្ត្រក** · kontrok · panier",
+            "**បង្អួច** · bangovch · fenêtre"
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Quel signe donne une lecture de série A ?",
+      "c": [
+        "◌៉",
+        "◌៌",
+        "◌័",
+        "◌់"
+      ],
+      "why": "C'est le signe ◌៉ (Muusikatoan). Change certaines consonnes de série O en série A : ង → ង៉, ម → ម៉, យ → យ៉, រ → រ៉, វ → វ៉.",
+      "kh": true,
+      "id": "kh-signes-001",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "À quoi sert le signe ◌៍ (Tôndăkhéat) ?",
+      "c": [
+        "Rend la lettre muette",
+        "Passe en série O",
+        "Rend le mot vibrant",
+        "Raccourcit le son"
+      ],
+      "why": "◌៍ (Tôndăkhéat) : Rend la consonne muette : ប្រយោជន៍, វេយ្យាករណ៍.",
+      "id": "kh-signes-002",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe raccourcit le son, comme dans ក៏បាន ?",
+      "c": [
+        "◌៏",
+        "◌៊",
+        "◌៌",
+        "◌់"
+      ],
+      "why": "C'est le signe ◌៏ (Asda). Raccourcit le son, surtout avec ក៏ : ក៏បាន, ក៏ដោយ.",
+      "kh": true,
+      "id": "kh-signes-003",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "À quoi sert le signe ◌៏ (Asda) ?",
+      "c": [
+        "Raccourcit le mot (ក៏)",
+        "Rend le mot vibrant",
+        "Passe en série A",
+        "Rend la lettre muette"
+      ],
+      "why": "◌៏ (Asda) : Raccourcit le son, surtout avec ក៏ : ក៏បាន, ក៏ដោយ.",
+      "id": "kh-signes-004",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe donne une lecture de série O ?",
+      "c": [
+        "◌៊",
+        "◌៏",
+        "◌័",
+        "◌៌"
+      ],
+      "why": "C'est le signe ◌៊ (Treisap). Change certaines consonnes de série A en série O : ប → ប៊, ស → ស៊, ហ → ហ៊.",
+      "kh": true,
+      "id": "kh-signes-005",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "victoire",
+        "aussi bien",
+        "utilité",
+        "même si"
+      ],
+      "why": "ជ័យ se lit « chey » : victoire.",
+      "big": "ជ័យ",
+      "id": "kh-signes-006",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "même si",
+        "utilité",
+        "grammaire",
+        "victoire"
+      ],
+      "why": "ក៏ដោយ se lit « ka-dao » : même si.",
+      "big": "ក៏ដោយ",
+      "id": "kh-signes-007",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "utilité",
+        "aussi bien",
+        "victoire",
+        "grammaire"
+      ],
+      "why": "ប្រយោជន៍ se lit « prayochn » : utilité.",
+      "big": "ប្រយោជន៍",
+      "id": "kh-signes-008",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "À quoi sert le signe ◌៌ (Rôbat) ?",
+      "c": [
+        "Rend le mot vibrant",
+        "Passe en série O",
+        "Facilite la lecture d'un mot",
+        "Raccourcit le son"
+      ],
+      "why": "◌៌ (Rôbat) : Donne un son vibrant, surtout dans des mots d'origine pâlie : ធម៌, សុជីវធម៌.",
+      "id": "kh-signes-009",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe donne un son vibrant, comme dans ធម៌ ?",
+      "c": [
+        "◌៌",
+        "◌៉",
+        "◌់",
+        "◌៊"
+      ],
+      "why": "C'est le signe ◌៌ (Rôbat). Donne un son vibrant, surtout dans des mots d'origine pâlie : ធម៌, សុជីវធម៌.",
+      "kh": true,
+      "id": "kh-signes-010",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "À quoi sert le signe ◌៉ (Muusikatoan) ?",
+      "c": [
+        "Passe en série A",
+        "Passe en série O",
+        "Facilite la lecture d'un mot",
+        "Rend le mot vibrant"
+      ],
+      "why": "◌៉ (Muusikatoan) : Change certaines consonnes de série O en série A : ង → ង៉, ម → ម៉, យ → យ៉, រ → រ៉, វ → វ៉.",
+      "id": "kh-signes-011",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "dharma, enseignement bouddhique",
+        "aussi bien",
+        "même si",
+        "utilité"
+      ],
+      "why": "ធម៌ se lit « thoa » : dharma, enseignement bouddhique.",
+      "big": "ធម៌",
+      "id": "kh-signes-012",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "À quoi sert le signe ◌័ (Samyok sannya) ?",
+      "c": [
+        "Facilite la lecture d'un mot",
+        "Passe en série A",
+        "Rend la lettre muette",
+        "Passe en série O"
+      ],
+      "why": "◌័ (Samyok sannya) : Aide à lire des mots (souvent d'origine pâlie) : ជ័យ, ន័យ, ទំព័រ.",
+      "id": "kh-signes-013",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "aussi bien",
+        "même si",
+        "dharma, enseignement bouddhique",
+        "utilité"
+      ],
+      "why": "ក៏បាន se lit « ka-baan » : aussi bien.",
+      "big": "ក៏បាន",
+      "id": "kh-signes-014",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "sens, signification",
+        "même si",
+        "victoire",
+        "aussi bien"
+      ],
+      "why": "ន័យ se lit « ney » : sens, signification.",
+      "big": "ន័យ",
+      "id": "kh-signes-015",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "À quoi sert le signe ◌់ (Bântăk) ?",
+      "c": [
+        "Raccourcit le son",
+        "Rend la lettre muette",
+        "Rend le mot vibrant",
+        "Raccourcit le mot (ក៏)"
+      ],
+      "why": "◌់ (Bântăk) : Raccourcit la voyelle : កក → កក់, បត → បត់.",
+      "id": "kh-signes-016",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "page",
+        "même si",
+        "grammaire",
+        "dharma, enseignement bouddhique"
+      ],
+      "why": "ទំព័រ se lit « tumpo » : page.",
+      "big": "ទំព័រ",
+      "id": "kh-signes-017",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "À quoi sert le signe ◌៊ (Treisap) ?",
+      "c": [
+        "Passe en série O",
+        "Rend la lettre muette",
+        "Rend le mot vibrant",
+        "Passe en série A"
+      ],
+      "why": "◌៊ (Treisap) : Change certaines consonnes de série A en série O : ប → ប៊, ស → ស៊, ហ → ហ៊.",
+      "id": "kh-signes-018",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe raccourcit la voyelle d'un mot ?",
+      "c": [
+        "◌់",
+        "◌៍",
+        "◌៌",
+        "◌៏"
+      ],
+      "why": "C'est le signe ◌់ (Bântăk). Raccourcit la voyelle : កក → កក់, បត → បត់.",
+      "kh": true,
+      "id": "kh-signes-019",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe rend une consonne muette ?",
+      "c": [
+        "◌៍",
+        "◌័",
+        "◌៌",
+        "◌៉"
+      ],
+      "why": "C'est le signe ◌៍ (Tôndăkhéat). Rend la consonne muette : ប្រយោជន៍, វេយ្យាករណ៍.",
+      "kh": true,
+      "id": "kh-signes-020",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "grammaire",
+        "victoire",
+        "dharma, enseignement bouddhique",
+        "aussi bien"
+      ],
+      "why": "វេយ្យាករណ៍ se lit « veayakaa » : grammaire.",
+      "big": "វេយ្យាករណ៍",
+      "id": "kh-signes-021",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Quel signe aide à lire des mots comme ជ័យ ou ទំព័រ ?",
+      "c": [
+        "◌័",
+        "◌៉",
+        "◌៊",
+        "◌់"
+      ],
+      "why": "C'est le signe ◌័ (Samyok sannya). Aide à lire des mots (souvent d'origine pâlie) : ជ័យ, ន័យ, ទំព័រ.",
+      "kh": true,
+      "id": "kh-signes-022",
+      "cat": "signes"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "cinq",
+        "femme",
+        "singe",
+        "je, moi"
+      ],
+      "why": "ប្រាំ se lit « pram » : cinq.",
+      "big": "ប្រាំ",
+      "id": "kh-pieds-001",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ឆ ?",
+      "c": [
+        "◌្ឆ",
+        "◌្ស",
+        "◌្ច",
+        "◌្ឈ"
+      ],
+      "why": "Le pied de ឆ (« chha ») s'écrit ◌្ឆ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-002",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ឡ ?",
+      "c": [
+        "◌្ឡ",
+        "◌្ឍ",
+        "◌្ញ",
+        "◌្ធ"
+      ],
+      "why": "Le pied de ឡ (« la ») s'écrit ◌្ឡ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-003",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "femme",
+        "cinq",
+        "poisson",
+        "ville"
+      ],
+      "why": "ស្រី se lit « srei » : femme.",
+      "big": "ស្រី",
+      "id": "kh-pieds-004",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "pays, campagne",
+        "jour",
+        "cinq",
+        "singe"
+      ],
+      "why": "ស្រុក se lit « srok » : pays, campagne.",
+      "big": "ស្រុក",
+      "id": "kh-pieds-005",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "je, moi",
+        "cinq",
+        "ville",
+        "femme"
+      ],
+      "why": "ខ្ញុំ se lit « knhom » : je, moi.",
+      "big": "ខ្ញុំ",
+      "id": "kh-pieds-006",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ឍ ?",
+      "c": [
+        "◌្ឍ",
+        "◌្ព",
+        "◌្ក",
+        "◌្ឌ"
+      ],
+      "why": "Le pied de ឍ (« tho ») s'écrit ◌្ឍ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-007",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ណ ?",
+      "c": [
+        "◌្ណ",
+        "◌្ត",
+        "◌្ន",
+        "◌្វ"
+      ],
+      "why": "Le pied de ណ (« na ») s'écrit ◌្ណ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-008",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne យ ?",
+      "c": [
+        "◌្យ",
+        "◌្ឡ",
+        "◌្ហ",
+        "◌្អ"
+      ],
+      "why": "Le pied de យ (« yo ») s'écrit ◌្យ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-009",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ព ?",
+      "c": [
+        "◌្ព",
+        "◌្ញ",
+        "◌្ក",
+        "◌្ភ"
+      ],
+      "why": "Le pied de ព (« po ») s'écrit ◌្ព : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-010",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ក ?",
+      "c": [
+        "◌្ក",
+        "◌្ដ",
+        "◌្ង",
+        "◌្ញ"
+      ],
+      "why": "Le pied de ក (« ka ») s'écrit ◌្ក : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-011",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ឈ ?",
+      "c": [
+        "◌្ឈ",
+        "◌្ក",
+        "◌្ង",
+        "◌្ដ"
+      ],
+      "why": "Le pied de ឈ (« chho ») s'écrit ◌្ឈ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-012",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "khmer",
+        "singe",
+        "ville",
+        "poisson"
+      ],
+      "why": "ខ្មែរ se lit « khmae » : khmer.",
+      "big": "ខ្មែរ",
+      "id": "kh-pieds-013",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ម ?",
+      "c": [
+        "◌្ម",
+        "◌្ហ",
+        "◌្ដ",
+        "◌្ស"
+      ],
+      "why": "Le pied de ម (« mo ») s'écrit ◌្ម : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-014",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ខ ?",
+      "c": [
+        "◌្ខ",
+        "◌្រ",
+        "◌្ទ",
+        "◌្ស"
+      ],
+      "why": "Le pied de ខ (« kha ») s'écrit ◌្ខ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-015",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "ville",
+        "jour",
+        "enfant",
+        "femme"
+      ],
+      "why": "ក្រុង se lit « krong » : ville.",
+      "big": "ក្រុង",
+      "id": "kh-pieds-016",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne វ ?",
+      "c": [
+        "◌្វ",
+        "◌្ឆ",
+        "◌្ថ",
+        "◌្ឌ"
+      ],
+      "why": "Le pied de វ (« vo ») s'écrit ◌្វ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-017",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "poisson",
+        "femme",
+        "singe",
+        "je, moi"
+      ],
+      "why": "ត្រី se lit « trei » : poisson.",
+      "big": "ត្រី",
+      "id": "kh-pieds-018",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "singe",
+        "poisson",
+        "jour",
+        "pays, campagne"
+      ],
+      "why": "ស្វា se lit « svea » : singe.",
+      "big": "ស្វា",
+      "id": "kh-pieds-019",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ផ ?",
+      "c": [
+        "◌្ផ",
+        "◌្ធ",
+        "◌្ង",
+        "◌្ឆ"
+      ],
+      "why": "Le pied de ផ (« pha ») s'écrit ◌្ផ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-020",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ត ?",
+      "c": [
+        "◌្ត",
+        "◌្ព",
+        "◌្ធ",
+        "◌្ខ"
+      ],
+      "why": "Le pied de ត (« ta ») s'écrit ◌្ត : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-021",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ប ?",
+      "c": [
+        "◌្ប",
+        "◌្ភ",
+        "◌្ក",
+        "◌្អ"
+      ],
+      "why": "Le pied de ប (« ba ») s'écrit ◌្ប : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-022",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ធ ?",
+      "c": [
+        "◌្ធ",
+        "◌្ត",
+        "◌្គ",
+        "◌្ម"
+      ],
+      "why": "Le pied de ធ (« tho ») s'écrit ◌្ធ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-023",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ជ ?",
+      "c": [
+        "◌្ជ",
+        "◌្ប",
+        "◌្ន",
+        "◌្ឡ"
+      ],
+      "why": "Le pied de ជ (« cho ») s'écrit ◌្ជ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-024",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ង ?",
+      "c": [
+        "◌្ង",
+        "◌្ល",
+        "◌្យ",
+        "◌្ណ"
+      ],
+      "why": "Le pied de ង (« ngo ») s'écrit ◌្ង : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-025",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ញ ?",
+      "c": [
+        "◌្ញ",
+        "◌្ដ",
+        "◌្គ",
+        "◌្ព"
+      ],
+      "why": "Le pied de ញ (« nho ») s'écrit ◌្ញ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-026",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "enfant",
+        "femme",
+        "singe",
+        "jour"
+      ],
+      "why": "ក្មេង se lit « kmaeng » : enfant.",
+      "big": "ក្មេង",
+      "id": "kh-pieds-027",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ច ?",
+      "c": [
+        "◌្ច",
+        "◌្ឍ",
+        "◌្ទ",
+        "◌្យ"
+      ],
+      "why": "Le pied de ច (« cha ») s'écrit ◌្ច : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-028",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Quel est le « pied » (forme souscrite) de la consonne ភ ?",
+      "c": [
+        "◌្ភ",
+        "◌្រ",
+        "◌្វ",
+        "◌្ឃ"
+      ],
+      "why": "Le pied de ភ (« pho ») s'écrit ◌្ភ : on le place sous une autre consonne.",
+      "kh": true,
+      "id": "kh-pieds-029",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot (avec pied) ?",
+      "c": [
+        "jour",
+        "ville",
+        "pays, campagne",
+        "cinq"
+      ],
+      "why": "ថ្ងៃ se lit « thngai » : jour.",
+      "big": "ថ្ងៃ",
+      "id": "kh-pieds-030",
+      "cat": "pieds"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "école",
+        "bonjour",
+        "soldat",
+        "fenêtre"
+      ],
+      "why": "សាលា se lit « saalaa » : école.",
+      "big": "សាលា",
+      "id": "kh-ecrire-001",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "bonjour",
+        "fenêtre",
+        "salut",
+        "panier"
+      ],
+      "why": "ជំរាបសួរ se lit « chomreab suor » : bonjour.",
+      "big": "ជំរាបសួរ",
+      "id": "kh-ecrire-002",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « salut » en khmer ?",
+      "c": [
+        "សួស្តី",
+        "បង្អួច",
+        "ជំរាបសួរ",
+        "ទាហាន"
+      ],
+      "why": "« salut » : សួស្តី (« suosdei »).",
+      "kh": true,
+      "id": "kh-ecrire-003",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "En khmer, comment sont écrites les lettres d'un mot ?",
+      "c": [
+        "Elles peuvent se superposer et s'entourer (pieds, voyelles autour)",
+        "Toujours de gauche à droite, une à une, comme en français"
+      ],
+      "why": "Contrairement au français, une voyelle se place avant, après, dessous, dessus ou autour de la consonne, et les pieds se glissent sous les lettres.",
+      "id": "kh-ecrire-004",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Où s'écrit la voyelle ◌េ par rapport à la consonne ?",
+      "c": [
+        "avant la consonne (à gauche)",
+        "au-dessus de la consonne",
+        "après la consonne (à droite)",
+        "autour de la consonne (avant et après)"
+      ],
+      "why": "◌េ s'écrit avant la consonne (à gauche).",
+      "id": "kh-ecrire-005",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « panier » en khmer ?",
+      "c": [
+        "កន្ត្រក",
+        "បង្អួច",
+        "សួស្តី",
+        "ជំរាបសួរ"
+      ],
+      "why": "« panier » : កន្ត្រក (« kontrok »).",
+      "kh": true,
+      "id": "kh-ecrire-006",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Où s'écrit la voyelle ◌ោ par rapport à la consonne ?",
+      "c": [
+        "autour de la consonne (avant et après)",
+        "en dessous de la consonne",
+        "après la consonne (à droite)",
+        "avant la consonne (à gauche)"
+      ],
+      "why": "◌ោ s'écrit autour de la consonne (avant et après).",
+      "id": "kh-ecrire-007",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Où s'écrit la voyelle ◌ិ par rapport à la consonne ?",
+      "c": [
+        "au-dessus de la consonne",
+        "avant la consonne (à gauche)",
+        "autour de la consonne (avant et après)",
+        "après la consonne (à droite)"
+      ],
+      "why": "◌ិ s'écrit au-dessus de la consonne.",
+      "id": "kh-ecrire-008",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Où s'écrit la voyelle ◌ុ par rapport à la consonne ?",
+      "c": [
+        "en dessous de la consonne",
+        "autour de la consonne (avant et après)",
+        "avant la consonne (à gauche)",
+        "après la consonne (à droite)"
+      ],
+      "why": "◌ុ s'écrit en dessous de la consonne.",
+      "id": "kh-ecrire-009",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "fenêtre",
+        "panier",
+        "école",
+        "bonjour"
+      ],
+      "why": "បង្អួច se lit « bangovch » : fenêtre.",
+      "big": "បង្អួច",
+      "id": "kh-ecrire-010",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « soldat » en khmer ?",
+      "c": [
+        "ទាហាន",
+        "សួស្តី",
+        "ជំរាបសួរ",
+        "បង្អួច"
+      ],
+      "why": "« soldat » : ទាហាន (« tahaan »).",
+      "kh": true,
+      "id": "kh-ecrire-011",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « école » en khmer ?",
+      "c": [
+        "សាលា",
+        "កន្ត្រក",
+        "សួស្តី",
+        "បង្អួច"
+      ],
+      "why": "« école » : សាលា (« saalaa »).",
+      "kh": true,
+      "id": "kh-ecrire-012",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « bonjour » en khmer ?",
+      "c": [
+        "ជំរាបសួរ",
+        "កន្ត្រក",
+        "សួស្តី",
+        "សាលា"
+      ],
+      "why": "« bonjour » : ជំរាបសួរ (« chomreab suor »).",
+      "kh": true,
+      "id": "kh-ecrire-013",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Où s'écrit la voyelle ◌ា par rapport à la consonne ?",
+      "c": [
+        "après la consonne (à droite)",
+        "autour de la consonne (avant et après)",
+        "avant la consonne (à gauche)",
+        "au-dessus de la consonne"
+      ],
+      "why": "◌ា s'écrit après la consonne (à droite).",
+      "id": "kh-ecrire-014",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "panier",
+        "bonjour",
+        "école",
+        "fenêtre"
+      ],
+      "why": "កន្ត្រក se lit « kontrok » : panier.",
+      "big": "កន្ត្រក",
+      "id": "kh-ecrire-015",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Pourquoi peut-on écrire un mot comme កក sans voyelle ?",
+      "c": [
+        "Chaque consonne porte une voyelle cachée (a ou o)",
+        "Parce que la voyelle est facultative en khmer"
+      ],
+      "why": "Une consonne de série A se lit avec un « a » caché (ក = ka), une consonne de série O avec un « o » caché (គ = ko).",
+      "id": "kh-ecrire-016",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "soldat",
+        "école",
+        "fenêtre",
+        "salut"
+      ],
+      "why": "ទាហាន se lit « tahaan » : soldat.",
+      "big": "ទាហាន",
+      "id": "kh-ecrire-017",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « fenêtre » en khmer ?",
+      "c": [
+        "បង្អួច",
+        "សាលា",
+        "សួស្តី",
+        "ទាហាន"
+      ],
+      "why": "« fenêtre » : បង្អួច (« bangovch »).",
+      "kh": true,
+      "id": "kh-ecrire-018",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "salut",
+        "soldat",
+        "école",
+        "panier"
+      ],
+      "why": "សួស្តី se lit « suosdei » : salut.",
+      "big": "សួស្តី",
+      "id": "kh-ecrire-019",
+      "cat": "ecrire"
+    },
+    {
+      "t": "m",
+      "q": "Dans une syllabe superposée, que fait-on ?",
+      "c": [
+        "On pose une consonne au-dessus d'une autre, sans chercher d'accord",
+        "On accorde la consonne avec le pied écrit dessous"
+      ],
+      "why": "Pour les syllabes superposées, on ne cherche pas d'accord entre les lettres : l'une se pose simplement sur l'autre (contrairement à la superposition consonne + pied).",
+      "id": "kh-superpose-001",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se pose souvent au-dessus des pieds de ដ ឋ ឌ ឍ ?",
+      "c": [
+        "ណ",
+        "ង",
+        "ម",
+        "ញ"
+      ],
+      "why": "ណ peut se poser au-dessus des pieds de ដ ឋ ឌ ឍ.",
+      "kh": true,
+      "id": "kh-superpose-002",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se pose souvent au-dessus des pieds de ក ខ គ ឃ ?",
+      "c": [
+        "ង",
+        "ម",
+        "រ",
+        "ស"
+      ],
+      "why": "ង peut se poser au-dessus des pieds de ក ខ គ ឃ.",
+      "kh": true,
+      "id": "kh-superpose-003",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « fenêtre » ?",
+      "c": [
+        "បង្អួច",
+        "មន្ត្រី",
+        "កន្ត្រៃ",
+        "ចង្ក្រាន"
+      ],
+      "why": "« fenêtre » : បង្អួច (« bangovch »).",
+      "kh": true,
+      "id": "kh-superpose-004",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ciseaux",
+        "ministre, fonctionnaire",
+        "fourneau, cuisinière",
+        "panier"
+      ],
+      "why": "កន្ត្រៃ se lit « kontrei » : ciseaux.",
+      "big": "កន្ត្រៃ",
+      "id": "kh-superpose-005",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « panier » ?",
+      "c": [
+        "កន្ត្រក",
+        "មន្ត្រី",
+        "កន្ត្រៃ",
+        "បង្អួច"
+      ],
+      "why": "« panier » : កន្ត្រក (« kontrok »).",
+      "kh": true,
+      "id": "kh-superpose-006",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "fourneau, cuisinière",
+        "panier",
+        "fenêtre",
+        "ciseaux"
+      ],
+      "why": "ចង្ក្រាន se lit « changkraan » : fourneau, cuisinière.",
+      "big": "ចង្ក្រាន",
+      "id": "kh-superpose-007",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « ciseaux » ?",
+      "c": [
+        "កន្ត្រៃ",
+        "កន្ត្រក",
+        "ចង្ក្រាន",
+        "សង្គ្រោះ"
+      ],
+      "why": "« ciseaux » : កន្ត្រៃ (« kontrei »).",
+      "kh": true,
+      "id": "kh-superpose-008",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « sauver, secourir » ?",
+      "c": [
+        "សង្គ្រោះ",
+        "កន្ត្រៃ",
+        "មន្ត្រី",
+        "ចង្ក្រាន"
+      ],
+      "why": "« sauver, secourir » : សង្គ្រោះ (« sangkroah »).",
+      "kh": true,
+      "id": "kh-superpose-009",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "sauver, secourir",
+        "ciseaux",
+        "fenêtre",
+        "ministre, fonctionnaire"
+      ],
+      "why": "សង្គ្រោះ se lit « sangkroah » : sauver, secourir.",
+      "big": "សង្គ្រោះ",
+      "id": "kh-superpose-010",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « ministre, fonctionnaire » ?",
+      "c": [
+        "មន្ត្រី",
+        "កន្ត្រៃ",
+        "ចង្ក្រាន",
+        "កន្ត្រក"
+      ],
+      "why": "« ministre, fonctionnaire » : មន្ត្រី (« montrei »).",
+      "kh": true,
+      "id": "kh-superpose-011",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "panier",
+        "fenêtre",
+        "ministre, fonctionnaire",
+        "sauver, secourir"
+      ],
+      "why": "កន្ត្រក se lit « kontrok » : panier.",
+      "big": "កន្ត្រក",
+      "id": "kh-superpose-012",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "fenêtre",
+        "sauver, secourir",
+        "ministre, fonctionnaire",
+        "panier"
+      ],
+      "why": "បង្អួច se lit « bangovch » : fenêtre.",
+      "big": "បង្អួច",
+      "id": "kh-superpose-013",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Comment écrit-on « fourneau, cuisinière » ?",
+      "c": [
+        "ចង្ក្រាន",
+        "សង្គ្រោះ",
+        "កន្ត្រៃ",
+        "កន្ត្រក"
+      ],
+      "why": "« fourneau, cuisinière » : ចង្ក្រាន (« changkraan »).",
+      "kh": true,
+      "id": "kh-superpose-014",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Quelle consonne se pose souvent au-dessus des pieds de ប ផ ព ភ ?",
+      "c": [
+        "ម",
+        "ណ",
+        "ង",
+        "ន"
+      ],
+      "why": "ម peut se poser au-dessus des pieds de ប ផ ព ភ.",
+      "kh": true,
+      "id": "kh-superpose-015",
+      "cat": "superpose"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ministre, fonctionnaire",
+        "fenêtre",
+        "sauver, secourir",
+        "fourneau, cuisinière"
+      ],
+      "why": "មន្ត្រី se lit « montrei » : ministre, fonctionnaire.",
+      "big": "មន្ត្រី",
+      "id": "kh-superpose-016",
+      "cat": "superpose"
+    }
+  ]
+}

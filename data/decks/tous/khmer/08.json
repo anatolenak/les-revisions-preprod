@@ -1,0 +1,873 @@
+{
+  "deck": {
+    "id": "khmer",
+    "level": "tous",
+    "icon": "🇰🇭",
+    "name": "Khmer",
+    "desc": "Lire, écrire et parler le khmer, du débutant au niveau avancé",
+    "table": "data/decks/khmer/table.json",
+    "decor": "khmer",
+    "typedHint": "Écris ta réponse"
+  },
+  "chapters": [
+    {
+      "id": "family",
+      "icon": "👪",
+      "name": "La famille"
+    }
+  ],
+  "categories": [
+    {
+      "id": "famille1",
+      "icon": "👪",
+      "name": "Parents et enfants",
+      "ch": "family"
+    },
+    {
+      "id": "famille2",
+      "icon": "🧑‍🤝‍🧑",
+      "name": "Frères, sœurs, proches",
+      "ch": "family"
+    }
+  ],
+  "lessons": {
+    "famille1": {
+      "title": "Parents et enfants",
+      "slides": [
+        {
+          "icon": "👪",
+          "h": "Parents et enfants",
+          "p": [
+            "**គ្រួសារ** · kruosaa · famille",
+            "**ឪពុក** · ov-puk · père",
+            "**ម្ដាយ** · mdaay · mère",
+            "**កូន** · kaon · enfant",
+            "**កូនប្រុស** · kaon-pros · fils",
+            "**កូនស្រី** · kaon-srei · fille",
+            "**ជីតា** · chi-taa · grand-père"
+          ]
+        },
+        {
+          "icon": "👪",
+          "h": "Parents et enfants (suite)",
+          "p": [
+            "**ជីដូន** · chi-doun · grand-mère",
+            "**ចៅ** · chau · petit-enfant"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**នេះជាគ្រួសាររបស់ខ្ញុំ។** · nih chea kruosaa robos knhom · Voici ma famille."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "En khmer, ប្រុស (garçon, mâle) et ស្រី (fille, femelle) se placent après le mot : កូនប្រុស = enfant garçon = fils."
+          ]
+        }
+      ]
+    },
+    "famille2": {
+      "title": "Frères, sœurs, proches",
+      "slides": [
+        {
+          "icon": "🧑‍🤝‍🧑",
+          "h": "Frères, sœurs, proches",
+          "p": [
+            "**បង** · bang · grand frère / grande sœur",
+            "**ប្អូន** · baoun · petit frère / petite sœur",
+            "**បងប្រុស** · bang-pros · grand frère",
+            "**បងស្រី** · bang-srei · grande sœur",
+            "**ប្អូនប្រុស** · baoun-pros · petit frère",
+            "**ប្អូនស្រី** · baoun-srei · petite sœur",
+            "**ប្តី** · pdei · mari"
+          ]
+        },
+        {
+          "icon": "🧑‍🤝‍🧑",
+          "h": "Frères, sœurs, proches (suite)",
+          "p": [
+            "**ប្រពន្ធ** · prapon · épouse",
+            "**មិត្ត** · mit · ami(e)"
+          ]
+        },
+        {
+          "icon": "💬",
+          "h": "Phrases utiles",
+          "p": [
+            "**ខ្ញុំមានប្អូនស្រីម្នាក់។** · knhom mean baoun-srei mneak · J'ai une petite sœur."
+          ]
+        },
+        {
+          "icon": "💡",
+          "h": "À retenir",
+          "p": [
+            "Le khmer distingue l'aîné (បង) du cadet (ប្អូន) : on ne dit pas simplement « frère ». បង s'emploie aussi pour appeler poliment une personne un peu plus âgée."
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "fille",
+        "grand-père",
+        "mère",
+        "grand-mère"
+      ],
+      "why": "កូនស្រី se lit « kaon-srei » : fille.",
+      "big": "កូនស្រី",
+      "id": "kh-famille1-001",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mère » en khmer ?",
+      "c": [
+        "ម្ដាយ",
+        "កូនប្រុស",
+        "កូន",
+        "ចៅ"
+      ],
+      "why": "« mère » se dit ម្ដាយ (« mdaay »).",
+      "kh": true,
+      "id": "kh-famille1-002",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "famille",
+        "père",
+        "enfant",
+        "grand-père"
+      ],
+      "why": "គ្រួសារ se lit « kruosaa » : famille.",
+      "big": "គ្រួសារ",
+      "id": "kh-famille1-003",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "fils",
+        "petit-enfant",
+        "mère",
+        "père"
+      ],
+      "why": "កូនប្រុស se lit « kaon-pros » : fils.",
+      "big": "កូនប្រុស",
+      "id": "kh-famille1-004",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaon-pros",
+        "chi-doun",
+        "kaon-srei",
+        "mdaay"
+      ],
+      "why": "កូនប្រុស se lit « kaon-pros » : fils.",
+      "big": "កូនប្រុស",
+      "id": "kh-famille1-005",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaon-srei",
+        "kaon-pros",
+        "ov-puk",
+        "mdaay"
+      ],
+      "why": "កូនស្រី se lit « kaon-srei » : fille.",
+      "big": "កូនស្រី",
+      "id": "kh-famille1-006",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chau",
+        "mdaay",
+        "kruosaa",
+        "kaon-pros"
+      ],
+      "why": "ចៅ se lit « chau » : petit-enfant.",
+      "big": "ចៅ",
+      "id": "kh-famille1-007",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "petit-enfant",
+        "mère",
+        "grand-mère",
+        "père"
+      ],
+      "why": "ចៅ se lit « chau » : petit-enfant.",
+      "big": "ចៅ",
+      "id": "kh-famille1-008",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « père » en khmer ?",
+      "c": [
+        "ឪពុក",
+        "ជីតា",
+        "កូនស្រី",
+        "កូន"
+      ],
+      "why": "« père » se dit ឪពុក (« ov-puk »).",
+      "kh": true,
+      "id": "kh-famille1-009",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kaon",
+        "kaon-srei",
+        "chi-taa",
+        "kaon-pros"
+      ],
+      "why": "កូន se lit « kaon » : enfant.",
+      "big": "កូន",
+      "id": "kh-famille1-010",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "kruosaa",
+        "kaon",
+        "chi-doun",
+        "kaon-pros"
+      ],
+      "why": "គ្រួសារ se lit « kruosaa » : famille.",
+      "big": "គ្រួសារ",
+      "id": "kh-famille1-011",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mdaay",
+        "kaon-pros",
+        "chi-doun",
+        "kaon-srei"
+      ],
+      "why": "ម្ដាយ se lit « mdaay » : mère.",
+      "big": "ម្ដាយ",
+      "id": "kh-famille1-012",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "père",
+        "enfant",
+        "grand-père",
+        "fils"
+      ],
+      "why": "ឪពុក se lit « ov-puk » : père.",
+      "big": "ឪពុក",
+      "id": "kh-famille1-013",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « grand-père » en khmer ?",
+      "c": [
+        "ជីតា",
+        "ជីដូន",
+        "គ្រួសារ",
+        "កូនប្រុស"
+      ],
+      "why": "« grand-père » se dit ជីតា (« chi-taa »).",
+      "kh": true,
+      "id": "kh-famille1-014",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "grand-mère",
+        "fille",
+        "père",
+        "enfant"
+      ],
+      "why": "ជីដូន se lit « chi-doun » : grand-mère.",
+      "big": "ជីដូន",
+      "id": "kh-famille1-015",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "enfant",
+        "grand-mère",
+        "père",
+        "grand-père"
+      ],
+      "why": "កូន se lit « kaon » : enfant.",
+      "big": "កូន",
+      "id": "kh-famille1-016",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "grand-père",
+        "famille",
+        "grand-mère",
+        "mère"
+      ],
+      "why": "ជីតា se lit « chi-taa » : grand-père.",
+      "big": "ជីតា",
+      "id": "kh-famille1-017",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « fils » en khmer ?",
+      "c": [
+        "កូនប្រុស",
+        "ជីតា",
+        "កូន",
+        "កូនស្រី"
+      ],
+      "why": "« fils » se dit កូនប្រុស (« kaon-pros »).",
+      "kh": true,
+      "id": "kh-famille1-018",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mère",
+        "grand-mère",
+        "enfant",
+        "fille"
+      ],
+      "why": "ម្ដាយ se lit « mdaay » : mère.",
+      "big": "ម្ដាយ",
+      "id": "kh-famille1-019",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « grand-mère » en khmer ?",
+      "c": [
+        "ជីដូន",
+        "ម្ដាយ",
+        "កូន",
+        "ចៅ"
+      ],
+      "why": "« grand-mère » se dit ជីដូន (« chi-doun »).",
+      "kh": true,
+      "id": "kh-famille1-020",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "ov-puk",
+        "chi-taa",
+        "kaon-srei",
+        "chi-doun"
+      ],
+      "why": "ឪពុក se lit « ov-puk » : père.",
+      "big": "ឪពុក",
+      "id": "kh-famille1-021",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chi-doun",
+        "kaon-pros",
+        "kaon",
+        "chau"
+      ],
+      "why": "ជីដូន se lit « chi-doun » : grand-mère.",
+      "big": "ជីដូន",
+      "id": "kh-famille1-022",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « fille » en khmer ?",
+      "c": [
+        "កូនស្រី",
+        "កូនប្រុស",
+        "កូន",
+        "ឪពុក"
+      ],
+      "why": "« fille » se dit កូនស្រី (« kaon-srei »).",
+      "kh": true,
+      "id": "kh-famille1-023",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « petit-enfant » en khmer ?",
+      "c": [
+        "ចៅ",
+        "ជីដូន",
+        "កូន",
+        "ម្ដាយ"
+      ],
+      "why": "« petit-enfant » se dit ចៅ (« chau »).",
+      "kh": true,
+      "id": "kh-famille1-024",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "chi-taa",
+        "kruosaa",
+        "kaon",
+        "ov-puk"
+      ],
+      "why": "ជីតា se lit « chi-taa » : grand-père.",
+      "big": "ជីតា",
+      "id": "kh-famille1-025",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « famille » en khmer ?",
+      "c": [
+        "គ្រួសារ",
+        "កូន",
+        "ជីតា",
+        "ម្ដាយ"
+      ],
+      "why": "« famille » se dit គ្រួសារ (« kruosaa »).",
+      "kh": true,
+      "id": "kh-famille1-026",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « enfant » en khmer ?",
+      "c": [
+        "កូន",
+        "កូនប្រុស",
+        "ឪពុក",
+        "គ្រួសារ"
+      ],
+      "why": "« enfant » se dit កូន (« kaon »).",
+      "kh": true,
+      "id": "kh-famille1-027",
+      "cat": "famille1"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « grand frère / grande sœur » en khmer ?",
+      "c": [
+        "បង",
+        "ប្អូនប្រុស",
+        "ប្រពន្ធ",
+        "ប្អូនស្រី"
+      ],
+      "why": "« grand frère / grande sœur » se dit បង (« bang »).",
+      "kh": true,
+      "id": "kh-famille2-001",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « mari » en khmer ?",
+      "c": [
+        "ប្តី",
+        "បងប្រុស",
+        "បង",
+        "ប្អូន"
+      ],
+      "why": "« mari » se dit ប្តី (« pdei »).",
+      "kh": true,
+      "id": "kh-famille2-002",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « ami(e) » en khmer ?",
+      "c": [
+        "មិត្ត",
+        "បង",
+        "ប្អូនស្រី",
+        "បងប្រុស"
+      ],
+      "why": "« ami(e) » se dit មិត្ត (« mit »).",
+      "kh": true,
+      "id": "kh-famille2-003",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "petite sœur",
+        "mari",
+        "ami(e)",
+        "grande sœur"
+      ],
+      "why": "ប្អូនស្រី se lit « baoun-srei » : petite sœur.",
+      "big": "ប្អូនស្រី",
+      "id": "kh-famille2-004",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « petit frère » en khmer ?",
+      "c": [
+        "ប្អូនប្រុស",
+        "មិត្ត",
+        "បងស្រី",
+        "ប្អូនស្រី"
+      ],
+      "why": "« petit frère » se dit ប្អូនប្រុស (« baoun-pros »).",
+      "kh": true,
+      "id": "kh-famille2-005",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bang-pros",
+        "bang",
+        "pdei",
+        "baoun-pros"
+      ],
+      "why": "បងប្រុស se lit « bang-pros » : grand frère.",
+      "big": "បងប្រុស",
+      "id": "kh-famille2-006",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "grand frère / grande sœur",
+        "épouse",
+        "petit frère / petite sœur",
+        "petite sœur"
+      ],
+      "why": "បង se lit « bang » : grand frère / grande sœur.",
+      "big": "បង",
+      "id": "kh-famille2-007",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "mari",
+        "petite sœur",
+        "ami(e)",
+        "petit frère"
+      ],
+      "why": "ប្តី se lit « pdei » : mari.",
+      "big": "ប្តី",
+      "id": "kh-famille2-008",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "petit frère / petite sœur",
+        "grand frère",
+        "petit frère",
+        "petite sœur"
+      ],
+      "why": "ប្អូន se lit « baoun » : petit frère / petite sœur.",
+      "big": "ប្អូន",
+      "id": "kh-famille2-009",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "grand frère",
+        "épouse",
+        "ami(e)",
+        "grand frère / grande sœur"
+      ],
+      "why": "បងប្រុស se lit « bang-pros » : grand frère.",
+      "big": "បងប្រុស",
+      "id": "kh-famille2-010",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "baoun",
+        "pdei",
+        "bang",
+        "baoun-pros"
+      ],
+      "why": "ប្អូន se lit « baoun » : petit frère / petite sœur.",
+      "big": "ប្អូន",
+      "id": "kh-famille2-011",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "épouse",
+        "grand frère",
+        "petit frère",
+        "ami(e)"
+      ],
+      "why": "ប្រពន្ធ se lit « prapon » : épouse.",
+      "big": "ប្រពន្ធ",
+      "id": "kh-famille2-012",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "ami(e)",
+        "petit frère / petite sœur",
+        "grand frère / grande sœur",
+        "petit frère"
+      ],
+      "why": "មិត្ត se lit « mit » : ami(e).",
+      "big": "មិត្ត",
+      "id": "kh-famille2-013",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "grande sœur",
+        "mari",
+        "grand frère / grande sœur",
+        "épouse"
+      ],
+      "why": "បងស្រី se lit « bang-srei » : grande sœur.",
+      "big": "បងស្រី",
+      "id": "kh-famille2-014",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "prapon",
+        "bang-srei",
+        "baoun",
+        "bang"
+      ],
+      "why": "ប្រពន្ធ se lit « prapon » : épouse.",
+      "big": "ប្រពន្ធ",
+      "id": "kh-famille2-015",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « grand frère » en khmer ?",
+      "c": [
+        "បងប្រុស",
+        "មិត្ត",
+        "ប្អូនប្រុស",
+        "ប្អូនស្រី"
+      ],
+      "why": "« grand frère » se dit បងប្រុស (« bang-pros »).",
+      "kh": true,
+      "id": "kh-famille2-016",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "mit",
+        "bang",
+        "bang-srei",
+        "baoun-srei"
+      ],
+      "why": "មិត្ត se lit « mit » : ami(e).",
+      "big": "មិត្ត",
+      "id": "kh-famille2-017",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "pdei",
+        "mit",
+        "prapon",
+        "baoun"
+      ],
+      "why": "ប្តី se lit « pdei » : mari.",
+      "big": "ប្តី",
+      "id": "kh-famille2-018",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Que signifie ce mot ?",
+      "c": [
+        "petit frère",
+        "épouse",
+        "petite sœur",
+        "grand frère / grande sœur"
+      ],
+      "why": "ប្អូនប្រុស se lit « baoun-pros » : petit frère.",
+      "big": "ប្អូនប្រុស",
+      "id": "kh-famille2-019",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "baoun-pros",
+        "pdei",
+        "baoun",
+        "bang"
+      ],
+      "why": "ប្អូនប្រុស se lit « baoun-pros » : petit frère.",
+      "big": "ប្អូនប្រុស",
+      "id": "kh-famille2-020",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « épouse » en khmer ?",
+      "c": [
+        "ប្រពន្ធ",
+        "ប្អូនប្រុស",
+        "ប្អូនស្រី",
+        "ប្តី"
+      ],
+      "why": "« épouse » se dit ប្រពន្ធ (« prapon »).",
+      "kh": true,
+      "id": "kh-famille2-021",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « petite sœur » en khmer ?",
+      "c": [
+        "ប្អូនស្រី",
+        "ប្អូន",
+        "ប្រពន្ធ",
+        "បងប្រុស"
+      ],
+      "why": "« petite sœur » se dit ប្អូនស្រី (« baoun-srei »).",
+      "kh": true,
+      "id": "kh-famille2-022",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bang",
+        "pdei",
+        "prapon",
+        "bang-pros"
+      ],
+      "why": "បង se lit « bang » : grand frère / grande sœur.",
+      "big": "បង",
+      "id": "kh-famille2-023",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "baoun-srei",
+        "mit",
+        "baoun",
+        "pdei"
+      ],
+      "why": "ប្អូនស្រី se lit « baoun-srei » : petite sœur.",
+      "big": "ប្អូនស្រី",
+      "id": "kh-famille2-024",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment se lit ce mot ? (transcription)",
+      "c": [
+        "bang-srei",
+        "baoun",
+        "prapon",
+        "baoun-pros"
+      ],
+      "why": "បងស្រី se lit « bang-srei » : grande sœur.",
+      "big": "បងស្រី",
+      "id": "kh-famille2-025",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « petit frère / petite sœur » en khmer ?",
+      "c": [
+        "ប្អូន",
+        "បងប្រុស",
+        "ប្តី",
+        "ប្រពន្ធ"
+      ],
+      "why": "« petit frère / petite sœur » se dit ប្អូន (« baoun »).",
+      "kh": true,
+      "id": "kh-famille2-026",
+      "cat": "famille2"
+    },
+    {
+      "t": "m",
+      "q": "Comment dit-on « grande sœur » en khmer ?",
+      "c": [
+        "បងស្រី",
+        "ប្អូន",
+        "ប្អូនប្រុស",
+        "មិត្ត"
+      ],
+      "why": "« grande sœur » se dit បងស្រី (« bang-srei »).",
+      "kh": true,
+      "id": "kh-famille2-027",
+      "cat": "famille2"
+    }
+  ]
+}
