@@ -2,6 +2,7 @@
 import { loadData, app } from './config.js';
 import * as store from './store.js';
 import * as ui from './ui.js';
+import { initKhmerTable } from './khmer-table.js';
 
 async function start() {
   try {
@@ -12,14 +13,12 @@ async function start() {
     return;
   }
   store.init(app.cfg.storageKey);
-  ui.init();
-
-  // Message de nouveautés affiché une seule fois par version
+  await ui.init();
+  initKhmerTable();
   const verKey = store.getKey() + '.lastVersion';
   const last = localStorage.getItem(verKey);
-  if (last && last !== app.cfg.version && app.cfg.news) ui.toast('✨ Nouveautés : ' + app.cfg.news);
+  if (last && last !== app.cfg.version && app.cfg.news) ui.toast('Nouveautés : ' + app.cfg.news);
   localStorage.setItem(verKey, app.cfg.version);
-
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }

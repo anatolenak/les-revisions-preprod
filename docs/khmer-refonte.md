@@ -1,38 +1,28 @@
-# Refonte du parcours khmer
+# Refonte khmère — intégration du tableau sonore
 
-## Perimetre
+## Périmètre
+Préproduction uniquement : anatolenak/les-revisions-preprod, branche main. Aucun changement de production, suppression de MP3 ou sauvegarde par branche.
 
-Travail uniquement dans anatolenak/les-revisions-preprod. Ne pas modifier la production, supprimer les MP3 ou creer une branche de sauvegarde.
+## Lot tableau sonore
+- js/khmer-audio.js : lecteur MP3 réutilisable ajouté précédemment.
+- js/khmer-table.js : tableau sonore spécialisé, avec écoute et entraînement séparés. Les autres matières gardent leur tableau actuel.
+- data/khmer/audio-table.json : correspondances explicites et romanisations du document ONU retenu.
+- js/main.js : initialisation du tableau après l’interface.
 
-## Etat de cette premiere etape
+Le nouveau tableau est une étape intermédiaire. Les 23 anciens fichiers de cours restent chargés. Leur remplacement, les exercices de phrases et la migration de progression ne sont pas encore réalisés. README.md et les métadonnées de version seront actualisés ensemble lors de la livraison cohérente de la refonte. Le lot actuel ne change pas la version déclarée de l’application.
 
-Le module js/khmer-audio.js est ajoute comme composant reutilisable. Il n'est pas encore importe par l'application : le tableau et le parcours actifs sont inchanges. Aucun deploiement fonctionnel de la refonte n'est annonce a cette etape.
+## Sources et limites
+Référence : https://unstats.un.org/unsd/ungegn/working_groups/wg5/documents/wgrr4khmer.pdf
+Les séries sont nommées â et ô. Les colonnes de romanisation ne sont pas des transcriptions phonétiques françaises. Les combinaisons non données dans le système principal retenu sont conservées sans leur inventer une romanisation ONU. Le caractère ឩ, absent du tableau principal, est explicitement signalé. Les chiffres affichent leur valeur numérique, pas une romanisation attribuée à l’ONU.
 
-Le lecteur accepte les MP3 du repertoire assets/audio/khmer/ et utilise import.meta.url pour respecter le sous-repertoire GitHub Pages. Une nouvelle lecture arrete la precedente. La fin de lecture nettoie l'etat visuel. Un changement d'onglet ou la fermeture de page arrete la lecture. Les erreurs peuvent etre affichees par le composant appelant via onError.
+Le manifeste contient 121 entrées et 116 associations audio : 33 consonnes, 46 lectures vocaliques, 13 voyelles indépendantes et 24 nombres. Les entrées sans audio sont ឥ et les deux combinaisons ិះ/ឹះ dans chaque série. Les associations reposent sur les noms et la numérotation des fichiers ; une validation à l’écoute reste nécessaire. Les fichiers ne sont ni renommés ni modifiés.
 
-API : playRecording(path, { button, onError }), stopRecording(), recordingUrl(path), isRecordingPlaying(). playRecording doit etre appele depuis une action explicite de l'utilisateur. Le bouton fourni doit etre reserve a l'ecoute : aria-pressed indique son etat actif.
+## Entraînement et maîtrise
+Le bouton S’entraîner réutilise uniquement les questions actuelles dont le caractère est explicitement associé. Aucun appariement approximatif de voyelle avec un mot contenant ce signe. En attendant les nouvelles questions, certaines cases n’ont pas d’entraînement. Les couleurs reflètent les réponses aux questions associées, pas la qualité de prononciation. Aucun ancien identifiant ni profil n’est effacé.
 
-## Decisions retenues
+## Vérifications et limites techniques
+Contrôles locaux : structure JSON, unicité des 116 chemins audio et syntaxe JavaScript si Node est disponible. Pas de test navigateur ni d’écoute des MP3 réalisé. Les chemins sont relatifs aux modules pour respecter le sous-répertoire GitHub Pages.
+Le cache n’est pas refondu dans ce lot. Prévoir une première ouverture connectée ; aucune disponibilité hors ligne intégrale des MP3 n’est promise. La mise à jour coordonnée du service worker, du README et des versions reste à faire avant la livraison complète.
 
-- Noms visibles : serie a circonflexe et serie o circonflexe, avec les caracteres exacts dans les donnees finales.
-- Reference de romanisation : https://unstats.un.org/unsd/ungegn/working_groups/wg5/documents/wgrr4khmer.pdf
-- La reference ONU concerne les noms geographiques, pas un programme complet de grammaire.
-- Conserver les combinaisons i + reahmuk et y + reahmuk sans les qualifier d'obsoletes. Ne pas inventer leur audio.
-- Ne pas fabriquer de phrases audio en concatenant les sons de lettres.
-- Associer explicitement chaque caractere a son fichier, sans deduire la correspondance d'un indice de tableau.
-- Format prevu : lecon, entrainement, quiz, revision et recompense ; seuil de reussite de 80 %.
-- Prevoir un exercice a tuiles avec identifiants distincts pour les mots repetes, retrait par clic et plusieurs solutions si necessaire.
-- Ne pas reutiliser les identifiants des anciennes questions pour des questions differentes. Ne pas supprimer data/ids.lock.json.
-
-## Etapes restantes
-
-1. Verifier toutes les correspondances caractere-MP3, notamment les voyelles independantes et les chiffres.
-2. Reviser les donnees du tableau selon la reference ONU et integrer le lecteur. Separer ecoute et entrainement.
-3. Ajouter le moteur de reconstruction de phrases et ses tests.
-4. Rediger puis valider les nouveaux cours avant de remplacer le chargement de l'ancien parcours.
-5. Definir la migration de progression khmere sans effacer les autres matieres.
-6. Mettre a jour ensemble README.md, data/changelog.json, data/config.json et sw.js lors de l'activation d'une version fonctionnelle.
-
-## Verification
-
-Le code doit encore etre teste dans un navigateur, notamment sur mobile, pour la lecture, les erreurs, les clics rapides et les chemins GitHub Pages. La presence du module ne constitue pas un test de bout en bout.
+## Suite
+Valider les sons et les interactions sur mobile ; intégrer les exercices de phrases ; rédiger les nouveaux chapitres ; définir une migration de progression ; mettre à jour les références, README, journal et cache.
