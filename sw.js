@@ -1,5 +1,5 @@
 // Cache isolé par déploiement : ne supprime pas les caches des autres dépôts.
-const VERSION = '0.1.46';
+const VERSION = '0.1.47';
 const PREFIX = 'anatole-' + encodeURIComponent(self.registration.scope) + '-';
 const CACHE = PREFIX + VERSION;
 const CORE = [
@@ -7,7 +7,7 @@ const CORE = [
   'js/main.js','js/config.js','js/store.js','js/audio.js','js/engine.js','js/badges.js','js/mastery.js','js/avatars.js','js/splash.js',
   'js/khmer-decor.js','js/decors.js','js/quests.js','js/monthly.js','js/extra-badges.js','js/course-loader.js','js/icons.js','js/notify.js','js/feed.js','js/prof.js',
   'js/levels.js','js/stats.js','js/chat.js','js/profile.js','js/daily.js','js/layout.js','js/chrome.js','js/ui.js','js/ui-screens.js','js/ui-quiz.js',
-  'js/khmer-audio.js','js/khmer-table.js','js/word-order.js','js/question-widgets.js',
+  'js/khmer-audio.js','js/khmer-table.js','js/word-order.js','js/question-widgets.js','js/matching.js','js/khmer-activities.js',
   'data/config.json','data/badges.json','data/changelog.json','data/khmer/audio-table.json',
   'assets/hero.jpg','assets/icons/apple-touch-icon.png','assets/icons/icon-192.png','assets/icons/icon-512.png'
 ];
