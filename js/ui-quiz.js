@@ -13,6 +13,7 @@ import { $, esc, kh, lvl, ctx, deckQs, catQs, deckOf, themeName, noTrace, PC, pa
 import { goPath, goTrain, showDash, showTable } from './ui-screens.js';
 import { mountOrder, mountQuestionAudio, installLessonAudio } from './question-widgets.js';
 import { stopRecording } from './khmer-audio.js';
+import { mountLocate } from './locate.js';
 export let S = null;
 let T = null, orderWidget = null, audioWidget = null, mediaReady = true;
 function disposeWidgets() { orderWidget?.dispose(); audioWidget?.dispose(); orderWidget = null; audioWidget = null; stopRecording(); }
@@ -44,7 +45,8 @@ export function leaveQuiz() {
 }
 export function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) leaveQuiz(); }
 const curQ = () => S.qs[S.pos];
-const typeLabel = q => q.t === 'match' ? 'Associations' : q.t === 'order' ? 'À reconstruire' : q.audioOnly ? 'Écoute' : q.t === 'm' ? 'Choix multiple' : q.t === 'w' ? 'À tracer' : 'À écrire';
+const isLocate = q => q.deck === 'khmer' && q.exerciseKind === 'locate';
+const typeLabel = q => isLocate(q) ? 'Repérage dans le texte' : q.t === 'match' ? 'Associations' : q.t === 'order' ? 'À reconstruire' : q.audioOnly ? 'Écoute' : q.t === 'm' ? 'Choix multiple' : q.t === 'w' ? 'À tracer' : 'À écrire';
 function render() {
   disposeWidgets(); S.answered = false;
   const q = curQ(), dk = deckOf(q.deck), cat = (dk.categories || []).find(c => c.id === S.cat);
@@ -53,14 +55,17 @@ function render() {
   $('fill').style.width = (S.pos / S.n * 100) + '%'; $('count').textContent = (S.pos + 1) + ' / ' + S.n;
   $('qPts').innerHTML = ic('star', 15) + ' ' + S.pts;
   $('qTag').innerHTML = esc(dk.icon) + ' ' + esc(themeName(dk)) + (cat ? ' · ' + kh(cat.name) : '') + ' · ' + typeLabel(q);
-  $('combo').textContent = q.t === 'match' ? 'Associe tous les éléments avant de valider.' : q.t === 'order' ? 'Appuie sur les tuiles pour les ajouter ou les retirer.' : q.audioOnly ? 'Écoute avant de répondre.' : q.t === 'w' ? 'Trace avec ton doigt.' : q.t === 'm' ? 'Choisis la bonne réponse.' : (dk.typedHint || 'Écris ta réponse');
+  $('combo').textContent = isLocate(q) ? 'Clique sur la lettre directement dans le texte.' : q.t === 'match' ? 'Associe tous les éléments avant de valider.' : q.t === 'order' ? 'Appuie sur les tuiles pour les ajouter ou les retirer.' : q.audioOnly ? 'Écoute avant de répondre.' : q.t === 'w' ? 'Trace avec ton doigt.' : q.t === 'm' ? 'Choisis la bonne réponse.' : (dk.typedHint || 'Écris ta réponse');
   say('profQuiz', 'think');
   const glyph = $('glyph');
-  if (q.big && q.t !== 'w' && !q.audioOnly) { glyph.textContent = q.big; glyph.classList.remove('hidden'); } else glyph.classList.add('hidden');
+  if (!isLocate(q) && q.big && q.t !== 'w' && !q.audioOnly) { glyph.textContent = q.big; glyph.classList.remove('hidden'); } else glyph.classList.add('hidden');
   $('fb').style.display = 'none'; $('next').classList.add('hidden');
   const mc = $('mcq'); mc.replaceChildren();
   $('txt').classList.add('hidden'); $('check').classList.add('hidden'); $('skip').classList.add('hidden');
-  if (q.t === 'm') {
+  if (isLocate(q)) {
+    orderWidget = mountLocate(mc, q, good => finishLocate(q, good), fitNow);
+    $('skip').classList.remove('hidden');
+  } else if (q.t === 'm') {
     shuffle(q.c.map((c, i) => ({ c, ok: i === 0 }))).forEach(o => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'choice' + (q.kh ? ' kh' : ''); b.textContent = o.c;
       b.dataset.ok = o.ok ? '1' : '0'; b.dataset.action = 'choose'; b.disabled = !mediaReady; mc.appendChild(b);
@@ -101,9 +106,16 @@ export function choose(b) {
   if (!good) b.classList.add('ko'); stat(q, good); const msg = award(q, good); reactAnswer(good, S.combo);
   showFb(good ? 'good' : 'bad', (good ? msg : 'Bonne réponse : <strong>' + esc(q.c[0]) + '</strong>') + '<div class="why">' + esc(q.why || '') + '</div>');
 }
+function finishLocate(q, good) {
+  if (!S || curQ() !== q || S.answered) return;
+  S.answered = true; stopRecording(); stat(q, good);
+  const msg = award(q, good); reactAnswer(good, S.combo);
+  showFb(good ? 'good' : 'bad', (good ? msg : 'Toutes les occurrences sont trouvées, après correction. Cette question est à revoir.') + '<div class="why">' + esc(q.why || '') + '</div>');
+}
 export function check() {
   if (!S || S.answered || !mediaReady) return;
   const q = curQ();
+  if (isLocate(q)) return;
   if ((q.t === 'order' || q.t === 'match')) {
     const good = orderWidget?.check(); if (good == null) return toast(q.t === 'match' ? 'Associe toutes les paires et écoute les sons proposés.' : 'Ajoute au moins une tuile.');
     S.answered = true; orderWidget.lock(); stopRecording(); stat(q, good); const msg = award(q, good); reactAnswer(good, S.combo);
