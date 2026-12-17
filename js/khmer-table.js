@@ -1,104 +1,97 @@
-// Tableau sonore khmer ; les autres tableaux restent geres par ui-screens.js.
-import { app } from './config.js';
+// Tableau sonore khmer : présentation compacte, sans exercices par carte.
 import { ctx, show, toast } from './ui.js';
-import { startPool } from './ui-quiz.js';
-import { me } from './store.js';
 import { playRecording, stopRecording } from './khmer-audio.js';
 
 let installed = false;
 let data = null;
 let loading = null;
 let request = 0;
-let items = [];
+let vowelSeries = 'â';
 
-function questionsFor(item) {
-  const glyph = item.g.replaceAll('◌', '');
-  return app.questions.filter(q => {
-    if (q.deck !== 'khmer' || q.t === 'w') return false;
-    if (item.match) return false; // Pas de correspondance approximative entre voyelles et mots.
-    return q.big === glyph || Boolean(q.kh && q.c && q.c[0] === glyph);
-  });
-}
-function levelFor(pool) {
-  const stats = me()?.st || {};
-  let ok = 0, ko = 0, seen = 0;
-  pool.forEach(q => { const s = stats[q.id] || {}; ok += s.ok || 0; ko += s.ko || 0; if (s.ok) seen++; });
-  if (!ok && !ko) return 0;
-  const rate = ok / (ok + ko), coverage = pool.length ? seen / pool.length : 0;
-  return rate < .5 ? 1 : rate < .75 || coverage < .5 ? 2 : rate >= .85 && coverage >= .85 ? 4 : 3;
-}
 function element(tag, text, cls) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
   if (cls) node.className = cls;
   return node;
 }
-function practice(item) {
-  stopRecording();
-  const pool = questionsFor(item);
-  if (!pool.length) return toast('Aucun exercice associé pour le moment.');
-  startPool('khmer', pool, Math.min(10, pool.length), null, { origin: 'table' });
+function card(item) {
+  const color = item.series === 'â' ? ' blue' : item.series === 'ô' ? ' red' : ' neutral';
+  const button = element('button', undefined, 'khmer-letter' + color);
+  button.type = 'button';
+  button.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-label', (item.audio ? 'Écouter ' : 'Audio indisponible pour ') + item.g);
+  button.appendChild(element('span', item.g, 'khmer-glyph'));
+  if (item.l) button.appendChild(element('span', item.l, 'khmer-label'));
+  button.disabled = !item.audio;
+  if (item.audio) button.addEventListener('click', () => {
+    void playRecording(item.audio, { button, onError: toast });
+  });
+  return button;
+}
+function gridFor(items, five = false) {
+  const grid = element('div', undefined, 'khmer-sound-grid');
+  items.forEach(item => grid.appendChild(card(item)));
+  if (five) for (let i = items.length; i < 5; i++) {
+    const empty = element('span', undefined, 'khmer-empty');
+    empty.setAttribute('aria-hidden', 'true'); grid.appendChild(empty);
+  }
+  return grid;
+}
+function section(root, title) {
+  const node = element('section', undefined, 'khmer-section');
+  node.appendChild(element('h2', title)); root.appendChild(node);
+  return node;
 }
 function render() {
   const root = document.getElementById('tblGroups');
   root.replaceChildren();
-  items = data.groups.flatMap(g => g.items);
-  document.getElementById('tblTitle').textContent = 'Tableau sonore du khmer';
-  document.getElementById('tblSub').textContent = 'Clique sur un caractère pour écouter ; utilise le bouton distinct pour les exercices.';
-  document.getElementById('tblLegend').textContent = 'Les couleurs indiquent les résultats aux exercices associés, pas une évaluation de la prononciation.';
-  document.getElementById('tblNote').textContent = 'Romanisation : système ONU des noms géographiques. Les valeurs des nombres sont numériques. Les mentions « non fournie » signalent une limite du document, pas une lettre abandonnée. Les associations audio restent à valider à l’écoute.';
-  const source = element('a', 'Consulter la référence ONU');
-  source.href = data.source; source.target = '_blank'; source.rel = 'noopener noreferrer';
-  root.appendChild(source);
-  data.groups.forEach(group => {
-    const section = element('div', undefined, 'dgroup');
-    section.appendChild(element('h2', group.title));
-    const grid = element('div', undefined, 'khmer-sound-grid');
-    group.items.forEach(item => {
-      const pool = questionsFor(item);
-      const wrap = element('div', undefined, 'khmer-sound-item');
-      const listen = element('button', undefined, 'cell mst' + levelFor(pool));
-      listen.type = 'button'; listen.setAttribute('aria-pressed', 'false');
-      listen.setAttribute('aria-label', 'Écouter ' + item.g + (item.series ? ', série ' + item.series : ''));
-      listen.appendChild(element('span', item.g, 'g'));
-      listen.appendChild(element('span', item.l, 'l'));
-      if (item.series) listen.appendChild(element('small', 'Série ' + item.series));
-      listen.appendChild(element('small', item.audio ? 'Écouter' : 'Audio indisponible'));
-      listen.disabled = !item.audio;
-      listen.addEventListener('click', () => { void playRecording(item.audio, { button: listen, onError: toast }); });
-      wrap.appendChild(listen);
-      const train = element('button', 'S’entraîner', 's');
-      train.type = 'button'; train.disabled = !pool.length;
-      train.setAttribute('aria-label', 'S’entraîner sur ' + item.g);
-      if (!pool.length) train.title = 'Exercices à ajouter dans le nouveau parcours';
-      train.addEventListener('click', () => practice(item));
-      wrap.appendChild(train); grid.appendChild(wrap);
-    });
-    section.appendChild(grid); root.appendChild(section);
+  document.getElementById('v-table').classList.add('khmer-compact');
+  document.getElementById('tblTitle').textContent = 'Alphabet khmer';
+  ['tblSub', 'tblLegend', 'tblNote'].forEach(id => { document.getElementById(id).textContent = ''; });
+  const consonants = section(root, 'Consonnes');
+  const rows = [['Gutturales', 0, 5], ['Palatales', 5, 10], ['Rétroflexes', 10, 15], ['Dentales', 15, 20], ['Labiales', 20, 25], ['Semi-voyelles', 25, 29], ['Divers', 29, 33]];
+  rows.forEach(([title, first, last]) => {
+    consonants.appendChild(element('h3', title, 'khmer-row-title'));
+    consonants.appendChild(gridFor(data.groups[0].items.slice(first, last), true));
   });
-  ctx.deck = 'khmer';
-  show('v-table');
+  const vowels = section(root, 'Voyelles');
+  const tabs = element('div', undefined, 'khmer-color-tabs');
+  tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Choix des voyelles');
+  const panel = element('div');
+  const choices = [];
+  const paint = () => {
+    stopRecording(); panel.replaceChildren(gridFor(data.groups[vowelSeries === 'â' ? 1 : 2].items));
+    choices.forEach(([button, series]) => button.setAttribute('aria-pressed', String(vowelSeries === series)));
+  };
+  [['â', 'blue', 'Voyelles bleues'], ['ô', 'red', 'Voyelles rouges']].forEach(([series, color, label]) => {
+    const button = element('button', undefined, 'khmer-color-tab ' + color);
+    button.type = 'button'; button.setAttribute('aria-label', label); button.title = label;
+    const swatch = element('span', undefined, 'khmer-swatch'); swatch.setAttribute('aria-hidden', 'true');
+    button.appendChild(swatch); button.addEventListener('click', () => { vowelSeries = series; paint(); });
+    choices.push([button, series]); tabs.appendChild(button);
+  });
+  vowels.append(tabs, panel); paint();
+  section(root, 'Voyelles indépendantes').appendChild(gridFor(data.groups[3].items));
+  section(root, 'Chiffres et nombres').appendChild(gridFor(data.groups[4].items));
+  ctx.deck = 'khmer'; show('v-table');
 }
 async function openTable() {
-  const token = ++request;
-  stopRecording();
+  const token = ++request; stopRecording();
   try {
     if (!data) {
       if (!loading) loading = fetch(new URL('../data/khmer/audio-table.json', import.meta.url), { cache: 'no-cache' })
-        .then(res => { if (!res.ok) throw new Error('Tableau absent'); return res.json(); })
+        .then(response => { if (!response.ok) throw new Error('Tableau absent'); return response.json(); })
         .catch(error => { loading = null; throw error; });
       const raw = await loading;
       if (token !== request) return;
-      data = { ...raw, groups: raw.groups.map(group => ({ title: group.title, items: group.rows.map(row => ({
-        g: row[0], l: row[1] || 'Non fournie dans la référence ONU retenue',
-        audio: row[2] ? group.audioDir + row[2] : null,
-        match: row[3] || null, series: row[4] || group.series || null
+      data = { groups: raw.groups.map(group => ({ items: group.rows.map(row => ({
+        g: row[0], l: row[1] || '', audio: row[2] ? group.audioDir + row[2] : null,
+        series: row[4] || group.series || null
       })) })) };
     }
-    if (token !== request) return;
-    render();
+    if (token === request) render();
   } catch (error) {
-    if (token === request) toast('Impossible de charger le tableau sonore. Vérifie la connexion.');
+    if (token === request) toast('Impossible de charger le tableau sonore.');
     console.error(error);
   }
 }
@@ -106,7 +99,19 @@ export function initKhmerTable() {
   if (installed) return;
   installed = true;
   const style = element('style');
-  style.textContent = '.khmer-sound-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}.khmer-sound-item{display:flex;flex-direction:column;gap:5px;min-width:0}.khmer-sound-item>.cell{width:100%;height:auto;min-height:145px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.khmer-sound-item .g{font-size:36px;line-height:1.6;overflow-wrap:anywhere}.khmer-sound-item .l{white-space:normal;overflow-wrap:anywhere}.khmer-sound-item small{font-size:11px}.khmer-sound-item .audio-playing{outline:3px solid #168a75;outline-offset:2px}.khmer-sound-item button:focus-visible{outline:3px solid #168a75;outline-offset:2px}';
+  style.textContent = `
+#v-table.khmer-compact #tblSub,#v-table.khmer-compact #tblLegend,#v-table.khmer-compact #tblNote,#v-table.khmer-compact [data-action="startWeakTable"]{display:none}
+.khmer-section{margin:24px 0}.khmer-row-title{font-size:13px;font-weight:500;opacity:.75;margin:16px 0 7px}
+.khmer-sound-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.khmer-letter{box-sizing:border-box;min-width:0;width:100%;min-height:100px;border:1px solid #bdc5cc;border-radius:12px;padding:8px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;background:#edf0f3;color:#30303e;font:inherit}
+.khmer-letter.blue{background:#d3e4f5;border-color:#94b4d2;color:#33304e}.khmer-letter.red{background:#f5d6da;border-color:#d6a0a9;color:#51303e}
+.khmer-glyph{font-family:"Khmer Sangam MN","Noto Sans Khmer","Leelawadee UI",serif;font-size:clamp(25px,6vw,42px);line-height:1.75;max-width:100%;overflow-wrap:anywhere}
+.khmer-label{font-size:14px;line-height:1.4;min-height:20px;max-width:100%;overflow-wrap:anywhere}
+.khmer-letter:disabled{cursor:default;opacity:.65}.khmer-letter.audio-playing{outline:3px solid #168a75;outline-offset:1px}
+.khmer-color-tabs{display:flex;gap:10px;margin:12px 0}.khmer-color-tab{border:2px solid transparent;border-radius:20px;padding:7px 18px;background:transparent;cursor:pointer}.khmer-color-tab[aria-pressed="true"]{border-color:currentColor}.khmer-color-tab.blue{color:#577fa5}.khmer-color-tab.red{color:#b26675}.khmer-swatch{display:block;width:28px;height:15px;border-radius:8px;background:currentColor}
+.khmer-letter:focus-visible,.khmer-color-tab:focus-visible{outline:3px solid #168a75;outline-offset:3px}
+@media(max-width:380px){.khmer-sound-grid{gap:5px}.khmer-letter{min-height:86px;padding:6px 2px}.khmer-label{font-size:12px}}
+`;
   document.head.appendChild(style);
   document.addEventListener('click', event => {
     const button = event.target.closest?.('[data-action]');
@@ -114,20 +119,13 @@ export function initKhmerTable() {
     if (button.dataset.action === 'showTable' && button.dataset.arg === 'khmer') {
       event.preventDefault(); event.stopImmediatePropagation(); void openTable(); return;
     }
-    request++;
-    if (button.dataset.action === 'startWeakTable' && ctx.deck === 'khmer' && data) {
-      event.preventDefault(); event.stopImmediatePropagation(); stopRecording();
-      const unique = new Map();
-      items.forEach(item => { if ([1, 2].includes(levelFor(questionsFor(item)))) questionsFor(item).forEach(q => unique.set(q.id, q)); });
-      const pool = [...unique.values()];
-      if (!pool.length) return toast('Aucun exercice associé à revoir pour le moment.');
-      startPool('khmer', pool, Math.min(10, pool.length), null, { origin: 'table' });
-    } else stopRecording();
+    request++; stopRecording();
+    if (button.dataset.action === 'showTable') document.getElementById('v-table')?.classList.remove('khmer-compact');
   }, true);
   const view = document.getElementById('v-table');
   if (view) new MutationObserver(() => {
     if (view.classList.contains('hidden')) stopRecording();
     else if (data && ctx.deck === 'khmer' && !document.querySelector('#tblGroups .khmer-sound-grid')) render();
-  })
-    .observe(view, { attributes: true, attributeFilter: ['class'] });
+    else if (ctx.deck !== 'khmer' && view.classList.contains('khmer-compact')) view.classList.remove('khmer-compact');
+  }).observe(view, { attributes: true, attributeFilter: ['class'] });
 }

@@ -1,28 +1,19 @@
-# Refonte khmère — intégration du tableau sonore
+# Refonte khmère — tableau sonore compact
 
 ## Périmètre
-Préproduction uniquement : anatolenak/les-revisions-preprod, branche main. Aucun changement de production, suppression de MP3 ou sauvegarde par branche.
+Préproduction uniquement, branche main de anatolenak/les-revisions-preprod. Aucun changement de production, de MP3, de profil ou de questions.
 
-## Lot tableau sonore
-- js/khmer-audio.js : lecteur MP3 réutilisable ajouté précédemment.
-- js/khmer-table.js : tableau sonore spécialisé, avec écoute et entraînement séparés. Les autres matières gardent leur tableau actuel.
-- data/khmer/audio-table.json : correspondances explicites et romanisations du document ONU retenu.
-- js/main.js : initialisation du tableau après l’interface.
+## Présentation
+Disposition inspirée de https://ecolekhmereparis.fr/alphabet-khmer/ : consonnes en cinq colonnes, lignes Gutturales, Palatales, Rétroflexes, Dentales, Labiales, Semi-voyelles et Divers. Les deux dernières lignes gardent une case vide en fin de ligne. Cartes bleues pour â et rouges pour ô. Deux sélecteurs colorés permettent de basculer entre les lectures des voyelles. Les voyelles indépendantes et les nombres restent accessibles en dessous.
 
-Le nouveau tableau est une étape intermédiaire. Les 23 anciens fichiers de cours restent chargés. Leur remplacement, les exercices de phrases et la migration de progression ne sont pas encore réalisés. README.md et les métadonnées de version seront actualisés ensemble lors de la livraison cohérente de la refonte. Le lot actuel ne change pas la version déclarée de l’application.
+Les cartes affichent uniquement le caractère et sa romanisation ou sa valeur numérique. Pas de libellé de série visible, de texte Écouter, de mention de romanisation absente ou de bouton S’entraîner. Une romanisation absente reste vide. Les fichiers absents gardent une carte désactivée. Les libellés accessibles restent présents pour les lecteurs d’écran. Les couleurs sont désormais liées aux séries, jamais aux scores. Les exercices et leur progression restent conservés dans le reste de l’application.
 
-## Sources et limites
-Référence : https://unstats.un.org/unsd/ungegn/working_groups/wg5/documents/wgrr4khmer.pdf
-Les séries sont nommées â et ô. Les colonnes de romanisation ne sont pas des transcriptions phonétiques françaises. Les combinaisons non données dans le système principal retenu sont conservées sans leur inventer une romanisation ONU. Le caractère ឩ, absent du tableau principal, est explicitement signalé. Les chiffres affichent leur valeur numérique, pas une romanisation attribuée à l’ONU.
+## Données
+Le manifeste data/khmer/audio-table.json est inchangé : 121 entrées dont 116 associations audio. Les noms et les numérotations ont servi à établir les correspondances ; une validation à l’écoute reste nécessaire. Les romanisations renseignées suivent le système ONU retenu, pas la transcription simplifiée du site de référence visuelle.
+Source de romanisation : https://unstats.un.org/unsd/ungegn/working_groups/wg5/documents/wgrr4khmer.pdf
 
-Le manifeste contient 121 entrées et 116 associations audio : 33 consonnes, 46 lectures vocaliques, 13 voyelles indépendantes et 24 nombres. Les entrées sans audio sont ឥ et les deux combinaisons ិះ/ឹះ dans chaque série. Les associations reposent sur les noms et la numérotation des fichiers ; une validation à l’écoute reste nécessaire. Les fichiers ne sont ni renommés ni modifiés.
+## Fichiers
+js/khmer-table.js remplace uniquement la présentation du tableau khmer. js/khmer-audio.js et js/main.js restent inchangés. Le parcours ancien n’est pas encore remplacé. Les exercices de phrases, la migration du parcours, la mise à jour coordonnée README/version/journal/cache restent à réaliser.
 
-## Entraînement et maîtrise
-Le bouton S’entraîner réutilise uniquement les questions actuelles dont le caractère est explicitement associé. Aucun appariement approximatif de voyelle avec un mot contenant ce signe. En attendant les nouvelles questions, certaines cases n’ont pas d’entraînement. Les couleurs reflètent les réponses aux questions associées, pas la qualité de prononciation. Aucun ancien identifiant ni profil n’est effacé.
-
-## Vérifications et limites techniques
-Contrôles locaux : structure JSON, unicité des 116 chemins audio et syntaxe JavaScript si Node est disponible. Pas de test navigateur ni d’écoute des MP3 réalisé. Les chemins sont relatifs aux modules pour respecter le sous-répertoire GitHub Pages.
-Le cache n’est pas refondu dans ce lot. Prévoir une première ouverture connectée ; aucune disponibilité hors ligne intégrale des MP3 n’est promise. La mise à jour coordonnée du service worker, du README et des versions reste à faire avant la livraison complète.
-
-## Suite
-Valider les sons et les interactions sur mobile ; intégrer les exercices de phrases ; rédiger les nouveaux chapitres ; définir une migration de progression ; mettre à jour les références, README, journal et cache.
+## Vérification
+Syntaxe JavaScript vérifiée localement avec Node ; pas de test visuel navigateur ni de test des sons sur mobile. L’intégration du cache hors ligne des MP3 n’est pas garantie dans ce lot.
