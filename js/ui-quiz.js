@@ -44,7 +44,7 @@ export function leaveQuiz() {
 }
 export function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) leaveQuiz(); }
 const curQ = () => S.qs[S.pos];
-const typeLabel = q => q.t === 'order' ? 'À reconstruire' : q.audioOnly ? 'Écoute' : q.t === 'm' ? 'Choix multiple' : q.t === 'w' ? 'À tracer' : 'À écrire';
+const typeLabel = q => q.t === 'match' ? 'Associations' : q.t === 'order' ? 'À reconstruire' : q.audioOnly ? 'Écoute' : q.t === 'm' ? 'Choix multiple' : q.t === 'w' ? 'À tracer' : 'À écrire';
 function render() {
   disposeWidgets(); S.answered = false;
   const q = curQ(), dk = deckOf(q.deck), cat = (dk.categories || []).find(c => c.id === S.cat);
@@ -53,7 +53,7 @@ function render() {
   $('fill').style.width = (S.pos / S.n * 100) + '%'; $('count').textContent = (S.pos + 1) + ' / ' + S.n;
   $('qPts').innerHTML = ic('star', 15) + ' ' + S.pts;
   $('qTag').innerHTML = esc(dk.icon) + ' ' + esc(themeName(dk)) + (cat ? ' · ' + kh(cat.name) : '') + ' · ' + typeLabel(q);
-  $('combo').textContent = q.t === 'order' ? 'Appuie sur les tuiles pour les ajouter ou les retirer.' : q.audioOnly ? 'Écoute avant de répondre.' : q.t === 'w' ? 'Trace avec ton doigt.' : q.t === 'm' ? 'Choisis la bonne réponse.' : (dk.typedHint || 'Écris ta réponse');
+  $('combo').textContent = q.t === 'match' ? 'Associe tous les éléments avant de valider.' : q.t === 'order' ? 'Appuie sur les tuiles pour les ajouter ou les retirer.' : q.audioOnly ? 'Écoute avant de répondre.' : q.t === 'w' ? 'Trace avec ton doigt.' : q.t === 'm' ? 'Choisis la bonne réponse.' : (dk.typedHint || 'Écris ta réponse');
   say('profQuiz', 'think');
   const glyph = $('glyph');
   if (q.big && q.t !== 'w' && !q.audioOnly) { glyph.textContent = q.big; glyph.classList.remove('hidden'); } else glyph.classList.add('hidden');
@@ -65,7 +65,7 @@ function render() {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'choice' + (q.kh ? ' kh' : ''); b.textContent = o.c;
       b.dataset.ok = o.ok ? '1' : '0'; b.dataset.action = 'choose'; b.disabled = !mediaReady; mc.appendChild(b);
     });
-  } else if (q.t === 'order') {
+  } else if ((q.t === 'order' || q.t === 'match')) {
     orderWidget = mountOrder(mc, q, fitNow);
     $('check').classList.remove('hidden'); $('skip').classList.remove('hidden');
   } else if (q.t === 'w') renderTrace(q);
@@ -104,8 +104,8 @@ export function choose(b) {
 export function check() {
   if (!S || S.answered || !mediaReady) return;
   const q = curQ();
-  if (q.t === 'order') {
-    const good = orderWidget?.check(); if (good == null) return toast('Ajoute au moins une tuile.');
+  if ((q.t === 'order' || q.t === 'match')) {
+    const good = orderWidget?.check(); if (good == null) return toast(q.t === 'match' ? 'Associe toutes les paires et écoute les sons proposés.' : 'Ajoute au moins une tuile.');
     S.answered = true; orderWidget.lock(); stopRecording(); stat(q, good); const msg = award(q, good); reactAnswer(good, S.combo);
     return showFb(good ? 'good' : 'bad', (good ? msg : 'Réponse attendue : <strong class="kh">' + esc(q.show || q.orders[0].join(q.joiner ?? '')) + '</strong>') + '<div class="why">' + esc(q.why || '') + '</div>');
   }

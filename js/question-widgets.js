@@ -1,3 +1,5 @@
+import { mountMatching } from './matching.js';
+import { installKhmerActivities } from './khmer-activities.js';
 import { shuffle } from './engine.js';
 import { playRecording, stopRecording } from './khmer-audio.js';
 import { judgeOrder } from './word-order.js';
@@ -10,6 +12,7 @@ function css() {
   document.head.appendChild(style);
 }
 export function mountOrder(root, question, onChange) {
+  if (question.t === 'match') return mountMatching(root, question, onChange);
   css(); const selected = []; let locked = false;
   const wrap = el('div', undefined, 'word-order');
   const answer = el('div', undefined, 'word-answer'); answer.setAttribute('aria-label', 'Phrase construite'); answer.setAttribute('aria-live', 'polite');
@@ -50,6 +53,7 @@ export function mountQuestionAudio(root, question, options = {}) {
 }
 let lessonInstalled = false;
 export function installLessonAudio() {
+  installKhmerActivities();
   if (lessonInstalled) return;
   const body = document.getElementById('lsBody'); if (!body) return;
   lessonInstalled = true; css();
