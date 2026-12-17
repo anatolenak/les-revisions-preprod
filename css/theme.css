@@ -1,3 +1,10 @@
+@font-face{
+  font-family:'Khmer Table Noto';
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url('https://fonts.gstatic.com/s/notosanskhmer/v29/ijw3s5roRME5LLRxjsRb-gssOenAyendxrgV2c-Zw-9vbVUti_Z_dWgtWYuNAJz4.ttf') format('truetype');
+}
 :root{
   /* === THÈME : modifie ici couleurs, arrondis et polices === */
   --g:#58cc02; --gd:#46a302;          /* vert principal et son ombre */
@@ -13,4 +20,17 @@
   --font-khmer:"Khmer Sangam MN","Noto Sans Khmer","Leelawadee UI","Khmer UI",serif;
   /* Tableau de bord : niveaux de maîtrise */
   --m0:#eceff1; --m1:#ff8a80; --m2:#ffcc80; --m3:#c5e1a5; --m4:#7bd34b;
+}
+/* Police commune au tableau : eviter les differences de fallback iOS/PC.
+   Ne modifie ni les donnees Unicode, ni les transcriptions, ni les MP3. */
+#v-table.khmer-compact .khmer-glyph{
+  font-family:'Khmer Table Noto','Noto Sans Khmer','Khmer Sangam MN','Leelawadee UI',serif;
+  font-weight:400;
+  font-style:normal;
+  font-synthesis:none;
+  letter-spacing:normal;
+  word-spacing:normal;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  word-break:normal;
 }
