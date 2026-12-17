@@ -1,0 +1,15 @@
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const source = await readFile(new URL('../js/word-order.js', import.meta.url), 'utf8');
+const { judgeOrder: j } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+assert.equal(j(['ខ្ញុំ','ជា','គ្រូបង្រៀន'],[0,1,2],[['ខ្ញុំ','ជា','គ្រូបង្រៀន']]),true);
+assert.equal(j(['ខ្ញុំ','ជា','គ្រូបង្រៀន'],[1,0,2],[['ខ្ញុំ','ជា','គ្រូបង្រៀន']]),false);
+assert.equal(j(['ក','ក'],[0,1],[['ក','ក']]),true);
+assert.equal(j(['ក','ក'],[0,0],[['ក','ក']]),false);
+assert.equal(j(['a','b','x'],[0,1],[['a','b']]),true);
+assert.equal(j(['é'],[0],[['e\u0301']]),true);
+assert.equal(j(['é'],[0],[['e']]),false);
+assert.equal(j(['ក'],[0],[['ខ']]),false);
+assert.equal(j(['a'],[],[['a']]),false);
+assert.equal(j(['a'],[2],[['a']]),false);
+assert.equal(j(['a','b'],[1,0],[['a','b'],['b','a']]),true);

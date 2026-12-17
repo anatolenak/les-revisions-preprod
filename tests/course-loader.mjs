@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const source = await readFile(new URL('js/course-loader.js', root), 'utf8');
-const paths = [1, 2, 3, 4].map(n => 'data/decks/tous/khmer/v2/' + String(n).padStart(2, '0') + '.json');
+const paths = [1, 2, 3, 4].map(n => 'data/decks/tous/khmer/v3/' + String(n).padStart(2, '0') + '.json');
 const fixtures = new Map();
 for (const path of paths) fixtures.set(path, JSON.parse(await readFile(new URL(path, root), 'utf8')));
 const directory = await mkdtemp(join(tmpdir(), 'khmer-loader-'));
@@ -21,9 +21,9 @@ try {
     const khmer = app.cfg.decks.find(d => d.id === 'khmer');
     assert.ok(khmer);
     assert.equal(khmer.chapters.length, 4);
-    assert.equal(khmer.categories.length, 10);
-    assert.equal(Object.keys(app.lessons.khmer).length, 10);
-    assert.equal(app.questions.filter(q => q.deck === 'khmer').length, 69);
+    assert.equal(khmer.categories.length, 4);
+    assert.equal(Object.keys(app.lessons.khmer).length, 4);
+    assert.equal(app.questions.filter(q => q.deck === 'khmer').length, 96);
     assert.equal(app.questions.filter(q => q.id === 'old').length, 0);
     assert.equal(app.questions.filter(q => q.deck === 'hist').length, 1);
     assert.equal(app.cfg.decks.find(d => d.id === 'hist').name, 'Histoire');
