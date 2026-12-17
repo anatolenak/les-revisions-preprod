@@ -1,60 +1,72 @@
-// Service worker : fonctionnement hors ligne + mises à jour automatiques.
-const VERSION = '0.1.45';
-const CACHE = 'anatole-' + VERSION;
+// Cache isolé par déploiement : ne supprime pas les caches des autres dépôts.
+const VERSION = '0.1.46';
+const PREFIX = 'anatole-' + encodeURIComponent(self.registration.scope) + '-';
+const CACHE = PREFIX + VERSION;
 const CORE = [
-  './', 'index.html', 'manifest.webmanifest',
-  'css/theme.css', 'css/style.css',
-  'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/mastery.js', 'js/avatars.js', 'js/splash.js',
-  'js/khmer-decor.js', 'js/decors.js', 'js/quests.js', 'js/monthly.js', 'js/extra-badges.js', 'js/course-loader.js', 'js/icons.js', 'js/notify.js', 'js/feed.js', 'js/prof.js',
-  'js/levels.js', 'js/stats.js', 'js/chat.js', 'js/profile.js', 'js/daily.js', 'js/layout.js', 'js/chrome.js', 'js/ui.js',
-  'data/config.json', 'data/badges.json', 'data/changelog.json',
-  'assets/hero.jpg', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'
+  './','index.html','manifest.webmanifest','css/theme.css','css/style.css',
+  'js/main.js','js/config.js','js/store.js','js/audio.js','js/engine.js','js/badges.js','js/mastery.js','js/avatars.js','js/splash.js',
+  'js/khmer-decor.js','js/decors.js','js/quests.js','js/monthly.js','js/extra-badges.js','js/course-loader.js','js/icons.js','js/notify.js','js/feed.js','js/prof.js',
+  'js/levels.js','js/stats.js','js/chat.js','js/profile.js','js/daily.js','js/layout.js','js/chrome.js','js/ui.js','js/ui-screens.js','js/ui-quiz.js',
+  'js/khmer-audio.js','js/khmer-table.js','js/word-order.js','js/question-widgets.js',
+  'data/config.json','data/badges.json','data/changelog.json','data/khmer/audio-table.json',
+  'assets/hero.jpg','assets/icons/apple-touch-icon.png','assets/icons/icon-192.png','assets/icons/icon-512.png'
 ];
-self.addEventListener('install', e => {
-  e.waitUntil((async () => {
-    const c = await caches.open(CACHE);
-    await c.addAll(CORE);
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(CORE);
+    const extra = new Set(['data/avatars.json','assets/prof-sheet.png']);
+    const tablePath = path => path.startsWith('data/') ? path : path.includes('/') ? 'data/decks/' + path : 'data/tables/' + path;
     try {
-      const cfg = await (await fetch('data/config.json', { cache: 'no-cache' })).json();
-      const list = [];
-      for (const f of (cfg.courseFiles || [])) {
-        list.push(f);
-        try { const cf = await (await fetch(f, { cache: 'no-cache' })).json(); if (cf.deck && cf.deck.table) list.push(cf.deck.table); } catch (_) {}
+      const response = await fetch('data/config.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error('Configuration indisponible');
+      const cfg = await response.json();
+      for (const file of cfg.courseFiles || []) {
+        extra.add(file);
+        try {
+          const r = await fetch(file, { cache: 'no-cache' });
+          if (r.ok) { const course = await r.json(); if (course.deck?.table) extra.add(tablePath(course.deck.table)); }
+        } catch (_) {}
       }
-      cfg.decks.forEach(d => {
-        (d.files || [d.file]).forEach(f => f && list.push('data/decks/' + f));
-        if (d.dashboard) list.push('data/dashboards/' + d.dashboard);
-        if (d.table) list.push(d.table.includes('/') ? d.table : 'data/tables/' + d.table);
-        if (d.lessons) list.push('data/lessons/' + d.lessons);
-      });
-      await c.addAll(list);
-    } catch (_) {}
+      for (const deck of cfg.decks || []) {
+        for (const file of deck.files || [deck.file]) if (file) extra.add('data/decks/' + file);
+        if (deck.dashboard) extra.add('data/dashboards/' + deck.dashboard);
+        if (deck.table) extra.add(tablePath(deck.table));
+        if (deck.lessons) extra.add('data/lessons/' + deck.lessons);
+      }
+    } catch (error) { console.warn('Préchargement des cours incomplet', error); }
     try {
-      await c.add('data/avatars.json');
-      const av = await (await fetch('data/avatars.json', { cache: 'no-cache' })).json();
-      for (const s of av.sheets) { try { await c.add(s.file); } catch (_) {} }
+      const r = await fetch('data/avatars.json', { cache: 'no-cache' });
+      if (r.ok) { const avatars = await r.json(); for (const sheet of avatars.sheets || []) if (sheet.file) extra.add(sheet.file); }
     } catch (_) {}
-    try { await c.add('assets/prof-sheet.png'); } catch (_) {}
-    self.skipWaiting();
+    for (const path of extra) { try { await cache.add(path); } catch (error) { console.warn('Ressource non préchargée : ' + path, error); } }
+    await self.skipWaiting();
   })());
 });
-self.addEventListener('activate', e => {
-  e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) if (key.startsWith(PREFIX) && key !== CACHE) await caches.delete(key);
     await self.clients.claim();
   })());
 });
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith((async () => {
-    const c = await caches.open(CACHE);
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
     try {
-      const res = await fetch(req, { cache: 'no-cache' });
-      if (res && res.ok) c.put(req, res.clone());
-      return res;
+      const response = await fetch(request, { cache: 'no-cache' });
+      if (response.status === 200 && !request.headers.has('range')) {
+        try { await cache.put(request, response.clone()); } catch (_) {}
+      }
+      return response;
     } catch (_) {
-      return (await c.match(req, { ignoreSearch: true })) || (await c.match('index.html'));
+      const stored = await cache.match(request, { ignoreSearch: true });
+      if (stored) return stored;
+      if (request.mode === 'navigate') {
+        const home = await cache.match('index.html'); if (home) return home;
+      }
+      return new Response('Ressource indisponible hors ligne', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
   })());
 });
