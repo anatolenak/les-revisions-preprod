@@ -39,18 +39,22 @@ function section(root, title) {
   node.appendChild(element('h2', title)); root.appendChild(node);
   return node;
 }
+function restoreSeriesKey() {
+  const view = document.getElementById('v-table'), root = document.getElementById('tblGroups');
+  const key = view?.querySelector('.serkey');
+  if (key && root?.contains(key)) root.before(key);
+}
 function render() {
+  restoreSeriesKey();
   const root = document.getElementById('tblGroups');
   root.replaceChildren();
   document.getElementById('v-table').classList.add('khmer-compact');
   document.getElementById('tblTitle').textContent = 'Alphabet khmer';
   ['tblSub', 'tblLegend', 'tblNote'].forEach(id => { document.getElementById(id).textContent = ''; });
   const consonants = section(root, 'Consonnes');
-  const rows = [['Gutturales', 0, 5], ['Palatales', 5, 10], ['Rétroflexes', 10, 15], ['Dentales', 15, 20], ['Labiales', 20, 25], ['Semi-voyelles', 25, 29], ['Divers', 29, 33]];
-  rows.forEach(([title, first, last]) => {
-    consonants.appendChild(element('h3', title, 'khmer-row-title'));
-    consonants.appendChild(gridFor(data.groups[0].items.slice(first, last), true));
-  });
+  const key = document.getElementById('v-table').querySelector('.serkey');
+  if (key) consonants.appendChild(key);
+  consonants.appendChild(gridFor(data.groups[0].items));
   const vowels = section(root, 'Voyelles');
   const tabs = element('div', undefined, 'khmer-color-tabs');
   tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Choix des voyelles');
@@ -98,7 +102,8 @@ export function initKhmerTable() {
   const style = element('style');
   style.textContent = `
 #v-table.khmer-compact #tblSub,#v-table.khmer-compact #tblLegend,#v-table.khmer-compact #tblNote,#v-table.khmer-compact [data-action="startWeakTable"]{display:none}
-.khmer-section{margin:24px 0}.khmer-row-title{font-size:13px;font-weight:500;opacity:.75;margin:16px 0 7px}
+.khmer-section{margin:24px 0}
+#v-table.khmer-compact .khmer-series-controls,#v-table.khmer-compact .khmer-color-tabs{justify-content:flex-start;text-align:left}
 .khmer-sound-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .khmer-letter{box-sizing:border-box;min-width:0;width:100%;min-height:100px;border:1px solid #bdc5cc;border-radius:12px;padding:8px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;background:#edf0f3;color:#30303e;font:inherit}
 .khmer-letter.blue{background:#d3e4f5;border-color:#94b4d2;color:#33304e}.khmer-letter.red{background:#f5d6da;border-color:#d6a0a9;color:#51303e}
@@ -117,12 +122,12 @@ export function initKhmerTable() {
       event.preventDefault(); event.stopImmediatePropagation(); void openTable(); return;
     }
     request++; stopRecording();
-    if (button.dataset.action === 'showTable') document.getElementById('v-table')?.classList.remove('khmer-compact');
+    if (button.dataset.action === 'showTable') { restoreSeriesKey(); document.getElementById('v-table')?.classList.remove('khmer-compact'); }
   }, true);
   const view = document.getElementById('v-table');
   if (view) new MutationObserver(() => {
     if (view.classList.contains('hidden')) stopRecording();
     else if (data && ctx.deck === 'khmer' && !document.querySelector('#tblGroups .khmer-sound-grid')) render();
-    else if (ctx.deck !== 'khmer' && view.classList.contains('khmer-compact')) view.classList.remove('khmer-compact');
+    else if (ctx.deck !== 'khmer' && view.classList.contains('khmer-compact')) { restoreSeriesKey(); view.classList.remove('khmer-compact'); }
   }).observe(view, { attributes: true, attributeFilter: ['class'] });
 }
