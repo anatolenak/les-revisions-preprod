@@ -5,24 +5,7 @@
   font-display:swap;
   src:url('https://fonts.gstatic.com/s/notosanskhmer/v29/ijw3s5roRME5LLRxjsRb-gssOenAyendxrgV2c-Zw-9vbVUti_Z_dWgtWYuNAJz4.ttf') format('truetype');
 }
-:root{
-  /* === THÈME : modifie ici couleurs, arrondis et polices === */
-  --g:#58cc02; --gd:#46a302;          /* vert principal et son ombre */
-  --r:#ff4b4b; --b:#1cb0f6; --y:#ffc800;
-  --bg:#f7f9fb; --card:#ffffff; --border:#e5e5e5;
-  --text:#3c3c3c; --muted:#777777;
-  --ok-bg:#e8ffdf; --ok-text:#46a302;
-  --ko-bg:#ffecec; --ko-text:#c62828;
-  --warn-bg:#fff4d6; --warn-text:#8a5a00;
-  --bonus-border:#f5c542; --bonus-bg:#fffbe6;
-  --radius:18px; --radius-s:14px;
-  --font:-apple-system,'Segoe UI',system-ui,Arial,sans-serif;
-  --font-khmer:"Khmer Sangam MN","Noto Sans Khmer","Leelawadee UI","Khmer UI",serif;
-  /* Tableau de bord : niveaux de maîtrise */
-  --m0:#eceff1; --m1:#ff8a80; --m2:#ffcc80; --m3:#c5e1a5; --m4:#7bd34b;
-}
-/* Police commune au tableau : eviter les differences de fallback iOS/PC.
-   Ne modifie ni les donnees Unicode, ni les transcriptions, ni les MP3. */
+/* Tableau valide : regles conservees. Les valeurs communes sont dans tokens.css. */
 #v-table.khmer-compact .khmer-glyph{
   font-family:'Khmer Table Noto','Noto Sans Khmer','Khmer Sangam MN','Leelawadee UI',serif;
   font-weight:400;

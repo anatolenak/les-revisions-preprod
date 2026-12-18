@@ -1,0 +1,18 @@
+/* Une seule exception typographique : les caracteres khmers et leur support. */
+@font-face{
+  font-family:'Anatole Khmer';font-style:normal;font-weight:400;font-display:swap;
+  src:url('https://fonts.gstatic.com/s/notosanskhmer/v29/ijw3s5roRME5LLRxjsRb-gssOenAyendxrgV2c-Zw-9vbVUti_Z_dWgtWYuNAJz4.ttf') format('truetype');
+  unicode-range:U+1780-17FF,U+19E0-19FF,U+25CC;
+}
+/* Les caracteres latins utilisent la police systeme, meme dans les cartes khmeres. */
+#v-quiz .matching-button,#v-quiz .word-tile,#v-quiz .locate-text,
+#v-quiz .khmer-writing input,#v-quiz .choice.kh,#v-quiz #glyph,
+#v-lesson .lesson-letter-glyph{
+  font-family:var(--font);font-style:normal;font-synthesis:none;
+  letter-spacing:normal;word-spacing:normal;
+}
+#v-quiz .choice.kh,#v-quiz #glyph,#v-lesson .lesson-letter-glyph{
+  font-weight:400;white-space:nowrap;overflow-wrap:normal;word-break:normal;
+}
+#v-quiz .matching-button,#v-quiz .word-tile{overflow-wrap:normal;word-break:normal}
+/* Le tableau valide conserve sa police, ses dimensions et ses regles propres. */
