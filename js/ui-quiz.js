@@ -14,6 +14,7 @@ import { goPath, goTrain, showDash, showTable } from './ui-screens.js';
 import { mountOrder, mountQuestionAudio, installLessonAudio } from './question-widgets.js';
 import { stopRecording } from './khmer-audio.js';
 import { mountLocate } from './locate.js';
+import { mountKhmerWriting } from './khmer-writing.js';
 export let S = null;
 let T = null, orderWidget = null, audioWidget = null, mediaReady = true;
 function disposeWidgets() { orderWidget?.dispose(); audioWidget?.dispose(); orderWidget = null; audioWidget = null; stopRecording(); }
@@ -45,24 +46,28 @@ export function leaveQuiz() {
 }
 export function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) leaveQuiz(); }
 const curQ = () => S.qs[S.pos];
+const isKhmerCombination = q => q.deck === 'khmer' && q.t === 'order' && Array.isArray(q.tokens) && q.tokens.some(token => token.includes('◌'));
 const isLocate = q => q.deck === 'khmer' && q.exerciseKind === 'locate';
-const typeLabel = q => isLocate(q) ? 'Repérage dans le texte' : q.t === 'match' ? 'Associations' : q.t === 'order' ? 'À reconstruire' : q.audioOnly ? 'Écoute' : q.t === 'm' ? 'Choix multiple' : q.t === 'w' ? 'À tracer' : 'À écrire';
+const typeLabel = q => isKhmerCombination(q) ? 'Écriture au clavier khmer' : isLocate(q) ? 'Repérage dans le texte' : q.t === 'match' ? 'Associations' : q.t === 'order' ? 'À reconstruire' : q.audioOnly ? 'Écoute' : q.t === 'm' ? 'Choix multiple' : q.t === 'w' ? 'À tracer' : 'À écrire';
 function render() {
   disposeWidgets(); S.answered = false;
   const q = curQ(), dk = deckOf(q.deck), cat = (dk.categories || []).find(c => c.id === S.cat);
   mediaReady = !q.audioOnly;
-  $('question').textContent = q.q;
+  $('question').textContent = isKhmerCombination(q) ? q.q.replace(/^Construis /, 'Écris ').replace(/^Reconstruis /, 'Écris ') : q.q;
   $('fill').style.width = (S.pos / S.n * 100) + '%'; $('count').textContent = (S.pos + 1) + ' / ' + S.n;
   $('qPts').innerHTML = ic('star', 15) + ' ' + S.pts;
   $('qTag').innerHTML = esc(dk.icon) + ' ' + esc(themeName(dk)) + (cat ? ' · ' + kh(cat.name) : '') + ' · ' + typeLabel(q);
-  $('combo').textContent = isLocate(q) ? 'Clique sur la lettre directement dans le texte.' : q.t === 'match' ? 'Associe tous les éléments avant de valider.' : q.t === 'order' ? 'Appuie sur les tuiles pour les ajouter ou les retirer.' : q.audioOnly ? 'Écoute avant de répondre.' : q.t === 'w' ? 'Trace avec ton doigt.' : q.t === 'm' ? 'Choisis la bonne réponse.' : (dk.typedHint || 'Écris ta réponse');
+  $('combo').textContent = isKhmerCombination(q) ? 'Écris la combinaison avec ton clavier khmer.' : isLocate(q) ? 'Clique sur la lettre directement dans le texte.' : q.t === 'match' ? 'Chaque association est corrigée dès que tu choisis la paire.' : q.t === 'order' ? 'Appuie sur les tuiles pour les ajouter ou les retirer.' : q.audioOnly ? 'Écoute avant de répondre.' : q.t === 'w' ? 'Trace avec ton doigt.' : q.t === 'm' ? 'Choisis la bonne réponse.' : (dk.typedHint || 'Écris ta réponse');
   say('profQuiz', 'think');
   const glyph = $('glyph');
   if (!isLocate(q) && q.big && q.t !== 'w' && !q.audioOnly) { glyph.textContent = q.big; glyph.classList.remove('hidden'); } else glyph.classList.add('hidden');
   $('fb').style.display = 'none'; $('next').classList.add('hidden');
   const mc = $('mcq'); mc.replaceChildren();
   $('txt').classList.add('hidden'); $('check').classList.add('hidden'); $('skip').classList.add('hidden');
-  if (isLocate(q)) {
+  if (isKhmerCombination(q)) {
+    orderWidget = mountKhmerWriting(mc, q, check, fitNow);
+    $('check').classList.remove('hidden'); $('skip').classList.remove('hidden');
+  } else if (isLocate(q)) {
     orderWidget = mountLocate(mc, q, good => finishLocate(q, good), fitNow);
     $('skip').classList.remove('hidden');
   } else if (q.t === 'm') {
@@ -71,8 +76,12 @@ function render() {
       b.dataset.ok = o.ok ? '1' : '0'; b.dataset.action = 'choose'; b.disabled = !mediaReady; mc.appendChild(b);
     });
   } else if ((q.t === 'order' || q.t === 'match')) {
-    orderWidget = mountOrder(mc, q, fitNow);
-    $('check').classList.remove('hidden'); $('skip').classList.remove('hidden');
+    orderWidget = mountOrder(mc, q, result => {
+      fitNow();
+      if (q.t === 'match' && result?.complete) finishMatching(q, result.good);
+    });
+    if (q.t !== 'match') $('check').classList.remove('hidden');
+    $('skip').classList.remove('hidden');
   } else if (q.t === 'w') renderTrace(q);
   else {
     $('txt').classList.remove('hidden'); const input = $('answer'); input.value = ''; input.disabled = false; input.className = 'answer';
@@ -104,34 +113,41 @@ export function choose(b) {
   S.answered = true; stopRecording(); const q = curQ(), good = b.dataset.ok === '1';
   document.querySelectorAll('.choice').forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); else if (x !== b) x.classList.add('x'); });
   if (!good) b.classList.add('ko'); stat(q, good); const msg = award(q, good); reactAnswer(good, S.combo);
-  showFb(good ? 'good' : 'bad', (good ? msg : 'Bonne réponse : <strong>' + esc(q.c[0]) + '</strong>') + '<div class="why">' + esc(q.why || '') + '</div>');
+  showFb(good ? 'good' : 'bad', (good ? msg : 'Bonne réponse : <strong>' + esc(q.c[0]) + '</strong>') + '<div class="why">' + esc(explanation(q)) + '</div>');
+}
+function explanation(q) { return isKhmerCombination(q) ? 'La consonne et le signe vocalique s’écrivent ensemble : ' + q.show + '.' : q.why || ''; }
+function finishMatching(q, good) {
+  if (!S || curQ() !== q || S.answered) return;
+  S.answered = true; orderWidget.lock(); stopRecording(); stat(q, good);
+  const msg = award(q, good); reactAnswer(good, S.combo);
+  showFb(good ? 'good' : 'bad', (good ? msg : 'Toutes les paires sont trouvées, après correction. Cette question est à revoir.') + '<div class="why">' + esc(explanation(q)) + '</div>');
 }
 function finishLocate(q, good) {
   if (!S || curQ() !== q || S.answered) return;
   S.answered = true; stopRecording(); stat(q, good);
   const msg = award(q, good); reactAnswer(good, S.combo);
-  showFb(good ? 'good' : 'bad', (good ? msg : 'Toutes les occurrences sont trouvées, après correction. Cette question est à revoir.') + '<div class="why">' + esc(q.why || '') + '</div>');
+  showFb(good ? 'good' : 'bad', (good ? msg : 'Toutes les occurrences sont trouvées, après correction. Cette question est à revoir.') + '<div class="why">' + esc(explanation(q)) + '</div>');
 }
 export function check() {
   if (!S || S.answered || !mediaReady) return;
   const q = curQ();
   if (isLocate(q)) return;
   if ((q.t === 'order' || q.t === 'match')) {
-    const good = orderWidget?.check(); if (good == null) return toast(q.t === 'match' ? 'Associe toutes les paires et écoute les sons proposés.' : 'Ajoute au moins une tuile.');
+    const good = orderWidget?.check(); if (good == null) { orderWidget?.focus?.(); return toast(isKhmerCombination(q) ? 'Termine la saisie de la combinaison en khmer.' : q.t === 'match' ? 'Associe toutes les paires et écoute les sons proposés.' : 'Ajoute au moins une tuile.'); }
     S.answered = true; orderWidget.lock(); stopRecording(); stat(q, good); const msg = award(q, good); reactAnswer(good, S.combo);
-    return showFb(good ? 'good' : 'bad', (good ? msg : 'Réponse attendue : <strong class="kh">' + esc(q.show || q.orders[0].join(q.joiner ?? '')) + '</strong>') + '<div class="why">' + esc(q.why || '') + '</div>');
+    return showFb(good ? 'good' : 'bad', (good ? msg : 'Réponse attendue : <strong class="kh">' + esc(q.show || q.orders[0].join(q.joiner ?? '')) + '</strong>') + '<div class="why">' + esc(explanation(q)) + '</div>');
   }
   const input = $('answer'); if (!input.value.trim()) return input.focus();
   const r = judge(input.value, q.a); S.answered = true; input.disabled = true;
   const good = r === 'ok'; input.className = 'answer ' + (good ? 'correct' : 'wrong'); stat(q, good);
   const msg = award(q, good, r); reactAnswer(good, S.combo);
-  showFb(good ? 'good' : r === 'accent' ? 'warn' : 'bad', (good ? msg : (r === 'accent' ? 'Attention aux accents : ' : 'Réponse attendue : ') + '<strong>' + esc(q.show) + '</strong>') + '<div class="why">' + esc(q.why || '') + '</div>');
+  showFb(good ? 'good' : r === 'accent' ? 'warn' : 'bad', (good ? msg : (r === 'accent' ? 'Attention aux accents : ' : 'Réponse attendue : ') + '<strong>' + esc(q.show) + '</strong>') + '<div class="why">' + esc(explanation(q)) + '</div>');
 }
 export function skip() {
   if (!S || S.answered) return;
   S.answered = true; stopRecording(); orderWidget?.lock(); const q = curQ(); S.combo = 0; stat(q, false);
   $('answer').disabled = true; audio.snd('ko');
-  showFb('bad', 'Question passée. Réponse attendue : <strong>' + esc(q.show || q.c?.[0] || q.orders?.[0]?.join(q.joiner ?? '') || '') + '</strong><div class="why">' + esc(q.why || '') + '</div>');
+  showFb('bad', 'Question passée. Réponse attendue : <strong>' + esc(q.show || q.c?.[0] || q.orders?.[0]?.join(q.joiner ?? '') || '') + '</strong><div class="why">' + esc(explanation(q)) + '</div>');
 }
 export function next() { if (!S || !S.answered) return; disposeWidgets(); audio.snd('click'); S.pos++; S.pos >= S.n ? finish() : render(); }
 const KH_FONT = '"Khmer Sangam MN","Noto Sans Khmer","Leelawadee UI","Khmer UI",serif';
@@ -155,7 +171,7 @@ function paintTrace() {
 function traceDone(ok) {
   if (!S || S.answered || !T) return; if (ok && !T.strokes.length) return toast('Trace d’abord le caractère.');
   S.answered=true; T.cur=null; const q=curQ(); stat(q,ok); const msg=award(q,ok); reactAnswer(ok,S.combo);
-  T.guide=true; paintTrace(); $('traceBtns').classList.add('hidden'); showFb(ok?'good':'bad',(ok?msg:'À revoir : '+esc(q.big))+'<div class="why">'+esc(q.why || '')+'</div>');
+  T.guide=true; paintTrace(); $('traceBtns').classList.add('hidden'); showFb(ok?'good':'bad',(ok?msg:'À revoir : '+esc(q.big))+'<div class="why">'+esc(explanation(q))+'</div>');
 }
 export const traceClear=()=>{if(T && S && !S.answered){T.strokes=[];paintTrace();}};
 export const traceGuide=()=>{if(T && S && !S.answered){T.guide=!T.guide;paintTrace();}};
