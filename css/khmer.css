@@ -16,3 +16,34 @@
 }
 #v-quiz .matching-button,#v-quiz .word-tile{overflow-wrap:normal;word-break:normal}
 /* Le tableau valide conserve sa police, ses dimensions et ses regles propres. */
+
+/* Dimensions constantes dans toutes les lecons, avec ou sans grille. */
+#v-lesson .khmer-letter[data-khmer-shared-card],
+#v-lesson .lesson-letter{
+  box-sizing:border-box;
+  width:var(--khmer-ui-lesson-card-width);
+  min-width:var(--khmer-ui-lesson-card-width);
+  max-width:var(--khmer-ui-lesson-card-width);
+  height:var(--khmer-ui-lesson-card-height);
+  min-height:var(--khmer-ui-lesson-card-height);
+  max-height:var(--khmer-ui-lesson-card-height);
+  flex:0 0 var(--khmer-ui-lesson-card-width);
+}
+#v-lesson .khmer-letter[data-khmer-shared-card] .khmer-glyph,
+#v-lesson .lesson-letter .lesson-letter-glyph{
+  font-size:var(--khmer-ui-lesson-card-glyph);
+  line-height:1.75;
+}
+#v-lesson .khmer-letter[data-khmer-shared-card] .khmer-label{
+  font-size:var(--khmer-ui-lesson-card-label);
+  line-height:1.4;
+  white-space:nowrap;
+  overflow-wrap:normal;
+}
+/* Le nombre de colonnes s'adapte ; les cartes ne s'etirent plus. */
+#v-lesson #lsBody.lesson-list.khmer-card-grid{
+  grid-template-columns:repeat(auto-fill,var(--khmer-ui-lesson-card-width));
+  gap:var(--khmer-ui-lesson-card-gap);
+  justify-content:start;
+  align-items:start;
+}

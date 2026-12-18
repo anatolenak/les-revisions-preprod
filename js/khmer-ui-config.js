@@ -1,7 +1,9 @@
 // Reference unique de presentation des signes. Ne contient aucune reponse de quiz.
 export const KHMER_UI = Object.freeze({
   font: 'var(--font)',
-  sizes: Object.freeze({ prompt: 48, lesson: 48, choice: 44, text: 32, hero: 72, input: 38, marker: 13 }),
+  sizes: Object.freeze({ prompt: 48, lesson: 48, choice: 44, text: 32, hero: 72, input: 38, marker: 13,
+    'lesson-card-width': 64, 'lesson-card-height': 100, 'lesson-card-glyph': 30,
+    'lesson-card-label': 14, 'lesson-card-gap': 8 }),
   lineHeight: 1.8,
   gap: 16,
   contexts: Object.freeze({ lesson: true, guided: true, assessment: false, correction: true }),
