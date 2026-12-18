@@ -1,8 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import './locate.mjs';
+const domProto=globalThis.__quiz.$('mcq').constructor.prototype;
+domProto.querySelectorAll=function(selector){const nodes=n=>(n.children||[]).flatMap(c=>[c,...nodes(c)]);return nodes(this).filter(n=>selector.split(',').some(s=>s.trim().startsWith('.')?String(n.className||'').split(' ').includes(s.trim().slice(1)):n.tag===s.trim()));};
+domProto.querySelector=function(selector){return this.querySelectorAll(selector)[0]||null;};
+
 const moduleOf=code=>import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
-const writing=await moduleOf(await readFile(new URL('../js/khmer-writing.js',import.meta.url),'utf8'));
+const configUrl='data:text/javascript;base64,'+Buffer.from(await readFile(new URL('../js/khmer-ui-config.js',import.meta.url),'utf8')).toString('base64');
+const uiCode=(await readFile(new URL('../js/khmer-ui.js',import.meta.url),'utf8')).replace("'./khmer-ui-config.js'",JSON.stringify(configUrl));
+const uiUrl='data:text/javascript;base64,'+Buffer.from(uiCode).toString('base64');
+const writing=await moduleOf((await readFile(new URL('../js/khmer-writing.js',import.meta.url),'utf8')).replace("'./khmer-ui.js'",JSON.stringify(uiUrl))); 
 const q={id:'writing-test',deck:'khmer',t:'order',q:'Construis la combinaison avec ក et ◌ា.',tokens:['ក','◌ា'],orders:[['ក','◌ា']],show:'កា',why:'Modèle'};
 assert.equal(writing.judgeKhmerCombination('',q),null);
 assert.equal(writing.judgeKhmerCombination(' កា ',q),true);
