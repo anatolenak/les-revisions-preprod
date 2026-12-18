@@ -48,7 +48,7 @@ export function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas compt�
 const curQ = () => S.qs[S.pos];
 const isKhmerCombination = q => q.deck === 'khmer' && q.t === 'order' && Array.isArray(q.tokens) && q.tokens.some(token => token.includes('◌'));
 const isLocate = q => q.deck === 'khmer' && q.exerciseKind === 'locate';
-const typeLabel = q => isKhmerCombination(q) ? 'Écriture au clavier khmer' : isLocate(q) ? 'Repérage dans le texte' : q.t === 'match' ? 'Associations' : q.t === 'order' ? 'À reconstruire' : q.audioOnly ? 'Écoute' : q.t === 'm' ? 'Choix multiple' : q.t === 'w' ? 'À tracer' : 'À écrire';
+const typeLabel = q => isKhmerCombination(q) ? 'Écriture au clavier khmer' : isLocate(q) ? 'Repérage dans le texte' : q.t === 'match' ? 'Associations' : q.t === 'order' ? 'À reconstruire' : q.audioOnly ? 'Écoute' : q.t === 'm' ? 'Choix unique' : q.t === 'w' ? 'À tracer' : 'À écrire';
 function render() {
   disposeWidgets(); S.answered = false;
   const q = curQ(), dk = deckOf(q.deck), cat = (dk.categories || []).find(c => c.id === S.cat);
