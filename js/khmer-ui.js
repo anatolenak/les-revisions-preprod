@@ -24,26 +24,11 @@ export function presentationCss() {
   for (const role of ['prompt','choice','text']) css += '#v-quiz .khmer-ui-glyph[data-khmer-role="' + role + '"]{font-size:var(--khmer-ui-' + role + ');}';
   css += '#v-quiz #glyph{font-size:var(--khmer-ui-hero);}#v-quiz .locate-text{font-size:var(--khmer-ui-text);}#v-quiz .khmer-writing input{font-size:var(--khmer-ui-input);line-height:' + C.lineHeight + ';min-height:64px;}';
   css += '#v-quiz .khmer-ui-operands{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--khmer-ui-gap);margin:16px 0 24px;}#v-quiz .khmer-ui-plus{font-size:24px;color:var(--muted);}';
-  css += '#v-quiz .khmer-ui-glyph[data-khmer-series]{border-radius:var(--radius-s);padding:4px 12px;}';
-  for (const series of Object.keys(C.series)) css += '#v-quiz .khmer-ui-glyph[data-khmer-series="' + series + '"]{color:var(--khmer-ui-' + series + '-color);background:var(--khmer-ui-' + series + '-bg);}';
-  css += '#v-quiz .khmer-ui-marker{font-family:var(--font);font-size:var(--khmer-ui-marker);line-height:1.4;margin-left:6px;vertical-align:middle;}#v-lesson .khmer-ui-legend{font-size:13px;color:var(--muted);margin:8px 0 16px;}';
+  css += '#v-lesson .khmer-ui-legend{font-size:13px;color:var(--muted);margin:8px 0 16px;}';
   css += '#v-lesson #lsBody.khmer-card-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}#v-lesson #lsBody.khmer-card-grid>li{list-style:none;margin:0;min-width:0;}#v-lesson .khmer-card-grid .lesson-audio-status:empty{display:none;}@media(max-width:380px){#v-lesson #lsBody.khmer-card-grid{gap:5px;}}';
   return css;
 }
 let manifest = null, observer;
-function applySeries(node, series, context) {
-  const allowed = C.contexts[context] === true && C.series[series];
-  if (allowed) node.dataset.khmerSeries = series;
-  else delete node.dataset.khmerSeries;
-  let marker = node.querySelector('.khmer-ui-marker');
-  if (!allowed) { marker?.remove(); return; }
-  if (!marker) {
-    marker = document.createElement('small'); marker.className = 'khmer-ui-marker'; marker.lang = 'fr';
-    marker.setAttribute('aria-hidden', 'true'); node.appendChild(marker);
-  }
-  if (marker.textContent !== series) marker.textContent = series;
-  node.title = C.series[series].label;
-}
 export function mountKhmerOperands(root, q) {
   const parts = visibleOperands(q);
   if (!parts.length) return { dispose() {} };
@@ -51,8 +36,8 @@ export function mountKhmerOperands(root, q) {
   box.dataset.khmerContext = 'guided'; box.setAttribute('role','group'); box.setAttribute('aria-label',C.labels.operands);
   parts.forEach((text,i) => {
     if (i) { const plus = document.createElement('span'); plus.className = 'khmer-ui-plus'; plus.textContent = '+'; box.appendChild(plus); }
-    const sign = document.createElement('span'); sign.className = 'khmer-ui-glyph'; sign.lang = 'km';
-    sign.dataset.khmerRole = 'prompt'; sign.dataset.khmerSource = text; sign.textContent = text; box.appendChild(sign);
+    const sign = document.createElement('div'); sign.className = 'khmer-ui-operand';
+    sign.dataset.khmerSource = text; box.appendChild(sign);
   });
   root.appendChild(box);
   const heading = document.getElementById('question'), previous = heading?.textContent;
@@ -60,11 +45,21 @@ export function mountKhmerOperands(root, q) {
   decorateOperands(box);
   return { dispose() { if (heading?.textContent === C.labels.combination) heading.textContent = previous; box.remove(); } };
 }
-function decorateOperands(box) {
-  const signs = [...box.querySelectorAll('.khmer-ui-glyph')];
-  const known = [...new Set(signs.map(s => glyphSeries(manifest,s.dataset.khmerSource)).filter(Boolean))];
-  const series = known.length === 1 ? known[0] : null;
-  signs.forEach(sign => applySeries(sign,glyphSeries(manifest,sign.dataset.khmerSource,series),'guided'));
+export function decorateOperands(box, table = manifest) {
+  const signs = [...box.querySelectorAll('.khmer-ui-operand')];
+  const known = [...new Set(signs.map(s => glyphSeries(table,s.dataset.khmerSource)).filter(Boolean))];
+  const contextSeries = known.length === 1 ? known[0] : null;
+  signs.forEach(sign => {
+    const text = sign.dataset.khmerSource;
+    const series = C.contexts.guided ? glyphSeries(table,text,contextSeries) : null;
+    const item = lessonCardItem(table,text,series) || {g:text,l:'',series};
+    if (!item.l) item.l = ' ';
+    const signature = JSON.stringify([item.g,item.l,item.series]);
+    if (sign.dataset.khmerCardSignature === signature) return;
+    renderKhmerCard(item,sign); sign.querySelector('.khmer-glyph').lang = 'km';
+    sign.dataset.khmerCardSignature = signature;
+    sign.setAttribute('data-khmer-shared-card','true');
+  });
 }
 function decorateQuiz() {
   const quiz = document.getElementById('v-quiz'); if (!quiz) return;

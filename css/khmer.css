@@ -18,8 +18,10 @@
 /* Le tableau valide conserve sa police, ses dimensions et ses regles propres. */
 
 /* Dimensions constantes dans toutes les lecons, avec ou sans grille. */
+/* Les modeles guides reutilisent les memes dimensions. */
 #v-lesson .khmer-letter[data-khmer-shared-card],
-#v-lesson .lesson-letter{
+#v-lesson .lesson-letter,
+#v-quiz .khmer-ui-operands .khmer-letter[data-khmer-shared-card]{
   box-sizing:border-box;
   width:var(--khmer-ui-lesson-card-width);
   min-width:var(--khmer-ui-lesson-card-width);
@@ -30,11 +32,13 @@
   flex:0 0 var(--khmer-ui-lesson-card-width);
 }
 #v-lesson .khmer-letter[data-khmer-shared-card] .khmer-glyph,
-#v-lesson .lesson-letter .lesson-letter-glyph{
+#v-lesson .lesson-letter .lesson-letter-glyph,
+#v-quiz .khmer-ui-operands .khmer-letter[data-khmer-shared-card] .khmer-glyph{
   font-size:var(--khmer-ui-lesson-card-glyph);
   line-height:1.75;
 }
-#v-lesson .khmer-letter[data-khmer-shared-card] .khmer-label{
+#v-lesson .khmer-letter[data-khmer-shared-card] .khmer-label,
+#v-quiz .khmer-ui-operands .khmer-letter[data-khmer-shared-card] .khmer-label{
   font-size:var(--khmer-ui-lesson-card-label);
   line-height:1.4;
   white-space:nowrap;
@@ -47,3 +51,5 @@
   justify-content:start;
   align-items:start;
 }
+
+#v-quiz .khmer-ui-operands .khmer-ui-operand{cursor:default}
