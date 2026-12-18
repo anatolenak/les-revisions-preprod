@@ -6,7 +6,8 @@
   src:url('https://fonts.gstatic.com/s/notosanskhmer/v29/ijw3s5roRME5LLRxjsRb-gssOenAyendxrgV2c-Zw-9vbVUti_Z_dWgtWYuNAJz4.ttf') format('truetype');
 }
 /* Tableau valide : regles conservees. Les valeurs communes sont dans tokens.css. */
-#v-table.khmer-compact .khmer-glyph{
+#v-table.khmer-compact .khmer-glyph,
+#v-lesson .khmer-letter .khmer-glyph{
   font-family:'Khmer Table Noto','Noto Sans Khmer','Khmer Sangam MN','Leelawadee UI',serif;
   font-weight:400;
   font-style:normal;

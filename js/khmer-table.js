@@ -1,6 +1,7 @@
 // Tableau sonore khmer : présentation compacte, sans exercices par carte.
 import { ctx, show, toast } from './ui.js';
 import { playRecording, stopRecording } from './khmer-audio.js';
+import { renderKhmerCard } from './khmer-letter-card.js';
 
 let installed = false;
 let data = null;
@@ -15,13 +16,9 @@ function element(tag, text, cls) {
   return node;
 }
 function card(item) {
-  const color = item.series === 'â' ? ' blue' : item.series === 'ô' ? ' red' : ' neutral';
-  const button = element('button', undefined, 'khmer-letter' + color);
-  button.type = 'button';
+  const button = renderKhmerCard(item);
   button.setAttribute('aria-pressed', 'false');
   button.setAttribute('aria-label', (item.audio ? 'Écouter ' : 'Audio indisponible pour ') + item.g);
-  button.appendChild(element('span', item.g, 'khmer-glyph'));
-  if (item.l) button.appendChild(element('span', item.l, 'khmer-label'));
   button.disabled = !item.audio;
   if (item.audio) button.addEventListener('click', () => {
     void playRecording(item.audio, { button, onError: toast });

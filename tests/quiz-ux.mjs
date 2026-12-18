@@ -7,7 +7,8 @@ domProto.querySelector=function(selector){return this.querySelectorAll(selector)
 
 const moduleOf=code=>import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 const configUrl='data:text/javascript;base64,'+Buffer.from(await readFile(new URL('../js/khmer-ui-config.js',import.meta.url),'utf8')).toString('base64');
-const uiCode=(await readFile(new URL('../js/khmer-ui.js',import.meta.url),'utf8')).replace("'./khmer-ui-config.js'",JSON.stringify(configUrl));
+const cardUrl='data:text/javascript;base64,'+Buffer.from(await readFile(new URL('../js/khmer-letter-card.js',import.meta.url),'utf8')).toString('base64');
+const uiCode=(await readFile(new URL('../js/khmer-ui.js',import.meta.url),'utf8')).replace("'./khmer-ui-config.js'",JSON.stringify(configUrl)).replace("'./khmer-letter-card.js'",JSON.stringify(cardUrl));
 const uiUrl='data:text/javascript;base64,'+Buffer.from(uiCode).toString('base64');
 const writing=await moduleOf((await readFile(new URL('../js/khmer-writing.js',import.meta.url),'utf8')).replace("'./khmer-ui.js'",JSON.stringify(uiUrl))); 
 const q={id:'writing-test',deck:'khmer',t:'order',q:'Construis la combinaison avec ក et ◌ា.',tokens:['ក','◌ា'],orders:[['ក','◌ា']],show:'កា',why:'Modèle'};

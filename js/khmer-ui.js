@@ -1,4 +1,5 @@
 import { KHMER_UI as C } from './khmer-ui-config.js';
+import { renderKhmerCard, lessonCardItem, lessonCardTail } from './khmer-letter-card.js';
 
 export function glyphSeries(manifest, text, explicit) {
   if (/[\u17c9\u17ca\u17d2]/u.test(text)) return null;
@@ -19,13 +20,14 @@ export function presentationCss() {
   const sizes = Object.entries(C.sizes).map(([k,v]) => '--khmer-ui-' + k + ':' + v + 'px;').join('');
   let css = ':root{' + sizes + '--khmer-ui-gap:' + C.gap + 'px;}';
   for (const [series,s] of Object.entries(C.series)) css += ':root{--khmer-ui-' + series + '-color:' + s.color + ';--khmer-ui-' + series + '-bg:' + s.background + ';}html.dark{--khmer-ui-' + series + '-color:' + s.darkColor + ';--khmer-ui-' + series + '-bg:' + s.darkBackground + ';}';
-  css += '#v-quiz .khmer-ui-glyph,#v-lesson .lesson-letter .lesson-letter-glyph{font-family:' + C.font + ';font-weight:400;line-height:' + C.lineHeight + ';letter-spacing:normal;word-spacing:normal;white-space:nowrap;display:inline-block;}';
+  css += '#v-quiz .khmer-ui-glyph{font-family:' + C.font + ';font-weight:400;line-height:' + C.lineHeight + ';letter-spacing:normal;word-spacing:normal;white-space:nowrap;display:inline-block;}';
   for (const role of ['prompt','choice','text']) css += '#v-quiz .khmer-ui-glyph[data-khmer-role="' + role + '"]{font-size:var(--khmer-ui-' + role + ');}';
-  css += '#v-quiz #glyph{font-size:var(--khmer-ui-hero);}#v-quiz .locate-text{font-size:var(--khmer-ui-text);}#v-lesson .lesson-letter .lesson-letter-glyph{font-size:var(--khmer-ui-lesson);}#v-quiz .khmer-writing input{font-size:var(--khmer-ui-input);line-height:' + C.lineHeight + ';min-height:64px;}';
+  css += '#v-quiz #glyph{font-size:var(--khmer-ui-hero);}#v-quiz .locate-text{font-size:var(--khmer-ui-text);}#v-quiz .khmer-writing input{font-size:var(--khmer-ui-input);line-height:' + C.lineHeight + ';min-height:64px;}';
   css += '#v-quiz .khmer-ui-operands{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--khmer-ui-gap);margin:16px 0 24px;}#v-quiz .khmer-ui-plus{font-size:24px;color:var(--muted);}';
-  css += '#v-quiz .khmer-ui-glyph[data-khmer-series],#v-lesson .lesson-letter[data-khmer-series]{border-radius:var(--radius-s);padding:4px 12px;}';
-  for (const series of Object.keys(C.series)) css += '#v-quiz .khmer-ui-glyph[data-khmer-series="' + series + '"],#v-lesson .lesson-letter[data-khmer-series="' + series + '"]{color:var(--khmer-ui-' + series + '-color);background:var(--khmer-ui-' + series + '-bg);}';
-  css += '#v-quiz .khmer-ui-marker,#v-lesson .khmer-ui-marker{font-family:var(--font);font-size:var(--khmer-ui-marker);line-height:1.4;margin-left:6px;vertical-align:middle;}#v-lesson .khmer-ui-legend{font-size:13px;color:var(--muted);margin:8px 0 16px;}';
+  css += '#v-quiz .khmer-ui-glyph[data-khmer-series]{border-radius:var(--radius-s);padding:4px 12px;}';
+  for (const series of Object.keys(C.series)) css += '#v-quiz .khmer-ui-glyph[data-khmer-series="' + series + '"]{color:var(--khmer-ui-' + series + '-color);background:var(--khmer-ui-' + series + '-bg);}';
+  css += '#v-quiz .khmer-ui-marker{font-family:var(--font);font-size:var(--khmer-ui-marker);line-height:1.4;margin-left:6px;vertical-align:middle;}#v-lesson .khmer-ui-legend{font-size:13px;color:var(--muted);margin:8px 0 16px;}';
+  css += '#v-lesson #lsBody.khmer-card-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}#v-lesson #lsBody.khmer-card-grid>li{list-style:none;margin:0;min-width:0;}#v-lesson .khmer-card-grid .lesson-audio-status:empty{display:none;}@media(max-width:380px){#v-lesson #lsBody.khmer-card-grid{gap:5px;}}';
   return css;
 }
 let manifest = null, observer;
@@ -76,29 +78,37 @@ function decorateQuiz() {
   quiz.querySelectorAll('.khmer-ui-operands').forEach(decorateOperands);
 }
 function decorateLesson() {
-  const view = document.getElementById('v-lesson'); if (!view) return;
-  const buttons = [...view.querySelectorAll('.lesson-letter')];
+  const view = document.getElementById('v-lesson'), body = document.getElementById('lsBody');
+  if (!view || !body) return;
+  const buttons = [...view.querySelectorAll('.lesson-letter,[data-khmer-shared-card]')];
   buttons.forEach(button => {
-    const face = button.querySelector('.lesson-letter-glyph'); if (!face) return;
+    const face = button.querySelector('.lesson-letter-glyph,.khmer-glyph'); if (!face) return;
     const explicit = button.getAttribute('aria-label')?.match(/série\s+([âô])/iu)?.[1];
     const series = glyphSeries(manifest,face.textContent,explicit);
-    applySeries(button,series,'lesson');
-    if (series) button.setAttribute('aria-label','Écouter ' + face.textContent + ', ' + C.series[series].label);
-  });
-  view.querySelectorAll('#lsBody li').forEach(li => {
-    if (!li.querySelector('.lesson-letter[data-khmer-series]')) return;
-    for (const text of li.childNodes) if (text.nodeType === 3) {
-      const clean = text.textContent.replace(/\s*·\s*série\s+[âô](?=\s|$|[.,;:])/giu,'');
+    const item = lessonCardItem(manifest,face.textContent,series); if (!item) return;
+    if (!button.hasAttribute('data-khmer-shared-card')) {
+      renderKhmerCard(item,button); button.querySelector('.khmer-glyph').lang = 'km';
+      button.setAttribute('data-khmer-shared-card','true');
+      delete button.dataset.khmerSeries;
+    }
+    if (series) button.setAttribute('aria-label','Écouter ' + item.g + ', ' + C.series[series].label);
+    const li = button.closest('li');
+    if (li) for (const text of li.childNodes) if (text.nodeType === 3) {
+      const clean = lessonCardTail(text.textContent,item.l);
       if (clean !== text.textContent) text.textContent = clean;
     }
   });
+  const rows = [...body.children];
+  const cardsOnly = rows.length > 0 && rows.every(li => li.querySelector('[data-khmer-shared-card]') &&
+    [...li.childNodes].every(n => n.nodeType !== 3 || !n.textContent.trim()));
+  body.classList.toggle('khmer-card-grid',cardsOnly);
   let legend = view.querySelector('.khmer-ui-legend');
-  if (!legend && buttons.some(b => b.dataset.khmerSeries)) {
+  if (!legend && buttons.some(b => b.hasAttribute('data-khmer-shared-card'))) {
     legend = document.createElement('p'); legend.className = 'khmer-ui-legend';
-    legend.textContent = 'Bleu : série â · Bordeaux : série ô';
-    const body = document.getElementById('lsBody'); body?.parentNode.insertBefore(legend,body);
+    legend.textContent = 'Bleu : série â, légère · Rouge : série ô, lourde';
+    body.parentNode.insertBefore(legend,body);
   }
-  if (legend) legend.hidden = !buttons.some(b => b.dataset.khmerSeries);
+  if (legend) legend.hidden = !buttons.some(b => b.hasAttribute('data-khmer-shared-card'));
 }
 export function installKhmerPresentation() {
   if (observer) return;
