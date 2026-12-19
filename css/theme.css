@@ -8,7 +8,8 @@
 /* Tableau valide : regles conservees. Les valeurs communes sont dans tokens.css. */
 #v-table.khmer-compact .khmer-glyph,
 #v-lesson .khmer-letter .khmer-glyph,
-#v-quiz .khmer-ui-operands .khmer-letter .khmer-glyph{
+#v-quiz .khmer-ui-operands .khmer-letter .khmer-glyph,
+#v-quiz .khmer-answer-card .khmer-glyph{
   font-family:'Khmer Table Noto','Noto Sans Khmer','Khmer Sangam MN','Leelawadee UI',serif;
   font-weight:400;
   font-style:normal;

@@ -61,16 +61,29 @@ export function decorateOperands(box, table = manifest) {
     sign.setAttribute('data-khmer-shared-card','true');
   });
 }
-function decorateQuiz() {
-  const quiz = document.getElementById('v-quiz'); if (!quiz) return;
-  quiz.querySelectorAll('.matching-button,.choice.kh,.word-tile').forEach(button => {
-    const text = button.textContent;
+export function isKhmerLetterAnswer(text) {
+  const glyph = String(text).trim().replace(/◌/gu,'');
+  return /^[\u1780-\u17b3]$/u.test(glyph) || /^[\u17b6-\u17c8]+$/u.test(glyph);
+}
+export function decorateQuiz(quiz = document.getElementById('v-quiz')) {
+  if (!quiz) return;
+  quiz.querySelectorAll('.matching-button,.choice,.word-tile').forEach(button => {
+    const face = button.querySelector('.khmer-glyph');
+    const text = (button.dataset.khmerAnswerCard && face ? face.textContent : button.textContent).trim();
+    if (isKhmerLetterAnswer(text)) {
+      if (button.dataset.khmerAnswerCard === text && face) return;
+      renderKhmerCard({g:text,l:' ',series:null},button);
+      button.classList.add('khmer-answer-card');
+      button.querySelector('.khmer-glyph').lang = 'km';
+      button.dataset.khmerAnswerCard = text;
+      return;
+    }
     if (button.children.length || !/[\u1780-\u17ff]/u.test(text)) return;
     const sign = document.createElement('span'); sign.className = 'khmer-ui-glyph'; sign.lang = 'km';
     sign.dataset.khmerRole = (text.match(/[\u1780-\u17a2]/gu) || []).length > 1 ? 'text' : 'choice';
     sign.textContent = text; button.textContent = ''; button.appendChild(sign);
   });
-  quiz.querySelectorAll('.khmer-ui-operands').forEach(decorateOperands);
+  quiz.querySelectorAll('.khmer-ui-operands').forEach(box => decorateOperands(box));
 }
 function decorateLesson() {
   const view = document.getElementById('v-lesson'), body = document.getElementById('lsBody');

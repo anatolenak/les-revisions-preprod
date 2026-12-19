@@ -21,7 +21,8 @@
 /* Les modeles guides reutilisent les memes dimensions. */
 #v-lesson .khmer-letter[data-khmer-shared-card],
 #v-lesson .lesson-letter,
-#v-quiz .khmer-ui-operands .khmer-letter[data-khmer-shared-card]{
+#v-quiz .khmer-ui-operands .khmer-letter[data-khmer-shared-card],
+#v-quiz .khmer-answer-card{
   box-sizing:border-box;
   width:var(--khmer-ui-lesson-card-width);
   min-width:var(--khmer-ui-lesson-card-width);
@@ -33,12 +34,14 @@
 }
 #v-lesson .khmer-letter[data-khmer-shared-card] .khmer-glyph,
 #v-lesson .lesson-letter .lesson-letter-glyph,
-#v-quiz .khmer-ui-operands .khmer-letter[data-khmer-shared-card] .khmer-glyph{
+#v-quiz .khmer-ui-operands .khmer-letter[data-khmer-shared-card] .khmer-glyph,
+#v-quiz .khmer-answer-card .khmer-glyph{
   font-size:var(--khmer-ui-lesson-card-glyph);
   line-height:1.75;
 }
 #v-lesson .khmer-letter[data-khmer-shared-card] .khmer-label,
-#v-quiz .khmer-ui-operands .khmer-letter[data-khmer-shared-card] .khmer-label{
+#v-quiz .khmer-ui-operands .khmer-letter[data-khmer-shared-card] .khmer-label,
+#v-quiz .khmer-answer-card .khmer-label{
   font-size:var(--khmer-ui-lesson-card-label);
   line-height:1.4;
   white-space:nowrap;
@@ -53,3 +56,12 @@
 }
 
 #v-quiz .khmer-ui-operands .khmer-ui-operand{cursor:default}
+
+/* Reponses : format commun, sans indice de serie ni transcription ajoutee. */
+#v-quiz .khmer-answer-card{display:flex;flex-direction:column;align-items:center;justify-content:center;justify-self:center;align-self:center;gap:6px;padding:8px 3px;margin:0;text-align:center;overflow-wrap:normal;word-break:normal}
+#v-quiz .khmer-answer-card.neutral{background:#edf0f3;color:#30303e;border:1px solid #bdc5cc;border-radius:12px}
+#v-quiz .khmer-answer-card:is(.ok,[data-state="matched"]){background:#d7efe5;color:#14573f;border-color:#168a75}
+#v-quiz .khmer-answer-card:is(.ko,[data-state="wrong"]){background:#fbe2e4;color:#842336;border-color:#be3343}
+#v-quiz .khmer-answer-card:is(:focus-visible,[data-state="active"]){outline:3px solid #168a75;outline-offset:2px}
+#v-quiz .khmer-answer-card[data-state="matched"]{opacity:.7}
+@media(max-width:380px){#v-quiz .khmer-answer-card{padding:6px 2px}}
